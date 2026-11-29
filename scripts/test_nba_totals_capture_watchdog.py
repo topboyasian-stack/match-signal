@@ -30,6 +30,9 @@ def run():
     assert "cron: '*/10 * * * *'" in capture_workflow, (
         "NBA SportyBet market-225 capture must run every 10 minutes after the schedule re-arm."
     )
+    assert "timeout-minutes: 5" in watchdog_workflow, (
+        "The watchdog needs enough time to check out the large immutable archive and recover missed capture/report schedules under runner contention."
+    )
 
     assert "actions: write" in capture_workflow, (
         "Capture must be allowed to dispatch a follow-up evidence refresh with GITHUB_TOKEN."
