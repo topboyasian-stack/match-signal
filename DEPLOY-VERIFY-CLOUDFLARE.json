@@ -1,22 +1,22 @@
 {
-  "status": "VERIFIED_WITH_DIAGNOSTIC_INCOMPLETE",
+  "status": "VERIFIED",
   "core_pages_status": "VERIFIED",
   "qualified_best_quote_coverage_status": "VALID_ZERO",
-  "qualified_best_candidate_pool_rows": 194,
+  "qualified_best_candidate_pool_rows": 215,
   "qualified_best_model_qualified_rows": 0,
-  "booking_api_status": "NO_FUTURE_BATCH",
+  "booking_api_status": "VERIFIED",
   "qualified_alternatives_status": "READY",
-  "qualified_alternatives_count": 32,
+  "qualified_alternatives_count": 62,
   "qualified_alternatives": {
-    "verified_at": "2026-11-29T21:59:17.091Z",
+    "verified_at": "2026-11-29T23:49:29.163Z",
     "endpoint": "/api/public/market-alternatives",
     "api_status": "OK",
     "status": "READY",
-    "alternative_count": 32,
-    "visible_candidate_count": 34,
-    "unique_fixture_count": 29,
+    "alternative_count": 62,
+    "visible_candidate_count": 64,
+    "unique_fixture_count": 59,
     "builder_qualified_count": 4,
-    "research_only_count": 30,
+    "research_only_count": 60,
     "sports": [
       "efootball",
       "football"
@@ -96,19 +96,19 @@
   },
   "shared_ticket_drawer_status": "READY",
   "provider": "Cloudflare Pages",
-  "source_commit": "99f114bfb4b9a7b10f2d4f68a7776cea6076462e",
-  "verified_at": "2026-11-29T21:59:59.608972+00:00",
+  "source_commit": "ce6b5a37b8550912649bfaa54dd667e25f4f5adc",
+  "verified_at": "2026-11-29T23:50:21.042612+00:00",
   "live_virtual_feed": {
-    "verified_at": "2026-11-29T21:59:59.357Z",
+    "verified_at": "2026-11-29T23:50:20.718Z",
     "status": "VALID_ZERO_QUALIFIED_CANDIDATES",
     "coverage_state": "VALID_ZERO",
     "scan_complete": true,
     "scan_stop_reason": "no_model_qualified_candidates",
     "no_model_qualified_candidates": true,
     "paper_only": true,
-    "candidate_artifact_rows": 212,
-    "candidate_pool_rows_in_next_7_days": 194,
-    "candidate_pool_unique_events_in_next_7_days": 105,
+    "candidate_artifact_rows": 238,
+    "candidate_pool_rows_in_next_7_days": 215,
+    "candidate_pool_unique_events_in_next_7_days": 136,
     "model_qualified_candidate_rows_in_next_7_days": 0,
     "virtual_candidate_rows_in_next_7_days": 0,
     "snapshot_gate_qualified_fixtures": 0,
@@ -125,7 +125,7 @@
       {
         "page": 1,
         "count": 100,
-        "fetched_at": "2026-11-29T21:59:59.338Z",
+        "fetched_at": "2026-11-29T23:50:20.696Z",
         "status": "LIVE"
       }
     ],
@@ -155,19 +155,44 @@
     "qualified_examples": []
   },
   "booking_api": {
-    "verified_at": "2026-11-29T21:59:53.992Z",
-    "status": "NO_FUTURE_BATCH",
-    "http_status": null,
-    "ok": false,
-    "batch_id": null,
-    "selection_count": 0,
+    "verified_at": "2026-11-29T23:50:02.341Z",
+    "status": "VOLATILE_MARKET",
+    "http_status": 409,
+    "ok": true,
+    "batch_id": "DESK-BATCH-01",
+    "selection_count": 2,
     "booking_code_available": false,
-    "error": null,
-    "message": null
+    "error": "EFOOTBALL_SLIP_REJECTED_PARTIAL",
+    "message": "At least one eFootball leg failed current SportyBet validation. No share code was created. Refresh the whole ticket and add the current qualified selections again.",
+    "volatile_market": true,
+    "validation": [
+      {
+        "event_id": "sr:match:BAaIn189ddm-SfNB|xrT5oQ",
+        "sport": "virtual",
+        "match": "Argentina (Bomb1to) vs Spain (Wboy)",
+        "market": "virtual_total",
+        "pick": "Argentina (Bomb1to) vs Spain (Wboy) \u2014 O/U under 7.5",
+        "line": 7.5,
+        "ok": false,
+        "excluded": true,
+        "reason": "Event is no longer present in SportyBet current catalogue."
+      },
+      {
+        "event_id": "sr:match:BAaIm|UkocsqfsRNqGsRbvg",
+        "sport": "virtual",
+        "match": "Nottm Forest (Kril) vs Newcastle (vladl3n)",
+        "market": "virtual_total",
+        "pick": "Nottm Forest (Kril) vs Newcastle (vladl3n) \u2014 O/U under 7.5",
+        "line": 7.5,
+        "ok": false,
+        "excluded": true,
+        "reason": "Event is no longer present in SportyBet current catalogue."
+      }
+    ]
   },
   "nba_ticket_gate_probe_status": "PASS",
   "nba_ticket_gate_probe": {
-    "verified_at": "2026-11-29T21:59:57.795Z",
+    "verified_at": "2026-11-29T23:50:18.554Z",
     "status": "PASS",
     "probe_type": "manual_and_automated_nba_release_gate",
     "current_main_release_qualified": false,
@@ -192,7 +217,7 @@
         "booking_code_present": false
       },
       {
-        "base": "https://931c5495.match-signal.pages.dev",
+        "base": "https://bd1d713d.match-signal.pages.dev",
         "endpoint_type": "manual_market225_release_gate",
         "http_status": 423,
         "error": "NBA_RELEASE_GATE_LOCKED",
@@ -201,7 +226,7 @@
         "booking_code_present": false
       },
       {
-        "base": "https://931c5495.match-signal.pages.dev",
+        "base": "https://bd1d713d.match-signal.pages.dev",
         "endpoint_type": "automated_basketball_builder",
         "http_status": 423,
         "error": "NBA_RELEASE_GATE_LOCKED",
@@ -218,7 +243,7 @@
     "live_virtual_proxy",
     "virtual_lab_live_snapshot",
     "live_production_data",
-    "booking_api_post_not_verified",
+    "booking_api_post",
     "qualified_best_valid_zero",
     "nba_ticket_gate_fail_closed",
     "qualified_alternatives_live"
