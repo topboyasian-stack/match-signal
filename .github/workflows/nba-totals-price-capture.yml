@@ -190,8 +190,17 @@ jobs:
             else
               echo "The official ESPN ledger is fresh; the event-driven settlement gate will avoid redundant reconciliation."
             fi
-            gh workflow run nba-totals-probability-value.yml --ref main
-            echo "Dispatched probability/value research after new immutable quote evidence."
+            # A report already running will rebase/recompute against latest main before
+            # publication. Its completion watchdog dispatches recovery if a later capture
+            # made the published fingerprint stale, so do not queue a redundant full run.
+            active_probability_runs="$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/nba-totals-probability-value.yml/runs?branch=main&per_page=20" --jq '[.workflow_runs[] | select(.status == "queued" or .status == "in_progress")] | length')"
+            echo "Active probability/value research runs: $active_probability_runs"
+            if [ "$active_probability_runs" -gt 0 ]; then
+              echo "Skipping redundant probability/value dispatch; active research and the completion watchdog will reconcile latest source fingerprints."
+            else
+              gh workflow run nba-totals-probability-value.yml --ref main
+              echo "Dispatched probability/value research after new immutable quote evidence."
+            fi
           else
             echo "No new immutable quote snapshots; no event-driven settlement/report dispatch needed."
           fi
