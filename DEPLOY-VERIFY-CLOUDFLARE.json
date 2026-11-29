@@ -1,22 +1,22 @@
 {
   "status": "VERIFIED_WITH_DIAGNOSTIC_INCOMPLETE",
   "core_pages_status": "VERIFIED",
-  "qualified_best_quote_coverage_status": "VALID_ZERO",
-  "qualified_best_candidate_pool_rows": 178,
+  "qualified_best_quote_coverage_status": "INCOMPLETE",
+  "qualified_best_candidate_pool_rows": 0,
   "qualified_best_model_qualified_rows": 0,
-  "booking_api_status": "NO_FUTURE_BATCH",
+  "booking_api_status": "FAIL",
   "qualified_alternatives_status": "READY",
-  "qualified_alternatives_count": 43,
+  "qualified_alternatives_count": 40,
   "qualified_alternatives": {
-    "verified_at": "2026-11-29T08:18:45.945Z",
+    "verified_at": "2026-11-29T09:17:11.520Z",
     "endpoint": "/api/public/market-alternatives",
     "api_status": "OK",
     "status": "READY",
-    "alternative_count": 43,
-    "visible_candidate_count": 47,
-    "unique_fixture_count": 35,
-    "builder_qualified_count": 0,
-    "research_only_count": 47,
+    "alternative_count": 40,
+    "visible_candidate_count": 44,
+    "unique_fixture_count": 32,
+    "builder_qualified_count": 12,
+    "research_only_count": 32,
     "sports": [
       "efootball",
       "football"
@@ -96,78 +96,62 @@
   },
   "shared_ticket_drawer_status": "READY",
   "provider": "Cloudflare Pages",
-  "source_commit": "9f0d98782d2be1ba86a65da37bb0950a9389623f",
-  "verified_at": "2026-11-29T08:19:32.660017+00:00",
+  "source_commit": "bce40a0e5ae6f921a6cd5658823a069db0983574",
+  "verified_at": "2026-11-29T09:18:28.670426+00:00",
   "live_virtual_feed": {
-    "verified_at": "2026-11-29T08:19:32.373Z",
-    "status": "VALID_ZERO_QUALIFIED_CANDIDATES",
-    "coverage_state": "VALID_ZERO",
-    "scan_complete": true,
-    "scan_stop_reason": "no_model_qualified_candidates",
-    "no_model_qualified_candidates": true,
-    "paper_only": true,
-    "candidate_artifact_rows": 200,
-    "candidate_pool_rows_in_next_7_days": 178,
-    "candidate_pool_unique_events_in_next_7_days": 97,
-    "model_qualified_candidate_rows_in_next_7_days": 0,
-    "virtual_candidate_rows_in_next_7_days": 0,
-    "snapshot_gate_qualified_fixtures": 0,
-    "snapshot_gate_diagnostics": {
-      "futureCandidateMarkets": 0,
-      "modelQualifiedMarkets": 0,
-      "freshExactQuoteMarkets": 0,
-      "twoSidedValueMarkets": 0,
-      "edgePassingMarkets": 0,
-      "qualifiedFixtures": 0,
-      "blockerCounts": {}
+    "endpoint": "/api/sportybet-virtual",
+    "verified_at": "2026-11-29T09:18:27.355Z",
+    "status": "LIVE",
+    "events_count": 200,
+    "product_counts": {
+      "efootball_gt": 100,
+      "vfootball": 100
     },
-    "live_source_pages": [
-      {
-        "page": 1,
-        "count": 100,
-        "fetched_at": "2026-11-29T08:19:32.357Z",
-        "status": "LIVE"
+    "source_status": {
+      "efootball_live": {
+        "status": "EMPTY",
+        "events": 0,
+        "latency_ms": 392,
+        "endpoint": "/api/ng/factsCenter/wapConfigurableIndexLiveEvents"
+      },
+      "vfootball_live": {
+        "status": "EMPTY",
+        "events": 0,
+        "latency_ms": 939,
+        "endpoint": "/api/ng/factsCenter/wapConfigurableIndexLiveEvents"
+      },
+      "efootball": {
+        "status": "LIVE",
+        "events": 100,
+        "attempts": 1,
+        "retried": false,
+        "latency_ms": 1510,
+        "endpoint": "/api/ng/factsCenter/pcUpcomingEvents",
+        "primary_endpoint": "/api/ng/factsCenter/pcUpcomingEvents"
+      },
+      "vfootball": {
+        "status": "LIVE",
+        "events": 100,
+        "latency_ms": 3781
       }
-    ],
-    "unique_live_events_seen": 100,
-    "matched_candidate_market_rows": 0,
-    "exact_line_market_rows": 0,
-    "exact_side_price_rows": 0,
-    "rows_with_quote_timestamp": 0,
-    "live_gate_qualified_fixtures": 0,
-    "live_gate_diagnostics": {
-      "futureCandidateMarkets": 0,
-      "modelQualifiedMarkets": 0,
-      "freshExactQuoteMarkets": 0,
-      "twoSidedValueMarkets": 0,
-      "edgePassingMarkets": 0,
-      "qualifiedFixtures": 0,
-      "blockerCounts": {}
     },
-    "matched_event_market_inventory": {
-      "candidate_rows_with_any_live_markets": 0,
-      "observed_market_rows": 0,
-      "candidate_exact_line_totals_market_metadata_matches": 0,
-      "market_id_name_counts": {}
-    },
-    "matched_market_samples": [],
-    "unmatched_samples": [],
-    "qualified_examples": []
+    "errors": []
   },
   "booking_api": {
-    "verified_at": "2026-11-29T08:19:25.749Z",
-    "status": "NO_FUTURE_BATCH",
-    "http_status": null,
+    "verified_at": "2026-11-29T09:17:46.862Z",
+    "status": "FAIL",
+    "http_status": 503,
     "ok": false,
-    "batch_id": null,
-    "selection_count": 0,
+    "batch_id": "DESK-BATCH-03",
+    "selection_count": 2,
     "booking_code_available": false,
     "error": null,
-    "message": null
+    "message": null,
+    "volatile_market": false
   },
   "nba_ticket_gate_probe_status": "PASS",
   "nba_ticket_gate_probe": {
-    "verified_at": "2026-11-29T08:19:30.407Z",
+    "verified_at": "2026-11-29T09:18:28.299Z",
     "status": "PASS",
     "probe_type": "manual_and_automated_nba_release_gate",
     "current_main_release_qualified": false,
@@ -192,7 +176,7 @@
         "booking_code_present": false
       },
       {
-        "base": "https://0b67e23f.match-signal.pages.dev",
+        "base": "https://9ad694fe.match-signal.pages.dev",
         "endpoint_type": "manual_market225_release_gate",
         "http_status": 423,
         "error": "NBA_RELEASE_GATE_LOCKED",
@@ -201,7 +185,7 @@
         "booking_code_present": false
       },
       {
-        "base": "https://0b67e23f.match-signal.pages.dev",
+        "base": "https://9ad694fe.match-signal.pages.dev",
         "endpoint_type": "automated_basketball_builder",
         "http_status": 423,
         "error": "NBA_RELEASE_GATE_LOCKED",
@@ -219,7 +203,7 @@
     "virtual_lab_live_snapshot",
     "live_production_data",
     "booking_api_post_not_verified",
-    "qualified_best_valid_zero",
+    "qualified_best_live_quote_diagnostic_incomplete",
     "nba_ticket_gate_fail_closed",
     "qualified_alternatives_live"
   ]
