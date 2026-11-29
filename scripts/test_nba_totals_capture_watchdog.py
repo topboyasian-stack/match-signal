@@ -49,8 +49,17 @@ def run():
     assert "Skipping redundant official ESPN settlement dispatch" in capture_workflow, (
         "A duplicate capture-triggered settlement must be explicitly skipped and diagnosed."
     )
+    assert "active_probability_runs" in capture_workflow and "Skipping redundant probability/value dispatch" in capture_workflow, (
+        "Capture must not queue a redundant research run while a fingerprint-aware report refresh is already active."
+    )
+    assert "actions/workflows/nba-totals-probability-value.yml/runs?branch=main&per_page=20" in capture_workflow, (
+        "Capture must inspect the active report queue before dispatching another research run."
+    )
+    assert 'if [ "$active_probability_runs" -gt 0 ]; then' in capture_workflow, (
+        "An active report run must suppress duplicate research dispatch; the completion watchdog handles any later source change."
+    )
     assert "gh workflow run nba-totals-probability-value.yml --ref main" in capture_workflow and "immutable_snapshots_added" in capture_workflow, (
-        "Only a capture that adds immutable market-225 quote snapshots should dispatch the research report."
+        "Only a capture that adds immutable market-225 quote snapshots and has no active report run should dispatch research."
     )
     assert "cron: '5,20,35,50 * * * *'" in settlement_workflow, (
         "Official ESPN settlement backup must remain scheduled and staggered between capture slots."
