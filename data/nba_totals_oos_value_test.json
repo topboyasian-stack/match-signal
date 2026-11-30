@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-11-30T01:35:49.022998+00:00",
+  "generated_at": "2026-11-30T02:16:15.911018+00:00",
   "paper_only": true,
   "evaluation_type": "NBA_TOTALS_FIXED_CUTOFF_V2",
   "market_id": "225",
   "market_definition": "full_game_total_including_overtime",
   "model_version": "nba-total-v5.1-pace-efficiency-calibrated",
-  "history_games": 1228,
+  "history_games": 1220,
   "holdout_protocol": {
     "fixed_cutoff_utc": "2026-11-02T02:00:00+00:00",
     "forecast_timestamp_field": "forecast_timestamp",
@@ -17,18 +17,18 @@
   "walk_forward": {
     "method": "expanding chronological forecasts; every game uses only strictly earlier completed games; prospective holdout begins at the fixed cutoff",
     "baseline": "mean NBA game total over the preceding 90 days (or all prior games when unavailable)",
-    "development_games": 995,
+    "development_games": 978,
     "holdout": {
       "n": 193,
       "mae": 14.679,
       "rmse": 18.7512,
-      "bias": 0.6862,
+      "bias": 0.6863,
       "start_utc": "2026-11-02T02:00:00+00:00",
       "uncalibrated": {
         "n": 193,
         "mae": 14.6944,
         "rmse": 18.7675,
-        "bias": 1.0404
+        "bias": 1.0405
       },
       "baseline_mae": 15.3091,
       "baseline_rmse": 19.5095,
@@ -41,26 +41,26 @@
   "model_calibration": {
     "selected_pace_blend_weight": 0.8,
     "production_bias_correction": 0.3542,
-    "development_n": 995,
-    "development_raw_bias": -0.6508,
-    "pace_feature_development_games": 995,
+    "development_n": 978,
+    "development_raw_bias": -0.6645,
+    "pace_feature_development_games": 978,
     "pace_feature_coverage": 1.0,
     "selection_rule": "frozen v5.1 production calibration selected on the pre-registered training window; applied identically to live forecasts and holdout evaluation"
   },
   "publication_capture": {
     "model_version": "nba-total-v5.1-pace-efficiency-calibrated",
-    "model_predictions": 48,
-    "predictions_with_fresh_sportybet_market_225_pair": 5,
-    "immutable_fresh_publication_snapshots": 14787,
+    "model_predictions": 55,
+    "predictions_with_fresh_sportybet_market_225_pair": 4,
+    "immutable_fresh_publication_snapshots": 14799,
     "unique_events_with_immutable_snapshots": 19,
-    "snapshot_coverage": 0.3958,
-    "directional_pick_snapshots": 5660,
-    "no_clear_lean_snapshots": 9127,
-    "unpriced_or_unavailable_prediction_count": 43,
+    "snapshot_coverage": 0.3455,
+    "directional_pick_snapshots": 5666,
+    "no_clear_lean_snapshots": 9133,
+    "unpriced_or_unavailable_prediction_count": 51,
     "unmatched_fresh_market_predictions": 0,
     "capture_status": "PARTIAL"
   },
-  "verified_market_records": 125,
+  "verified_market_records": 127,
   "market_development_records": 0,
   "market_development": {
     "n": 0,
@@ -90,68 +90,68 @@
     "market_favorite_roi": null,
     "roi_vs_market_favorite": null
   },
-  "market_holdout_publications": 125,
+  "market_holdout_publications": 127,
   "market_overall": {
-    "n": 125,
-    "wins": 62,
+    "n": 127,
+    "wins": 64,
     "losses": 63,
     "pushes": 0,
-    "win_rate": 0.496,
-    "over_under_accuracy": 0.496,
+    "win_rate": 0.5039,
+    "over_under_accuracy": 0.5039,
     "by_pick": {
       "over": {
-        "n": 61,
-        "wins": 32,
+        "n": 62,
+        "wins": 33,
         "losses": 29,
-        "accuracy": 0.5246
+        "accuracy": 0.5323
       },
       "under": {
-        "n": 64,
-        "wins": 30,
+        "n": 65,
+        "wins": 31,
         "losses": 34,
-        "accuracy": 0.4688
+        "accuracy": 0.4769
       }
     },
-    "profit_units": -7.8,
-    "roi": -0.0624,
-    "roi_ci95_lower": -0.2285,
+    "profit_units": -5.95,
+    "roi": -0.0469,
+    "roi_ci95_lower": -0.2106,
     "roi_ci_method": "deterministic fixture-level percentile bootstrap; 4,000 resamples",
-    "market_favorite_roi": 0.0233,
-    "roi_vs_market_favorite": -0.0857
+    "market_favorite_roi": 0.0221,
+    "roi_vs_market_favorite": -0.069
   },
   "market_snapshot_linkage": {
-    "candidate_unique_roi_grade_fixtures": 125,
-    "exact_snapshot_linked_unique_fixtures": 125,
+    "candidate_unique_roi_grade_fixtures": 127,
+    "exact_snapshot_linked_unique_fixtures": 127,
     "missing_or_mismatched_snapshot_event_ids": [],
     "exact_immutable_snapshot_linkage_required_for_roi": true
   },
   "market_holdout": {
-    "n": 125,
-    "wins": 62,
+    "n": 127,
+    "wins": 64,
     "losses": 63,
     "pushes": 0,
-    "win_rate": 0.496,
-    "over_under_accuracy": 0.496,
+    "win_rate": 0.5039,
+    "over_under_accuracy": 0.5039,
     "by_pick": {
       "over": {
-        "n": 61,
-        "wins": 32,
+        "n": 62,
+        "wins": 33,
         "losses": 29,
-        "accuracy": 0.5246
+        "accuracy": 0.5323
       },
       "under": {
-        "n": 64,
-        "wins": 30,
+        "n": 65,
+        "wins": 31,
         "losses": 34,
-        "accuracy": 0.4688
+        "accuracy": 0.4769
       }
     },
-    "profit_units": -7.8,
-    "roi": -0.0624,
-    "roi_ci95_lower": -0.2285,
+    "profit_units": -5.95,
+    "roi": -0.0469,
+    "roi_ci95_lower": -0.2106,
     "roi_ci_method": "deterministic fixture-level percentile bootstrap; 4,000 resamples",
-    "market_favorite_roi": 0.0233,
-    "roi_vs_market_favorite": -0.0857
+    "market_favorite_roi": 0.0221,
+    "roi_vs_market_favorite": -0.069
   },
   "market_record_audit": [
     {
@@ -3403,6 +3403,58 @@
       "published_at": "2026-11-28T23:57:47.792170+00:00",
       "quote_timestamp": "2026-11-28T23:57:46.014000+00:00",
       "publication_snapshot_id": "nba-total-pub:32718c6cd9304f90bc87ab62"
+    },
+    {
+      "event_id": "401910055",
+      "start_time": "2026-11-29T23:00:00+00:00",
+      "matchup": "Detroit Pistons vs Orlando Magic",
+      "model_projection": 216.9908,
+      "sportybet_market_225_line": 207.5,
+      "projection_edge_points": 9.4908,
+      "selected_side": "OVER",
+      "over_odds": 1.9,
+      "under_odds": 1.91,
+      "selected_side_odds": 1.9,
+      "selected_side_profit_units": 0.9,
+      "market_favorite_side": "OVER",
+      "market_favorite_profit_units": 0.9,
+      "no_vig_market_probability_for_selected_side": 0.5013,
+      "final_total_including_overtime": 209.0,
+      "actual_minus_market_line": 1.5,
+      "model_projection_error": 7.9908,
+      "settled_result": "OVER",
+      "won": true,
+      "diagnosis": "CORRECT",
+      "quote_age_minutes_at_publication": 0.0478,
+      "published_at": "2026-11-29T01:21:34.311305+00:00",
+      "quote_timestamp": "2026-11-29T01:21:31.444000+00:00",
+      "publication_snapshot_id": "nba-total-pub:d3077a02c1f8eb74956edcf2"
+    },
+    {
+      "event_id": "401910058",
+      "start_time": "2026-11-29T23:00:00+00:00",
+      "matchup": "Portland Trail Blazers vs New Orleans Pelicans",
+      "model_projection": 227.0639,
+      "sportybet_market_225_line": 230.5,
+      "projection_edge_points": -3.4361,
+      "selected_side": "UNDER",
+      "over_odds": 1.87,
+      "under_odds": 1.95,
+      "selected_side_odds": 1.95,
+      "selected_side_profit_units": 0.95,
+      "market_favorite_side": "OVER",
+      "market_favorite_profit_units": -1.0,
+      "no_vig_market_probability_for_selected_side": 0.4895,
+      "final_total_including_overtime": 221.0,
+      "actual_minus_market_line": -9.5,
+      "model_projection_error": 6.0639,
+      "settled_result": "UNDER",
+      "won": true,
+      "diagnosis": "CORRECT",
+      "quote_age_minutes_at_publication": 0.0478,
+      "published_at": "2026-11-29T01:21:34.311305+00:00",
+      "quote_timestamp": "2026-11-29T01:21:31.444000+00:00",
+      "publication_snapshot_id": "nba-total-pub:71b92954185428f9c482293b"
     }
   ],
   "release_decision": "RESEARCH_ONLY",
