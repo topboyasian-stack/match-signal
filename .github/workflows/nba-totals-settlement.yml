@@ -171,5 +171,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
+          active_research_runs="$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/nba-totals-probability-value.yml/runs?branch=main&per_page=20" --jq '[.workflow_runs[] | select(.status == "queued" or .status == "in_progress")] | length')"
+          echo "Active NBA totals research runs: $active_research_runs"
+          if [ "$active_research_runs" -gt 0 ]; then
+            echo "Skipping duplicate report dispatch: active research will reconcile latest-main source fingerprints, and the completion watchdog recovers if later settlement evidence leaves the report stale."
+            exit 0
+          fi
           gh workflow run nba-totals-probability-value.yml --ref main
           echo "Dispatched probability/value research after publishing new official ESPN settlement evidence."
