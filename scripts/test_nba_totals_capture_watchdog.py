@@ -92,6 +92,12 @@ def run():
     assert "gh workflow run nba-totals-probability-value.yml --ref main" in settlement_workflow, (
         "The settlement-to-report handoff must use the existing research workflow."
     )
+    assert "actions/workflows/nba-totals-probability-value.yml/runs?branch=main&per_page=20" in settlement_workflow, (
+        "Settlement must inspect active report runs before dispatching a second research job."
+    )
+    assert 'if [ "$active_research_runs" -gt 0 ]; then' in settlement_workflow and "Skipping duplicate report dispatch" in settlement_workflow, (
+        "An active report must own the latest-main fingerprint reconciliation; the completion watchdog recovers stale output."
+    )
     assert "cron: '8,23,38,53 * * * *'" in probability_workflow, (
         "Probability/value evidence must refresh on its staggered backup schedule."
     )
