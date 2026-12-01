@@ -80,7 +80,7 @@ class EfootballResearchRecoveryTests(unittest.TestCase):
                          "Board completions do not change NBA predictions; avoid duplicate quote revisions.")
         self.assertNotIn('"Match Signal Odds Builder"', NBA_CAPTURE)
         self.assertNotIn('"Deploy Match Signal to Cloudflare Pages"', NBA_CAPTURE)
-        self.assertIn("cron: '*/10 * * * *'", NBA_CAPTURE)
+        self.assertIn("cron: '2,12,22,32,42,52 * * * *'", NBA_CAPTURE)
         self.assertIn("nba-totals-price-capture-", NBA_CAPTURE)
         self.assertIn("github.event_name == 'schedule' && 'scheduled' || 'event-driven'", NBA_CAPTURE)
 
@@ -158,7 +158,7 @@ class EfootballResearchRecoveryTests(unittest.TestCase):
         self.assertIn("NBA_TOTALS_CAPTURE_DISPATCH_COOLDOWN_MINUTES = 10", WATCHDOG)
 
     def test_nba_settlement_heartbeat_and_ledger_publication_are_recoverable(self):
-        self.assertIn("cron: '5,20,35,50 * * * *'", NBA_SETTLEMENT)
+        self.assertIn("cron: '10,25,40,55 * * * *'", NBA_SETTLEMENT)
         self.assertIn("for attempt in 1 2 3 4 5; do", NBA_SETTLEMENT)
         self.assertIn("git reset --hard origin/main", NBA_SETTLEMENT)
         self.assertIn("A newer/equal ledger is already published; preserving it.", NBA_SETTLEMENT)
