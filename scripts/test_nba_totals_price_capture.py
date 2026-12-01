@@ -55,7 +55,7 @@ class PriceCaptureTests(unittest.TestCase):
         self.assertIn("'scripts/capture_nba_totals_prices.py'", push_paths)
         self.assertNotIn("'scripts/live_expansion_pipeline.py'", push_paths)
         self.assertNotIn("'.github/workflows/nba-totals-price-capture.yml'", push_paths)
-        self.assertIn("cron: '*/10 * * * *'", workflow)
+        self.assertIn("cron: '2,12,22,32,42,52 * * * *'", workflow)
         live_expansion = (root / ".github" / "workflows" / "live-expansion.yml").read_text(encoding="utf-8")
         self.assertIn("Revalidate prediction-source hash and dispatch exact SportyBet market-225 capture", live_expansion)
         self.assertIn("gh workflow run nba-totals-price-capture.yml --ref main", live_expansion)
