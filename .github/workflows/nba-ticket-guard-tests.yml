@@ -60,8 +60,53 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Check out the tested commit (PR merge ref or pushed commit)
+      - name: Check out only ticket-regression inputs from the tested commit
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          # The regression uses the current report JSON plus mocked snapshot payloads.
+          # Avoid downloading the 44 MB immutable totals archive and the >100 MB
+          # in-game observation shards that these contract tests never read.
+          filter: blob:none
+          sparse-checkout: |
+            .github/workflows/nba-ticket-guard-tests.yml
+            .github/workflows/cloudflare-pages.yml
+            .github/workflows/nba-live-observation.yml
+            .github/workflows/nba-totals-capture-watchdog.yml
+            .github/workflows/nba-totals-price-capture.yml
+            .github/workflows/nba-totals-settlement.yml
+            .github/workflows/nba-totals-probability-value.yml
+            scripts/test_nba_ticket_guard.mjs
+            scripts/test_basketball_booking_guard.mjs
+            scripts/test_basketball_desk_contract.mjs
+            scripts/test_ticket_drawer_contract.py
+            scripts/record_nba_live_behavior.py
+            functions/api/sportybet-booking.js
+            functions/api/sportybet-basketball.js
+            functions/api/sportybet-basketball-booking.js
+            basketball.html
+            basketball-design.css
+            basketball-live.js
+            ticket-drawer.js
+            ticket-drawer.css
+            sport-hubs.js
+            qualified-alternatives.js
+            football.html
+            tennis.html
+            league.html
+            index.html
+            upcoming.html
+            qualified-best.html
+            virtual-lab/index.html
+            virtual-lab-app.js
+            data/nba_history.json
+            data/nba_predictions.json
+            data/nba_totals_ledger.json
+            data/nba_totals_probability_settlements.json
+            data/nba_totals_price_capture_status.json
+            data/nba_totals_oos_value_test.json
+            data/nba_totals_probability_value_experiment.json
+          sparse-checkout-cone-mode: false
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
