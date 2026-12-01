@@ -1,22 +1,22 @@
 {
-  "status": "VERIFIED_WITH_DIAGNOSTIC_INCOMPLETE",
+  "status": "VERIFIED",
   "core_pages_status": "VERIFIED",
   "qualified_best_quote_coverage_status": "VALID_ZERO",
-  "qualified_best_candidate_pool_rows": 269,
+  "qualified_best_candidate_pool_rows": 263,
   "qualified_best_model_qualified_rows": 0,
-  "booking_api_status": "NO_FUTURE_BATCH",
+  "booking_api_status": "VERIFIED",
   "qualified_alternatives_status": "READY",
-  "qualified_alternatives_count": 57,
+  "qualified_alternatives_count": 67,
   "qualified_alternatives": {
-    "verified_at": "2026-12-01T02:14:12.260Z",
+    "verified_at": "2026-12-01T02:46:08.702Z",
     "endpoint": "/api/public/market-alternatives",
     "api_status": "OK",
     "status": "READY",
-    "alternative_count": 57,
-    "visible_candidate_count": 63,
-    "unique_fixture_count": 56,
+    "alternative_count": 67,
+    "visible_candidate_count": 73,
+    "unique_fixture_count": 66,
     "builder_qualified_count": 0,
-    "research_only_count": 63,
+    "research_only_count": 73,
     "sports": [
       "efootball"
     ],
@@ -95,19 +95,19 @@
   },
   "shared_ticket_drawer_status": "READY",
   "provider": "Cloudflare Pages",
-  "source_commit": "25eea15becf8d6d7e443db4abbec3366aa0d91d1",
-  "verified_at": "2026-12-01T02:14:57.880701+00:00",
+  "source_commit": "3d614a80e0a5bc11ee9574385d8c3c85850a9482",
+  "verified_at": "2026-12-01T02:47:27.014698+00:00",
   "live_virtual_feed": {
-    "verified_at": "2026-12-01T02:14:57.590Z",
+    "verified_at": "2026-12-01T02:47:26.652Z",
     "status": "VALID_ZERO_QUALIFIED_CANDIDATES",
     "coverage_state": "VALID_ZERO",
     "scan_complete": true,
     "scan_stop_reason": "no_model_qualified_candidates",
     "no_model_qualified_candidates": true,
     "paper_only": true,
-    "candidate_artifact_rows": 288,
-    "candidate_pool_rows_in_next_7_days": 269,
-    "candidate_pool_unique_events_in_next_7_days": 169,
+    "candidate_artifact_rows": 284,
+    "candidate_pool_rows_in_next_7_days": 263,
+    "candidate_pool_unique_events_in_next_7_days": 164,
     "model_qualified_candidate_rows_in_next_7_days": 0,
     "virtual_candidate_rows_in_next_7_days": 0,
     "snapshot_gate_qualified_fixtures": 0,
@@ -124,7 +124,7 @@
       {
         "page": 1,
         "count": 100,
-        "fetched_at": "2026-12-01T02:14:57.565Z",
+        "fetched_at": "2026-12-01T02:47:26.624Z",
         "status": "LIVE"
       }
     ],
@@ -154,19 +154,44 @@
     "qualified_examples": []
   },
   "booking_api": {
-    "verified_at": "2026-12-01T02:14:50.864Z",
-    "status": "NO_FUTURE_BATCH",
-    "http_status": null,
-    "ok": false,
-    "batch_id": null,
-    "selection_count": 0,
+    "verified_at": "2026-12-01T02:46:44.668Z",
+    "status": "VOLATILE_MARKET",
+    "http_status": 409,
+    "ok": true,
+    "batch_id": "DESK-BATCH-03",
+    "selection_count": 2,
     "booking_code_available": false,
-    "error": null,
-    "message": null
+    "error": "EFOOTBALL_SLIP_REJECTED_PARTIAL",
+    "message": "At least one eFootball leg failed current SportyBet validation. No share code was created. Refresh the whole ticket and add the current qualified selections again.",
+    "volatile_market": true,
+    "validation": [
+      {
+        "event_id": "sr:match:BAaIl9r0ae3eXRzbe9oxHQA",
+        "sport": "virtual",
+        "match": "FC Seoul (Virtual_15) vs Al Hilal (Virtual_11)",
+        "market": "virtual_total",
+        "pick": "FC Seoul (Virtual_15) vs Al Hilal (Virtual_11) \u2014 O/U over 1.5",
+        "line": 1.5,
+        "ok": false,
+        "excluded": true,
+        "reason": "Event is no longer present in SportyBet current catalogue."
+      },
+      {
+        "event_id": "sr:match:BAaIs9TYTczGQXN8sg1UeBA",
+        "sport": "virtual",
+        "match": "Fenerbahce (RuBIX) vs Salzburg (cl1vlind)",
+        "market": "virtual_total",
+        "pick": "Fenerbahce (RuBIX) vs Salzburg (cl1vlind) \u2014 O/U under 5.5",
+        "line": 5.5,
+        "ok": false,
+        "excluded": true,
+        "reason": "Event is no longer present in SportyBet current catalogue."
+      }
+    ]
   },
   "nba_ticket_gate_probe_status": "PASS",
   "nba_ticket_gate_probe": {
-    "verified_at": "2026-12-01T02:14:55.477Z",
+    "verified_at": "2026-12-01T02:47:24.298Z",
     "status": "PASS",
     "probe_type": "manual_and_automated_nba_release_gate",
     "current_main_release_qualified": false,
@@ -191,7 +216,7 @@
         "booking_code_present": false
       },
       {
-        "base": "https://1abc3b01.match-signal.pages.dev",
+        "base": "https://d723ae48.match-signal.pages.dev",
         "endpoint_type": "manual_market225_release_gate",
         "http_status": 423,
         "error": "NBA_RELEASE_GATE_LOCKED",
@@ -200,7 +225,7 @@
         "booking_code_present": false
       },
       {
-        "base": "https://1abc3b01.match-signal.pages.dev",
+        "base": "https://d723ae48.match-signal.pages.dev",
         "endpoint_type": "automated_basketball_builder",
         "http_status": 423,
         "error": "NBA_RELEASE_GATE_LOCKED",
@@ -217,7 +242,7 @@
     "live_virtual_proxy",
     "virtual_lab_live_snapshot",
     "live_production_data",
-    "booking_api_post_not_verified",
+    "booking_api_post",
     "qualified_best_valid_zero",
     "nba_ticket_gate_fail_closed",
     "qualified_alternatives_live"
