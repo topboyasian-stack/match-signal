@@ -43,10 +43,33 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Checkout latest main
+      - name: Checkout only watchdog inputs from latest main
         uses: actions/checkout@v4
         with:
           ref: main
+          fetch-depth: 1
+          # The repository contains a 44 MB totals snapshot ledger and >100 MB
+          # live-observation shards. The watchdog uses neither large archive;
+          # fetch only its policy inputs so recovery can run within its 5-minute SLA.
+          filter: blob:none
+          sparse-checkout: |
+            .github/workflows/nba-totals-capture-watchdog.yml
+            .github/workflows/nba-totals-price-capture.yml
+            .github/workflows/nba-totals-settlement.yml
+            .github/workflows/nba-totals-probability-value.yml
+            .github/workflows/live-expansion.yml
+            scripts/nba_totals_capture_watchdog.py
+            scripts/test_nba_totals_capture_watchdog.py
+            scripts/capture_nba_totals_prices.py
+            data/nba_totals_price_capture_status.json
+            data/nba_predictions.json
+            data/expansion_status.json
+            data/nba_totals_ledger.json
+            data/nba_totals_probability_settlements.json
+            data/nba_totals_probability_value_experiment.json
+            data/nba_totals_oos_value_test.json
+            docs/NBA_BETTING_READINESS_EXECUTION.md
+          sparse-checkout-cone-mode: false
 
       - name: Re-enable NBA research and capture schedules after delivery gaps
         if: github.event_name == 'push' || github.event_name == 'workflow_dispatch' || github.event_name == 'workflow_run'
