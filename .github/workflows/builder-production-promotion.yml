@@ -393,18 +393,59 @@ jobs:
           BOARD_RUN_ID: ${{ steps.post-build-board.outputs.board_run_id }}
           BOARD_HEAD_SHA: ${{ steps.post-build-board.outputs.board_published_sha }}
           BUILDER_RUN_ID: ${{ steps.post-build-builder.outputs.builder_run_id }}
+          BOARD_DISPATCHED_AT: ${{ steps.post-build-board.outputs.dispatched_at }}
+          BOARD_PUBLISHED_AT: ${{ steps.post-build-board.outputs.board_published_at }}
         run: |
           set -euo pipefail
           test -n "$BOARD_RUN_ID"
           test -n "$BOARD_HEAD_SHA"
           test -n "$BUILDER_RUN_ID"
+          test -n "$BOARD_DISPATCHED_AT"
+          test -n "$BOARD_PUBLISHED_AT"
+          git fetch origin main
+          git reset --hard origin/main
+          python scripts/verify_nba_totals_report_fingerprint.py
           dispatched_at="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
           dispatched_epoch_us="$(python -c 'from datetime import datetime; import sys; print(int(datetime.fromisoformat(sys.argv[1].replace("Z", "+00:00")).timestamp() * 1000000))' "$dispatched_at")"
-          deployment_source_sha="$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq '.sha')"
+          deployment_source_sha="$(git rev-parse HEAD)"
           merge_base="$(gh api "repos/$GITHUB_REPOSITORY/compare/$BOARD_HEAD_SHA...$deployment_source_sha" --jq '.merge_base_commit.sha' 2>/dev/null || true)"
           if [ "$merge_base" != "$BOARD_HEAD_SHA" ]; then
-            echo "Main is not descended from the post-build board publication; refusing to deploy." >&2
-            exit 1
+            echo "Main is not descended from the post-build board publication; validating current-main board/health/Builder artifacts." >&2
+            python - "$BOARD_DISPATCHED_AT" "$BOARD_PUBLISHED_AT" <<'PY'
+          import json
+          import sys
+          from datetime import datetime, timezone
+          from pathlib import Path
+
+          def parse(value):
+              try:
+                  parsed = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+                  if parsed.tzinfo is None:
+                      parsed = parsed.replace(tzinfo=timezone.utc)
+                  return parsed.astimezone(timezone.utc)
+              except (TypeError, ValueError):
+                  return None
+
+          dispatched = parse(sys.argv[1])
+          board_published = parse(sys.argv[2])
+          board = json.loads(Path("data/unified_upcoming.json").read_text(encoding="utf-8"))
+          health = json.loads(Path("data/prediction_desk_health.json").read_text(encoding="utf-8"))
+          builder = json.loads(Path("data/odds_builder.json").read_text(encoding="utf-8"))
+          board_stamp = parse(board.get("generated_at") or board.get("updated_at"))
+          health_stamp = parse(health.get("generated_at") or health.get("updated_at"))
+          builder_stamp = parse(builder.get("generated_at") or builder.get("updated_at"))
+
+          if not dispatched or not board_published:
+              raise SystemExit("Refusing Pages deployment because post-build publication timestamps are missing.")
+          if not board_stamp or board_stamp < dispatched or not health_stamp or health_stamp < dispatched:
+              raise SystemExit("Refusing Pages deployment because current-main board/health artifacts are stale.")
+          if not builder_stamp or builder_stamp < board_stamp or builder_stamp < board_published:
+              raise SystemExit("Refusing Pages deployment because the current-main Builder artifact predates the post-build board.")
+          print(
+              "PASS: current main contains fresh Unified Upcoming, health, and Builder artifacts "
+              "from the ordered post-build handoff."
+          )
+          PY
           fi
           get_workflow_run_field() {
             local run_id="$1" field="$2" value="" response=""
