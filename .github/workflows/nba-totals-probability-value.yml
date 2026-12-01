@@ -3,9 +3,9 @@ name: NBA totals probability and value research
 on:
   workflow_dispatch:
   schedule:
-    # Backup cadence; capture and settlement workflows explicitly dispatch a report
+    # Re-armed 15-minute backup cadence after the observed schedule-delivery gap; capture and settlement workflows explicitly dispatch a report
     # only after new immutable quotes or new official settlement evidence is published.
-    - cron: '8,23,38,53 * * * *'
+    - cron: '13,28,43,58 * * * *'
   push:
     branches: [main]
     paths:

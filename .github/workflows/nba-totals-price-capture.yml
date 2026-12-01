@@ -2,12 +2,12 @@ name: NBA totals SportyBet market-225 price capture
 
 on:
   schedule:
-    # Canonical ten-minute cadence. The freshness watchdog re-arms this schedule
+    # Re-armed ten-minute cadence after the observed multi-hour schedule-delivery gap. The freshness watchdog re-arms this schedule
     # and dispatches recovery when capture evidence or prediction-source SHA is stale.
     # This workflow avoids a direct workflow_run trigger; Live Expansion now performs
     # an explicit post-publication source-hash handoff to prevent duplicate captures.
     # The exact-market freshness contract remains 15 minutes and is not relaxed.
-    - cron: '*/10 * * * *'
+    - cron: '2,12,22,32,42,52 * * * *'
   workflow_dispatch:
   push:
     branches: [main]

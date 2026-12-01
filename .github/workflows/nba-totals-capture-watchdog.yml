@@ -12,9 +12,9 @@ on:
       - 'scripts/test_nba_totals_capture_watchdog.py'
       - 'docs/NBA_BETTING_READINESS_EXECUTION.md'
   schedule:
-    # Run five minutes after capture slots; recover only when the last exact
+    # Re-armed schedule offset: run four minutes after capture slots; recover only when the last exact
     # SportyBet market-225 capture is stale and no capture is active.
-    - cron: '7,17,27,37,47,57 * * * *'
+    - cron: '6,16,26,36,46,56 * * * *'
   workflow_dispatch:
   workflow_run:
     workflows:

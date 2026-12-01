@@ -27,7 +27,7 @@ def run():
         "Updating the durable NBA readiness checkpoint must trigger schedule re-arm and stale evidence recovery."
     )
 
-    assert "cron: '*/10 * * * *'" in capture_workflow, (
+    assert "cron: '2,12,22,32,42,52 * * * *'" in capture_workflow, (
         "NBA SportyBet market-225 capture must run every 10 minutes after the schedule re-arm."
     )
     assert "timeout-minutes: 5" in watchdog_workflow, (
@@ -64,7 +64,7 @@ def run():
     assert "gh workflow run nba-totals-probability-value.yml --ref main" in capture_workflow and "immutable_snapshots_added" in capture_workflow, (
         "Only a capture that adds immutable market-225 quote snapshots and has no active report run should dispatch research."
     )
-    assert "cron: '5,20,35,50 * * * *'" in settlement_workflow, (
+    assert "cron: '10,25,40,55 * * * *'" in settlement_workflow, (
         "Official ESPN settlement backup must remain scheduled and staggered between capture slots."
     )
 
@@ -98,10 +98,10 @@ def run():
     assert 'if [ "$active_research_runs" -gt 0 ]; then' in settlement_workflow and "Skipping duplicate report dispatch" in settlement_workflow, (
         "An active report must own the latest-main fingerprint reconciliation; the completion watchdog recovers stale output."
     )
-    assert "cron: '8,23,38,53 * * * *'" in probability_workflow, (
+    assert "cron: '13,28,43,58 * * * *'" in probability_workflow, (
         "Probability/value evidence must refresh on its staggered backup schedule."
     )
-    assert "cron: '7,17,27,37,47,57 * * * *'" in watchdog_workflow, (
+    assert "cron: '6,16,26,36,46,56 * * * *'" in watchdog_workflow, (
         "The freshness watchdog must run halfway between the 10-minute capture slots."
     )
     assert "cron: '9,39 * * * *'" in live_expansion_workflow, (
