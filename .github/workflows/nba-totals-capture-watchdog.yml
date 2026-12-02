@@ -107,7 +107,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          active="$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/nba-totals-price-capture.yml/runs?branch=main&per_page=20" --jq '[.workflow_runs[] | select(.status == "queued" or .status == "in_progress")] | length')"
+          cutoff="$(date -u -d '20 minutes ago' +%Y-%m-%dT%H:%M:%SZ)"
+          active="$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/nba-totals-price-capture.yml/runs?branch=main&per_page=20" | jq --arg cutoff "$cutoff" '[.workflow_runs[] | select((.status == "queued" or .status == "in_progress") and ((.created_at // "") >= $cutoff or (.run_started_at // "") >= $cutoff or (.updated_at // "") >= $cutoff))] | length')"
           echo "count=$active" >> "$GITHUB_OUTPUT"
           echo "Active NBA price-capture runs: $active"
 
@@ -122,7 +123,8 @@ jobs:
           # The initial checkout can be stale if a capture finishes while this watchdog starts.
           gh api "repos/$GITHUB_REPOSITORY/contents/data/nba_totals_price_capture_status.json?ref=main" --jq .content | base64 --decode > /tmp/nba_totals_price_capture_status.latest.json
           gh api "repos/$GITHUB_REPOSITORY/contents/data/nba_predictions.json?ref=main" --jq .content | base64 --decode > /tmp/nba_predictions.latest.json
-          ACTIVE_CAPTURE_RUNS="$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/nba-totals-price-capture.yml/runs?branch=main&per_page=20" --jq '[.workflow_runs[] | select(.status == "queued" or .status == "in_progress")] | length')"
+          cutoff="$(date -u -d '20 minutes ago' +%Y-%m-%dT%H:%M:%SZ)"
+          ACTIVE_CAPTURE_RUNS="$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/nba-totals-price-capture.yml/runs?branch=main&per_page=20" | jq --arg cutoff "$cutoff" '[.workflow_runs[] | select((.status == "queued" or .status == "in_progress") and ((.created_at // "") >= $cutoff or (.run_started_at // "") >= $cutoff or (.updated_at // "") >= $cutoff))] | length')"
           export ACTIVE_CAPTURE_RUNS
           printf 'active_capture_runs=%s\n' "$ACTIVE_CAPTURE_RUNS" >> "$GITHUB_OUTPUT"
           echo "Fresh active capture count at decision time: $ACTIVE_CAPTURE_RUNS"
@@ -178,7 +180,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          active="$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/live-expansion.yml/runs?branch=main&per_page=20" --jq '[.workflow_runs[] | select(.status == "queued" or .status == "in_progress")] | length')"
+          cutoff="$(date -u -d '45 minutes ago' +%Y-%m-%dT%H:%M:%SZ)"
+          active="$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/live-expansion.yml/runs?branch=main&per_page=20" | jq --arg cutoff "$cutoff" '[.workflow_runs[] | select((.status == "queued" or .status == "in_progress") and ((.created_at // "") >= $cutoff or (.run_started_at // "") >= $cutoff or (.updated_at // "") >= $cutoff))] | length')"
           echo "count=$active" >> "$GITHUB_OUTPUT"
           echo "Active NBA model refresh runs: $active"
 
@@ -268,7 +271,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          active="$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/nba-totals-settlement.yml/runs?branch=main&per_page=20" --jq '[.workflow_runs[] | select(.status == "queued" or .status == "in_progress")] | length')"
+          cutoff="$(date -u -d '20 minutes ago' +%Y-%m-%dT%H:%M:%SZ)"
+          active="$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/nba-totals-settlement.yml/runs?branch=main&per_page=20" | jq --arg cutoff "$cutoff" '[.workflow_runs[] | select((.status == "queued" or .status == "in_progress") and ((.created_at // "") >= $cutoff or (.run_started_at // "") >= $cutoff or (.updated_at // "") >= $cutoff))] | length')"
           last_successful_at="$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/nba-totals-settlement.yml/runs?branch=main&per_page=20" --jq '[.workflow_runs[] | select(.status == "completed" and .conclusion == "success") | .updated_at] | first // ""')"
           echo "count=$active" >> "$GITHUB_OUTPUT"
           echo "last_successful_at=$last_successful_at" >> "$GITHUB_OUTPUT"
@@ -335,7 +339,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          active="$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/nba-totals-probability-value.yml/runs?branch=main&per_page=20" --jq '[.workflow_runs[] | select(.status == "queued" or .status == "in_progress")] | length')"
+          cutoff="$(date -u -d '30 minutes ago' +%Y-%m-%dT%H:%M:%SZ)"
+          active="$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/nba-totals-probability-value.yml/runs?branch=main&per_page=20" | jq --arg cutoff "$cutoff" '[.workflow_runs[] | select((.status == "queued" or .status == "in_progress") and ((.created_at // "") >= $cutoff or (.run_started_at // "") >= $cutoff or (.updated_at // "") >= $cutoff))] | length')"
           echo "count=$active" >> "$GITHUB_OUTPUT"
           echo "Active NBA totals research refreshes: $active"
 
