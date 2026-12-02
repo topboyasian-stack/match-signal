@@ -1,22 +1,22 @@
 {
-  "status": "VERIFIED_WITH_DIAGNOSTIC_INCOMPLETE",
+  "status": "VERIFIED",
   "core_pages_status": "VERIFIED",
   "qualified_best_quote_coverage_status": "VALID_ZERO",
-  "qualified_best_candidate_pool_rows": 224,
+  "qualified_best_candidate_pool_rows": 232,
   "qualified_best_model_qualified_rows": 0,
-  "booking_api_status": "NO_FUTURE_BATCH",
+  "booking_api_status": "VERIFIED",
   "qualified_alternatives_status": "READY",
-  "qualified_alternatives_count": 53,
+  "qualified_alternatives_count": 54,
   "qualified_alternatives": {
-    "verified_at": "2026-12-02T08:22:03.163Z",
+    "verified_at": "2026-12-02T08:43:42.156Z",
     "endpoint": "/api/public/market-alternatives",
     "api_status": "OK",
     "status": "READY",
-    "alternative_count": 53,
-    "visible_candidate_count": 53,
-    "unique_fixture_count": 51,
-    "builder_qualified_count": 33,
-    "research_only_count": 20,
+    "alternative_count": 54,
+    "visible_candidate_count": 54,
+    "unique_fixture_count": 52,
+    "builder_qualified_count": 11,
+    "research_only_count": 43,
     "sports": [
       "efootball",
       "football"
@@ -33,8 +33,8 @@
         "odds": 1.1,
         "probability": 0.945334,
         "start_time": "2026-12-02T18:00Z",
-        "quote_status": "FRESH_EXACT",
-        "qualification_status": "BUILDER_QUALIFIED"
+        "quote_status": "STALE",
+        "qualification_status": "RESEARCH_ONLY_QUOTE_NOT_CURRENT"
       },
       {
         "sport": "football",
@@ -47,8 +47,8 @@
         "odds": 1.23,
         "probability": 0.876205,
         "start_time": "2026-12-02T18:00Z",
-        "quote_status": "FRESH_EXACT",
-        "qualification_status": "BUILDER_QUALIFIED"
+        "quote_status": "STALE",
+        "qualification_status": "RESEARCH_ONLY_QUOTE_NOT_CURRENT"
       },
       {
         "sport": "football",
@@ -75,20 +75,20 @@
         "odds": 1.09,
         "probability": 0.870905,
         "start_time": "2026-12-02T20:30Z",
-        "quote_status": "FRESH_EXACT",
-        "qualification_status": "RESEARCH_ONLY"
+        "quote_status": "STALE",
+        "qualification_status": "RESEARCH_ONLY_QUOTE_NOT_CURRENT"
       },
       {
         "sport": "efootball",
         "product": "efootball_gt",
-        "event_id": "sr:match:BAaIrRmvoc-SvuXTsnNenrw",
-        "match": "Spain (Virtual_14) vs Portugal (Virtual_15)",
+        "event_id": "sr:match:BAaIrRgSVd5WTAw30xgHgmA",
+        "match": "Italy (Virtual_11) vs Argentina (Virtual_16)",
         "market": "total",
         "pick": "under",
         "line": 2.5,
-        "odds": 2.8,
+        "odds": 2.3,
         "probability": 0.666667,
-        "start_time": "2026-12-02T08:34:00+00:00",
+        "start_time": "2026-12-02T08:46:00+00:00",
         "quote_status": "STALE",
         "qualification_status": "RESEARCH_ONLY_QUOTE_NOT_CURRENT"
       }
@@ -96,19 +96,19 @@
   },
   "shared_ticket_drawer_status": "READY",
   "provider": "Cloudflare Pages",
-  "source_commit": "ca532a2ca2a76a185fd30eecd2d296da661ed0ce",
-  "verified_at": "2026-12-02T08:22:45.962490+00:00",
+  "source_commit": "36f6223f93abf595c02889a42f255c67f23a7ddf",
+  "verified_at": "2026-12-02T08:44:42.713334+00:00",
   "live_virtual_feed": {
-    "verified_at": "2026-12-02T08:22:45.569Z",
+    "verified_at": "2026-12-02T08:44:42.359Z",
     "status": "VALID_ZERO_QUALIFIED_CANDIDATES",
     "coverage_state": "VALID_ZERO",
     "scan_complete": true,
     "scan_stop_reason": "no_model_qualified_candidates",
     "no_model_qualified_candidates": true,
     "paper_only": true,
-    "candidate_artifact_rows": 247,
-    "candidate_pool_rows_in_next_7_days": 224,
-    "candidate_pool_unique_events_in_next_7_days": 142,
+    "candidate_artifact_rows": 268,
+    "candidate_pool_rows_in_next_7_days": 232,
+    "candidate_pool_unique_events_in_next_7_days": 151,
     "model_qualified_candidate_rows_in_next_7_days": 0,
     "virtual_candidate_rows_in_next_7_days": 0,
     "snapshot_gate_qualified_fixtures": 0,
@@ -125,7 +125,7 @@
       {
         "page": 1,
         "count": 100,
-        "fetched_at": "2026-12-02T08:22:45.551Z",
+        "fetched_at": "2026-12-02T08:44:42.337Z",
         "status": "LIVE"
       }
     ],
@@ -155,19 +155,44 @@
     "qualified_examples": []
   },
   "booking_api": {
-    "verified_at": "2026-12-02T08:22:38.945Z",
-    "status": "NO_FUTURE_BATCH",
-    "http_status": null,
-    "ok": false,
-    "batch_id": null,
-    "selection_count": 0,
+    "verified_at": "2026-12-02T08:44:23.965Z",
+    "status": "VOLATILE_MARKET",
+    "http_status": 409,
+    "ok": true,
+    "batch_id": "DESK-BATCH-01",
+    "selection_count": 2,
     "booking_code_available": false,
-    "error": null,
-    "message": null
+    "error": "EFOOTBALL_SLIP_REJECTED_PARTIAL",
+    "message": "At least one eFootball leg failed current SportyBet validation. No share code was created. Refresh the whole ticket and add the current qualified selections again.",
+    "volatile_market": true,
+    "validation": [
+      {
+        "event_id": "sr:match:BAaIrRjQHcjijL1QoPk|UaA",
+        "sport": "virtual",
+        "match": "Al Nassr (Virtual_13) vs Shanghai Port (Virtual_14)",
+        "market": "virtual_total",
+        "pick": "Al Nassr (Virtual_13) vs Shanghai Port (Virtual_14) \u2014 O/U over 1.5",
+        "line": 1.5,
+        "ok": false,
+        "excluded": true,
+        "reason": "Event is no longer present in SportyBet current catalogue."
+      },
+      {
+        "event_id": "sr:match:BAaI0RP30cHayGZug1D3WVg",
+        "sport": "virtual",
+        "match": "Man City (Animal) vs Juventus (chevare)",
+        "market": "virtual_total",
+        "pick": "Man City (Animal) vs Juventus (chevare) \u2014 O/U under 6.5",
+        "line": 6.5,
+        "ok": false,
+        "excluded": true,
+        "reason": "Event is no longer present in SportyBet current catalogue."
+      }
+    ]
   },
   "nba_ticket_gate_probe_status": "PASS",
   "nba_ticket_gate_probe": {
-    "verified_at": "2026-12-02T08:22:43.330Z",
+    "verified_at": "2026-12-02T08:44:40.311Z",
     "status": "PASS",
     "probe_type": "manual_and_automated_nba_release_gate",
     "current_main_release_qualified": false,
@@ -192,7 +217,7 @@
         "booking_code_present": false
       },
       {
-        "base": "https://2c2511e6.match-signal.pages.dev",
+        "base": "https://fb12a91a.match-signal.pages.dev",
         "endpoint_type": "manual_market225_release_gate",
         "http_status": 423,
         "error": "NBA_RELEASE_GATE_LOCKED",
@@ -201,7 +226,7 @@
         "booking_code_present": false
       },
       {
-        "base": "https://2c2511e6.match-signal.pages.dev",
+        "base": "https://fb12a91a.match-signal.pages.dev",
         "endpoint_type": "automated_basketball_builder",
         "http_status": 423,
         "error": "NBA_RELEASE_GATE_LOCKED",
@@ -218,7 +243,7 @@
     "live_virtual_proxy",
     "virtual_lab_live_snapshot",
     "live_production_data",
-    "booking_api_post_not_verified",
+    "booking_api_post",
     "qualified_best_valid_zero",
     "nba_ticket_gate_fail_closed",
     "qualified_alternatives_live"
