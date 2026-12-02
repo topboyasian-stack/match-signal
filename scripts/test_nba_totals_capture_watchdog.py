@@ -104,6 +104,27 @@ def run():
     assert "cron: '6,16,26,36,46,56 * * * *'" in watchdog_workflow, (
         "The freshness watchdog must run halfway between the 10-minute capture slots."
     )
+    # Old queued/in-progress Actions records must not suppress recovery indefinitely.
+    # Capture and settlement jobs time out in 8 minutes, model refreshes are bounded
+    # separately, and report research has a 12-minute timeout; use generous stale-run
+    # windows while allowing the watchdog to recover an orphaned queue entry.
+    assert watchdog_workflow.count('jq --arg cutoff "$cutoff"') == 5, (
+        "Every active-run count (capture twice, settlement, model, research) must use a bounded freshness window."
+    )
+    assert "date -u -d '20 minutes ago'" in watchdog_workflow, (
+        "Capture and settlement recovery must ignore stale active-run records older than their timeout plus buffer."
+    )
+    assert "date -u -d '45 minutes ago'" in watchdog_workflow, (
+        "Model recovery must ignore orphaned active-run records older than its bounded runtime window."
+    )
+    assert "date -u -d '30 minutes ago'" in watchdog_workflow, (
+        "Report recovery must ignore orphaned active-run records older than its bounded runtime window."
+    )
+    for field in (".created_at", ".run_started_at", ".updated_at"):
+        assert field in watchdog_workflow, (
+            f"Active-run freshness filter must account for {field} before suppressing recovery."
+        )
+
     assert "cron: '9,39 * * * *'" in live_expansion_workflow, (
         "The NBA forecast refresh schedule must be re-armed without changing model thresholds."
     )
