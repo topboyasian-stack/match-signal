@@ -1149,3 +1149,33 @@ Frozen cutoff remains `2026-11-02T02:00:00+00:00`. Priority 16 remains the first
 ### Next action
 
 Keep `RESEARCH_ONLY` and the Basketball ticket gate locked. Verify the checkpoint-triggered freshness watchdog and latest-main regression, then follow the existing promotion run 46609382076 to completion. Continue exact SportyBet market-225 capture and official ESPN settlement; count only newly settled unique selections with exact immutable snapshot links. No alternate bookmaker, inferred odds, repeated-quote counting, holdout tuning, threshold relaxation or auto-betting is permitted.
+
+
+## 2026-12-02T07:37Z checkpoint — stale active-run suppression hardened; NBA evidence remains research-only
+
+This checkpoint supersedes older pending-handoff notes. The prospective cutoff remains `2026-11-02T02:00:00+00:00`; SportyBet Nigeria market 225, exact event/line/Over/Under prices observed within 15 minutes before publication, immutable snapshot linkage, official ESPN settlement, and all release thresholds are unchanged. No auto-betting or ticket-gate bypass is permitted.
+
+### Current repository evidence inspected
+
+- Main before this checkpoint: [`654d94e71437bad954d266446e443dcd93659c17`](https://github.com/topboyasian-stack/match-signal/commit/654d94e71437bad954d266446e443dcd93659c17) — Test bounded active-run recovery in NBA watchdog (2026-12-02T07:41:00Z).
+- [OOS report](https://github.com/topboyasian-stack/match-signal/blob/main/data/nba_totals_oos_value_test.json) generated `2026-12-02T06:01:14.424647+00:00`: 210 post-cutoff forecast games; MAE 14.5136 versus development baseline 15.0966; bias 0.7928 points. The forecast-accuracy condition passes.
+- [Probability/value report](https://github.com/topboyasian-stack/match-signal/blob/main/data/nba_totals_probability_value_experiment.json) generated `2026-12-02T06:01:15.330057+00:00`: 218 uniquely settled probability-validation fixtures; model Brier 0.258133 versus market 0.249563; model log loss 0.711143 versus market 0.692274. Both probability metrics remain worse than the market.
+- ROI cohort: 139 unique prospective settled market-225 selections (70 wins, 69 losses, 0 pushes); exact immutable linkage 139/139. Flat-stake ROI -4.74%; bootstrap 95% lower bound -19.78%; market-favourite benchmark 4.27%. The 100-selection minimum passes; the 200-selection target remains 61 selections away. All profitability conditions fail.
+- CLV diagnostics: 139 observations audited; mean probability CLV -0.000512; mean line CLV -0.3619 points. These are near-close captures, not authenticated official SportyBet closes; positive genuine later CLV is not established.
+- [Settlement ledger](https://github.com/topboyasian-stack/match-signal/blob/main/data/nba_totals_ledger.json) last changed at `2026-12-02T05:56:52.260377+00:00`; v5.1 records 139, with 70 correct. [Capture status](https://github.com/topboyasian-stack/match-signal/blob/main/data/nba_totals_price_capture_status.json) was checked at `2026-12-02T05:59:47.402809+00:00`, feed error `null`, 15 exact fresh pairs and 15 new immutable snapshots (archive total 15913). There are 31 upcoming v5 predictions; 15 were not listed in the feed and 1 had a start-time mismatch, so those fixtures remain unpriced.
+- The evidence files are older than this checkpoint. No new selection is inferred from a quote revision, and a successful no-op settlement is not counted as new evidence. Current Actions run IDs/conclusions for the new recovery handoffs remain unverified and must be retrieved before claiming completion.
+
+### Concrete workflow fix
+
+The watchdog previously treated any `queued` or `in_progress` run in its latest-20 query as active, regardless of age. An orphaned queued/in-progress Actions record could therefore suppress capture, settlement, model, or report recovery indefinitely. The workflow now counts only active records whose creation, start, or update timestamp is inside a bounded window: 20 minutes for capture and settlement, 45 minutes for model refresh, and 30 minutes for research. These windows exceed the relevant job timeouts and do not change the 15-minute quote freshness rule or any betting-release threshold. The regression test now requires all five active-run counts to use these bounded filters.
+
+The workflow and regression-test changes are committed on main. The existing push-triggered watchdog recovery and latest-main ticket regression must still be checked by their actual Actions run IDs and conclusions; source changes alone are not proof that tests passed.
+
+### Production verification boundary
+
+- The latest committed [deployment verification artifact](https://github.com/topboyasian-stack/match-signal/blob/main/DEPLOY-VERIFY-CLOUDFLARE.json) is verified at `2026-12-02T06:38:53.133769+00:00`, records deployed source SHA `4ad8fcd018f9ff7faa315f133697f289fe66d51b`, alias [https://match-signal.pages.dev](https://match-signal.pages.dev), and immutable deployment [https://2fa37917.match-signal.pages.dev](https://2fa37917.match-signal.pages.dev). Its manual market-225 and automated Basketball-builder probes returned HTTP 423 `NBA_RELEASE_GATE_LOCKED`; booking codes were withheld and absent.
+- The artifact does not contain a deployment workflow run ID, and a fresh direct HTTP read was not available in this pass. Do not invent a run ID or mark current production parity complete until the actual Pages run, deployed report/capture timestamps, source SHA, immutable URL, and fresh alias/immutable HTTP 423 probes are independently retrieved. The artifact's deployed `source_commit` is `4ad8fcd018f9ff7faa315f133697f289fe66d51b`; current main before this checkpoint was `654d94e71437bad954d266446e443dcd93659c17`.
+
+### First unchecked priority and next action
+
+Priority 16 remains unchecked. Keep `RESEARCH_ONLY` and the Basketball ticket gate locked. Verify the checkpoint-triggered watchdog and ticket-regression runs; confirm that capture and official ESPN settlement recovery actually execute; regenerate both research reports only after the latest immutable quote/official settlement inputs are committed and their source fingerprints match; then verify the ordered promotion and actual live Pages deployment. Do not use alternate bookmakers, inferred prices, repeated quotes as independent bets, frozen-holdout tuning, relaxed thresholds, or auto-betting.
