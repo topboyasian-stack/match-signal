@@ -6,35 +6,21 @@
   "qualified_best_model_qualified_rows": 0,
   "booking_api_status": "VERIFIED",
   "qualified_alternatives_status": "READY",
-  "qualified_alternatives_count": 108,
+  "qualified_alternatives_count": 104,
   "qualified_alternatives": {
-    "verified_at": "2026-12-03T18:28:00.450Z",
+    "verified_at": "2026-12-03T18:41:09.173Z",
     "endpoint": "/api/public/market-alternatives",
     "api_status": "OK",
     "status": "READY",
-    "alternative_count": 108,
-    "visible_candidate_count": 111,
-    "unique_fixture_count": 91,
-    "builder_qualified_count": 0,
-    "research_only_count": 111,
+    "alternative_count": 104,
+    "visible_candidate_count": 104,
+    "unique_fixture_count": 90,
+    "builder_qualified_count": 1,
+    "research_only_count": 103,
     "sports": [
       "efootball"
     ],
     "sample": [
-      {
-        "sport": "efootball",
-        "product": "efootball_gt",
-        "event_id": "sr:match:BAaIwCZ7dfiurR7U60aADRQ",
-        "match": "Man Utd (Virtual_2) vs Chelsea (Virtual_3)",
-        "market": "total",
-        "pick": "over",
-        "line": 3.5,
-        "odds": 3.1,
-        "probability": 0.7,
-        "start_time": "2026-12-03T18:38:00+00:00",
-        "quote_status": "STALE",
-        "qualification_status": "RESEARCH_ONLY_QUOTE_NOT_CURRENT"
-      },
       {
         "sport": "efootball",
         "product": "efootball_gt",
@@ -90,60 +76,77 @@
         "start_time": "2026-12-03T19:58:00+00:00",
         "quote_status": "STALE",
         "qualification_status": "RESEARCH_ONLY_QUOTE_NOT_CURRENT"
+      },
+      {
+        "sport": "efootball",
+        "product": "efootball_gt",
+        "event_id": "sr:match:BAaIwCf2rd8uygCWhVdQBsg",
+        "match": "River Plate (Virtual_10) vs Estudiantes (Virtual_13)",
+        "market": "total",
+        "pick": "over",
+        "line": 3.5,
+        "odds": 2.95,
+        "probability": 0.7,
+        "start_time": "2026-12-03T19:10:00+00:00",
+        "quote_status": "STALE",
+        "qualification_status": "RESEARCH_ONLY_QUOTE_NOT_CURRENT"
       }
     ]
   },
   "shared_ticket_drawer_status": "READY",
   "provider": "Cloudflare Pages",
-  "source_commit": "3abda55aa49a1e9899c5d030932a4aa73eca851e",
-  "verified_at": "2026-12-03T18:28:23.393180+00:00",
+  "source_commit": "ecb3b7d044d042f60db0ba05b9d21f8445b60b87",
+  "verified_at": "2026-12-03T18:41:34.018769+00:00",
   "live_virtual_feed": {
     "endpoint": "/api/sportybet-virtual",
-    "verified_at": "2026-12-03T18:28:22.227Z",
-    "status": "LIVE",
-    "events_count": 100,
-    "product_counts": {
-      "efootball_gt": 100
-    },
+    "verified_at": "2026-12-03T18:41:32.554Z",
+    "status": "UPSTREAM_EMPTY",
+    "events_count": 0,
+    "product_counts": {},
     "source_status": {
       "efootball_live": {
         "status": "EMPTY",
         "events": 0,
-        "latency_ms": 338,
+        "latency_ms": 330,
         "endpoint": "/api/ng/factsCenter/wapConfigurableIndexLiveEvents"
       },
       "vfootball_live": {
         "status": "EMPTY",
         "events": 0,
-        "latency_ms": 1006,
+        "latency_ms": 733,
         "endpoint": "/api/ng/factsCenter/wapConfigurableIndexLiveEvents"
+      },
+      "efootball": {
+        "status": "ERROR",
+        "events": 0,
+        "attempts": 2,
+        "retried": true,
+        "latency_ms": 873,
+        "endpoint": "/api/ng/factsCenter/pcUpcomingEvents",
+        "primary_endpoint": "/api/ng/factsCenter/pcUpcomingEvents",
+        "fallback_attempted": true,
+        "fallback_used": false,
+        "fallback_endpoint": "/api/ng/factsCenter/wapConfigurableUpcomingEvents",
+        "error": "primary /api/ng/factsCenter/pcUpcomingEvents failed or was empty: /api/ng/factsCenter/pcUpcomingEvents bizCode 19411; fallback /api/ng/factsCenter/wapConfigurableUpcomingEvents returned no tournaments/events"
       },
       "vfootball": {
         "status": "ERROR",
         "events": 0,
-        "latency_ms": 1424,
+        "latency_ms": 1570,
         "error": "/api/ng/factsCenter/pcUpcomingEvents bizCode 19411"
-      },
-      "efootball": {
-        "status": "LIVE",
-        "events": 100,
-        "attempts": 2,
-        "retried": true,
-        "latency_ms": 2478,
-        "endpoint": "/api/ng/factsCenter/pcUpcomingEvents",
-        "primary_endpoint": "/api/ng/factsCenter/pcUpcomingEvents"
       }
     },
     "errors": [
+      "efootball: primary /api/ng/factsCenter/pcUpcomingEvents failed or was empty: /api/ng/factsCenter/pcUpcomingEvents bizCode 19411; fallback /api/ng/factsCenter/wapConfigurableUpcomingEvents returned no tournaments/events",
       "vfootball: /api/ng/factsCenter/pcUpcomingEvents bizCode 19411"
     ]
   },
   "booking_api": {
-    "verified_at": "2026-12-03T18:28:14.658Z",
+    "verified_at": "2026-12-03T18:41:19.710Z",
     "status": "VOLATILE_MARKET",
     "http_status": 409,
     "ok": true,
-    "batch_id": "DESK-BATCH-01",
+    "batch_id": "DESK-BATCH-03",
     "selection_count": 2,
     "booking_code_available": false,
     "error": "EFOOTBALL_SLIP_REJECTED_PARTIAL",
@@ -176,7 +179,7 @@
   },
   "nba_ticket_gate_probe_status": "PASS",
   "nba_ticket_gate_probe": {
-    "verified_at": "2026-12-03T18:28:23.036Z",
+    "verified_at": "2026-12-03T18:41:33.559Z",
     "status": "PASS",
     "probe_type": "manual_and_automated_nba_release_gate",
     "current_main_release_qualified": false,
@@ -201,7 +204,7 @@
         "booking_code_present": false
       },
       {
-        "base": "https://7a469b5d.match-signal.pages.dev",
+        "base": "https://77c273b3.match-signal.pages.dev",
         "endpoint_type": "manual_market225_release_gate",
         "http_status": 423,
         "error": "NBA_RELEASE_GATE_LOCKED",
@@ -210,7 +213,7 @@
         "booking_code_present": false
       },
       {
-        "base": "https://7a469b5d.match-signal.pages.dev",
+        "base": "https://77c273b3.match-signal.pages.dev",
         "endpoint_type": "automated_basketball_builder",
         "http_status": 423,
         "error": "NBA_RELEASE_GATE_LOCKED",
