@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T01:33:34.675678+00:00",
+  "generated_at": "2026-12-04T02:08:18.810412+00:00",
   "engine_version": "V6.1-RESEARCH-GATED",
   "mode": "PAPER_ONLY",
   "target_legs": "Upcoming Desk is primary only after its own settled-ticket sample (n≥10) and realized flat-stake ROI ≥2% pass; otherwise use a separately qualified fallback or NO_BET. Desk 2–4 legs target 3.00x–4.00x with exact-line walk-forward and fresh-price gates; standard fallback 2.80x minimum / 2.80x preferred; compact eFootball 2.00x+ only when all gates pass",
@@ -73,9 +73,9 @@
       "source": "canonical_predictions_stale_no_fallback",
       "stats": {
         "provider": "SportyBet NG",
-        "fetched_at": "2026-12-04T01:32:55.221209+00:00",
-        "football_events": 1549,
-        "tennis_events": 178,
+        "fetched_at": "2026-12-04T02:07:46.256684+00:00",
+        "football_events": 1555,
+        "tennis_events": 182,
         "matched": 54,
         "unmatched": 43,
         "match_errors": [],
@@ -83,7 +83,7 @@
         "per_sport": {
           "football": {
             "predictions_seen": 97,
-            "events_fetched": 1549,
+            "events_fetched": 1555,
             "matched_events": 54,
             "unmatched_events": 43,
             "winner_market_available": 54,
@@ -525,7 +525,7 @@
           },
           "tennis": {
             "predictions_seen": 0,
-            "events_fetched": 178,
+            "events_fetched": 182,
             "matched_events": 0,
             "unmatched_events": 0,
             "winner_market_available": 0,
@@ -562,7 +562,7 @@
       "rejected_evidence": 0,
       "rejected_ticket_performance": 0,
       "rejected_results_first": 0,
-      "current_feed_events": 0,
+      "current_feed_events": 20,
       "model_templates": 0,
       "current_market_candidates": 0,
       "evidence_value_candidates": 0,
@@ -578,8 +578,8 @@
         ],
         "research_only_counts": {
           "vfootball": {
-            "market_rows": 0,
-            "unique_events": 0
+            "market_rows": 200,
+            "unique_events": 20
           },
           "zoom": {
             "market_rows": 0,
@@ -616,11 +616,11 @@
       "price_snapshot_sources": {},
       "live_quote_refresh": {
         "source": null,
-        "live_events": 100,
-        "matched_by_id": 0,
+        "live_events": 200,
+        "matched_by_id": 200,
         "matched_by_match": 0,
         "matched_by_participant_time": 0,
-        "unmatched": 357
+        "unmatched": 157
       },
       "upcoming_desk_research": {
         "enabled": true,
@@ -632,37 +632,39 @@
         "min_combined_odds": 3.0,
         "max_combined_odds": 4.0,
         "max_legs": 4,
-        "rejections": {},
+        "rejections": {
+          "outside_active_efootball_scope": 200
+        },
         "policy": "paper-only Desk lane; base model and model-qualified competition + active Desk calibration + >=100 exact-line walk-forward rows at >=60%; exact-line research can cross the official raw model-line allowlist without changing official qualification; current SportyBet quote and standard Builder price/edge gates remain mandatory"
       },
       "quote_join": {
-        "live_events": 100,
-        "live_match_keys": 78,
-        "live_pair_keys": 75,
-        "matched_by_id": 0,
+        "live_events": 200,
+        "live_match_keys": 188,
+        "live_pair_keys": 178,
+        "matched_by_id": 200,
         "matched_by_match": 0,
         "matched_by_participant_time": 0,
-        "unmatched": 357,
+        "unmatched": 157,
         "samples": [
           {
-            "event_id": "sr:match:77401538",
+            "event_id": "sr:match:77401814",
             "match": null,
-            "participant_1": "Lille OSC (Fred)",
-            "participant_2": "Manchester City FC (Rossi)",
+            "participant_1": "Real Sociedad (Amado)",
+            "participant_2": "Dinamo Zagreb (Professor)",
             "source": "cloudflare_proxy"
           },
           {
-            "event_id": "sr:match:77402166",
+            "event_id": "sr:match:77402714",
             "match": null,
-            "participant_1": "SSC Napoli (Banega)",
-            "participant_2": "Real Madrid (Fox)",
+            "participant_1": "TSG 1899 Hoffenheim (Thug)",
+            "participant_2": "Stade Rennais (Punk)",
             "source": "cloudflare_proxy"
           },
           {
-            "event_id": "sr:match:77401994",
+            "event_id": "sr:match:77403028",
             "match": null,
-            "participant_1": "Borussia Dortmund (Lucas)",
-            "participant_2": "Real Madrid (Fox)",
+            "participant_1": "Stade Rennais (Punk)",
+            "participant_2": "Dinamo Zagreb (Professor)",
             "source": "cloudflare_proxy"
           }
         ]
