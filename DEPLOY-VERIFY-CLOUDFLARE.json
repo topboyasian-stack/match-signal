@@ -8,15 +8,15 @@
   "qualified_alternatives_status": "READY",
   "qualified_alternatives_count": 4,
   "qualified_alternatives": {
-    "verified_at": "2026-12-04T10:33:13.869Z",
+    "verified_at": "2026-12-04T10:46:56.164Z",
     "endpoint": "/api/public/market-alternatives",
     "api_status": "OK",
     "status": "READY",
     "alternative_count": 4,
-    "visible_candidate_count": 21,
+    "visible_candidate_count": 18,
     "unique_fixture_count": 2,
-    "builder_qualified_count": 0,
-    "research_only_count": 21,
+    "builder_qualified_count": 1,
+    "research_only_count": 17,
     "sports": [
       "football"
     ],
@@ -44,10 +44,10 @@
         "pick": "under",
         "line": 6.5,
         "odds": 1.17,
-        "probability": 0.899047,
+        "probability": 0.899057,
         "start_time": "2026-12-04T19:30Z",
-        "quote_status": "STALE",
-        "qualification_status": "RESEARCH_ONLY_QUOTE_NOT_CURRENT"
+        "quote_status": "FRESH_EXACT",
+        "qualification_status": "BUILDER_QUALIFIED"
       },
       {
         "sport": "football",
@@ -81,11 +81,11 @@
   },
   "shared_ticket_drawer_status": "READY",
   "provider": "Cloudflare Pages",
-  "source_commit": "f64540245978521e18984116a0dade56d2735111",
-  "verified_at": "2026-12-04T10:33:32.987469+00:00",
+  "source_commit": "d8b8e9dc6c2530436cd58038577995bb063a0807",
+  "verified_at": "2026-12-04T10:47:12.966094+00:00",
   "live_virtual_feed": {
     "endpoint": "/api/sportybet-virtual",
-    "verified_at": "2026-12-04T10:33:31.883Z",
+    "verified_at": "2026-12-04T10:47:11.442Z",
     "status": "UPSTREAM_EMPTY",
     "events_count": 0,
     "product_counts": {},
@@ -93,7 +93,7 @@
       "efootball_live": {
         "status": "EMPTY",
         "events": 0,
-        "latency_ms": 283,
+        "latency_ms": 222,
         "endpoint": "/api/ng/factsCenter/wapConfigurableIndexLiveEvents"
       },
       "efootball": {
@@ -101,7 +101,7 @@
         "events": 0,
         "attempts": 2,
         "retried": true,
-        "latency_ms": 779,
+        "latency_ms": 765,
         "endpoint": "/api/ng/factsCenter/pcUpcomingEvents",
         "primary_endpoint": "/api/ng/factsCenter/pcUpcomingEvents",
         "fallback_attempted": true,
@@ -112,13 +112,13 @@
       "vfootball_live": {
         "status": "EMPTY",
         "events": 0,
-        "latency_ms": 1156,
+        "latency_ms": 822,
         "endpoint": "/api/ng/factsCenter/wapConfigurableIndexLiveEvents"
       },
       "vfootball": {
         "status": "ERROR",
         "events": 0,
-        "latency_ms": 1208,
+        "latency_ms": 847,
         "error": "/api/ng/factsCenter/pcUpcomingEvents bizCode 19411"
       }
     },
@@ -128,28 +128,17 @@
     ]
   },
   "booking_api": {
-    "verified_at": "2026-12-04T10:33:23.237Z",
+    "verified_at": "2026-12-04T10:47:02.574Z",
     "status": "VOLATILE_MARKET",
     "http_status": 409,
     "ok": true,
-    "batch_id": "DESK-BATCH-02",
+    "batch_id": "DESK-BATCH-04",
     "selection_count": 2,
     "booking_code_available": false,
     "error": "EFOOTBALL_SLIP_REJECTED_PARTIAL",
     "message": "At least one eFootball leg failed current SportyBet validation. No share code was created. Refresh the whole ticket and add the current qualified selections again.",
     "volatile_market": true,
     "validation": [
-      {
-        "event_id": "sr:match:BAaI1nmQMeRK6Yy7zg7bKcQ",
-        "sport": "virtual",
-        "match": "Barcelona SC (Virtual_16) vs Colo-Colo (Virtual_11)",
-        "market": "virtual_total",
-        "pick": "Barcelona SC (Virtual_16) vs Colo-Colo (Virtual_11) \u2014 O/U over 1.5",
-        "line": 1.5,
-        "ok": false,
-        "excluded": true,
-        "reason": "Event is no longer present in SportyBet current catalogue."
-      },
       {
         "event_id": "sr:match:BAaI7tx6fdXqQC3CYIBeNiw",
         "sport": "virtual",
@@ -160,12 +149,23 @@
         "ok": false,
         "excluded": true,
         "reason": "Event is no longer present in SportyBet current catalogue."
+      },
+      {
+        "event_id": "sr:match:BAaI-l98DdJ23cSMcOtijRA",
+        "sport": "virtual",
+        "match": "Argentina (tizzy) vs Spain (Simaponika)",
+        "market": "virtual_total",
+        "pick": "Argentina (tizzy) vs Spain (Simaponika) \u2014 O/U under 5.5",
+        "line": 5.5,
+        "ok": false,
+        "excluded": true,
+        "reason": "Event is no longer present in SportyBet current catalogue."
       }
     ]
   },
   "nba_ticket_gate_probe_status": "PASS",
   "nba_ticket_gate_probe": {
-    "verified_at": "2026-12-04T10:33:32.684Z",
+    "verified_at": "2026-12-04T10:47:12.338Z",
     "status": "PASS",
     "probe_type": "manual_and_automated_nba_release_gate",
     "current_main_release_qualified": false,
@@ -190,7 +190,7 @@
         "booking_code_present": false
       },
       {
-        "base": "https://cea2bf03.match-signal.pages.dev",
+        "base": "https://9158d2b3.match-signal.pages.dev",
         "endpoint_type": "manual_market225_release_gate",
         "http_status": 423,
         "error": "NBA_RELEASE_GATE_LOCKED",
@@ -199,7 +199,7 @@
         "booking_code_present": false
       },
       {
-        "base": "https://cea2bf03.match-signal.pages.dev",
+        "base": "https://9158d2b3.match-signal.pages.dev",
         "endpoint_type": "automated_basketball_builder",
         "http_status": 423,
         "error": "NBA_RELEASE_GATE_LOCKED",
