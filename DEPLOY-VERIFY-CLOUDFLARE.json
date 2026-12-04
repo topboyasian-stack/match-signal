@@ -4,19 +4,19 @@
   "qualified_best_quote_coverage_status": "INCOMPLETE",
   "qualified_best_candidate_pool_rows": 0,
   "qualified_best_model_qualified_rows": 0,
-  "booking_api_status": "VERIFIED",
+  "booking_api_status": "FAIL",
   "qualified_alternatives_status": "READY",
-  "qualified_alternatives_count": 23,
+  "qualified_alternatives_count": 21,
   "qualified_alternatives": {
-    "verified_at": "2026-12-04T16:06:20.848Z",
+    "verified_at": "2026-12-04T16:21:12.009Z",
     "endpoint": "/api/public/market-alternatives",
     "api_status": "OK",
     "status": "READY",
-    "alternative_count": 23,
-    "visible_candidate_count": 27,
-    "unique_fixture_count": 15,
+    "alternative_count": 21,
+    "visible_candidate_count": 39,
+    "unique_fixture_count": 13,
     "builder_qualified_count": 0,
-    "research_only_count": 27,
+    "research_only_count": 39,
     "sports": [
       "efootball",
       "football"
@@ -96,11 +96,11 @@
   },
   "shared_ticket_drawer_status": "READY",
   "provider": "Cloudflare Pages",
-  "source_commit": "1f620c13c826ca84321dedf6967bea1ffdfb6a72",
-  "verified_at": "2026-12-04T16:06:58.015780+00:00",
+  "source_commit": "8c25c811ff77d5726e5d8346f8de4e7c5dd7bcb1",
+  "verified_at": "2026-12-04T16:21:40.448627+00:00",
   "live_virtual_feed": {
     "endpoint": "/api/sportybet-virtual",
-    "verified_at": "2026-12-04T16:06:56.593Z",
+    "verified_at": "2026-12-04T16:21:39.295Z",
     "status": "UPSTREAM_EMPTY",
     "events_count": 0,
     "product_counts": {},
@@ -108,15 +108,21 @@
       "efootball_live": {
         "status": "EMPTY",
         "events": 0,
-        "latency_ms": 577,
+        "latency_ms": 345,
         "endpoint": "/api/ng/factsCenter/wapConfigurableIndexLiveEvents"
+      },
+      "vfootball": {
+        "status": "ERROR",
+        "events": 0,
+        "latency_ms": 859,
+        "error": "/api/ng/factsCenter/pcUpcomingEvents bizCode 19411"
       },
       "efootball": {
         "status": "ERROR",
         "events": 0,
         "attempts": 2,
         "retried": true,
-        "latency_ms": 903,
+        "latency_ms": 924,
         "endpoint": "/api/ng/factsCenter/pcUpcomingEvents",
         "primary_endpoint": "/api/ng/factsCenter/pcUpcomingEvents",
         "fallback_attempted": true,
@@ -127,60 +133,30 @@
       "vfootball_live": {
         "status": "EMPTY",
         "events": 0,
-        "latency_ms": 1356,
+        "latency_ms": 1256,
         "endpoint": "/api/ng/factsCenter/wapConfigurableIndexLiveEvents"
-      },
-      "vfootball": {
-        "status": "ERROR",
-        "events": 0,
-        "latency_ms": 1557,
-        "error": "/api/ng/factsCenter/pcUpcomingEvents bizCode 19411"
       }
     },
     "errors": [
-      "efootball: primary /api/ng/factsCenter/pcUpcomingEvents failed or was empty: /api/ng/factsCenter/pcUpcomingEvents bizCode 19411; fallback /api/ng/factsCenter/wapConfigurableUpcomingEvents returned no tournaments/events",
-      "vfootball: /api/ng/factsCenter/pcUpcomingEvents bizCode 19411"
+      "vfootball: /api/ng/factsCenter/pcUpcomingEvents bizCode 19411",
+      "efootball: primary /api/ng/factsCenter/pcUpcomingEvents failed or was empty: /api/ng/factsCenter/pcUpcomingEvents bizCode 19411; fallback /api/ng/factsCenter/wapConfigurableUpcomingEvents returned no tournaments/events"
     ]
   },
   "booking_api": {
-    "verified_at": "2026-12-04T16:06:40.968Z",
-    "status": "VOLATILE_MARKET",
-    "http_status": 409,
-    "ok": true,
+    "verified_at": "2026-12-04T16:21:26.124Z",
+    "status": "FAIL",
+    "http_status": 503,
+    "ok": false,
     "batch_id": "DESK-BATCH-03",
     "selection_count": 2,
     "booking_code_available": false,
-    "error": "EFOOTBALL_SLIP_REJECTED_PARTIAL",
-    "message": "At least one eFootball leg failed current SportyBet validation. No share code was created. Refresh the whole ticket and add the current qualified selections again.",
-    "volatile_market": true,
-    "validation": [
-      {
-        "event_id": "sr:match:BAaI1nmQMeRK6Yy7zg7bKcQ",
-        "sport": "virtual",
-        "match": "Barcelona SC (Virtual_16) vs Colo-Colo (Virtual_11)",
-        "market": "virtual_total",
-        "pick": "Barcelona SC (Virtual_16) vs Colo-Colo (Virtual_11) \u2014 O/U over 1.5",
-        "line": 1.5,
-        "ok": false,
-        "excluded": true,
-        "reason": "Event is no longer present in SportyBet current catalogue."
-      },
-      {
-        "event_id": "sr:match:BAaI7tx6fdXqQC3CYIBeNiw",
-        "sport": "virtual",
-        "match": "Atleti (Dreamer) vs Paris (Koss)",
-        "market": "virtual_total",
-        "pick": "Atleti (Dreamer) vs Paris (Koss) \u2014 O/U under 5.5",
-        "line": 5.5,
-        "ok": false,
-        "excluded": true,
-        "reason": "Event is no longer present in SportyBet current catalogue."
-      }
-    ]
+    "error": null,
+    "message": null,
+    "volatile_market": false
   },
   "nba_ticket_gate_probe_status": "PASS",
   "nba_ticket_gate_probe": {
-    "verified_at": "2026-12-04T16:06:57.460Z",
+    "verified_at": "2026-12-04T16:21:40.042Z",
     "status": "PASS",
     "probe_type": "manual_and_automated_nba_release_gate",
     "current_main_release_qualified": false,
@@ -205,7 +181,7 @@
         "booking_code_present": false
       },
       {
-        "base": "https://3bfe16ac.match-signal.pages.dev",
+        "base": "https://e36b42bf.match-signal.pages.dev",
         "endpoint_type": "manual_market225_release_gate",
         "http_status": 423,
         "error": "NBA_RELEASE_GATE_LOCKED",
@@ -214,7 +190,7 @@
         "booking_code_present": false
       },
       {
-        "base": "https://3bfe16ac.match-signal.pages.dev",
+        "base": "https://e36b42bf.match-signal.pages.dev",
         "endpoint_type": "automated_basketball_builder",
         "http_status": 423,
         "error": "NBA_RELEASE_GATE_LOCKED",
@@ -231,7 +207,7 @@
     "live_virtual_proxy",
     "virtual_lab_live_snapshot",
     "live_production_data",
-    "booking_api_post",
+    "booking_api_post_not_verified",
     "qualified_best_live_quote_diagnostic_incomplete",
     "nba_ticket_gate_fail_closed",
     "qualified_alternatives_live"
