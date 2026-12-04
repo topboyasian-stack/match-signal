@@ -4,20 +4,21 @@
   "qualified_best_quote_coverage_status": "INCOMPLETE",
   "qualified_best_candidate_pool_rows": 0,
   "qualified_best_model_qualified_rows": 0,
-  "booking_api_status": "VERIFIED",
+  "booking_api_status": "NO_FUTURE_BATCH",
   "qualified_alternatives_status": "READY",
-  "qualified_alternatives_count": 26,
+  "qualified_alternatives_count": 28,
   "qualified_alternatives": {
-    "verified_at": "2026-12-04T21:04:49.323Z",
+    "verified_at": "2026-12-04T21:38:59.846Z",
     "endpoint": "/api/public/market-alternatives",
     "api_status": "OK",
     "status": "READY",
-    "alternative_count": 26,
+    "alternative_count": 28,
     "visible_candidate_count": 35,
-    "unique_fixture_count": 13,
+    "unique_fixture_count": 15,
     "builder_qualified_count": 0,
     "research_only_count": 35,
     "sports": [
+      "efootball",
       "football"
     ],
     "sample": [
@@ -74,8 +75,8 @@
         "odds": 1.22,
         "probability": 0.791103,
         "start_time": "2026-12-05T14:30Z",
-        "quote_status": "FRESH_EXACT",
-        "qualification_status": "RESEARCH_ONLY"
+        "quote_status": "STALE",
+        "qualification_status": "RESEARCH_ONLY_QUOTE_NOT_CURRENT"
       },
       {
         "sport": "football",
@@ -95,91 +96,63 @@
   },
   "shared_ticket_drawer_status": "READY",
   "provider": "Cloudflare Pages",
-  "source_commit": "33cfb67b9e5fbe7098baf361ac0080672747b4af",
-  "verified_at": "2026-12-04T21:05:10.762722+00:00",
+  "source_commit": "91c413d274d9e9a5907d03e98ab92ff6c9143bc3",
+  "verified_at": "2026-12-04T21:39:08.239648+00:00",
   "live_virtual_feed": {
     "endpoint": "/api/sportybet-virtual",
-    "verified_at": "2026-12-04T21:05:09.602Z",
-    "status": "UPSTREAM_EMPTY",
-    "events_count": 0,
-    "product_counts": {},
+    "verified_at": "2026-12-04T21:39:06.805Z",
+    "status": "LIVE",
+    "events_count": 63,
+    "product_counts": {
+      "efootball_gt": 63
+    },
     "source_status": {
       "efootball_live": {
         "status": "EMPTY",
         "events": 0,
-        "latency_ms": 221,
+        "latency_ms": 430,
         "endpoint": "/api/ng/factsCenter/wapConfigurableIndexLiveEvents"
       },
       "vfootball_live": {
         "status": "EMPTY",
         "events": 0,
-        "latency_ms": 649,
+        "latency_ms": 818,
         "endpoint": "/api/ng/factsCenter/wapConfigurableIndexLiveEvents"
       },
       "efootball": {
-        "status": "ERROR",
-        "events": 0,
-        "attempts": 2,
-        "retried": true,
-        "latency_ms": 705,
+        "status": "LIVE",
+        "events": 63,
+        "attempts": 1,
+        "retried": false,
+        "latency_ms": 1262,
         "endpoint": "/api/ng/factsCenter/pcUpcomingEvents",
-        "primary_endpoint": "/api/ng/factsCenter/pcUpcomingEvents",
-        "fallback_attempted": true,
-        "fallback_used": false,
-        "fallback_endpoint": "/api/ng/factsCenter/wapConfigurableUpcomingEvents",
-        "error": "primary /api/ng/factsCenter/pcUpcomingEvents failed or was empty: /api/ng/factsCenter/pcUpcomingEvents bizCode 19411; fallback /api/ng/factsCenter/wapConfigurableUpcomingEvents returned no tournaments/events"
+        "primary_endpoint": "/api/ng/factsCenter/pcUpcomingEvents"
       },
       "vfootball": {
         "status": "ERROR",
         "events": 0,
-        "latency_ms": 935,
+        "latency_ms": 1349,
         "error": "/api/ng/factsCenter/pcUpcomingEvents bizCode 19411"
       }
     },
     "errors": [
-      "efootball: primary /api/ng/factsCenter/pcUpcomingEvents failed or was empty: /api/ng/factsCenter/pcUpcomingEvents bizCode 19411; fallback /api/ng/factsCenter/wapConfigurableUpcomingEvents returned no tournaments/events",
       "vfootball: /api/ng/factsCenter/pcUpcomingEvents bizCode 19411"
     ]
   },
   "booking_api": {
-    "verified_at": "2026-12-04T21:05:01.879Z",
-    "status": "VOLATILE_MARKET",
-    "http_status": 409,
-    "ok": true,
-    "batch_id": "DESK-BATCH-04",
-    "selection_count": 2,
+    "verified_at": "2026-12-04T21:39:05.425Z",
+    "status": "NO_FUTURE_BATCH",
+    "http_status": null,
+    "ok": false,
+    "batch_id": null,
+    "selection_count": 0,
     "booking_code_available": false,
-    "error": "EFOOTBALL_SLIP_REJECTED_PARTIAL",
-    "message": "At least one eFootball leg failed current SportyBet validation. No share code was created. Refresh the whole ticket and add the current qualified selections again.",
-    "volatile_market": true,
-    "validation": [
-      {
-        "event_id": "sr:match:BAaI7tyPMevWb2rWwRFF2Zg",
-        "sport": "virtual",
-        "match": "Paris (Koss) vs Atleti (Dreamer)",
-        "market": "virtual_total",
-        "pick": "Paris (Koss) vs Atleti (Dreamer) \u2014 O/U under 5.5",
-        "line": 5.5,
-        "ok": false,
-        "excluded": true,
-        "reason": "Event is no longer present in SportyBet current catalogue."
-      },
-      {
-        "event_id": "sr:match:BAaI-l3BjdHmEoubVFIlQng",
-        "sport": "virtual",
-        "match": "Argentina (tizzy) vs England (Kavviro)",
-        "market": "virtual_total",
-        "pick": "Argentina (tizzy) vs England (Kavviro) \u2014 O/U under 5.5",
-        "line": 5.5,
-        "ok": false,
-        "excluded": true,
-        "reason": "Event is no longer present in SportyBet current catalogue."
-      }
-    ]
+    "error": null,
+    "message": null
   },
   "nba_ticket_gate_probe_status": "PASS",
   "nba_ticket_gate_probe": {
-    "verified_at": "2026-12-04T21:05:10.515Z",
+    "verified_at": "2026-12-04T21:39:07.845Z",
     "status": "PASS",
     "probe_type": "manual_and_automated_nba_release_gate",
     "current_main_release_qualified": false,
@@ -204,7 +177,7 @@
         "booking_code_present": false
       },
       {
-        "base": "https://023cda44.match-signal.pages.dev",
+        "base": "https://30915671.match-signal.pages.dev",
         "endpoint_type": "manual_market225_release_gate",
         "http_status": 423,
         "error": "NBA_RELEASE_GATE_LOCKED",
@@ -213,7 +186,7 @@
         "booking_code_present": false
       },
       {
-        "base": "https://023cda44.match-signal.pages.dev",
+        "base": "https://30915671.match-signal.pages.dev",
         "endpoint_type": "automated_basketball_builder",
         "http_status": 423,
         "error": "NBA_RELEASE_GATE_LOCKED",
@@ -230,7 +203,7 @@
     "live_virtual_proxy",
     "virtual_lab_live_snapshot",
     "live_production_data",
-    "booking_api_post",
+    "booking_api_post_not_verified",
     "qualified_best_live_quote_diagnostic_incomplete",
     "nba_ticket_gate_fail_closed",
     "qualified_alternatives_live"
