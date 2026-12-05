@@ -1,6 +1,6 @@
 {
   "status": "GENERATED",
-  "generated_at": "2026-12-05T23:20:32.780602+00:00",
+  "generated_at": "2026-12-05T23:24:42.600111+00:00",
   "horizon_days": 7,
   "event_count": 1054,
   "live_count": 0,
@@ -9,23 +9,23 @@
     "past_kickoff_rows_hidden": 5,
     "stale_live_flags_hidden": 0,
     "expired_settled_rows_hidden": 0,
-    "virtual_market_rows_held_for_kickoff_window": 0,
-    "virtual_rows_held_for_stale_participant_history": 1000,
+    "virtual_market_rows_held_for_kickoff_window": 59,
+    "virtual_rows_held_for_stale_participant_history": 0,
     "virtual_rows_held_for_recent_product_drawdown": 0
   },
   "participant_history_freshness": {
-    "fresh": false,
-    "max_age_minutes": 100.8,
+    "fresh": true,
+    "max_age_minutes": 5.3,
     "max_age_minutes_allowed": 30,
     "input_age_minutes": {
-      "participant_lifecycle": 100.8,
-      "collector_status": 100.8,
-      "model_evaluation": 97.6
+      "participant_lifecycle": 5.3,
+      "collector_status": 5.3,
+      "model_evaluation": 3.5
     },
-    "participant_lifecycle_generated_at": "2026-12-05T21:39:45.239020+00:00",
-    "collector_status_updated_at": "2026-12-05T21:39:46.032277+00:00",
-    "model_evaluation_generated_at": "2026-12-05T21:42:56.299109+00:00",
-    "reason": "input older than 30 minutes: participant_lifecycle, collector_status, model_evaluation"
+    "participant_lifecycle_generated_at": "2026-12-05T23:19:22.845684+00:00",
+    "collector_status_updated_at": "2026-12-05T23:19:23.688023+00:00",
+    "model_evaluation_generated_at": "2026-12-05T23:21:14.330718+00:00",
+    "reason": null
   },
   "high_line_under_evidence": [
     {
@@ -33,24 +33,24 @@
       "line": 6.5,
       "side": "under",
       "event_rows": 100,
-      "walkforward_n": 304,
-      "walkforward_hit_rate": 0.9703947368421053,
-      "walkforward_brier": 0.02904463740291136,
+      "walkforward_n": 283,
+      "walkforward_hit_rate": 0.9717314487632509,
+      "walkforward_brier": 0.027798659319070954,
       "walkforward_model_variant": "poisson",
-      "qualification_status": "PARTICIPANT_HISTORY_STALE",
-      "betting_qualified": false
+      "qualification_status": "EDGE_BELOW_2PCT",
+      "betting_qualified": true
     },
     {
       "product": "vfootball",
       "line": 7.5,
       "side": "under",
       "event_rows": 100,
-      "walkforward_n": 52,
-      "walkforward_hit_rate": 0.9807692307692307,
-      "walkforward_brier": 0.019052457978373342,
+      "walkforward_n": 45,
+      "walkforward_hit_rate": 0.9777777777777777,
+      "walkforward_brier": 0.021931347586168642,
       "walkforward_model_variant": "poisson",
-      "qualification_status": "PARTICIPANT_HISTORY_STALE",
-      "betting_qualified": false
+      "qualification_status": "EDGE_BELOW_2PCT",
+      "betting_qualified": true
     },
     {
       "product": "vfootball",
@@ -61,7 +61,7 @@
       "walkforward_hit_rate": null,
       "walkforward_brier": null,
       "walkforward_model_variant": null,
-      "qualification_status": "PARTICIPANT_HISTORY_STALE",
+      "qualification_status": "HIGH_LINE_UNDER_EVIDENCE_GATE_PENDING",
       "betting_qualified": false
     },
     {
@@ -73,12 +73,12 @@
       "walkforward_hit_rate": null,
       "walkforward_brier": null,
       "walkforward_model_variant": null,
-      "qualification_status": "PARTICIPANT_HISTORY_STALE",
+      "qualification_status": "HIGH_LINE_UNDER_EVIDENCE_GATE_PENDING",
       "betting_qualified": false
     }
   ],
   "prospective_poisson_shadow_coverage": {},
   "qualified_virtual_kickoff_window_minutes": 60,
-  "virtual_market_rows_held_for_kickoff_window": 0,
+  "virtual_market_rows_held_for_kickoff_window": 59,
   "policy": "Virtual picks outside the next 60 minutes remain visible as research but cannot be currently qualified; the rolling board re-scores as settled results arrive. Past kickoff rows are removed from Upcoming unless still credibly live or inside the two-hour settlement-result grace. Archived evidence is not deleted. Under 6.5 and higher Under lines are surfaced for line-specific diagnostics; high VFootball Under lines require their own exact-line chronological sample before betting qualification."
 }
