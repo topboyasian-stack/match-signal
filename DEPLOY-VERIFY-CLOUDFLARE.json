@@ -4,52 +4,24 @@
   "qualified_best_quote_coverage_status": "INCOMPLETE",
   "qualified_best_candidate_pool_rows": 0,
   "qualified_best_model_qualified_rows": 0,
-  "booking_api_status": "NO_FUTURE_BATCH",
+  "booking_api_status": "FAIL",
   "qualified_alternatives_status": "READY",
-  "qualified_alternatives_count": 97,
+  "qualified_alternatives_count": 98,
   "qualified_alternatives": {
-    "verified_at": "2026-12-05T13:05:13.507Z",
+    "verified_at": "2026-12-05T13:25:11.228Z",
     "endpoint": "/api/public/market-alternatives",
     "api_status": "OK",
     "status": "READY",
-    "alternative_count": 97,
-    "visible_candidate_count": 132,
-    "unique_fixture_count": 84,
+    "alternative_count": 98,
+    "visible_candidate_count": 130,
+    "unique_fixture_count": 85,
     "builder_qualified_count": 1,
-    "research_only_count": 131,
+    "research_only_count": 129,
     "sports": [
       "efootball",
       "football"
     ],
     "sample": [
-      {
-        "sport": "football",
-        "product": null,
-        "event_id": "401876379",
-        "match": "Strasbourg vs Lorient",
-        "market": "total",
-        "pick": "under",
-        "line": 5.5,
-        "odds": 1.04,
-        "probability": 0.953417,
-        "start_time": "2026-12-05T19:45Z",
-        "quote_status": "STALE",
-        "qualification_status": "RESEARCH_ONLY_QUOTE_NOT_CURRENT"
-      },
-      {
-        "sport": "football",
-        "product": null,
-        "event_id": "401876379",
-        "match": "Strasbourg vs Lorient",
-        "market": "total",
-        "pick": "over",
-        "line": 0.5,
-        "odds": 1.06,
-        "probability": 0.923311,
-        "start_time": "2026-12-05T19:45Z",
-        "quote_status": "STALE",
-        "qualification_status": "RESEARCH_ONLY_QUOTE_NOT_CURRENT"
-      },
       {
         "sport": "football",
         "product": null,
@@ -91,68 +63,100 @@
         "start_time": "2026-12-05T14:30Z",
         "quote_status": "STALE",
         "qualification_status": "RESEARCH_ONLY_QUOTE_NOT_CURRENT"
+      },
+      {
+        "sport": "football",
+        "product": null,
+        "event_id": "401884716",
+        "match": "Bayer Leverkusen vs Borussia M\u00f6nchengladbach",
+        "market": "total",
+        "pick": "under",
+        "line": 6.5,
+        "odds": 1.1,
+        "probability": 0.892654,
+        "start_time": "2026-12-05T14:30Z",
+        "quote_status": "STALE",
+        "qualification_status": "RESEARCH_ONLY_QUOTE_NOT_CURRENT"
+      },
+      {
+        "sport": "football",
+        "product": null,
+        "event_id": "401884713",
+        "match": "FC Augsburg vs FC Cologne",
+        "market": "total",
+        "pick": "over",
+        "line": 0.5,
+        "odds": 1.01,
+        "probability": 0.958906,
+        "start_time": "2026-12-05T14:30Z",
+        "quote_status": "STALE",
+        "qualification_status": "RESEARCH_ONLY_QUOTE_NOT_CURRENT"
       }
     ]
   },
   "shared_ticket_drawer_status": "READY",
   "provider": "Cloudflare Pages",
-  "source_commit": "ccc37c1719a6c431d64fc39515ec94f4a3a09d22",
-  "verified_at": "2026-12-05T13:05:29.174555+00:00",
+  "source_commit": "4d4adabf52147e1c80085416f2979b6c8cd3fa28",
+  "verified_at": "2026-12-05T13:25:33.484022+00:00",
   "live_virtual_feed": {
     "endpoint": "/api/sportybet-virtual",
-    "verified_at": "2026-12-05T13:05:28.117Z",
-    "status": "LIVE",
-    "events_count": 100,
-    "product_counts": {
-      "efootball_gt": 100
-    },
+    "verified_at": "2026-12-05T13:25:32.294Z",
+    "status": "UPSTREAM_EMPTY",
+    "events_count": 0,
+    "product_counts": {},
     "source_status": {
       "efootball_live": {
         "status": "EMPTY",
         "events": 0,
-        "latency_ms": 320,
+        "latency_ms": 597,
         "endpoint": "/api/ng/factsCenter/wapConfigurableIndexLiveEvents"
       },
       "vfootball_live": {
         "status": "EMPTY",
         "events": 0,
-        "latency_ms": 695,
+        "latency_ms": 804,
         "endpoint": "/api/ng/factsCenter/wapConfigurableIndexLiveEvents"
+      },
+      "efootball": {
+        "status": "ERROR",
+        "events": 0,
+        "attempts": 2,
+        "retried": true,
+        "latency_ms": 860,
+        "endpoint": "/api/ng/factsCenter/pcUpcomingEvents",
+        "primary_endpoint": "/api/ng/factsCenter/pcUpcomingEvents",
+        "fallback_attempted": true,
+        "fallback_used": false,
+        "fallback_endpoint": "/api/ng/factsCenter/wapConfigurableUpcomingEvents",
+        "error": "primary /api/ng/factsCenter/pcUpcomingEvents failed or was empty: /api/ng/factsCenter/pcUpcomingEvents bizCode 19411; fallback /api/ng/factsCenter/wapConfigurableUpcomingEvents returned no tournaments/events"
       },
       "vfootball": {
         "status": "ERROR",
         "events": 0,
-        "latency_ms": 1164,
+        "latency_ms": 1424,
         "error": "/api/ng/factsCenter/pcUpcomingEvents bizCode 19411"
-      },
-      "efootball": {
-        "status": "LIVE",
-        "events": 100,
-        "attempts": 1,
-        "retried": false,
-        "latency_ms": 1718,
-        "endpoint": "/api/ng/factsCenter/pcUpcomingEvents",
-        "primary_endpoint": "/api/ng/factsCenter/pcUpcomingEvents"
       }
     },
     "errors": [
+      "efootball: primary /api/ng/factsCenter/pcUpcomingEvents failed or was empty: /api/ng/factsCenter/pcUpcomingEvents bizCode 19411; fallback /api/ng/factsCenter/wapConfigurableUpcomingEvents returned no tournaments/events",
       "vfootball: /api/ng/factsCenter/pcUpcomingEvents bizCode 19411"
     ]
   },
   "booking_api": {
-    "verified_at": "2026-12-05T13:05:26.376Z",
-    "status": "NO_FUTURE_BATCH",
-    "http_status": null,
+    "verified_at": "2026-12-05T13:25:23.731Z",
+    "status": "FAIL",
+    "http_status": 503,
     "ok": false,
-    "batch_id": null,
-    "selection_count": 0,
+    "batch_id": "DESK-BATCH-03",
+    "selection_count": 2,
     "booking_code_available": false,
     "error": null,
-    "message": null
+    "message": null,
+    "volatile_market": false
   },
   "nba_ticket_gate_probe_status": "PASS",
   "nba_ticket_gate_probe": {
-    "verified_at": "2026-12-05T13:05:28.887Z",
+    "verified_at": "2026-12-05T13:25:33.136Z",
     "status": "PASS",
     "probe_type": "manual_and_automated_nba_release_gate",
     "current_main_release_qualified": false,
@@ -177,7 +181,7 @@
         "booking_code_present": false
       },
       {
-        "base": "https://0945388f.match-signal.pages.dev",
+        "base": "https://bc905733.match-signal.pages.dev",
         "endpoint_type": "manual_market225_release_gate",
         "http_status": 423,
         "error": "NBA_RELEASE_GATE_LOCKED",
@@ -186,7 +190,7 @@
         "booking_code_present": false
       },
       {
-        "base": "https://0945388f.match-signal.pages.dev",
+        "base": "https://bc905733.match-signal.pages.dev",
         "endpoint_type": "automated_basketball_builder",
         "http_status": 423,
         "error": "NBA_RELEASE_GATE_LOCKED",
