@@ -1,21 +1,21 @@
 {
-  "generated_at_utc": "2026-12-05T11:52:30+00:00",
+  "generated_at_utc": "2026-12-05T17:12:38+00:00",
   "mode": "PAPER_RESEARCH_ONLY",
   "model_version": "5.1-fixture-ready-prequential-ensemble",
   "validation_report_status": "EVALUATED",
-  "validation_total_eligible": 588,
-  "validation_development_n": 411,
-  "validation_holdout_n": 177,
+  "validation_total_eligible": 594,
+  "validation_development_n": 415,
+  "validation_holdout_n": 179,
   "global_blend_promotion_allowed": true,
   "global_blend_scope_gates": {
     "Bundesliga": {
       "passed": true,
-      "development_n": 37,
-      "competition_development_n": 37,
+      "development_n": 41,
+      "competition_development_n": 41,
       "competition_development_minimum": 30,
       "competition_development_sample_required": false,
       "competition_development_sample_informational_passed": true,
-      "holdout_n": 45,
+      "holdout_n": 46,
       "minimum_holdout": 20,
       "holdout_sample_passed": true,
       "minimum_brier_improvement": 0.005,
@@ -28,7 +28,7 @@
         0.0,
         0.4
       ],
-      "global_holdout_n": 177,
+      "global_holdout_n": 179,
       "global_model_passed": true
     },
     "Champions League": {
@@ -51,7 +51,7 @@
         0.0,
         0.4
       ],
-      "global_holdout_n": 177,
+      "global_holdout_n": 179,
       "global_model_passed": true
     },
     "La Liga": {
@@ -61,7 +61,7 @@
       "competition_development_minimum": 30,
       "competition_development_sample_required": false,
       "competition_development_sample_informational_passed": true,
-      "holdout_n": 51,
+      "holdout_n": 52,
       "minimum_holdout": 20,
       "holdout_sample_passed": true,
       "minimum_brier_improvement": 0.005,
@@ -74,7 +74,7 @@
         0.0,
         0.4
       ],
-      "global_holdout_n": 177,
+      "global_holdout_n": 179,
       "global_model_passed": true
     },
     "Ligue 1": {
@@ -97,11 +97,40 @@
         0.0,
         0.4
       ],
-      "global_holdout_n": 177,
+      "global_holdout_n": 179,
       "global_model_passed": true
     }
   },
   "validated_competition_scopes": {
+    "Bundesliga": {
+      "selected_model": "dixon_coles",
+      "weights": null,
+      "status": "RESEARCH_SCOPE_VALIDATED",
+      "development_n": 41,
+      "holdout_n": 46,
+      "development_metrics": {
+        "n": 41,
+        "accuracy": 0.4878,
+        "brier": 0.60969,
+        "log_loss": 1.01684,
+        "rps": 0.427
+      },
+      "holdout_metrics": {
+        "n": 46,
+        "accuracy": 0.5652,
+        "brier": 0.60807,
+        "log_loss": 1.01365,
+        "rps": 0.42193
+      },
+      "published_holdout_metrics": {
+        "n": 46,
+        "accuracy": 0.4783,
+        "brier": 0.64103,
+        "log_loss": 1.05376,
+        "rps": 0.4649
+      },
+      "evidence": "development-selected model passed untouched chronological holdout"
+    },
     "Champions League": {
       "selected_model": "elo",
       "weights": null,
@@ -131,43 +160,6 @@
       },
       "evidence": "development-selected model passed untouched chronological holdout"
     },
-    "Bundesliga": {
-      "status": "RESEARCH_SCOPE_VALIDATED",
-      "selected_model": "fitted_blend",
-      "weights": [
-        0.6,
-        0.0,
-        0.4
-      ],
-      "development_n": 37,
-      "holdout_n": 45,
-      "development_metrics": {
-        "weights": [
-          0.6,
-          0.0,
-          0.4
-        ],
-        "development_n": 411,
-        "development_brier": 0.60358,
-        "candidate_count": 66,
-        "objective": "minimum multiclass Brier on the chronological development window"
-      },
-      "holdout_metrics": {
-        "n": 45,
-        "accuracy": 0.4889,
-        "brier": 0.61101,
-        "log_loss": 1.01882,
-        "rps": 0.41851
-      },
-      "published_holdout_metrics": {
-        "n": 45,
-        "accuracy": 0.4667,
-        "brier": 0.63618,
-        "log_loss": 1.06081,
-        "rps": 0.44369
-      },
-      "evidence": "global development-fitted blend passed global holdout and this competition's predeclared holdout guard"
-    },
     "La Liga": {
       "status": "RESEARCH_SCOPE_VALIDATED",
       "selected_model": "fitted_blend",
@@ -177,31 +169,31 @@
         0.4
       ],
       "development_n": 45,
-      "holdout_n": 51,
+      "holdout_n": 52,
       "development_metrics": {
         "weights": [
           0.6,
           0.0,
           0.4
         ],
-        "development_n": 411,
-        "development_brier": 0.60358,
+        "development_n": 415,
+        "development_brier": 0.60582,
         "candidate_count": 66,
         "objective": "minimum multiclass Brier on the chronological development window"
       },
       "holdout_metrics": {
-        "n": 51,
-        "accuracy": 0.4118,
-        "brier": 0.62767,
-        "log_loss": 1.03611,
-        "rps": 0.47585
+        "n": 52,
+        "accuracy": 0.4038,
+        "brier": 0.63044,
+        "log_loss": 1.03947,
+        "rps": 0.48058
       },
       "published_holdout_metrics": {
-        "n": 51,
-        "accuracy": 0.3922,
-        "brier": 0.66709,
-        "log_loss": 1.08533,
-        "rps": 0.51352
+        "n": 52,
+        "accuracy": 0.3846,
+        "brier": 0.67032,
+        "log_loss": 1.08941,
+        "rps": 0.51879
       },
       "evidence": "global development-fitted blend passed global holdout and this competition's predeclared holdout guard"
     },
@@ -221,8 +213,8 @@
           0.0,
           0.4
         ],
-        "development_n": 411,
-        "development_brier": 0.60358,
+        "development_n": 415,
+        "development_brier": 0.60582,
         "candidate_count": 66,
         "objective": "minimum multiclass Brier on the chronological development window"
       },
@@ -244,17 +236,17 @@
     }
   },
   "validated_scope_prediction_counts": {
-    "La Liga": 30,
-    "Bundesliga": 26,
+    "La Liga": 29,
     "Ligue 1": 17,
+    "Bundesliga": 21,
     "Champions League": 16
   },
   "fixture_model_readiness_counts": {
-    "VALIDATED_MODEL_READY": 89,
+    "VALIDATED_MODEL_READY": 83,
     "PUBLISHED_BASELINE_ONLY": 5
   },
-  "validated_model_prediction_updates": 89,
-  "football_predictions_processed": 91,
+  "validated_model_prediction_updates": 83,
+  "football_predictions_processed": 85,
   "warnings": 3,
   "live_money_approved": false,
   "ticket_release_approved": false,
