@@ -5,28 +5,149 @@
   "qualified_best_candidate_pool_rows": 0,
   "qualified_best_model_qualified_rows": 0,
   "booking_api_status": "VERIFIED",
-  "qualified_alternatives_status": "ERROR",
-  "qualified_alternatives_count": 0,
+  "qualified_alternatives_status": "READY",
+  "qualified_alternatives_count": 27,
   "qualified_alternatives": {
-    "verified_at": "2026-12-06T21:31:56.355Z",
+    "verified_at": "2026-12-06T21:49:04.873Z",
     "endpoint": "/api/public/market-alternatives",
-    "status": "ERROR",
-    "alternative_count": 0,
-    "unique_fixture_count": 0,
-    "sports": [],
-    "error": "HTTP 503 body=<!DOCTYPE html> <!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]--> <!--[if IE 7]> <html class=\"no-js ie7 oldie\" lang=\"en-US\"> <![endif]--> <!--[if IE 8]> <html class=\"no-js ie8 oldie\" lang=\"en-US\"> <![endif]--> <!--["
+    "api_status": "OK",
+    "status": "READY",
+    "alternative_count": 27,
+    "visible_candidate_count": 27,
+    "unique_fixture_count": 21,
+    "builder_qualified_count": 0,
+    "research_only_count": 27,
+    "sports": [
+      "efootball",
+      "football"
+    ],
+    "sample": [
+      {
+        "sport": "football",
+        "product": null,
+        "event_id": "401882778",
+        "match": "Sevilla vs M\u00e1laga",
+        "market": "total",
+        "pick": "under",
+        "line": 5.5,
+        "odds": 1.06,
+        "probability": 0.961166,
+        "start_time": "2026-12-07T20:00Z",
+        "quote_status": "STALE",
+        "qualification_status": "RESEARCH_ONLY_QUOTE_NOT_CURRENT"
+      },
+      {
+        "sport": "football",
+        "product": null,
+        "event_id": "401882778",
+        "match": "Sevilla vs M\u00e1laga",
+        "market": "total",
+        "pick": "over",
+        "line": 0.5,
+        "odds": 1.04,
+        "probability": 0.913801,
+        "start_time": "2026-12-07T20:00Z",
+        "quote_status": "STALE",
+        "qualification_status": "RESEARCH_ONLY_QUOTE_NOT_CURRENT"
+      },
+      {
+        "sport": "efootball",
+        "product": "efootball_gt",
+        "event_id": "sr:match:D468061226",
+        "match": "Spain (TEMPEST) vs Portugal (ORACLE)",
+        "market": "total",
+        "pick": "over",
+        "line": 3.5,
+        "odds": 1.67,
+        "probability": 0.7,
+        "start_time": "2026-12-06T21:53:00+00:00",
+        "quote_status": "STALE",
+        "qualification_status": "RESEARCH_ONLY_QUOTE_NOT_CURRENT"
+      },
+      {
+        "sport": "efootball",
+        "product": "efootball_gt",
+        "event_id": "sr:match:D468061226",
+        "match": "Spain (TEMPEST) vs Portugal (ORACLE)",
+        "market": "total",
+        "pick": "under",
+        "line": 2.5,
+        "odds": 3.5,
+        "probability": 0.625,
+        "start_time": "2026-12-06T21:53:00+00:00",
+        "quote_status": "STALE",
+        "qualification_status": "RESEARCH_ONLY_QUOTE_NOT_CURRENT"
+      },
+      {
+        "sport": "efootball",
+        "product": "efootball_gt",
+        "event_id": "sr:match:D643061226",
+        "match": "Newcastle UTD (ENT) vs Spurs (GLORY)",
+        "market": "total",
+        "pick": "over",
+        "line": 3.5,
+        "odds": 2.25,
+        "probability": 0.7,
+        "start_time": "2026-12-06T21:57:00+00:00",
+        "quote_status": "STALE",
+        "qualification_status": "RESEARCH_ONLY_QUOTE_NOT_CURRENT"
+      }
+    ]
   },
-  "shared_ticket_drawer_status": "NOT_VERIFIED",
+  "shared_ticket_drawer_status": "READY",
   "provider": "Cloudflare Pages",
-  "source_commit": "f755e76e5319135baa1468357f4fc185d47d245b",
-  "verified_at": "2026-12-06T21:32:07.599340+00:00",
-  "live_virtual_feed": {},
+  "source_commit": "cae9b9788cb49e6a8f9e462d3e57d9e2d2d51f94",
+  "verified_at": "2026-12-06T21:49:22.927035+00:00",
+  "live_virtual_feed": {
+    "endpoint": "/api/sportybet-virtual",
+    "verified_at": "2026-12-06T21:49:21.996Z",
+    "status": "LIVE",
+    "events_count": 100,
+    "product_counts": {
+      "vfootball": 100
+    },
+    "source_status": {
+      "efootball_live": {
+        "status": "EMPTY",
+        "events": 0,
+        "latency_ms": 156,
+        "endpoint": "/api/ng/factsCenter/wapConfigurableIndexLiveEvents"
+      },
+      "efootball": {
+        "status": "ERROR",
+        "events": 0,
+        "attempts": 2,
+        "retried": true,
+        "latency_ms": 599,
+        "endpoint": "/api/ng/factsCenter/pcUpcomingEvents",
+        "primary_endpoint": "/api/ng/factsCenter/pcUpcomingEvents",
+        "fallback_attempted": true,
+        "fallback_used": false,
+        "fallback_endpoint": "/api/ng/factsCenter/wapConfigurableUpcomingEvents",
+        "error": "primary /api/ng/factsCenter/pcUpcomingEvents failed or was empty: /api/ng/factsCenter/pcUpcomingEvents bizCode 19411; fallback /api/ng/factsCenter/wapConfigurableUpcomingEvents returned no tournaments/events"
+      },
+      "vfootball_live": {
+        "status": "EMPTY",
+        "events": 0,
+        "latency_ms": 655,
+        "endpoint": "/api/ng/factsCenter/wapConfigurableIndexLiveEvents"
+      },
+      "vfootball": {
+        "status": "LIVE",
+        "events": 100,
+        "latency_ms": 2830
+      }
+    },
+    "errors": [
+      "efootball: primary /api/ng/factsCenter/pcUpcomingEvents failed or was empty: /api/ng/factsCenter/pcUpcomingEvents bizCode 19411; fallback /api/ng/factsCenter/wapConfigurableUpcomingEvents returned no tournaments/events"
+    ]
+  },
   "booking_api": {
-    "verified_at": "2026-12-06T21:32:02.178Z",
+    "verified_at": "2026-12-06T21:49:15.530Z",
     "status": "VOLATILE_MARKET",
     "http_status": 409,
     "ok": true,
-    "batch_id": "DESK-BATCH-02",
+    "batch_id": "DESK-BATCH-03",
     "selection_count": 2,
     "booking_code_available": false,
     "error": "EFOOTBALL_SLIP_REJECTED_PARTIAL",
@@ -34,22 +155,22 @@
     "volatile_market": true,
     "validation": [
       {
-        "event_id": "sr:match:BAaJI4MAPew-XBt2vwsqzug",
+        "event_id": "sr:match:D474061226",
         "sport": "virtual",
-        "match": "Braga (curuza) vs Vitoria SC (Skif)",
+        "match": "Liverpool (HAYMAKER) vs Atletico De Madrid (SALAMANDER)",
         "market": "virtual_total",
-        "pick": "Braga (curuza) vs Vitoria SC (Skif) \u2014 O/U under 6.5",
-        "line": 6.5,
+        "pick": "Liverpool (HAYMAKER) vs Atletico De Madrid (SALAMANDER) \u2014 O/U under 4.5",
+        "line": 4.5,
         "ok": false,
         "excluded": true,
         "reason": "Event is no longer present in SportyBet current catalogue."
       },
       {
-        "event_id": "sr:match:77530538",
+        "event_id": "sr:match:BAaJI4hMDd3qhCydihbjXvA",
         "sport": "virtual",
-        "match": "Ajax Amsterdam (Monk) vs AS Monaco (Bolt)",
+        "match": "Spain (ssstasonn) vs France (tizzy)",
         "market": "virtual_total",
-        "pick": "Ajax Amsterdam (Monk) vs AS Monaco (Bolt) \u2014 O/U under 6.5",
+        "pick": "Spain (ssstasonn) vs France (tizzy) \u2014 O/U under 6.5",
         "line": 6.5,
         "ok": false,
         "excluded": true,
@@ -59,7 +180,7 @@
   },
   "nba_ticket_gate_probe_status": "PASS",
   "nba_ticket_gate_probe": {
-    "verified_at": "2026-12-06T21:32:07.203Z",
+    "verified_at": "2026-12-06T21:49:22.722Z",
     "status": "PASS",
     "probe_type": "manual_and_automated_nba_release_gate",
     "current_main_release_qualified": false,
@@ -84,7 +205,7 @@
         "booking_code_present": false
       },
       {
-        "base": "https://af90b7cb.match-signal.pages.dev",
+        "base": "https://2d1145bb.match-signal.pages.dev",
         "endpoint_type": "manual_market225_release_gate",
         "http_status": 423,
         "error": "NBA_RELEASE_GATE_LOCKED",
@@ -93,7 +214,7 @@
         "booking_code_present": false
       },
       {
-        "base": "https://af90b7cb.match-signal.pages.dev",
+        "base": "https://2d1145bb.match-signal.pages.dev",
         "endpoint_type": "automated_basketball_builder",
         "http_status": 423,
         "error": "NBA_RELEASE_GATE_LOCKED",
@@ -113,6 +234,6 @@
     "booking_api_post",
     "qualified_best_live_quote_diagnostic_incomplete",
     "nba_ticket_gate_fail_closed",
-    "qualified_alternatives_not_verified"
+    "qualified_alternatives_live"
   ]
 }
