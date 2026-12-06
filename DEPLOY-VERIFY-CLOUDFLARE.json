@@ -6,17 +6,17 @@
   "qualified_best_model_qualified_rows": 0,
   "booking_api_status": "VERIFIED",
   "qualified_alternatives_status": "READY",
-  "qualified_alternatives_count": 77,
+  "qualified_alternatives_count": 86,
   "qualified_alternatives": {
-    "verified_at": "2026-12-06T03:06:10.721Z",
+    "verified_at": "2026-12-06T04:15:27.882Z",
     "endpoint": "/api/public/market-alternatives",
     "api_status": "OK",
     "status": "READY",
-    "alternative_count": 77,
-    "visible_candidate_count": 119,
-    "unique_fixture_count": 54,
-    "builder_qualified_count": 0,
-    "research_only_count": 119,
+    "alternative_count": 86,
+    "visible_candidate_count": 113,
+    "unique_fixture_count": 61,
+    "builder_qualified_count": 7,
+    "research_only_count": 106,
     "sports": [
       "efootball",
       "football"
@@ -96,54 +96,58 @@
   },
   "shared_ticket_drawer_status": "READY",
   "provider": "Cloudflare Pages",
-  "source_commit": "ac9bb814702a665a52df985bd499818a30c551f6",
-  "verified_at": "2026-12-06T03:06:29.842467+00:00",
+  "source_commit": "44b831aa029a65f9fa7cea6727e573eccae506f2",
+  "verified_at": "2026-12-06T04:15:40.055352+00:00",
   "live_virtual_feed": {
     "endpoint": "/api/sportybet-virtual",
-    "verified_at": "2026-12-06T03:06:28.737Z",
+    "verified_at": "2026-12-06T04:15:38.947Z",
     "status": "UPSTREAM_EMPTY",
     "events_count": 0,
     "product_counts": {},
     "source_status": {
-      "efootball_live": {
-        "status": "EMPTY",
+      "vfootball_live": {
+        "status": "ERROR",
         "events": 0,
-        "latency_ms": 258,
+        "latency_ms": 192,
+        "error": "/api/ng/factsCenter/wapConfigurableIndexLiveEvents bizCode 19411",
         "endpoint": "/api/ng/factsCenter/wapConfigurableIndexLiveEvents"
       },
-      "vfootball_live": {
-        "status": "EMPTY",
+      "efootball_live": {
+        "status": "ERROR",
         "events": 0,
-        "latency_ms": 699,
+        "latency_ms": 390,
+        "error": "/api/ng/factsCenter/wapConfigurableIndexLiveEvents bizCode 19411",
         "endpoint": "/api/ng/factsCenter/wapConfigurableIndexLiveEvents"
+      },
+      "vfootball": {
+        "status": "ERROR",
+        "events": 0,
+        "latency_ms": 391,
+        "error": "/api/ng/factsCenter/wapConfigurableUpcomingEvents bizCode 19411"
       },
       "efootball": {
         "status": "ERROR",
         "events": 0,
         "attempts": 2,
         "retried": true,
-        "latency_ms": 727,
+        "latency_ms": 827,
         "endpoint": "/api/ng/factsCenter/pcUpcomingEvents",
         "primary_endpoint": "/api/ng/factsCenter/pcUpcomingEvents",
         "fallback_attempted": true,
         "fallback_used": false,
         "fallback_endpoint": "/api/ng/factsCenter/wapConfigurableUpcomingEvents",
-        "error": "primary /api/ng/factsCenter/pcUpcomingEvents failed or was empty: /api/ng/factsCenter/pcUpcomingEvents bizCode 19411; fallback /api/ng/factsCenter/wapConfigurableUpcomingEvents returned no tournaments/events"
-      },
-      "vfootball": {
-        "status": "ERROR",
-        "events": 0,
-        "latency_ms": 1075,
-        "error": "/api/ng/factsCenter/pcUpcomingEvents bizCode 19411"
+        "error": "primary /api/ng/factsCenter/pcUpcomingEvents failed or was empty: /api/ng/factsCenter/pcUpcomingEvents bizCode 19411; fallback /api/ng/factsCenter/wapConfigurableUpcomingEvents failed: /api/ng/factsCenter/wapConfigurableUpcomingEvents bizCode 19411"
       }
     },
     "errors": [
-      "efootball: primary /api/ng/factsCenter/pcUpcomingEvents failed or was empty: /api/ng/factsCenter/pcUpcomingEvents bizCode 19411; fallback /api/ng/factsCenter/wapConfigurableUpcomingEvents returned no tournaments/events",
-      "vfootball: /api/ng/factsCenter/pcUpcomingEvents bizCode 19411"
+      "vfootball_live: /api/ng/factsCenter/wapConfigurableIndexLiveEvents bizCode 19411",
+      "efootball_live: /api/ng/factsCenter/wapConfigurableIndexLiveEvents bizCode 19411",
+      "vfootball: /api/ng/factsCenter/wapConfigurableUpcomingEvents bizCode 19411",
+      "efootball: primary /api/ng/factsCenter/pcUpcomingEvents failed or was empty: /api/ng/factsCenter/pcUpcomingEvents bizCode 19411; fallback /api/ng/factsCenter/wapConfigurableUpcomingEvents failed: /api/ng/factsCenter/wapConfigurableUpcomingEvents bizCode 19411"
     ]
   },
   "booking_api": {
-    "verified_at": "2026-12-06T03:06:23.423Z",
+    "verified_at": "2026-12-06T04:15:33.521Z",
     "status": "VOLATILE_MARKET",
     "http_status": 409,
     "ok": true,
@@ -180,7 +184,7 @@
   },
   "nba_ticket_gate_probe_status": "PASS",
   "nba_ticket_gate_probe": {
-    "verified_at": "2026-12-06T03:06:29.552Z",
+    "verified_at": "2026-12-06T04:15:39.573Z",
     "status": "PASS",
     "probe_type": "manual_and_automated_nba_release_gate",
     "current_main_release_qualified": false,
@@ -205,7 +209,7 @@
         "booking_code_present": false
       },
       {
-        "base": "https://9913f3d1.match-signal.pages.dev",
+        "base": "https://75159b29.match-signal.pages.dev",
         "endpoint_type": "manual_market225_release_gate",
         "http_status": 423,
         "error": "NBA_RELEASE_GATE_LOCKED",
@@ -214,7 +218,7 @@
         "booking_code_present": false
       },
       {
-        "base": "https://9913f3d1.match-signal.pages.dev",
+        "base": "https://75159b29.match-signal.pages.dev",
         "endpoint_type": "automated_basketball_builder",
         "http_status": 423,
         "error": "NBA_RELEASE_GATE_LOCKED",
