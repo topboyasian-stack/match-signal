@@ -1,26 +1,26 @@
 {
   "status": "GENERATED",
-  "generated_at": "2026-12-06T03:58:58.954482+00:00",
+  "generated_at": "2026-12-06T04:05:33.653668+00:00",
   "horizon_days": 7,
-  "event_count": 228,
+  "event_count": 244,
   "live_count": 0,
   "pending_settlement_count": 0,
   "publication_filters": {
-    "past_kickoff_rows_hidden": 1,
+    "past_kickoff_rows_hidden": 4,
     "stale_live_flags_hidden": 0,
     "expired_settled_rows_hidden": 0,
     "virtual_market_rows_held_for_kickoff_window": 0,
-    "virtual_rows_held_for_stale_participant_history": 175,
+    "virtual_rows_held_for_stale_participant_history": 194,
     "virtual_rows_held_for_recent_product_drawdown": 0
   },
   "participant_history_freshness": {
     "fresh": false,
-    "max_age_minutes": 96.5,
+    "max_age_minutes": 103.1,
     "max_age_minutes_allowed": 30,
     "input_age_minutes": {
-      "participant_lifecycle": 96.5,
-      "collector_status": 96.5,
-      "model_evaluation": 93.8
+      "participant_lifecycle": 103.1,
+      "collector_status": 103.1,
+      "model_evaluation": 100.4
     },
     "participant_lifecycle_generated_at": "2026-12-06T02:22:27.834290+00:00",
     "collector_status_updated_at": "2026-12-06T02:22:28.712251+00:00",
@@ -28,6 +28,18 @@
     "reason": "input older than 30 minutes: participant_lifecycle, collector_status, model_evaluation"
   },
   "high_line_under_evidence": [
+    {
+      "product": "efootball_gt",
+      "line": 6.5,
+      "side": "under",
+      "event_rows": 17,
+      "walkforward_n": 198,
+      "walkforward_hit_rate": 0.6212121212121212,
+      "walkforward_brier": 0.23671542082218203,
+      "walkforward_model_variant": "poisson",
+      "qualification_status": "PARTICIPANT_HISTORY_STALE",
+      "betting_qualified": false
+    },
     {
       "product": "efootball_gt",
       "line": 8.5,
@@ -66,18 +78,6 @@
     },
     {
       "product": "efootball_gt",
-      "line": 6.5,
-      "side": "under",
-      "event_rows": 16,
-      "walkforward_n": 198,
-      "walkforward_hit_rate": 0.6212121212121212,
-      "walkforward_brier": 0.23671542082218203,
-      "walkforward_model_variant": "poisson",
-      "qualification_status": "PARTICIPANT_HISTORY_STALE",
-      "betting_qualified": false
-    },
-    {
-      "product": "efootball_gt",
       "line": 10.5,
       "side": "under",
       "event_rows": 1,
@@ -91,19 +91,19 @@
   ],
   "prospective_poisson_shadow_coverage": {
     "efootball_gt": {
-      "efootball_rows": 174,
-      "unique_events": 87,
+      "efootball_rows": 190,
+      "unique_events": 98,
       "rows_with_valid_shadow": 0,
       "unique_events_with_valid_shadow": 0,
       "rejection_reason_counts": {
-        "historical_product_fallback_rejected": 174
+        "historical_product_fallback_rejected": 190
       },
       "lambda_fit_source_counts_by_side": {
         "over": {
-          "historical_product_lambda_fallback": 174
+          "historical_product_lambda_fallback": 190
         },
         "under": {
-          "historical_product_lambda_fallback": 174
+          "historical_product_lambda_fallback": 190
         }
       },
       "mode": "PAPER_SHADOW_ONLY",
