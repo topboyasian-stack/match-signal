@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T21:03:58.138934+00:00",
+  "generated_at": "2026-12-06T21:10:00.197271+00:00",
   "status": "DEGRADED",
   "critical_issues": 0,
   "warning_issues": 3,
@@ -8,19 +8,19 @@
     {
       "engine": "core_prediction_pipeline",
       "status": "PASS",
-      "age_hours": 3.53,
+      "age_hours": 3.63,
       "threshold_hours": 4
     },
     {
       "engine": "odds_builder",
       "status": "PASS",
-      "age_hours": 0.04,
+      "age_hours": 0.08,
       "threshold_hours": 8
     },
     {
       "engine": "expansion",
       "status": "PASS",
-      "age_hours": 3.23,
+      "age_hours": 3.33,
       "threshold_hours": 4
     },
     {
@@ -38,24 +38,24 @@
     {
       "engine": "virtual_participant_history",
       "status": "PASS",
-      "max_input_age_minutes": 7.2,
-      "virtual_lab_status_age_minutes": 7.5,
+      "max_input_age_minutes": 13.2,
+      "virtual_lab_status_age_minutes": 13.6,
       "threshold_minutes": 30.0,
       "stale_inputs": []
     },
     {
       "engine": "tennis_forward_discovery",
       "status": "PASS",
-      "age_hours": 0.22,
+      "age_hours": 0.32,
       "threshold_hours": 8
     },
     {
       "engine": "virtual_live_feed",
-      "status": "STALE",
-      "age_hours": 2.22,
+      "status": "PASS",
+      "age_hours": 0.02,
       "threshold_hours": 0.5,
       "heartbeat_source": "virtual_lab_live.json",
-      "events_count": 200
+      "events_count": 74
     },
     {
       "engine": "nba_live_observation_recorder",
@@ -103,11 +103,6 @@
   ],
   "issues": [
     {
-      "code": "VIRTUAL_LIVE_FEED_STALE",
-      "severity": "warning",
-      "detail": "virtual_lab_live.json age 2.22h exceeds 0.50h; a downstream Unified Upcoming refresh cannot substitute for a fresh source snapshot"
-    },
-    {
       "code": "NBA_LIVE_OBSERVATION_STALE",
       "severity": "warning",
       "detail": "nba_live_observations.json.gz age 999.00h exceeds 0.25h; the in-game observation recorder has not published a recent heartbeat"
@@ -116,6 +111,11 @@
       "code": "TENNIS_FEED_EMPTY",
       "severity": "warning",
       "detail": "No current tennis predictions or forward-window research rows are published"
+    },
+    {
+      "code": "VIRTUAL_PRODUCT_EMPTY",
+      "severity": "warning",
+      "detail": "vfootball has no upcoming events in the latest live snapshot"
     },
     {
       "code": "SELECTION_GATE_EMPTY",
@@ -131,6 +131,6 @@
     "expired_settled_rows_hidden": 0,
     "virtual_market_rows_held_for_kickoff_window": 0,
     "virtual_rows_held_for_stale_participant_history": 0,
-    "virtual_rows_held_for_recent_product_drawdown": 24
+    "virtual_rows_held_for_recent_product_drawdown": 21
   }
 }
