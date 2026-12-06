@@ -1426,7 +1426,6 @@ def _snapshot_scope_key(row: dict[str, Any]) -> str:
 def _fixture_scope_key(row: dict[str, Any]) -> str:
     return "\x1f".join((
         str(row.get("sport") or ""),
-        str(row.get("product") or ""),
         str(row.get("event_id") or ""),
     ))
 
@@ -2001,6 +2000,7 @@ def _append_history(new_records: list[dict[str, Any]], now: datetime) -> dict[st
             "price_move_relative_threshold": PRICE_MOVE_RELATIVE_THRESHOLD,
             "model_probability_move_threshold": MODEL_PROBABILITY_MOVE_THRESHOLD,
             "max_snapshots_per_exact_market_selection": MAX_SNAPSHOTS_PER_SCOPE,
+            "max_snapshots_per_fixture": MAX_SNAPSHOTS_PER_FIXTURE,
             "preserves_one_settled_outcome_anchor_per_exact_market_selection": True,
             "global_record_cap_is_soft_when_settled_anchors_exceed_it": True,
             "settlement_sources": [
