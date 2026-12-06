@@ -1725,14 +1725,17 @@ def _market_coverage_summary(
             if row.get("fresh_exact_quote") is True
             and str(row.get("sportybet_market_id") or row.get("market_id") or "") == scope["market_id"]
         )
-        settled_ids = {
-            str(row.get("event_id")) for row in history_records
+        scope_history_records = [
+            row for row in history_records
             if isinstance(row, dict)
             and str(row.get("sport") or "").lower() == sport
             and str(row.get("market") or "") == scope["market"]
             and (not row.get("sportybet_market_id") or str(row.get("sportybet_market_id")) == scope["market_id"])
-            and _is_settled_snapshot(row)
-            and str(row.get("event_id") or "").strip()
+        ]
+        settled_records = [row for row in scope_history_records if _is_settled_snapshot(row)]
+        settled_ids = {
+            str(row.get("event_id")) for row in settled_records
+            if str(row.get("event_id") or "").strip()
         }
         missing_inputs = {
             "missing_model_probability_fixtures": len(active_ids - model_ids),
@@ -1754,6 +1757,7 @@ def _market_coverage_summary(
             "quote_backed_fixtures": len(quote_ids),
             "model_backed_fixtures": len(model_ids),
             "settled_fixtures": len(settled_ids),
+            "settled_evidence": _evidence_summary(settled_records),
             "candidate_rows": len(candidate_rows),
             "builder_gate_pass_fixtures": len(builder_pass_ids),
             "missing_inputs": missing_inputs,
@@ -1761,6 +1765,7 @@ def _market_coverage_summary(
             "qualification_status": "NOT_APPLICABLE_NO_ACTIVE_FIXTURES" if active_count == 0 else "HOLD",
             "qualified": False,
             "promotion_allowed": False,
+            "independent_qualification_required": True,
             "cross_market_qualification_inheritance": False,
             "release_rule": "This market must pass its own settled, out-of-sample release gate; candidate counts and another market's results cannot qualify it.",
         }
