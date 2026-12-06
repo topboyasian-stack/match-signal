@@ -13,7 +13,7 @@ import hashlib
 import json
 import math
 import re
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
@@ -1389,6 +1389,500 @@ def _make_audit_record(core: Any, row: dict[str, Any], now: datetime) -> dict[st
     }
 
 
+
+# Retention policy: quote timestamps alone are not market movement.
+PRICE_MOVE_ABSOLUTE_THRESHOLD = 0.01
+PRICE_MOVE_RELATIVE_THRESHOLD = 0.005
+MODEL_PROBABILITY_MOVE_THRESHOLD = 0.01
+MAX_SNAPSHOTS_PER_SCOPE = 8
+MAX_SNAPSHOTS_PER_FIXTURE = 64
+
+MARKET_RELEASE_SCOPES = (
+    {"key": "football_totals", "sport": "football", "market": "total_goals", "market_id": "18", "horizon_hours": 24},
+    {"key": "tennis_match_winner", "sport": "tennis", "market": "winner", "market_id": "186", "horizon_hours": 24},
+    {"key": "tennis_total_games", "sport": "tennis", "market": "total_games", "market_id": "189", "horizon_hours": 24},
+    {"key": "nba_market_225", "sport": "basketball", "market": "total_ou", "market_id": "225", "horizon_hours": 12},
+)
+
+
+def _snapshot_scope_key(row: dict[str, Any]) -> str:
+    """Stable exact event/market/line/selection identity, excluding observation time and price."""
+    line = _num(row.get("line"))
+    parts = (
+        str(row.get("sport") or ""),
+        str(row.get("product") or ""),
+        str(row.get("event_id") or ""),
+        str(row.get("market") or ""),
+        "" if line is None else f"{line:g}",
+        str(row.get("set_number") or ""),
+        str(row.get("pick") or ""),
+        str(row.get("sportybet_market_id") or row.get("market_id") or ""),
+        str(row.get("sportybet_specifier") or row.get("specifier") or ""),
+        str(row.get("sportybet_outcome_id") or row.get("outcome_id") or ""),
+    )
+    return "\x1f".join(parts)
+
+
+def _fixture_scope_key(row: dict[str, Any]) -> str:
+    return "\x1f".join((
+        str(row.get("sport") or ""),
+        str(row.get("event_id") or ""),
+    ))
+
+
+def _observation_timestamp(row: dict[str, Any]) -> datetime:
+    for field in ("quote_timestamp", "market_odds_timestamp", "odds_timestamp", "observed_at", "captured_at"):
+        parsed = _dt(row.get(field))
+        if parsed is not None:
+            if parsed.tzinfo is None:
+                return parsed.replace(tzinfo=timezone.utc)
+            return parsed.astimezone(timezone.utc)
+    return datetime.min.replace(tzinfo=timezone.utc)
+
+
+def _meaningful_snapshot_change(previous: dict[str, Any], current: dict[str, Any]) -> bool:
+    """Return true only for a material price/probability change or a model-source revision."""
+    old_odds = _num(previous.get("bookmaker_odds"))
+    new_odds = _num(current.get("bookmaker_odds"))
+    if (old_odds is None) != (new_odds is None):
+        return True
+    if old_odds is not None and new_odds is not None:
+        threshold = max(PRICE_MOVE_ABSOLUTE_THRESHOLD, abs(old_odds) * PRICE_MOVE_RELATIVE_THRESHOLD)
+        if abs(new_odds - old_odds) >= threshold:
+            return True
+
+    old_probability = _num(previous.get("model_probability"))
+    new_probability = _num(current.get("model_probability"))
+    if (old_probability is None) != (new_probability is None):
+        return True
+    if old_probability is not None and new_probability is not None:
+        if abs(new_probability - old_probability) >= MODEL_PROBABILITY_MOVE_THRESHOLD:
+            return True
+
+    old_source = str(previous.get("model_source") or "").strip()
+    new_source = str(current.get("model_source") or "").strip()
+    return bool(old_source and new_source and old_source != new_source)
+
+
+def _is_settled_snapshot(row: dict[str, Any]) -> bool:
+    return row.get("settlement_status") == "SETTLED" and row.get("settlement_result") is not None
+
+
+def _carry_settlement_forward(previous: dict[str, Any], current: dict[str, Any]) -> dict[str, Any]:
+    """When identical observations collapse, never discard an already-known outcome."""
+    merged = dict(current)
+    if _is_settled_snapshot(previous) and not _is_settled_snapshot(merged):
+        for field in ("settlement_status", "settlement_result", "settled_at", "settlement_source"):
+            if previous.get(field) is not None:
+                merged[field] = previous[field]
+    return merged
+
+
+def _select_scope_snapshots(rows: list[dict[str, Any]], limit: int) -> list[dict[str, Any]]:
+    if len(rows) <= limit:
+        return rows
+    if limit <= 0:
+        return []
+
+    # Protect first/last observations, price/probability extremes, and the
+    # latest settled outcome. The remainder is sampled across the timeline.
+    priority: list[int] = []
+    settled_positions = [i for i, row in enumerate(rows) if _is_settled_snapshot(row)]
+    if settled_positions:
+        priority.append(settled_positions[-1])
+    for field, reverse in (
+        ("bookmaker_odds", False),
+        ("bookmaker_odds", True),
+        ("model_probability", False),
+        ("model_probability", True),
+    ):
+        values = [(_num(row.get(field)), i) for i, row in enumerate(rows)]
+        values = [(value, i) for value, i in values if value is not None]
+        if values:
+            priority.append((max(values) if reverse else min(values))[1])
+    priority.extend((0, len(rows) - 1))
+
+    selected: list[int] = []
+    for index in priority:
+        if index not in selected and len(selected) < limit:
+            selected.append(index)
+
+    remaining = limit - len(selected)
+    if remaining > 0:
+        targets = [
+            round(step * (len(rows) - 1) / (remaining + 1))
+            for step in range(1, remaining + 1)
+        ]
+        for target in targets:
+            available = (i for i in range(len(rows)) if i not in selected)
+            nearest = min(available, key=lambda i: abs(i - target), default=None)
+            if nearest is not None:
+                selected.append(nearest)
+    return [rows[index] for index in sorted(selected)]
+
+
+def _compact_history_records(
+    records: list[dict[str, Any]],
+    *,
+    max_per_scope: int = MAX_SNAPSHOTS_PER_SCOPE,
+    max_total: int = MAX_HISTORY_RECORDS,
+) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """Collapse unchanged observations and bound movement history without dropping settled anchors."""
+    grouped: dict[str, list[dict[str, Any]]] = {}
+    passthrough: list[dict[str, Any]] = []
+    for row in records:
+        if not isinstance(row, dict):
+            continue
+        if not str(row.get("event_id") or "").strip():
+            passthrough.append(dict(row))
+            continue
+        grouped.setdefault(_snapshot_scope_key(row), []).append(dict(row))
+
+    compacted: list[dict[str, Any]] = []
+    unchanged_collapsed = 0
+    per_scope_trimmed = 0
+    for scope_rows in grouped.values():
+        scope_rows.sort(key=_observation_timestamp)
+        revisions: list[dict[str, Any]] = []
+        for row in scope_rows:
+            if revisions and not _meaningful_snapshot_change(revisions[-1], row):
+                revisions[-1] = _carry_settlement_forward(revisions[-1], row)
+                unchanged_collapsed += 1
+            else:
+                revisions.append(row)
+        bounded = _select_scope_snapshots(revisions, max_per_scope)
+        per_scope_trimmed += max(0, len(revisions) - len(bounded))
+        compacted.extend(bounded)
+
+    compacted.extend(passthrough)
+
+    # Bound the total evidence footprint per fixture across all lines, sides and
+    # markets. Keep one settled anchor per exact market-selection scope first.
+    fixture_groups: dict[str, list[dict[str, Any]]] = {}
+    fixture_passthrough: list[dict[str, Any]] = []
+    for row in compacted:
+        if not str(row.get("event_id") or "").strip():
+            fixture_passthrough.append(row)
+        else:
+            fixture_groups.setdefault(_fixture_scope_key(row), []).append(row)
+    fixture_bounded: list[dict[str, Any]] = []
+    fixture_trimmed = 0
+    fixture_cap_soft_exceeded = False
+    for fixture_rows in fixture_groups.values():
+        if len(fixture_rows) <= MAX_SNAPSHOTS_PER_FIXTURE:
+            fixture_bounded.extend(fixture_rows)
+            continue
+        fixture_anchors_by_scope: dict[str, dict[str, Any]] = {}
+        for row in fixture_rows:
+            if not _is_settled_snapshot(row):
+                continue
+            scope_key = _snapshot_scope_key(row)
+            previous = fixture_anchors_by_scope.get(scope_key)
+            if previous is None or _observation_timestamp(row) >= _observation_timestamp(previous):
+                fixture_anchors_by_scope[scope_key] = row
+        fixture_anchors = list(fixture_anchors_by_scope.values())
+        anchor_ids = {id(row) for row in fixture_anchors}
+        other_rows = [row for row in fixture_rows if id(row) not in anchor_ids]
+        capacity = max(0, MAX_SNAPSHOTS_PER_FIXTURE - len(fixture_anchors))
+        other_rows.sort(key=_observation_timestamp, reverse=True)
+        retained = fixture_anchors + other_rows[:capacity]
+        fixture_trimmed += max(0, len(fixture_rows) - len(retained))
+        if len(fixture_anchors) > MAX_SNAPSHOTS_PER_FIXTURE:
+            fixture_cap_soft_exceeded = True
+        fixture_bounded.extend(retained)
+
+    compacted = fixture_bounded + fixture_passthrough
+    compacted.sort(key=_observation_timestamp)
+
+    settled_by_scope: dict[str, dict[str, Any]] = {}
+    for row in compacted:
+        if not _is_settled_snapshot(row):
+            continue
+        scope = _snapshot_scope_key(row)
+        previous = settled_by_scope.get(scope)
+        if previous is None or _observation_timestamp(row) >= _observation_timestamp(previous):
+            settled_by_scope[scope] = row
+    settled_anchors = list(settled_by_scope.values())
+
+    global_trimmed = 0
+    soft_cap_exceeded = False
+    if len(compacted) > max_total:
+        anchor_ids = {id(row) for row in settled_anchors}
+        other_rows = [row for row in compacted if id(row) not in anchor_ids]
+        capacity = max(0, max_total - len(settled_anchors))
+        other_rows.sort(key=_observation_timestamp, reverse=True)
+        retained = settled_anchors + other_rows[:capacity]
+        global_trimmed = max(0, len(compacted) - len(retained))
+        soft_cap_exceeded = len(settled_anchors) > max_total
+        compacted = sorted(retained, key=_observation_timestamp)
+
+    stats = {
+        "scope_count": len(grouped),
+        "unchanged_snapshots_collapsed": unchanged_collapsed,
+        "per_scope_snapshots_trimmed": per_scope_trimmed,
+        "per_fixture_snapshots_trimmed": fixture_trimmed,
+        "global_snapshots_trimmed": global_trimmed,
+        "settled_anchor_count": len(settled_anchors),
+        "settled_anchors_preserved": len(settled_anchors),
+        "max_snapshots_per_scope": max_per_scope,
+        "max_snapshots_per_fixture": MAX_SNAPSHOTS_PER_FIXTURE,
+        "fixture_cap_soft_exceeded": fixture_cap_soft_exceeded,
+        "max_history_records_soft_cap": max_total,
+        "record_cap_soft_exceeded": soft_cap_exceeded,
+        "records_before": len(records),
+        "records_after": len(compacted),
+    }
+    return compacted, stats
+
+
+def _active_fixture_rows(
+    rows: list[dict[str, Any]], now: datetime, horizon_hours: int
+) -> tuple[dict[str, dict[str, Any]], int, int]:
+    active: dict[str, dict[str, Any]] = {}
+    missing_identity = 0
+    missing_start = 0
+    horizon = timedelta(hours=horizon_hours)
+    for row in rows:
+        if not isinstance(row, dict):
+            continue
+        start = _dt(row.get("start_time"))
+        if start is None:
+            missing_start += 1
+            continue
+        if start.tzinfo is None:
+            start = start.replace(tzinfo=timezone.utc)
+        else:
+            start = start.astimezone(timezone.utc)
+        if start <= now or start - now > horizon:
+            continue
+        event_id = str(row.get("event_id") or "").strip()
+        if not event_id:
+            missing_identity += 1
+            continue
+        active.setdefault(event_id, row)
+    return active, missing_identity, missing_start
+
+
+def _source_has_market_model(row: dict[str, Any], scope: dict[str, Any]) -> bool:
+    sport, market = scope["sport"], scope["market"]
+    if sport == "football" and market == "total_goals":
+        expected = row.get("expected_goals") if isinstance(row.get("expected_goals"), dict) else {}
+        return _num(expected.get("total")) is not None
+    if sport == "tennis" and market == "winner":
+        probabilities = row.get("calibrated_probabilities") or row.get("probabilities") or {}
+        return all(
+            0 < (_num(probabilities.get(side)) or 0) < 1
+            for side in ("p1", "p2")
+        ) if isinstance(probabilities, dict) else False
+    if sport == "tennis" and market == "total_games":
+        analytics = row.get("analytics") if isinstance(row.get("analytics"), dict) else {}
+        markets = row.get("markets") if isinstance(row.get("markets"), dict) else {}
+        total = analytics.get("total_games") or markets.get("total_games") or markets.get("over_under") or {}
+        if not isinstance(total, dict) or _num(total.get("line")) is None:
+            return False
+        over = _num(total.get("calibrated_over", total.get("base_model_over", total.get("over"))))
+        under = _num(total.get("calibrated_under", total.get("base_model_under", total.get("under"))))
+        return (over is not None and 0 < over < 1) or (under is not None and 0 < under < 1)
+    if sport == "basketball" and market == "total_ou":
+        return _num(row.get("expected_total")) is not None
+    return False
+
+
+def _row_has_fresh_exact_market_quote(row: dict[str, Any], scope: dict[str, Any], now: datetime) -> bool:
+    """Check a complete, fresh quote pair independently of whether a model emitted a candidate."""
+    if scope["sport"] == "basketball":
+        markets = row.get("markets") if isinstance(row.get("markets"), dict) else {}
+        market = markets.get("total_ou") or {}
+        stamp = _dt(market.get("quote_timestamp"))
+        if stamp is None:
+            return False
+        if stamp.tzinfo is None:
+            stamp = stamp.replace(tzinfo=timezone.utc)
+        age = (now - stamp.astimezone(timezone.utc)).total_seconds()
+        return (
+            str(market.get("market_id") or "") == scope["market_id"]
+            and "sportybet" in str(market.get("source") or "").lower()
+            and 0 <= age <= MAX_QUOTE_AGE_SECONDS
+            and (_num(market.get("line")) is not None)
+            and (_num(market.get("over_odds")) or 0) > 1
+            and (_num(market.get("under_odds")) or 0) > 1
+        )
+
+    fresh, _, _ = _fresh_quote(row, now)
+    if not fresh:
+        return False
+    for market in _snapshot_markets(row):
+        if str(market.get("id") or "") != scope["market_id"]:
+            continue
+        outcomes = _outcomes(market)
+        if len(outcomes) < 2 or any(not str(item.get("id") or "").strip() for item in outcomes):
+            continue
+        if scope["market"] in {"total_goals", "total_games"}:
+            if _market_line(market) is None:
+                continue
+            sides = {str(item.get("name") or "").strip().lower().split(" ", 1)[0] for item in outcomes}
+            if {"over", "under"}.issubset(sides):
+                return True
+        else:
+            return True
+    return False
+
+
+def _market_coverage_summary(
+    source_rows: list[dict[str, Any]],
+    nba_rows: list[dict[str, Any]],
+    records: list[dict[str, Any]],
+    history_records: list[dict[str, Any]],
+    now: datetime,
+) -> dict[str, Any]:
+    source_by_sport = {
+        "football": [x for x in source_rows if isinstance(x, dict) and str(x.get("sport") or "").lower() == "football"],
+        "tennis": [x for x in source_rows if isinstance(x, dict) and str(x.get("sport") or "").lower() == "tennis"],
+        "basketball": [x for x in nba_rows if isinstance(x, dict) and str(x.get("sport") or "").lower() == "basketball"],
+    }
+    market_gates: dict[str, dict[str, Any]] = {}
+    for scope in MARKET_RELEASE_SCOPES:
+        sport = scope["sport"]
+        active, missing_identity, missing_start = _active_fixture_rows(
+            source_by_sport[sport], now, scope["horizon_hours"]
+        )
+        active_ids = set(active)
+        candidate_rows = [
+            row for row in records
+            if isinstance(row, dict)
+            and str(row.get("sport") or "").lower() == sport
+            and str(row.get("market") or "") == scope["market"]
+            and str(row.get("event_id") or "") in active_ids
+        ]
+        model_ids = {
+            event_id for event_id, row in active.items()
+            if _source_has_market_model(row, scope)
+        }
+        model_ids.update(
+            str(row.get("event_id")) for row in candidate_rows
+            if 0 < (_num(row.get("model_probability")) or 0) < 1
+        )
+        quote_ids = {
+            event_id for event_id, row in active.items()
+            if _row_has_fresh_exact_market_quote(row, scope, now)
+        }
+        # Candidate-level exact identity is also accepted for source schemas that
+        # store the same quote fields outside the raw market array.
+        quote_ids.update(
+            str(row.get("event_id")) for row in candidate_rows
+            if row.get("fresh_exact_quote") is True
+            and str(row.get("sportybet_market_id") or row.get("market_id") or "") == scope["market_id"]
+        )
+        scope_history_records = [
+            row for row in history_records
+            if isinstance(row, dict)
+            and str(row.get("sport") or "").lower() == sport
+            and str(row.get("market") or "") == scope["market"]
+            and (not row.get("sportybet_market_id") or str(row.get("sportybet_market_id")) == scope["market_id"])
+        ]
+        settled_records = [row for row in scope_history_records if _is_settled_snapshot(row)]
+        settled_ids = {
+            str(row.get("event_id")) for row in settled_records
+            if str(row.get("event_id") or "").strip()
+        }
+        missing_inputs = {
+            "missing_model_probability_fixtures": len(active_ids - model_ids),
+            "missing_fresh_exact_quote_fixtures": len(active_ids - quote_ids),
+            "missing_event_identity_rows": missing_identity,
+            "missing_start_time_rows": missing_start,
+        }
+        builder_pass_ids = {
+            str(row.get("event_id")) for row in candidate_rows
+            if row.get("passed_builder_gates") is True
+            or row.get("candidate_status") == "VALUE_RESEARCH_CANDIDATE"
+        }
+        active_count = len(active_ids)
+        market_gates[scope["key"]] = {
+            "sport": sport,
+            "market": scope["market"],
+            "sportybet_market_id": scope["market_id"],
+            "active_fixtures": active_count,
+            "quote_backed_fixtures": len(quote_ids),
+            "model_backed_fixtures": len(model_ids),
+            "settled_fixtures": len(settled_ids),
+            "settled_evidence": _evidence_summary(settled_records),
+            "candidate_rows": len(candidate_rows),
+            "builder_gate_pass_fixtures": len(builder_pass_ids),
+            "missing_inputs": missing_inputs,
+            "status": "NO_ACTIVE_FIXTURES" if active_count == 0 else "HOLD_MARKET_SPECIFIC_QUALIFICATION",
+            "qualification_status": "NOT_APPLICABLE_NO_ACTIVE_FIXTURES" if active_count == 0 else "HOLD",
+            "qualified": False,
+            "promotion_allowed": False,
+            "independent_qualification_required": True,
+            "cross_market_qualification_inheritance": False,
+            "release_rule": "This market must pass its own settled, out-of-sample release gate; candidate counts and another market's results cannot qualify it.",
+        }
+
+    sport_summary: dict[str, dict[str, Any]] = {}
+    for sport, rows in source_by_sport.items():
+        horizon = 12 if sport == "basketball" else 24
+        active, missing_identity, missing_start = _active_fixture_rows(rows, now, horizon)
+        relevant_gates = {
+            key: value for key, value in market_gates.items()
+            if value["sport"] == sport
+        }
+        quote_events = set()
+        settled_events = set()
+        missing_by_market = {}
+        for key, gate in relevant_gates.items():
+            # Fixture counts are market-specific in the market gates. Sport totals
+            # are a union so a fixture offered in two markets is counted once.
+            market_scope = next(item for item in MARKET_RELEASE_SCOPES if item["key"] == key)
+            gate_records = [
+                row for row in history_records
+                if isinstance(row, dict)
+                and str(row.get("sport") or "").lower() == sport
+                and str(row.get("market") or "") == market_scope["market"]
+                and _is_settled_snapshot(row)
+            ]
+            settled_events.update(str(row.get("event_id")) for row in gate_records if row.get("event_id"))
+            scope_active, _, _ = _active_fixture_rows(rows, now, market_scope["horizon_hours"])
+            quote_events.update(
+                event_id for event_id, source_row in scope_active.items()
+                if _row_has_fresh_exact_market_quote(source_row, market_scope, now)
+            )
+            quote_events.update(
+                str(row.get("event_id")) for row in records
+                if isinstance(row, dict)
+                and str(row.get("sport") or "").lower() == sport
+                and str(row.get("market") or "") == market_scope["market"]
+                and row.get("fresh_exact_quote") is True
+                and str(row.get("sportybet_market_id") or row.get("market_id") or "") == market_scope["market_id"]
+            )
+            missing_by_market[key] = gate["missing_inputs"]
+        active_count = len(active)
+        sport_records = [
+            row for row in records
+            if isinstance(row, dict) and str(row.get("sport") or "").lower() == sport
+        ]
+        sport_summary[sport] = {
+            "active_fixtures": active_count,
+            "quote_backed_fixtures": len(quote_events & set(active)),
+            "settled_fixtures": len(settled_events),
+            "missing_inputs_by_market": missing_by_market,
+            "missing_event_identity_rows": missing_identity,
+            "missing_start_time_rows": missing_start,
+            # Keep the prior candidate-summary fields for existing consumers.
+            "evaluated_options": len(sport_records),
+            "fresh_exact_quotes": sum(row.get("fresh_exact_quote") is True for row in sport_records),
+            "builder_gate_pass": sum(
+                row.get("passed_builder_gates") is True
+                or row.get("candidate_status") == "VALUE_RESEARCH_CANDIDATE"
+                for row in sport_records
+            ),
+            "below_model_floor": sum(
+                row.get("candidate_status") == "BELOW_MODEL_PROBABILITY_FLOOR"
+                for row in sport_records
+            ),
+            "status": "NO_ACTIVE_FIXTURES" if active_count == 0 else "ACTIVE_FIXTURES_PRESENT",
+        }
+    return {"sports": sport_summary, "market_release_gates": market_gates}
+
 def _fingerprint(row: dict[str, Any]) -> str:
     identity = "|".join(str(row.get(key) or "") for key in (
         "sport", "event_id", "market", "line", "set_number", "pick", "quote_timestamp",
@@ -1414,47 +1908,101 @@ def _append_history(new_records: list[dict[str, Any]], now: datetime) -> dict[st
     records = payload.get("records")
     if not isinstance(records, list):
         records = []
-    seen = {str(x.get("snapshot_id")) for x in records if isinstance(x, dict)}
-    added = 0
+    records, initial_retention = _compact_history_records(records)
+
+    seen = {
+        str(row.get("snapshot_id") or _fingerprint(row))
+        for row in records if isinstance(row, dict)
+    }
+    latest_by_scope: dict[str, dict[str, Any]] = {}
+    for row in records:
+        scope = _snapshot_scope_key(row)
+        previous = latest_by_scope.get(scope)
+        if previous is None or _observation_timestamp(row) >= _observation_timestamp(previous):
+            latest_by_scope[scope] = row
+
+    added_snapshot_ids: set[str] = set()
+    unchanged_skipped = 0
     for row in new_records:
         if not row.get("fresh_exact_quote") or not row.get("event_id"):
             continue
         start = _dt(row.get("start_time"))
-        if start is None or start <= now:
+        if start is None:
+            continue
+        if start.tzinfo is None:
+            start = start.replace(tzinfo=timezone.utc)
+        if start <= now:
             continue
         key = _fingerprint(row)
         if key in seen:
             continue
+        scope = _snapshot_scope_key(row)
+        previous = latest_by_scope.get(scope)
+        if previous is not None and not _meaningful_snapshot_change(previous, row):
+            unchanged_skipped += 1
+            continue
         frozen = dict(row)
         frozen["snapshot_id"] = key
         frozen["settlement_status"] = "PENDING"
+        frozen["settlement_result"] = None
+        frozen["settled_at"] = None
+        frozen["settlement_source"] = None
         records.append(frozen)
         seen.add(key)
-        added += 1
+        added_snapshot_ids.add(key)
+        latest_by_scope[scope] = frozen
+
     settlement_index = _settlement_index()
     settled_updated = 0
     for row in records:
         if not isinstance(row, dict) or row.get("settlement_status") == "SETTLED":
             continue
         start = _dt(row.get("start_time"))
-        if start is None or start > now:
+        if start is None:
+            continue
+        if start.tzinfo is None:
+            start = start.replace(tzinfo=timezone.utc)
+        if start > now:
             continue
         resolved = _settle_result(row, settlement_index)
         if resolved:
             row.update(resolved)
             settled_updated += 1
-    if len(records) > MAX_HISTORY_RECORDS:
-        records = records[-MAX_HISTORY_RECORDS:]
+
+    records, retention = _compact_history_records(records)
+    retained_ids = {str(row.get("snapshot_id") or "") for row in records}
+    retained_added = len(added_snapshot_ids & retained_ids)
+    retention["unchanged_snapshots_collapsed"] += initial_retention["unchanged_snapshots_collapsed"]
+    retention["per_scope_snapshots_trimmed"] += initial_retention["per_scope_snapshots_trimmed"]
+    retention["per_fixture_snapshots_trimmed"] += initial_retention["per_fixture_snapshots_trimmed"]
+    retention["global_snapshots_trimmed"] += initial_retention["global_snapshots_trimmed"]
+    retention["fixture_cap_soft_exceeded"] = (
+        retention["fixture_cap_soft_exceeded"] or initial_retention["fixture_cap_soft_exceeded"]
+    )
+    retention["records_before"] = initial_retention["records_before"] + len(added_snapshot_ids)
+    retention["incoming_unchanged_observations_skipped"] = unchanged_skipped
+    retention["new_snapshots_removed_by_retention"] = len(added_snapshot_ids) - retained_added
+
     payload.update({
         "generated_at": now.isoformat(),
         "mode": "PAPER_ONLY",
         "record_count": len(records),
-        "new_snapshots_added": added,
+        "new_snapshots_added": retained_added,
+        "new_snapshots_observed": len(added_snapshot_ids) + unchanged_skipped,
+        "unchanged_snapshots_skipped": unchanged_skipped,
         "new_settlements_recorded": settled_updated,
+        "retention": retention,
         "records": records,
         "collection_policy": {
             "immutable_forecast_and_quote_fields": True,
             "deduplicates_unchanged_market_snapshots": True,
+            "price_move_absolute_threshold_decimal_odds": PRICE_MOVE_ABSOLUTE_THRESHOLD,
+            "price_move_relative_threshold": PRICE_MOVE_RELATIVE_THRESHOLD,
+            "model_probability_move_threshold": MODEL_PROBABILITY_MOVE_THRESHOLD,
+            "max_snapshots_per_exact_market_selection": MAX_SNAPSHOTS_PER_SCOPE,
+            "max_snapshots_per_fixture": MAX_SNAPSHOTS_PER_FIXTURE,
+            "preserves_one_settled_outcome_anchor_per_exact_market_selection": True,
+            "global_record_cap_is_soft_when_settled_anchors_exceed_it": True,
             "settlement_sources": [
                 "data/prediction_history.json", "data/expansion_prediction_history.json",
                 "data/tennis_prediction_archive.json", "data/virtual_lab_history.json",
@@ -1465,7 +2013,14 @@ def _append_history(new_records: list[dict[str, Any]], now: datetime) -> dict[st
     })
     PRIVATE_DIR.mkdir(parents=True, exist_ok=True)
     HISTORY_OUTPUT.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    return {"record_count": len(records), "new_snapshots_added": added, "new_settlements_recorded": settled_updated, "path": str(HISTORY_OUTPUT.relative_to(ROOT))}
+    return {
+        "record_count": len(records),
+        "new_snapshots_added": retained_added,
+        "unchanged_snapshots_skipped": unchanged_skipped,
+        "new_settlements_recorded": settled_updated,
+        "retention": retention,
+        "path": str(HISTORY_OUTPUT.relative_to(ROOT)),
+    }
 
 
 def _evidence_summary(records: list[dict[str, Any]]) -> dict[str, Any]:
@@ -1517,7 +2072,7 @@ def _evidence_summary(records: list[dict[str, Any]]) -> dict[str, Any]:
             "hit_rate": round(wins / len(settled), 4) if settled else None,
             "brier_score": round(sum(brier_values) / len(brier_values), 6) if brier_values else None,
             "pending_unique_events": len(all_events - settled_events),
-            "note": "One earliest scored snapshot per event/market/line/side; alternatives from the same fixture remain correlated across different lines and markets.",
+            "note": "One latest scored pre-match snapshot per event/market/line/side; alternatives from the same fixture remain correlated across different lines and markets.",
         }
     return summary
 
@@ -1612,6 +2167,12 @@ def _current_research_candidates(records: list[dict[str, Any]]) -> list[dict[str
 def _write_reassessment_artifact(core: Any, now: datetime) -> dict[str, Any]:
     global _LAST_DIAGNOSTICS
     raw_options = _dedupe_candidates(_RUN_OPTIONS)
+    source_rows = getattr(core, "ACTIVE_PREDICTION_ROWS", None)
+    if not isinstance(source_rows, list):
+        source_rows = core.load(core.PREDICTIONS, [])
+    if not isinstance(source_rows, list):
+        source_rows = []
+    nba_source_rows = _settled_rows(DATA / "nba_predictions.json")
     nba_rows, nba_diag = _nba_options(now)
     records = []
     seen = set()
@@ -1679,14 +2240,9 @@ def _write_reassessment_artifact(core: Any, now: datetime) -> dict[str, Any]:
     history_payload["generated_at"] = now.isoformat()
     HISTORY_OUTPUT.write_text(json.dumps(history_payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
-    sport_summary: dict[str, dict[str, int]] = {}
-    for row in records:
-        sport = str(row.get("sport") or "unknown")
-        group = sport_summary.setdefault(sport, {"evaluated_options": 0, "fresh_exact_quotes": 0, "builder_gate_pass": 0, "below_model_floor": 0})
-        group["evaluated_options"] += 1
-        group["fresh_exact_quotes"] += int(row.get("fresh_exact_quote") is True)
-        group["builder_gate_pass"] += int(row.get("passed_builder_gates") is True or row.get("candidate_status") == "VALUE_RESEARCH_CANDIDATE")
-        group["below_model_floor"] += int(row.get("candidate_status") == "BELOW_MODEL_PROBABILITY_FLOOR")
+    coverage = _market_coverage_summary(source_rows, nba_source_rows, records, history_records, now)
+    sport_summary = coverage["sports"]
+    market_release_gates = coverage["market_release_gates"]
 
     eligible_by_event: dict[str, list[dict[str, Any]]] = {}
     for row in records:
@@ -1720,6 +2276,7 @@ def _write_reassessment_artifact(core: Any, now: datetime) -> dict[str, Any]:
         "recheck_cadence": "Every Odds Builder run (15-minute schedule and upstream publication triggers)",
         "max_quote_age_seconds": MAX_QUOTE_AGE_SECONDS,
         "sports": sport_summary,
+        "market_release_gates": market_release_gates,
         "preferred_alternative_count": len(preferred),
         "preferred_alternatives": preferred[:100],
         "nba_dedicated_lane": nba_diag,
@@ -1736,6 +2293,7 @@ def _write_reassessment_artifact(core: Any, now: datetime) -> dict[str, Any]:
         "status": "ACTIVE_PAPER_REASSESSMENT",
         "strategy": "Evaluate current exact market alternatives from independent model probabilities; capture immutable snapshots and settle them from existing Match Signal result sources.",
         "sports": sport_summary,
+        "market_release_gates": market_release_gates,
         "candidate_options": records[:1200],
         # Unpriced model alternatives are a replace-on-refresh research lane,
         # not immutable quote history. The KV publisher stores this separately.
@@ -1754,6 +2312,9 @@ def _write_reassessment_artifact(core: Any, now: datetime) -> dict[str, Any]:
             "virtual_markets": ["exact-line over/under candidates only when existing settled-evidence lane supplies them"],
             "basketball_markets": ["NBA full-game total market 225, both sides at the exact captured line"],
             "nba_promotion_requires_dedicated_release_gate": True,
+            "market_releases_are_independent": True,
+            "market_release_scopes": [item["key"] for item in MARKET_RELEASE_SCOPES],
+            "no_cross_market_qualification_inheritance": True,
             "all_current_builder_gates_preserved": True,
             "append_only_pre_match_snapshots": True,
             "one_frozen_primary_prediction_per_fixture": True,

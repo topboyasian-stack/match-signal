@@ -2,6 +2,7 @@
 """Regression tests for cross-sport market reassessment."""
 from __future__ import annotations
 
+import json
 import math
 import random
 import string
@@ -627,6 +628,227 @@ class CrossSportReassessmentTests(unittest.TestCase):
         source = (Path(reassessment.__file__)).read_text(encoding="utf-8")
         self.assertIn('HISTORY_OUTPUT.write_text(json.dumps(history_payload, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")', source)
         self.assertNotIn('HISTORY_OUTPUT.write_text(json.dumps(history_payload, indent=2, ensure_ascii=False) + "\\\\n", encoding="utf-8")', source)
+
+    def _history_observation(self, *, odds=1.90, quote_time=None, event_id="evt-retention", probability=0.61):
+        quote_time = quote_time or self.now.isoformat()
+        row = {
+            "sport": "football",
+            "event_id": event_id,
+            "start_time": (self.now + timedelta(hours=1)).isoformat(),
+            "market": "total_goals",
+            "line": 2.5,
+            "pick": "over",
+            "model_probability": probability,
+            "bookmaker_odds": odds,
+            "model_source": "retention regression model",
+            "quote_timestamp": quote_time,
+            "fresh_exact_quote": True,
+            "sportybet_market_id": "18",
+            "sportybet_specifier": "total=2.5",
+            "sportybet_outcome_id": "over-outcome",
+        }
+        row["snapshot_id"] = reassessment._fingerprint(row)
+        return row
+
+    def test_append_history_skips_unchanged_quote_when_timestamp_advances(self):
+        with tempfile.TemporaryDirectory(dir=reassessment.ROOT) as temp:
+            root = Path(temp)
+            history = root / "history.json"
+            with (
+                patch.object(reassessment, "PRIVATE_DIR", root),
+                patch.object(reassessment, "HISTORY_OUTPUT", history),
+                patch.object(reassessment, "_settlement_index", return_value={}),
+            ):
+                first = self._history_observation()
+                initial = reassessment._append_history([first], self.now)
+                later_now = self.now + timedelta(minutes=15)
+                unchanged = self._history_observation(
+                    odds=1.90,
+                    probability=0.61,
+                    quote_time=(self.now + timedelta(minutes=14)).isoformat(),
+                )
+                second = reassessment._append_history([unchanged], later_now)
+                payload = json.loads(history.read_text(encoding="utf-8"))
+
+        self.assertEqual(initial["new_snapshots_added"], 1)
+        self.assertEqual(second["new_snapshots_added"], 0)
+        self.assertEqual(second["unchanged_snapshots_skipped"], 1)
+        self.assertEqual(len(payload["records"]), 1)
+
+    def test_append_history_keeps_material_price_movement(self):
+        with tempfile.TemporaryDirectory(dir=reassessment.ROOT) as temp:
+            root = Path(temp)
+            history = root / "history.json"
+            with (
+                patch.object(reassessment, "PRIVATE_DIR", root),
+                patch.object(reassessment, "HISTORY_OUTPUT", history),
+                patch.object(reassessment, "_settlement_index", return_value={}),
+            ):
+                first = self._history_observation(odds=1.90)
+                reassessment._append_history([first], self.now)
+                later_now = self.now + timedelta(minutes=15)
+                moved = self._history_observation(
+                    odds=1.93,
+                    quote_time=(self.now + timedelta(minutes=14)).isoformat(),
+                )
+                result = reassessment._append_history([moved], later_now)
+                payload = json.loads(history.read_text(encoding="utf-8"))
+
+        self.assertEqual(result["new_snapshots_added"], 1)
+        self.assertEqual(len(payload["records"]), 2)
+        self.assertEqual({row["bookmaker_odds"] for row in payload["records"]}, {1.90, 1.93})
+
+    def test_scope_retention_caps_revisions_and_preserves_settled_anchor(self):
+        rows = []
+        for index in range(16):
+            row = self._history_observation(
+                odds=1.80 + index * 0.03,
+                quote_time=(self.now + timedelta(minutes=index)).isoformat(),
+            )
+            row.update({
+                "settlement_status": "SETTLED",
+                "settlement_result": "over",
+                "settled_at": (self.now + timedelta(hours=2)).isoformat(),
+                "settlement_source": "test official result",
+            })
+            rows.append(row)
+
+        compacted, stats = reassessment._compact_history_records(rows)
+
+        self.assertLessEqual(len(compacted), reassessment.MAX_SNAPSHOTS_PER_SCOPE)
+        self.assertEqual(stats["settled_anchors_preserved"], 1)
+        self.assertTrue(any(
+            row.get("settlement_status") == "SETTLED"
+            and row.get("settlement_result") == "over"
+            and row.get("quote_timestamp") == rows[-1]["quote_timestamp"]
+            for row in compacted
+        ))
+
+    def test_fixture_cap_bounds_all_lines_while_preserving_each_settled_scope(self):
+        rows = []
+        for line_index in range(10):
+            line = 1.5 + (line_index * 0.5)
+            for observation in range(10):
+                row = self._history_observation(
+                    odds=1.80 + observation * 0.02,
+                    quote_time=(self.now + timedelta(minutes=observation)).isoformat(),
+                    event_id="one-fixture-many-lines",
+                )
+                row["line"] = line
+                row["sportybet_specifier"] = f"total={line:g}"
+                row["snapshot_id"] = reassessment._fingerprint(row)
+                row.update({
+                    "settlement_status": "SETTLED",
+                    "settlement_result": "over",
+                    "settled_at": self.now.isoformat(),
+                    "settlement_source": "test official result",
+                })
+                rows.append(row)
+
+        compacted, stats = reassessment._compact_history_records(rows)
+
+        self.assertEqual(len(compacted), reassessment.MAX_SNAPSHOTS_PER_FIXTURE)
+        self.assertEqual(stats["per_fixture_snapshots_trimmed"], 16)
+        self.assertEqual(stats["settled_anchors_preserved"], 10)
+        settled_scopes = {reassessment._snapshot_scope_key(row) for row in compacted if row.get("settlement_status") == "SETTLED"}
+        self.assertEqual(len(settled_scopes), 10)
+
+    def test_global_soft_cap_never_discards_settled_scope_anchors(self):
+        rows = []
+        for index in range(6):
+            row = self._history_observation(event_id=f"evt-settled-{index}")
+            row.update({
+                "settlement_status": "SETTLED",
+                "settlement_result": "over",
+                "settled_at": self.now.isoformat(),
+                "settlement_source": "test official result",
+            })
+            rows.append(row)
+
+        compacted, stats = reassessment._compact_history_records(rows, max_total=3)
+
+        self.assertEqual(len(compacted), 6, "the global cap must yield to settled outcome anchors")
+        self.assertEqual(stats["settled_anchors_preserved"], 6)
+        self.assertTrue(stats["record_cap_soft_exceeded"])
+        self.assertEqual({row["event_id"] for row in compacted}, {f"evt-settled-{i}" for i in range(6)})
+
+    def test_market_coverage_keeps_four_release_scopes_independent(self):
+        future = (self.now + timedelta(hours=2)).isoformat()
+        quote_stamp = (self.now - timedelta(seconds=30)).isoformat()
+        source_rows = [
+            {
+                "sport": "football", "event_id": "football-1", "start_time": future,
+                "expected_goals": {"total": 2.7},
+                "market_odds_timestamp": quote_stamp,
+                "sportybet_market": {"available": True, "fetched_at": quote_stamp, "markets": [
+                    {"id": "18", "desc": "Over/Under", "specifier": "total=2.5", "outcomes": [
+                        {"id": "football-over", "name": "Over 2.5", "odds": 1.90},
+                        {"id": "football-under", "name": "Under 2.5", "odds": 1.90},
+                    ]},
+                ]},
+            },
+            {
+                "sport": "tennis", "event_id": "tennis-1", "start_time": future,
+                "calibrated_probabilities": {"p1": 0.56, "p2": 0.44},
+                "analytics": {"total_games": {"line": 24.5, "calibrated_over": 0.54, "calibrated_under": 0.46}},
+                "market_odds_timestamp": quote_stamp,
+                "sportybet_market": {"available": True, "fetched_at": quote_stamp, "markets": [
+                    {"id": "186", "desc": "Match Winner", "outcomes": [
+                        {"id": "tennis-p1", "name": "Player One", "odds": 1.80},
+                        {"id": "tennis-p2", "name": "Player Two", "odds": 2.00},
+                    ]},
+                ]},
+            },
+        ]
+        nba_rows = [{
+            "sport": "basketball", "event_id": "nba-1", "start_time": future,
+            "expected_total": 224.2,
+            "markets": {"total_ou": {
+                "market_id": "225", "source": "SportyBet NG",
+                "quote_timestamp": quote_stamp, "line": 224.5,
+                "over_odds": 1.90, "under_odds": 1.90,
+            }},
+        }]
+        records = [
+            {"sport": "football", "event_id": "football-1", "market": "total_goals",
+             "model_probability": 0.62, "fresh_exact_quote": True,
+             "sportybet_market_id": "18", "passed_builder_gates": True},
+            {"sport": "tennis", "event_id": "tennis-1", "market": "winner",
+             "model_probability": 0.56, "fresh_exact_quote": True,
+             "sportybet_market_id": "186", "passed_builder_gates": True},
+            {"sport": "tennis", "event_id": "tennis-1", "market": "total_games",
+             "model_probability": 0.54, "fresh_exact_quote": False,
+             "sportybet_market_id": None},
+            {"sport": "basketball", "event_id": "nba-1", "market": "total_ou",
+             "model_probability": 0.58, "fresh_exact_quote": True,
+             "sportybet_market_id": "225"},
+        ]
+        history = [{
+            "sport": "football", "event_id": "football-settled",
+            "market": "total_goals", "sportybet_market_id": "18",
+            "settlement_status": "SETTLED", "settlement_result": "over",
+        }]
+
+        result = reassessment._market_coverage_summary(source_rows, nba_rows, records, history, self.now)
+        gates = result["market_release_gates"]
+
+        self.assertEqual(set(result["sports"]), {"football", "tennis", "basketball"})
+        self.assertEqual(gates["football_totals"]["quote_backed_fixtures"], 1)
+        self.assertEqual(gates["tennis_match_winner"]["quote_backed_fixtures"], 1)
+        self.assertEqual(gates["tennis_total_games"]["quote_backed_fixtures"], 0)
+        self.assertEqual(gates["tennis_total_games"]["model_backed_fixtures"], 1)
+        self.assertEqual(gates["nba_market_225"]["quote_backed_fixtures"], 1)
+        self.assertEqual(gates["football_totals"]["settled_fixtures"], 1)
+        self.assertFalse(any(gate["promotion_allowed"] for gate in gates.values()))
+        self.assertFalse(any(gate["qualified"] for gate in gates.values()))
+
+    def test_no_active_fixtures_is_reported_as_no_active_not_market_failure(self):
+        coverage = reassessment._market_coverage_summary([], [], [], [], self.now)
+        for sport in ("football", "tennis", "basketball"):
+            self.assertEqual(coverage["sports"][sport]["status"], "NO_ACTIVE_FIXTURES")
+        for gate in coverage["market_release_gates"].values():
+            self.assertEqual(gate["status"], "NO_ACTIVE_FIXTURES")
+            self.assertEqual(gate["qualification_status"], "NOT_APPLICABLE_NO_ACTIVE_FIXTURES")
 
     def test_fingerprint_changes_when_price_or_model_probability_changes(self):
         base = {
