@@ -2,6 +2,7 @@
 """Regression tests for cross-sport market reassessment."""
 from __future__ import annotations
 
+import json
 import math
 import random
 import string
