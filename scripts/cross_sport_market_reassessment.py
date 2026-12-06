@@ -1618,7 +1618,8 @@ def _active_fixture_rows(
 def _source_has_market_model(row: dict[str, Any], scope: dict[str, Any]) -> bool:
     sport, market = scope["sport"], scope["market"]
     if sport == "football" and market == "total_goals":
-        return _num(((row.get("expected_goals") or {}).get("total"))) is not None
+        expected = row.get("expected_goals") if isinstance(row.get("expected_goals"), dict) else {}
+        return _num(expected.get("total")) is not None
     if sport == "tennis" and market == "winner":
         probabilities = row.get("calibrated_probabilities") or row.get("probabilities") or {}
         return all(
@@ -1642,7 +1643,8 @@ def _source_has_market_model(row: dict[str, Any], scope: dict[str, Any]) -> bool
 def _row_has_fresh_exact_market_quote(row: dict[str, Any], scope: dict[str, Any], now: datetime) -> bool:
     """Check a complete, fresh quote pair independently of whether a model emitted a candidate."""
     if scope["sport"] == "basketball":
-        market = ((row.get("markets") or {}).get("total_ou") or {})
+        markets = row.get("markets") if isinstance(row.get("markets"), dict) else {}
+        market = markets.get("total_ou") or {}
         stamp = _dt(market.get("quote_timestamp"))
         if stamp is None:
             return False
@@ -1786,6 +1788,11 @@ def _market_coverage_summary(
                 and _is_settled_snapshot(row)
             ]
             settled_events.update(str(row.get("event_id")) for row in gate_records if row.get("event_id"))
+            scope_active, _, _ = _active_fixture_rows(rows, now, market_scope["horizon_hours"])
+            quote_events.update(
+                event_id for event_id, source_row in scope_active.items()
+                if _row_has_fresh_exact_market_quote(source_row, market_scope, now)
+            )
             quote_events.update(
                 str(row.get("event_id")) for row in records
                 if isinstance(row, dict)
@@ -1796,6 +1803,10 @@ def _market_coverage_summary(
             )
             missing_by_market[key] = gate["missing_inputs"]
         active_count = len(active)
+        sport_records = [
+            row for row in records
+            if isinstance(row, dict) and str(row.get("sport") or "").lower() == sport
+        ]
         sport_summary[sport] = {
             "active_fixtures": active_count,
             "quote_backed_fixtures": len(quote_events & set(active)),
@@ -1803,6 +1814,18 @@ def _market_coverage_summary(
             "missing_inputs_by_market": missing_by_market,
             "missing_event_identity_rows": missing_identity,
             "missing_start_time_rows": missing_start,
+            # Keep the prior candidate-summary fields for existing consumers.
+            "evaluated_options": len(sport_records),
+            "fresh_exact_quotes": sum(row.get("fresh_exact_quote") is True for row in sport_records),
+            "builder_gate_pass": sum(
+                row.get("passed_builder_gates") is True
+                or row.get("candidate_status") == "VALUE_RESEARCH_CANDIDATE"
+                for row in sport_records
+            ),
+            "below_model_floor": sum(
+                row.get("candidate_status") == "BELOW_MODEL_PROBABILITY_FLOOR"
+                for row in sport_records
+            ),
             "status": "NO_ACTIVE_FIXTURES" if active_count == 0 else "ACTIVE_FIXTURES_PRESENT",
         }
     return {"sports": sport_summary, "market_release_gates": market_gates}
