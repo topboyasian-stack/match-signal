@@ -1395,6 +1395,7 @@ PRICE_MOVE_ABSOLUTE_THRESHOLD = 0.01
 PRICE_MOVE_RELATIVE_THRESHOLD = 0.005
 MODEL_PROBABILITY_MOVE_THRESHOLD = 0.01
 MAX_SNAPSHOTS_PER_SCOPE = 8
+MAX_SNAPSHOTS_PER_FIXTURE = 64
 
 MARKET_RELEASE_SCOPES = (
     {"key": "football_totals", "sport": "football", "market": "total_goals", "market_id": "18", "horizon_hours": 24},
@@ -1420,6 +1421,14 @@ def _snapshot_scope_key(row: dict[str, Any]) -> str:
         str(row.get("sportybet_outcome_id") or row.get("outcome_id") or ""),
     )
     return "\x1f".join(parts)
+
+
+def _fixture_scope_key(row: dict[str, Any]) -> str:
+    return "\x1f".join((
+        str(row.get("sport") or ""),
+        str(row.get("product") or ""),
+        str(row.get("event_id") or ""),
+    ))
 
 
 def _observation_timestamp(row: dict[str, Any]) -> datetime:
@@ -1547,6 +1556,43 @@ def _compact_history_records(
         compacted.extend(bounded)
 
     compacted.extend(passthrough)
+
+    # Bound the total evidence footprint per fixture across all lines, sides and
+    # markets. Keep one settled anchor per exact market-selection scope first.
+    fixture_groups: dict[str, list[dict[str, Any]]] = {}
+    fixture_passthrough: list[dict[str, Any]] = []
+    for row in compacted:
+        if not str(row.get("event_id") or "").strip():
+            fixture_passthrough.append(row)
+        else:
+            fixture_groups.setdefault(_fixture_scope_key(row), []).append(row)
+    fixture_bounded: list[dict[str, Any]] = []
+    fixture_trimmed = 0
+    fixture_cap_soft_exceeded = False
+    for fixture_rows in fixture_groups.values():
+        if len(fixture_rows) <= MAX_SNAPSHOTS_PER_FIXTURE:
+            fixture_bounded.extend(fixture_rows)
+            continue
+        fixture_anchors_by_scope: dict[str, dict[str, Any]] = {}
+        for row in fixture_rows:
+            if not _is_settled_snapshot(row):
+                continue
+            scope_key = _snapshot_scope_key(row)
+            previous = fixture_anchors_by_scope.get(scope_key)
+            if previous is None or _observation_timestamp(row) >= _observation_timestamp(previous):
+                fixture_anchors_by_scope[scope_key] = row
+        fixture_anchors = list(fixture_anchors_by_scope.values())
+        anchor_ids = {id(row) for row in fixture_anchors}
+        other_rows = [row for row in fixture_rows if id(row) not in anchor_ids]
+        capacity = max(0, MAX_SNAPSHOTS_PER_FIXTURE - len(fixture_anchors))
+        other_rows.sort(key=_observation_timestamp, reverse=True)
+        retained = fixture_anchors + other_rows[:capacity]
+        fixture_trimmed += max(0, len(fixture_rows) - len(retained))
+        if len(fixture_anchors) > MAX_SNAPSHOTS_PER_FIXTURE:
+            fixture_cap_soft_exceeded = True
+        fixture_bounded.extend(retained)
+
+    compacted = fixture_bounded + fixture_passthrough
     compacted.sort(key=_observation_timestamp)
 
     settled_by_scope: dict[str, dict[str, Any]] = {}
@@ -1575,10 +1621,13 @@ def _compact_history_records(
         "scope_count": len(grouped),
         "unchanged_snapshots_collapsed": unchanged_collapsed,
         "per_scope_snapshots_trimmed": per_scope_trimmed,
+        "per_fixture_snapshots_trimmed": fixture_trimmed,
         "global_snapshots_trimmed": global_trimmed,
         "settled_anchor_count": len(settled_anchors),
         "settled_anchors_preserved": len(settled_anchors),
         "max_snapshots_per_scope": max_per_scope,
+        "max_snapshots_per_fixture": MAX_SNAPSHOTS_PER_FIXTURE,
+        "fixture_cap_soft_exceeded": fixture_cap_soft_exceeded,
         "max_history_records_soft_cap": max_total,
         "record_cap_soft_exceeded": soft_cap_exceeded,
         "records_before": len(records),
@@ -1926,7 +1975,11 @@ def _append_history(new_records: list[dict[str, Any]], now: datetime) -> dict[st
     retained_added = len(added_snapshot_ids & retained_ids)
     retention["unchanged_snapshots_collapsed"] += initial_retention["unchanged_snapshots_collapsed"]
     retention["per_scope_snapshots_trimmed"] += initial_retention["per_scope_snapshots_trimmed"]
+    retention["per_fixture_snapshots_trimmed"] += initial_retention["per_fixture_snapshots_trimmed"]
     retention["global_snapshots_trimmed"] += initial_retention["global_snapshots_trimmed"]
+    retention["fixture_cap_soft_exceeded"] = (
+        retention["fixture_cap_soft_exceeded"] or initial_retention["fixture_cap_soft_exceeded"]
+    )
     retention["records_before"] = initial_retention["records_before"] + len(added_snapshot_ids)
     retention["incoming_unchanged_observations_skipped"] = unchanged_skipped
     retention["new_snapshots_removed_by_retention"] = len(added_snapshot_ids) - retained_added
