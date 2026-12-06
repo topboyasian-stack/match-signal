@@ -724,6 +724,35 @@ class CrossSportReassessmentTests(unittest.TestCase):
             for row in compacted
         ))
 
+    def test_fixture_cap_bounds_all_lines_while_preserving_each_settled_scope(self):
+        rows = []
+        for line_index in range(10):
+            line = 1.5 + (line_index * 0.5)
+            for observation in range(10):
+                row = self._history_observation(
+                    odds=1.80 + observation * 0.02,
+                    quote_time=(self.now + timedelta(minutes=observation)).isoformat(),
+                    event_id="one-fixture-many-lines",
+                )
+                row["line"] = line
+                row["sportybet_specifier"] = f"total={line:g}"
+                row["snapshot_id"] = reassessment._fingerprint(row)
+                row.update({
+                    "settlement_status": "SETTLED",
+                    "settlement_result": "over",
+                    "settled_at": self.now.isoformat(),
+                    "settlement_source": "test official result",
+                })
+                rows.append(row)
+
+        compacted, stats = reassessment._compact_history_records(rows)
+
+        self.assertEqual(len(compacted), reassessment.MAX_SNAPSHOTS_PER_FIXTURE)
+        self.assertEqual(stats["per_fixture_snapshots_trimmed"], 16)
+        self.assertEqual(stats["settled_anchors_preserved"], 10)
+        settled_scopes = {reassessment._snapshot_scope_key(row) for row in compacted if row.get("settlement_status") == "SETTLED"}
+        self.assertEqual(len(settled_scopes), 10)
+
     def test_global_soft_cap_never_discards_settled_scope_anchors(self):
         rows = []
         for index in range(6):
