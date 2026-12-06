@@ -1184,3 +1184,31 @@ This is the single current checkpoint and supersedes the prior checkpoint sectio
 ### Next action
 
 Keep Priority 16 unchecked and the gate locked. Verify completion of promotion run 46835525946, its resulting Pages run/source SHA/immutable URL, the latest main verification record, and direct alias plus immutable report/capture timestamps and fail-closed HTTP 423 probes. Continue exact SportyBet market-225 capture and official ESPN settlement. Do not enable code generation or betting merely because research, tests, or deployment succeed.
+
+
+## 2026-12-06 continuation checkpoint — current evidence, deployment smoke blocker, and stale capture recovery
+
+This is the single current checkpoint. Scope remains only `topboyasian-stack/match-signal` on `main`. Frozen prospective cutoff: **`2026-11-02T02:00:00+00:00`**. Keep Basketball `RESEARCH_ONLY`; keep manual and automated market-225 ticket gates locked. Do not relax thresholds, infer prices/results, count repeated quotes as selections, or enable auto-betting.
+
+### First unchecked priority: 16 — profitability
+- Latest fingerprint-verified research run [47607364969](https://github.com/topboyasian-stack/match-signal/actions/runs/47607364969) succeeded and published the OOS and probability reports with matching source fingerprints.
+- OOS report generated `2026-12-06T04:17:41.314028Z`: **234** post-cutoff forecast games, MAE **14.5816** vs development baseline **15.1180**, bias **+0.8428**. Forecast-accuracy gate passes.
+- Prospective ROI cohort: **153 unique** settled market-225 selections, **76 wins / 77 losses**, with **153/153 exact immutable snapshot links** and no linkage failures. Flat-stake ROI **-6.05%**; bootstrapped 95% lower bound **-20.88%**; market-favourite benchmark **-1.61%**. ROI remains below both zero and the favourite benchmark. The 200-selection target is **47** unique settlements away.
+- Probability validation has **236 unique settled fixtures**. Model Brier **0.259148** vs market **0.250559**; model log loss **0.712520** vs market **0.694266**. Both model probability scores remain worse than market.
+- CLV: **108** near-close observations; mean selected-side probability CLV **-0.000463**, mean line CLV **-0.3796 points**, and no authenticated official SportyBet closes. Genuine positive closing-line value is not established.
+- Reports: [OOS value report](../data/nba_totals_oos_value_test.json), [probability/value report](../data/nba_totals_probability_value_experiment.json), [settlement ledger](../data/nba_totals_ledger.json), [capture status](../data/nba_totals_price_capture_status.json).
+
+### Latest capture and official settlement
+- Capture [run 47607275563](https://github.com/topboyasian-stack/match-signal/actions/runs/47607275563) succeeded at `2026-12-06T04:15:55Z`: **7** exact fresh SportyBet Nigeria market-225 Over/Under pairs and **7** new immutable snapshots; archive total **16,551**. Of **33** upcoming forecasts, **26** were not listed and remain unpriced.
+- Capture diagnostics still show page-2 `bizCode 19411 / TOURNAMENTS_FIELD_MISSING` for broader and exact-market queries; direct-origin fallback returned non-JSON. Page 1 returned 8 events with market 225, 7 matching forecasts. Do not loosen identity, market, line, both-price, or 15-minute freshness checks to mask this upstream failure.
+- Official ESPN reconciliation [run 47607361200](https://github.com/topboyasian-stack/match-signal/actions/runs/47607361200) succeeded but found no new official settlements; ledger remains updated at `2026-12-06T04:01:17Z`. No duplicate quote was counted as a bet.
+
+### Regression and production state
+- Latest-main NBA fail-closed regression [run 47607645645](https://github.com/topboyasian-stack/match-signal/actions/runs/47607645645) was dispatched after report publication; verify its final result before treating the current main regression requirement as complete.
+- Pages deployment [run 47608367003](https://github.com/topboyasian-stack/match-signal/actions/runs/47608367003) deployed source commit [`70536a192ace099014921c0e875066f5ff6b82b3`](https://github.com/topboyasian-stack/match-signal/commit/70536a192ace099014921c0e875066f5ff6b82b3) to immutable URL [`358ecfe8.match-signal.pages.dev`](https://358ecfe8.match-signal.pages.dev), but the deployment job **failed** its broad production smoke because the unrelated Match Signal virtual/eFootball feeds returned upstream `bizCode 19411` / empty results. Do not weaken that smoke gate or claim a fully verified deployment. Its NBA-specific manual and automated gate probes did pass: HTTP **423 `NBA_RELEASE_GATE_LOCKED`**, with booking codes withheld, on both the alias and immutable deployment.
+- The deployed OOS report and capture status were directly readable and matched main's report generation time (`04:17:41Z`) and capture check time (`04:15:55Z`). However, the production verification JSON served by the alias still identifies the earlier verification source `44b831aa029a65f9fa7cea6727e573eccae506f2` at `04:15:40Z`; therefore complete current production verification remains incomplete. Promotion [run 47607375422](https://github.com/topboyasian-stack/match-signal/actions/runs/47607375422) also failed after dispatching Pages run 47608367003 and observing its failed smoke result. No competing deployment was started.
+
+### Next actions
+1. This checkpoint update should trigger the existing watchdog and latest-main regression through their documented `push.paths` filters. Verify the actual resulting run IDs, schedule re-arm, stale-capture dispatch, and settlement/research handoff.
+2. Inspect the current Actions evidence for the failed Pages smoke and keep the upstream-empty diagnostic visible; fix only a proven Match Signal workflow defect, never by suppressing the smoke failure.
+3. Continue exact SportyBet market-225 capture and official ESPN settlement. Keep Priority 16 and CLV unchecked, preserve the frozen cutoff, and keep `RESEARCH_ONLY` with both NBA ticket paths locked until every independent gate passes.
