@@ -1,10 +1,10 @@
 {
-  "checked_at": "2026-12-07T04:28:14.633320+00:00",
+  "checked_at": "2026-12-07T08:01:01.431291+00:00",
   "prediction_source_sha256": "28a642e6e6159c43ca44d9e89dfba4e4eeaaf0480447b345d038329765e60b91",
   "paper_only": true,
   "model_version": "nba-total-v5.1-pace-efficiency-calibrated",
   "source": "SportyBet Nigeria public NBA feed via Match Signal regional proxy",
-  "feed_error": null,
+  "feed_error": "SportyBet source returned zero upcoming basketball events",
   "feed_diagnostics": [
     {
       "collector_page_num": 1,
@@ -15,20 +15,27 @@
       "timeline_hours": 168,
       "source_origin": "https://match-signal-sportybet-proxy.topboyasian.workers.dev",
       "http_status": 200,
-      "biz_code": 10000,
+      "biz_code": 19411,
       "top_level_keys": [
         "bizCode",
-        "message",
-        "data"
+        "innerMsg",
+        "message"
       ],
-      "data_keys": [
-        "totalNum",
-        "tournaments"
-      ],
-      "upstream_total_events": 150,
-      "tournament_count": 26,
-      "event_count": 100,
-      "response_shape": "TOURNAMENTS_PRESENT"
+      "data_keys": [],
+      "upstream_total_events": null,
+      "tournament_count": 0,
+      "event_count": 0,
+      "response_shape": "TOURNAMENTS_FIELD_MISSING"
+    },
+    {
+      "collector_page_num": 1,
+      "endpoint": "/api/ng/factsCenter/pcUpcomingEvents",
+      "market_id": "1,18,10,29,11,26,36,14,60100,186,189,202,204,210,219",
+      "page_num": 1,
+      "page_size": 100,
+      "timeline_hours": 168,
+      "source_origin": "https://www.sportybet.com",
+      "request_error": "returned non-JSON data"
     },
     {
       "collector_page_num": 1,
@@ -66,89 +73,6 @@
       "endpoint": "/api/ng/factsCenter/wapConfigurableUpcomingEvents",
       "market_id": null,
       "page_num": 1,
-      "page_size": 100,
-      "timeline_hours": 168,
-      "source_origin": "https://match-signal-sportybet-proxy.topboyasian.workers.dev",
-      "http_status": 200,
-      "biz_code": 10000,
-      "top_level_keys": [
-        "bizCode",
-        "message",
-        "data"
-      ],
-      "data_keys": [],
-      "upstream_total_events": null,
-      "tournament_count": 1,
-      "event_count": 10,
-      "response_shape": "FLAT_EVENT_ARRAY_PRESENT"
-    },
-    {
-      "collector_page_num": 2,
-      "endpoint": "/api/ng/factsCenter/pcUpcomingEvents",
-      "market_id": "1,18,10,29,11,26,36,14,60100,186,189,202,204,210,219",
-      "page_num": 2,
-      "page_size": 100,
-      "timeline_hours": 168,
-      "source_origin": "https://match-signal-sportybet-proxy.topboyasian.workers.dev",
-      "http_status": 200,
-      "biz_code": 19411,
-      "top_level_keys": [
-        "bizCode",
-        "innerMsg",
-        "message"
-      ],
-      "data_keys": [],
-      "upstream_total_events": null,
-      "tournament_count": 0,
-      "event_count": 0,
-      "response_shape": "TOURNAMENTS_FIELD_MISSING"
-    },
-    {
-      "collector_page_num": 2,
-      "endpoint": "/api/ng/factsCenter/pcUpcomingEvents",
-      "market_id": "1,18,10,29,11,26,36,14,60100,186,189,202,204,210,219",
-      "page_num": 2,
-      "page_size": 100,
-      "timeline_hours": 168,
-      "source_origin": "https://www.sportybet.com",
-      "request_error": "returned non-JSON data"
-    },
-    {
-      "collector_page_num": 2,
-      "endpoint": "/api/ng/factsCenter/pcUpcomingEvents",
-      "market_id": "225",
-      "page_num": 2,
-      "page_size": 100,
-      "timeline_hours": 168,
-      "source_origin": "https://match-signal-sportybet-proxy.topboyasian.workers.dev",
-      "http_status": 200,
-      "biz_code": 19411,
-      "top_level_keys": [
-        "bizCode",
-        "innerMsg",
-        "message"
-      ],
-      "data_keys": [],
-      "upstream_total_events": null,
-      "tournament_count": 0,
-      "event_count": 0,
-      "response_shape": "TOURNAMENTS_FIELD_MISSING"
-    },
-    {
-      "collector_page_num": 2,
-      "endpoint": "/api/ng/factsCenter/pcUpcomingEvents",
-      "market_id": "225",
-      "page_num": 2,
-      "page_size": 100,
-      "timeline_hours": 168,
-      "source_origin": "https://www.sportybet.com",
-      "request_error": "returned non-JSON data"
-    },
-    {
-      "collector_page_num": 2,
-      "endpoint": "/api/ng/factsCenter/wapConfigurableUpcomingEvents",
-      "market_id": null,
-      "page_num": 2,
       "page_size": 100,
       "timeline_hours": 168,
       "source_origin": "https://match-signal-sportybet-proxy.topboyasian.workers.dev",
@@ -166,17 +90,16 @@
       "response_shape": "FLAT_EVENT_ARRAY_PRESENT"
     }
   ],
-  "feed_events": 6,
+  "feed_events": 0,
   "feed_events_with_market_225": 0,
   "model_predictions_checked": 43,
   "upcoming_v5_predictions": 34,
   "exact_fresh_market_matches": 0,
   "prediction_price_updates": 0,
   "started_or_finished_skipped": 9,
-  "fresh_price_snapshots_considered": 6,
+  "fresh_price_snapshots_considered": 0,
   "price_match_status_counts": {
-    "MARKET_225_NOT_OFFERED_FOR_MATCHED_FIXTURE": 6,
-    "SPORTYBET_FIXTURE_NOT_LISTED_IN_FEED": 28
+    "SPORTYBET_FIXTURE_NOT_LISTED_IN_FEED": 34
   },
   "unmatched_fixtures": [
     {
@@ -184,230 +107,48 @@
       "home": "Indiana Pacers",
       "away": "Miami Heat",
       "start_time": "2026-12-08T00:00:00+00:00",
-      "reason": "MARKET_225_NOT_OFFERED_FOR_MATCHED_FIXTURE",
-      "nearby_feed_candidates": [
-        {
-          "event_id": "sr:match:77265454",
-          "tournament": "NBA",
-          "tournament_id": "sr:tournament:132",
-          "home": "Indiana Pacers",
-          "away": "Miami Heat",
-          "start_time": "2026-12-08T00:00:00+00:00",
-          "minutes_from_fixture": 0.0,
-          "market_225_present": false,
-          "fetched_at": "2026-12-07T04:28:14.002Z"
-        },
-        {
-          "event_id": "sr:match:77265456",
-          "tournament": "NBA",
-          "tournament_id": "sr:tournament:132",
-          "home": "Toronto Raptors",
-          "away": "Charlotte Hornets",
-          "start_time": "2026-12-08T00:30:00+00:00",
-          "minutes_from_fixture": 30.0,
-          "market_225_present": false,
-          "fetched_at": "2026-12-07T04:28:14.002Z"
-        },
-        {
-          "event_id": "sr:match:77265458",
-          "tournament": "NBA",
-          "tournament_id": "sr:tournament:132",
-          "home": "Chicago Bulls",
-          "away": "Brooklyn Nets",
-          "start_time": "2026-12-08T01:00:00+00:00",
-          "minutes_from_fixture": 60.0,
-          "market_225_present": false,
-          "fetched_at": "2026-12-07T04:28:14.002Z"
-        }
-      ]
+      "reason": "SPORTYBET_FIXTURE_NOT_LISTED_IN_FEED",
+      "nearby_feed_candidates": []
     },
     {
       "event_id": "401937104",
       "home": "Toronto Raptors",
       "away": "Charlotte Hornets",
       "start_time": "2026-12-08T00:30:00+00:00",
-      "reason": "MARKET_225_NOT_OFFERED_FOR_MATCHED_FIXTURE",
-      "nearby_feed_candidates": [
-        {
-          "event_id": "sr:match:77265456",
-          "tournament": "NBA",
-          "tournament_id": "sr:tournament:132",
-          "home": "Toronto Raptors",
-          "away": "Charlotte Hornets",
-          "start_time": "2026-12-08T00:30:00+00:00",
-          "minutes_from_fixture": 0.0,
-          "market_225_present": false,
-          "fetched_at": "2026-12-07T04:28:14.002Z"
-        },
-        {
-          "event_id": "sr:match:77265454",
-          "tournament": "NBA",
-          "tournament_id": "sr:tournament:132",
-          "home": "Indiana Pacers",
-          "away": "Miami Heat",
-          "start_time": "2026-12-08T00:00:00+00:00",
-          "minutes_from_fixture": 30.0,
-          "market_225_present": false,
-          "fetched_at": "2026-12-07T04:28:14.002Z"
-        },
-        {
-          "event_id": "sr:match:77265458",
-          "tournament": "NBA",
-          "tournament_id": "sr:tournament:132",
-          "home": "Chicago Bulls",
-          "away": "Brooklyn Nets",
-          "start_time": "2026-12-08T01:00:00+00:00",
-          "minutes_from_fixture": 30.0,
-          "market_225_present": false,
-          "fetched_at": "2026-12-07T04:28:14.002Z"
-        }
-      ]
+      "reason": "SPORTYBET_FIXTURE_NOT_LISTED_IN_FEED",
+      "nearby_feed_candidates": []
     },
     {
       "event_id": "401937105",
       "home": "Chicago Bulls",
       "away": "Brooklyn Nets",
       "start_time": "2026-12-08T01:00:00+00:00",
-      "reason": "MARKET_225_NOT_OFFERED_FOR_MATCHED_FIXTURE",
-      "nearby_feed_candidates": [
-        {
-          "event_id": "sr:match:77265458",
-          "tournament": "NBA",
-          "tournament_id": "sr:tournament:132",
-          "home": "Chicago Bulls",
-          "away": "Brooklyn Nets",
-          "start_time": "2026-12-08T01:00:00+00:00",
-          "minutes_from_fixture": 0.0,
-          "market_225_present": false,
-          "fetched_at": "2026-12-07T04:28:14.002Z"
-        },
-        {
-          "event_id": "sr:match:77265460",
-          "tournament": "NBA",
-          "tournament_id": "sr:tournament:132",
-          "home": "New Orleans Pelicans",
-          "away": "Golden State Warriors",
-          "start_time": "2026-12-08T01:00:00+00:00",
-          "minutes_from_fixture": 0.0,
-          "market_225_present": false,
-          "fetched_at": "2026-12-07T04:28:14.002Z"
-        },
-        {
-          "event_id": "sr:match:77265456",
-          "tournament": "NBA",
-          "tournament_id": "sr:tournament:132",
-          "home": "Toronto Raptors",
-          "away": "Charlotte Hornets",
-          "start_time": "2026-12-08T00:30:00+00:00",
-          "minutes_from_fixture": 30.0,
-          "market_225_present": false,
-          "fetched_at": "2026-12-07T04:28:14.002Z"
-        }
-      ]
+      "reason": "SPORTYBET_FIXTURE_NOT_LISTED_IN_FEED",
+      "nearby_feed_candidates": []
     },
     {
       "event_id": "401937106",
       "home": "New Orleans Pelicans",
       "away": "Golden State Warriors",
       "start_time": "2026-12-08T01:00:00+00:00",
-      "reason": "MARKET_225_NOT_OFFERED_FOR_MATCHED_FIXTURE",
-      "nearby_feed_candidates": [
-        {
-          "event_id": "sr:match:77265458",
-          "tournament": "NBA",
-          "tournament_id": "sr:tournament:132",
-          "home": "Chicago Bulls",
-          "away": "Brooklyn Nets",
-          "start_time": "2026-12-08T01:00:00+00:00",
-          "minutes_from_fixture": 0.0,
-          "market_225_present": false,
-          "fetched_at": "2026-12-07T04:28:14.002Z"
-        },
-        {
-          "event_id": "sr:match:77265460",
-          "tournament": "NBA",
-          "tournament_id": "sr:tournament:132",
-          "home": "New Orleans Pelicans",
-          "away": "Golden State Warriors",
-          "start_time": "2026-12-08T01:00:00+00:00",
-          "minutes_from_fixture": 0.0,
-          "market_225_present": false,
-          "fetched_at": "2026-12-07T04:28:14.002Z"
-        },
-        {
-          "event_id": "sr:match:77265456",
-          "tournament": "NBA",
-          "tournament_id": "sr:tournament:132",
-          "home": "Toronto Raptors",
-          "away": "Charlotte Hornets",
-          "start_time": "2026-12-08T00:30:00+00:00",
-          "minutes_from_fixture": 30.0,
-          "market_225_present": false,
-          "fetched_at": "2026-12-07T04:28:14.002Z"
-        }
-      ]
+      "reason": "SPORTYBET_FIXTURE_NOT_LISTED_IN_FEED",
+      "nearby_feed_candidates": []
     },
     {
       "event_id": "401937079",
       "home": "Atlanta Hawks",
       "away": "Boston Celtics",
       "start_time": "2026-12-09T00:00:00+00:00",
-      "reason": "MARKET_225_NOT_OFFERED_FOR_MATCHED_FIXTURE",
-      "nearby_feed_candidates": [
-        {
-          "event_id": "sr:match:77536118",
-          "tournament": "NBA",
-          "tournament_id": "sr:tournament:132",
-          "home": "Atlanta Hawks",
-          "away": "Boston Celtics",
-          "start_time": "2026-12-09T00:00:00+00:00",
-          "minutes_from_fixture": 0.0,
-          "market_225_present": false,
-          "fetched_at": "2026-12-07T04:28:14.002Z"
-        },
-        {
-          "event_id": "sr:match:77539210",
-          "tournament": "NBA",
-          "tournament_id": "sr:tournament:132",
-          "home": "Memphis Grizzlies",
-          "away": "San Antonio Spurs",
-          "start_time": "2026-12-09T02:30:00+00:00",
-          "minutes_from_fixture": 150.0,
-          "market_225_present": false,
-          "fetched_at": "2026-12-07T04:28:14.002Z"
-        }
-      ]
+      "reason": "SPORTYBET_FIXTURE_NOT_LISTED_IN_FEED",
+      "nearby_feed_candidates": []
     },
     {
       "event_id": "401937080",
       "home": "Memphis Grizzlies",
       "away": "San Antonio Spurs",
       "start_time": "2026-12-09T02:30:00+00:00",
-      "reason": "MARKET_225_NOT_OFFERED_FOR_MATCHED_FIXTURE",
-      "nearby_feed_candidates": [
-        {
-          "event_id": "sr:match:77539210",
-          "tournament": "NBA",
-          "tournament_id": "sr:tournament:132",
-          "home": "Memphis Grizzlies",
-          "away": "San Antonio Spurs",
-          "start_time": "2026-12-09T02:30:00+00:00",
-          "minutes_from_fixture": 0.0,
-          "market_225_present": false,
-          "fetched_at": "2026-12-07T04:28:14.002Z"
-        },
-        {
-          "event_id": "sr:match:77536118",
-          "tournament": "NBA",
-          "tournament_id": "sr:tournament:132",
-          "home": "Atlanta Hawks",
-          "away": "Boston Celtics",
-          "start_time": "2026-12-09T00:00:00+00:00",
-          "minutes_from_fixture": 150.0,
-          "market_225_present": false,
-          "fetched_at": "2026-12-07T04:28:14.002Z"
-        }
-      ]
+      "reason": "SPORTYBET_FIXTURE_NOT_LISTED_IN_FEED",
+      "nearby_feed_candidates": []
     },
     {
       "event_id": "401937107",
