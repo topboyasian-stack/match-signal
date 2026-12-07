@@ -6,17 +6,17 @@
   "qualified_best_model_qualified_rows": 0,
   "booking_api_status": "VERIFIED",
   "qualified_alternatives_status": "READY",
-  "qualified_alternatives_count": 82,
+  "qualified_alternatives_count": 93,
   "qualified_alternatives": {
-    "verified_at": "2026-12-07T23:01:38.610Z",
+    "verified_at": "2026-12-07T23:14:22.671Z",
     "endpoint": "/api/public/market-alternatives",
     "api_status": "OK",
     "status": "READY",
-    "alternative_count": 82,
-    "visible_candidate_count": 98,
-    "unique_fixture_count": 63,
-    "builder_qualified_count": 6,
-    "research_only_count": 92,
+    "alternative_count": 93,
+    "visible_candidate_count": 116,
+    "unique_fixture_count": 78,
+    "builder_qualified_count": 0,
+    "research_only_count": 116,
     "sports": [
       "efootball",
       "football"
@@ -81,14 +81,14 @@
       {
         "sport": "efootball",
         "product": "efootball_gt",
-        "event_id": "sr:match:D348071226",
-        "match": "Arsenal (SAINT) vs Manchester UTD (STORM)",
+        "event_id": "sr:match:D352071226",
+        "match": "Liverpool (GHOST) vs Manchester City (MARS)",
         "market": "total",
         "pick": "over",
         "line": 2.5,
         "odds": 2.38,
         "probability": 0.663043,
-        "start_time": "2026-12-07T23:05:00+00:00",
+        "start_time": "2026-12-07T23:20:00+00:00",
         "quote_status": "STALE",
         "qualification_status": "RESEARCH_ONLY_QUOTE_NOT_CURRENT"
       }
@@ -96,51 +96,54 @@
   },
   "shared_ticket_drawer_status": "READY",
   "provider": "Cloudflare Pages",
-  "source_commit": "813de2a1df63f995ce8a7f7d3ff3b3238eb0741f",
-  "verified_at": "2026-12-07T23:01:52.678881+00:00",
+  "source_commit": "c15d4ed79cd3a763267cb8b607dbaa6d5470b599",
+  "verified_at": "2026-12-07T23:14:38.188136+00:00",
   "live_virtual_feed": {
     "endpoint": "/api/sportybet-virtual",
-    "verified_at": "2026-12-07T23:01:51.590Z",
+    "verified_at": "2026-12-07T23:14:37.203Z",
     "status": "LIVE",
     "events_count": 100,
     "product_counts": {
-      "efootball_gt": 100
+      "vfootball": 100
     },
     "source_status": {
       "efootball_live": {
         "status": "EMPTY",
         "events": 0,
-        "latency_ms": 239,
+        "latency_ms": 231,
         "endpoint": "/api/ng/factsCenter/wapConfigurableIndexLiveEvents"
+      },
+      "efootball": {
+        "status": "ERROR",
+        "events": 0,
+        "attempts": 2,
+        "retried": true,
+        "latency_ms": 764,
+        "endpoint": "/api/ng/factsCenter/pcUpcomingEvents",
+        "primary_endpoint": "/api/ng/factsCenter/pcUpcomingEvents",
+        "fallback_attempted": true,
+        "fallback_used": false,
+        "fallback_endpoint": "/api/ng/factsCenter/wapConfigurableUpcomingEvents",
+        "error": "primary /api/ng/factsCenter/pcUpcomingEvents failed or was empty: /api/ng/factsCenter/pcUpcomingEvents bizCode 19411; fallback /api/ng/factsCenter/wapConfigurableUpcomingEvents returned no tournaments/events"
       },
       "vfootball_live": {
         "status": "EMPTY",
         "events": 0,
-        "latency_ms": 914,
+        "latency_ms": 1034,
         "endpoint": "/api/ng/factsCenter/wapConfigurableIndexLiveEvents"
       },
       "vfootball": {
-        "status": "ERROR",
-        "events": 0,
-        "latency_ms": 1381,
-        "error": "/api/ng/factsCenter/pcUpcomingEvents bizCode 19411"
-      },
-      "efootball": {
         "status": "LIVE",
         "events": 100,
-        "attempts": 2,
-        "retried": true,
-        "latency_ms": 1895,
-        "endpoint": "/api/ng/factsCenter/pcUpcomingEvents",
-        "primary_endpoint": "/api/ng/factsCenter/pcUpcomingEvents"
+        "latency_ms": 3252
       }
     },
     "errors": [
-      "vfootball: /api/ng/factsCenter/pcUpcomingEvents bizCode 19411"
+      "efootball: primary /api/ng/factsCenter/pcUpcomingEvents failed or was empty: /api/ng/factsCenter/pcUpcomingEvents bizCode 19411; fallback /api/ng/factsCenter/wapConfigurableUpcomingEvents returned no tournaments/events"
     ]
   },
   "booking_api": {
-    "verified_at": "2026-12-07T23:01:47.898Z",
+    "verified_at": "2026-12-07T23:14:31.855Z",
     "status": "VOLATILE_MARKET",
     "http_status": 409,
     "ok": true,
@@ -163,12 +166,12 @@
         "reason": "Event is no longer present in SportyBet current catalogue."
       },
       {
-        "event_id": "sr:match:BAaJRIdW2eRCIZEMCqSmY0g",
+        "event_id": "sr:match:BAaJJw|IRccuFMOyBCr6Wzw",
         "sport": "virtual",
-        "match": "Aston Villa (v1nn) vs Salzburg (cl1vlind)",
+        "match": "FC Seoul (Virtual_15) vs Al Hilal (Virtual_11)",
         "market": "virtual_total",
-        "pick": "Aston Villa (v1nn) vs Salzburg (cl1vlind) \u2014 O/U under 7.5",
-        "line": 7.5,
+        "pick": "FC Seoul (Virtual_15) vs Al Hilal (Virtual_11) \u2014 O/U over 1.5",
+        "line": 1.5,
         "ok": false,
         "excluded": true,
         "reason": "Event is no longer present in SportyBet current catalogue."
@@ -177,7 +180,7 @@
   },
   "nba_ticket_gate_probe_status": "PASS",
   "nba_ticket_gate_probe": {
-    "verified_at": "2026-12-07T23:01:52.447Z",
+    "verified_at": "2026-12-07T23:14:37.974Z",
     "status": "PASS",
     "probe_type": "manual_and_automated_nba_release_gate",
     "current_main_release_qualified": false,
@@ -202,7 +205,7 @@
         "booking_code_present": false
       },
       {
-        "base": "https://45364b97.match-signal.pages.dev",
+        "base": "https://0f16bc9f.match-signal.pages.dev",
         "endpoint_type": "manual_market225_release_gate",
         "http_status": 423,
         "error": "NBA_RELEASE_GATE_LOCKED",
@@ -211,7 +214,7 @@
         "booking_code_present": false
       },
       {
-        "base": "https://45364b97.match-signal.pages.dev",
+        "base": "https://0f16bc9f.match-signal.pages.dev",
         "endpoint_type": "automated_basketball_builder",
         "http_status": 423,
         "error": "NBA_RELEASE_GATE_LOCKED",
