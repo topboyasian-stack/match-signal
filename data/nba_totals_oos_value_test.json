@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-08T02:36:11.483618+00:00",
+  "generated_at": "2026-12-08T02:42:40.823164+00:00",
   "paper_only": true,
   "evaluation_type": "NBA_TOTALS_FIXED_CUTOFF_V2",
   "market_id": "225",
   "market_definition": "full_game_total_including_overtime",
   "model_version": "nba-total-v5.1-pace-efficiency-calibrated",
-  "history_games": 1214,
+  "history_games": 1207,
   "holdout_protocol": {
     "fixed_cutoff_utc": "2026-11-02T02:00:00+00:00",
     "forecast_timestamp_field": "forecast_timestamp",
@@ -17,18 +17,18 @@
   "walk_forward": {
     "method": "expanding chronological forecasts; every game uses only strictly earlier completed games; prospective holdout begins at the fixed cutoff",
     "baseline": "mean NBA game total over the preceding 90 days (or all prior games when unavailable)",
-    "development_games": 931,
+    "development_games": 919,
     "holdout": {
       "n": 243,
       "mae": 14.4548,
-      "rmse": 18.3228,
-      "bias": 0.8508,
+      "rmse": 18.3227,
+      "bias": 0.8509,
       "start_utc": "2026-11-02T02:00:00+00:00",
       "uncalibrated": {
         "n": 243,
         "mae": 14.4757,
         "rmse": 18.3426,
-        "bias": 1.205
+        "bias": 1.2051
       },
       "baseline_mae": 14.9676,
       "baseline_rmse": 18.9756,
@@ -41,22 +41,22 @@
   "model_calibration": {
     "selected_pace_blend_weight": 0.8,
     "production_bias_correction": 0.3542,
-    "development_n": 931,
-    "development_raw_bias": -0.9245,
-    "pace_feature_development_games": 931,
+    "development_n": 919,
+    "development_raw_bias": -0.7279,
+    "pace_feature_development_games": 919,
     "pace_feature_coverage": 1.0,
     "selection_rule": "frozen v5.1 production calibration selected on the pre-registered training window; applied identically to live forecasts and holdout evaluation"
   },
   "publication_capture": {
     "model_version": "nba-total-v5.1-pace-efficiency-calibrated",
-    "model_predictions": 41,
+    "model_predictions": 51,
     "predictions_with_fresh_sportybet_market_225_pair": 2,
-    "immutable_fresh_publication_snapshots": 16406,
-    "unique_events_with_immutable_snapshots": 13,
-    "snapshot_coverage": 0.3171,
+    "immutable_fresh_publication_snapshots": 16410,
+    "unique_events_with_immutable_snapshots": 12,
+    "snapshot_coverage": 0.2353,
     "directional_pick_snapshots": 6511,
-    "no_clear_lean_snapshots": 9895,
-    "unpriced_or_unavailable_prediction_count": 39,
+    "no_clear_lean_snapshots": 9899,
+    "unpriced_or_unavailable_prediction_count": 49,
     "unmatched_fresh_market_predictions": 0,
     "capture_status": "PARTIAL"
   },
