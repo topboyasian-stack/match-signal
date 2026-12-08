@@ -4,37 +4,183 @@
   "qualified_best_quote_coverage_status": "INCOMPLETE",
   "qualified_best_candidate_pool_rows": 0,
   "qualified_best_model_qualified_rows": 0,
-  "booking_api_status": "NO_FUTURE_BATCH",
-  "qualified_alternatives_status": "ERROR",
-  "qualified_alternatives_count": 0,
+  "booking_api_status": "VERIFIED",
+  "qualified_alternatives_status": "READY",
+  "qualified_alternatives_count": 108,
   "qualified_alternatives": {
-    "verified_at": "2026-12-08T22:46:41.149Z",
+    "verified_at": "2026-12-08T23:53:10.134Z",
     "endpoint": "/api/public/market-alternatives",
-    "status": "ERROR",
-    "alternative_count": 0,
-    "unique_fixture_count": 0,
-    "sports": [],
-    "error": "HTTP 503 body=<!DOCTYPE html> <!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]--> <!--[if IE 7]> <html class=\"no-js ie7 oldie\" lang=\"en-US\"> <![endif]--> <!--[if IE 8]> <html class=\"no-js ie8 oldie\" lang=\"en-US\"> <![endif]--> <!--["
+    "api_status": "OK",
+    "status": "READY",
+    "alternative_count": 108,
+    "visible_candidate_count": 142,
+    "unique_fixture_count": 72,
+    "builder_qualified_count": 8,
+    "research_only_count": 134,
+    "sports": [
+      "efootball",
+      "football"
+    ],
+    "sample": [
+      {
+        "sport": "football",
+        "product": null,
+        "event_id": "401915367",
+        "match": "Arsenal vs Real Madrid",
+        "market": "total",
+        "pick": "over",
+        "line": 0.5,
+        "odds": 1.02,
+        "probability": 0.95831,
+        "start_time": "2026-12-09T20:00Z",
+        "quote_status": "STALE",
+        "qualification_status": "RESEARCH_ONLY_QUOTE_NOT_CURRENT"
+      },
+      {
+        "sport": "football",
+        "product": null,
+        "event_id": "401915367",
+        "match": "Arsenal vs Real Madrid",
+        "market": "total",
+        "pick": "under",
+        "line": 5.5,
+        "odds": 1.1,
+        "probability": 0.89714,
+        "start_time": "2026-12-09T20:00Z",
+        "quote_status": "STALE",
+        "qualification_status": "RESEARCH_ONLY_QUOTE_NOT_CURRENT"
+      },
+      {
+        "sport": "football",
+        "product": null,
+        "event_id": "401915370",
+        "match": "Lens vs Bodo/Glimt",
+        "market": "total",
+        "pick": "over",
+        "line": 0.5,
+        "odds": 1.01,
+        "probability": 0.971183,
+        "start_time": "2026-12-09T20:00Z",
+        "quote_status": "STALE",
+        "qualification_status": "RESEARCH_ONLY_QUOTE_NOT_CURRENT"
+      },
+      {
+        "sport": "football",
+        "product": null,
+        "event_id": "401915370",
+        "match": "Lens vs Bodo/Glimt",
+        "market": "total",
+        "pick": "over",
+        "line": 1.5,
+        "odds": 1.12,
+        "probability": 0.868976,
+        "start_time": "2026-12-09T20:00Z",
+        "quote_status": "STALE",
+        "qualification_status": "RESEARCH_ONLY_QUOTE_NOT_CURRENT"
+      },
+      {
+        "sport": "football",
+        "product": null,
+        "event_id": "401915369",
+        "match": "Liverpool vs FC Porto",
+        "market": "total",
+        "pick": "over",
+        "line": 0.5,
+        "odds": 1.02,
+        "probability": 0.972032,
+        "start_time": "2026-12-09T20:00Z",
+        "quote_status": "STALE",
+        "qualification_status": "RESEARCH_ONLY_QUOTE_NOT_CURRENT"
+      }
+    ]
   },
-  "shared_ticket_drawer_status": "NOT_VERIFIED",
+  "shared_ticket_drawer_status": "READY",
   "provider": "Cloudflare Pages",
-  "source_commit": "7123d47814b72d9d7281decbea480efffea80b4c",
-  "verified_at": "2026-12-08T22:46:49.727486+00:00",
-  "live_virtual_feed": {},
+  "source_commit": "fafadbbd24bcd9cec76cbbaa1b048de1f72b36c0",
+  "verified_at": "2026-12-08T23:53:34.003134+00:00",
+  "live_virtual_feed": {
+    "endpoint": "/api/sportybet-virtual",
+    "verified_at": "2026-12-08T23:53:32.689Z",
+    "status": "UPSTREAM_EMPTY",
+    "events_count": 0,
+    "product_counts": {},
+    "source_status": {
+      "efootball_live": {
+        "status": "EMPTY",
+        "events": 0,
+        "latency_ms": 233,
+        "endpoint": "/api/ng/factsCenter/wapConfigurableIndexLiveEvents"
+      },
+      "efootball": {
+        "status": "ERROR",
+        "events": 0,
+        "attempts": 2,
+        "retried": true,
+        "latency_ms": 732,
+        "endpoint": "/api/ng/factsCenter/pcUpcomingEvents",
+        "primary_endpoint": "/api/ng/factsCenter/pcUpcomingEvents",
+        "fallback_attempted": true,
+        "fallback_used": false,
+        "fallback_endpoint": "/api/ng/factsCenter/wapConfigurableUpcomingEvents",
+        "error": "primary /api/ng/factsCenter/pcUpcomingEvents failed or was empty: /api/ng/factsCenter/pcUpcomingEvents bizCode 19411; fallback /api/ng/factsCenter/wapConfigurableUpcomingEvents returned no tournaments/events"
+      },
+      "vfootball_live": {
+        "status": "EMPTY",
+        "events": 0,
+        "latency_ms": 827,
+        "endpoint": "/api/ng/factsCenter/wapConfigurableIndexLiveEvents"
+      },
+      "vfootball": {
+        "status": "ERROR",
+        "events": 0,
+        "latency_ms": 1233,
+        "error": "/api/ng/factsCenter/pcUpcomingEvents bizCode 19411"
+      }
+    },
+    "errors": [
+      "efootball: primary /api/ng/factsCenter/pcUpcomingEvents failed or was empty: /api/ng/factsCenter/pcUpcomingEvents bizCode 19411; fallback /api/ng/factsCenter/wapConfigurableUpcomingEvents returned no tournaments/events",
+      "vfootball: /api/ng/factsCenter/pcUpcomingEvents bizCode 19411"
+    ]
+  },
   "booking_api": {
-    "verified_at": "2026-12-08T22:46:47.817Z",
-    "status": "NO_FUTURE_BATCH",
-    "http_status": null,
-    "ok": false,
-    "batch_id": null,
-    "selection_count": 0,
+    "verified_at": "2026-12-08T23:53:24.398Z",
+    "status": "VOLATILE_MARKET",
+    "http_status": 409,
+    "ok": true,
+    "batch_id": "DESK-BATCH-02",
+    "selection_count": 2,
     "booking_code_available": false,
-    "error": null,
-    "message": null
+    "error": "EFOOTBALL_SLIP_REJECTED_PARTIAL",
+    "message": "At least one eFootball leg failed current SportyBet validation. No share code was created. Refresh the whole ticket and add the current qualified selections again.",
+    "volatile_market": true,
+    "validation": [
+      {
+        "event_id": "sr:match:BAaJPXIAzcQ6EyMI6IKSMmA",
+        "sport": "virtual",
+        "match": "FC Seoul (Virtual_15) vs Al Hilal (Virtual_11)",
+        "market": "virtual_total",
+        "pick": "FC Seoul (Virtual_15) vs Al Hilal (Virtual_11) \u2014 O/U over 1.5",
+        "line": 1.5,
+        "ok": false,
+        "excluded": true,
+        "reason": "Event is no longer present in SportyBet current catalogue."
+      },
+      {
+        "event_id": "sr:match:BAaJWSNcJdV6XXVI04LoT8w",
+        "sport": "virtual",
+        "match": "Porto (v1nn) vs Aston Villa (dor1an)",
+        "market": "virtual_total",
+        "pick": "Porto (v1nn) vs Aston Villa (dor1an) \u2014 O/U under 5.5",
+        "line": 5.5,
+        "ok": false,
+        "excluded": true,
+        "reason": "Event is no longer present in SportyBet current catalogue."
+      }
+    ]
   },
   "nba_ticket_gate_probe_status": "PASS",
   "nba_ticket_gate_probe": {
-    "verified_at": "2026-12-08T22:46:49.511Z",
+    "verified_at": "2026-12-08T23:53:33.709Z",
     "status": "PASS",
     "probe_type": "manual_and_automated_nba_release_gate",
     "current_main_release_qualified": false,
@@ -59,7 +205,7 @@
         "booking_code_present": false
       },
       {
-        "base": "https://8c0c8913.match-signal.pages.dev",
+        "base": "https://dea29ebe.match-signal.pages.dev",
         "endpoint_type": "manual_market225_release_gate",
         "http_status": 423,
         "error": "NBA_RELEASE_GATE_LOCKED",
@@ -68,7 +214,7 @@
         "booking_code_present": false
       },
       {
-        "base": "https://8c0c8913.match-signal.pages.dev",
+        "base": "https://dea29ebe.match-signal.pages.dev",
         "endpoint_type": "automated_basketball_builder",
         "http_status": 423,
         "error": "NBA_RELEASE_GATE_LOCKED",
@@ -85,9 +231,9 @@
     "live_virtual_proxy",
     "virtual_lab_live_snapshot",
     "live_production_data",
-    "booking_api_post_not_verified",
+    "booking_api_post",
     "qualified_best_live_quote_diagnostic_incomplete",
     "nba_ticket_gate_fail_closed",
-    "qualified_alternatives_not_verified"
+    "qualified_alternatives_live"
   ]
 }
