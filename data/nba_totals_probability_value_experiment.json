@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T23:33:41.650632+00:00",
+  "generated_at": "2026-12-08T02:36:12.357970+00:00",
   "paper_only": true,
   "experiment": "NBA_TOTALS_EMPIRICAL_RESIDUAL_VALUE_V3",
   "model_version": "nba-total-v5.1-pace-efficiency-calibrated",
@@ -7023,13 +7023,56 @@
       "calibration_check": "PASS",
       "decision": "OVER VALUE",
       "decision_is_authorized_for_betting": false
+    },
+    {
+      "event_id": "401937103",
+      "matchup": "Indiana Pacers vs Miami Heat",
+      "published_at": "2026-12-07T04:26:31.097821+00:00",
+      "settled_result": "over",
+      "won_by_original_point_edge_pick": false,
+      "research_value_signal_outcome": "NOT_A_SIGNAL",
+      "forecast_total": 230.8381,
+      "sportybet_line": 236.5,
+      "over_odds": 1.88,
+      "under_odds": 1.92,
+      "model_probability": {
+        "over": 0.4158,
+        "under": 0.5842,
+        "push": 0.0
+      },
+      "market_no_vig_probability": {
+        "over": 0.5053,
+        "under": 0.4947
+      },
+      "model_probability_conditional_on_no_push": {
+        "over": 0.4158,
+        "under": 0.5842
+      },
+      "model_probability_edge": {
+        "over": -0.0895,
+        "under": 0.0895
+      },
+      "expected_value_per_unit": {
+        "over": -0.2183,
+        "under": 0.1216
+      },
+      "bootstrap_95_lower_bound": {
+        "over_probability_edge": -0.1444,
+        "under_probability_edge": 0.031,
+        "over_expected_value": -0.3216,
+        "under_expected_value": 0.0095,
+        "method": "deterministic paired empirical-residual bootstrap; 4,000 resamples"
+      },
+      "calibration_check": "PASS",
+      "decision": "NO BET",
+      "decision_is_authorized_for_betting": false
     }
   ],
-  "settled_v5_market_count": 159,
+  "settled_v5_market_count": 160,
   "settled_v5_clv_diagnostics": {
     "definition": "Opening immutable v5.1 publication quote vs latest captured exact SportyBet market-225 pregame quote; near-close counts only if quote was observed within 45 minutes of tip. This is not an official bookmaker close.",
     "close_window_minutes": 45,
-    "settled_v5_fixtures_audited": 159,
+    "settled_v5_fixtures_audited": 160,
     "near_close_observations": 109,
     "positive_probability_clv_n": 53,
     "positive_line_clv_n": 38,
@@ -11443,17 +11486,45 @@
         "positive_probability_clv": false,
         "positive_line_clv": true,
         "is_official_bookmaker_close": false
+      },
+      {
+        "event_id": "401937103",
+        "matchup": "Indiana Pacers vs Miami Heat",
+        "selected_side": "UNDER",
+        "clv_status": "LATER_PREGAME_CAPTURE_OUTSIDE_CLOSE_WINDOW",
+        "opening": {
+          "snapshot_id": "nba-total-pub:610c71ba7d5cad1c9db3d51c",
+          "quote_timestamp": "2026-12-07T04:26:30.246000+00:00",
+          "line": 236.5,
+          "over_odds": 1.88,
+          "under_odds": 1.92,
+          "selected_side_no_vig_probability": 0.494737
+        },
+        "latest_pregame": {
+          "snapshot_id": "nba-total-pub:1afd1cf0bde0751235c72828",
+          "quote_timestamp": "2026-12-07T22:48:46.941000+00:00",
+          "minutes_before_start": 71.218,
+          "line": 234.5,
+          "over_odds": 1.95,
+          "under_odds": 1.89,
+          "selected_side_no_vig_probability": 0.507812
+        },
+        "selected_side_no_vig_probability_clv": 0.013076,
+        "selected_side_line_clv_points": -2.0,
+        "positive_probability_clv": true,
+        "positive_line_clv": false,
+        "is_official_bookmaker_close": false
       }
     ],
     "sample_is_sufficient_for_release": false
   },
   "settled_v5_probability_score_summary": {
-    "n": 159,
+    "n": 160,
     "pushes_excluded_from_binary_metrics": 0,
-    "model_brier": 0.258054,
-    "market_no_vig_brier": 0.249872,
-    "model_log_loss": 0.71088,
-    "market_no_vig_log_loss": 0.692891,
+    "model_brier": 0.258574,
+    "market_no_vig_brier": 0.24984,
+    "model_log_loss": 0.711921,
+    "market_no_vig_log_loss": 0.692826,
     "over_probability_buckets": [
       {
         "range": "0.3-0.4",
@@ -11463,9 +11534,9 @@
       },
       {
         "range": "0.4-0.5",
-        "n": 68,
-        "mean_model_over_probability": 0.4643,
-        "observed_over_rate": 0.5294
+        "n": 69,
+        "mean_model_over_probability": 0.4636,
+        "observed_over_rate": 0.5362
       },
       {
         "range": "0.6-0.7",
@@ -11487,12 +11558,12 @@
   "prospective_pregame_snapshot_coverage": {
     "cutoff_utc": "2026-11-02T02:00:00+00:00",
     "snapshot_source": "data/nba_totals_publication_snapshots.json",
-    "prospective_v5_snapshot_records": 16404,
+    "prospective_v5_snapshot_records": 16406,
     "prospective_unique_fixtures_with_any_snapshot": 250,
-    "prospective_verified_fresh_market_225_snapshot_records": 16404,
+    "prospective_verified_fresh_market_225_snapshot_records": 16406,
     "prospective_unique_fixtures_with_verified_fresh_market_225_snapshot": 250,
-    "prospective_settled_unique_market_selections": 159,
-    "prospective_settled_selections_with_exact_snapshot_match": 159,
+    "prospective_settled_unique_market_selections": 160,
+    "prospective_settled_selections_with_exact_snapshot_match": 160,
     "prospective_settled_selections_missing_or_mismatched_snapshot": 0,
     "snapshot_linkage_failures": [],
     "target_unique_settled_selections_for_roi": 100,
@@ -11502,12 +11573,12 @@
   "prospective_probability_fixture_coverage": {
     "cutoff_utc": "2026-11-02T02:00:00+00:00",
     "source": "data/nba_totals_probability_settlements.json",
-    "candidate_unique_events": 244,
-    "valid_unique_settled_fixtures": 244,
-    "binary_scored_unique_fixtures": 244,
+    "candidate_unique_events": 245,
+    "valid_unique_settled_fixtures": 245,
+    "binary_scored_unique_fixtures": 245,
     "push_fixtures_excluded_from_binary_scores": 0,
     "neutral_no_bet_fixtures_included": 148,
-    "directional_selection_fixtures_also_tracked_in_bet_ledger": 96,
+    "directional_selection_fixtures_also_tracked_in_bet_ledger": 97,
     "snapshot_linkage_failures": [],
     "snapshot_linkage_failure_count": 0,
     "target_unique_settled_probability_observations": 30,
@@ -15661,15 +15732,32 @@
       "line": 228.5,
       "pick": "under",
       "probability_validation_only": true
+    },
+    {
+      "event_id": "401937103",
+      "settled_result": "over",
+      "model_probability": {
+        "over": 0.41580756013745707,
+        "under": 0.584192439862543,
+        "push": 0.0
+      },
+      "market_no_vig_probability": {
+        "over": 0.5052631578947367,
+        "under": 0.49473684210526314
+      },
+      "publication_snapshot_id": "nba-total-pub:610c71ba7d5cad1c9db3d51c",
+      "line": 236.5,
+      "pick": "under",
+      "probability_validation_only": true
     }
   ],
   "prospective_probability_score_summary": {
-    "n": 244,
+    "n": 245,
     "pushes_excluded_from_binary_metrics": 0,
-    "model_brier": 0.258014,
-    "market_no_vig_brier": 0.250477,
-    "model_log_loss": 0.710108,
-    "market_no_vig_log_loss": 0.6941,
+    "model_brier": 0.258353,
+    "market_no_vig_brier": 0.250453,
+    "model_log_loss": 0.710792,
+    "market_no_vig_log_loss": 0.694054,
     "over_probability_buckets": [
       {
         "range": "0.3-0.4",
@@ -15679,9 +15767,9 @@
       },
       {
         "range": "0.4-0.5",
-        "n": 41,
-        "mean_model_over_probability": 0.4559,
-        "observed_over_rate": 0.439
+        "n": 42,
+        "mean_model_over_probability": 0.4549,
+        "observed_over_rate": 0.4524
       },
       {
         "range": "0.5-0.6",
@@ -15709,7 +15797,7 @@
   "prospective_clv_diagnostics": {
     "definition": "Opening immutable v5.1 publication quote vs latest captured exact SportyBet market-225 pregame quote; near-close counts only if quote was observed within 45 minutes of tip. This is not an official bookmaker close.",
     "close_window_minutes": 45,
-    "settled_v5_fixtures_audited": 159,
+    "settled_v5_fixtures_audited": 160,
     "near_close_observations": 109,
     "positive_probability_clv_n": 53,
     "positive_line_clv_n": 38,
@@ -20123,6 +20211,34 @@
         "positive_probability_clv": false,
         "positive_line_clv": true,
         "is_official_bookmaker_close": false
+      },
+      {
+        "event_id": "401937103",
+        "matchup": "Indiana Pacers vs Miami Heat",
+        "selected_side": "UNDER",
+        "clv_status": "LATER_PREGAME_CAPTURE_OUTSIDE_CLOSE_WINDOW",
+        "opening": {
+          "snapshot_id": "nba-total-pub:610c71ba7d5cad1c9db3d51c",
+          "quote_timestamp": "2026-12-07T04:26:30.246000+00:00",
+          "line": 236.5,
+          "over_odds": 1.88,
+          "under_odds": 1.92,
+          "selected_side_no_vig_probability": 0.494737
+        },
+        "latest_pregame": {
+          "snapshot_id": "nba-total-pub:1afd1cf0bde0751235c72828",
+          "quote_timestamp": "2026-12-07T22:48:46.941000+00:00",
+          "minutes_before_start": 71.218,
+          "line": 234.5,
+          "over_odds": 1.95,
+          "under_odds": 1.89,
+          "selected_side_no_vig_probability": 0.507812
+        },
+        "selected_side_no_vig_probability_clv": 0.013076,
+        "selected_side_line_clv_points": -2.0,
+        "positive_probability_clv": true,
+        "positive_line_clv": false,
+        "is_official_bookmaker_close": false
       }
     ],
     "sample_is_sufficient_for_release": false,
@@ -20138,13 +20254,98 @@
   },
   "archived_history_rows_with_any_market_data": 0,
   "historical_market_line_backtest_available": false,
-  "upcoming_exact_fresh_market_225_value_diagnostics": [],
-  "upcoming_value_diagnostics_count": 0,
-  "upcoming_predictions_without_exact_fresh_pair": 34,
-  "prospective_settled_market_bets_after_cutoff": 159,
+  "upcoming_exact_fresh_market_225_value_diagnostics": [
+    {
+      "event_id": "401937079",
+      "matchup": "Atlanta Hawks vs Boston Celtics",
+      "start_time": "2026-12-09T00:00:00+00:00",
+      "quote_timestamp": "2026-12-08T02:32:26.344000+00:00",
+      "quote_age_minutes": 3.7669,
+      "forecast_total": 216.9812,
+      "sportybet_line": 216.5,
+      "over_odds": 1.92,
+      "under_odds": 1.89,
+      "model_probability": {
+        "over": 0.567,
+        "under": 0.433,
+        "push": 0.0
+      },
+      "market_no_vig_probability": {
+        "over": 0.4961,
+        "under": 0.5039
+      },
+      "model_probability_conditional_on_no_push": {
+        "over": 0.567,
+        "under": 0.433
+      },
+      "model_probability_edge": {
+        "over": 0.0709,
+        "under": -0.0709
+      },
+      "expected_value_per_unit": {
+        "over": 0.0887,
+        "under": -0.1816
+      },
+      "bootstrap_95_lower_bound": {
+        "over_probability_edge": 0.016,
+        "under_probability_edge": -0.1259,
+        "over_expected_value": -0.0169,
+        "under_expected_value": -0.2856,
+        "method": "deterministic paired empirical-residual bootstrap; 4,000 resamples"
+      },
+      "calibration_check": "PASS",
+      "decision": "NO BET",
+      "decision_is_authorized_for_betting": false
+    },
+    {
+      "event_id": "401937080",
+      "matchup": "Memphis Grizzlies vs San Antonio Spurs",
+      "start_time": "2026-12-09T02:30:00+00:00",
+      "quote_timestamp": "2026-12-08T02:32:26.344000+00:00",
+      "quote_age_minutes": 3.7669,
+      "forecast_total": 222.1891,
+      "sportybet_line": 219.5,
+      "over_odds": 1.9,
+      "under_odds": 1.91,
+      "model_probability": {
+        "over": 0.6117,
+        "under": 0.3883,
+        "push": 0.0
+      },
+      "market_no_vig_probability": {
+        "over": 0.5013,
+        "under": 0.4987
+      },
+      "model_probability_conditional_on_no_push": {
+        "over": 0.6117,
+        "under": 0.3883
+      },
+      "model_probability_edge": {
+        "over": 0.1104,
+        "under": -0.1104
+      },
+      "expected_value_per_unit": {
+        "over": 0.1622,
+        "under": -0.2583
+      },
+      "bootstrap_95_lower_bound": {
+        "over_probability_edge": 0.052,
+        "under_probability_edge": -0.1688,
+        "over_expected_value": 0.0512,
+        "under_expected_value": -0.3699,
+        "method": "deterministic paired empirical-residual bootstrap; 4,000 resamples"
+      },
+      "calibration_check": "PASS",
+      "decision": "OVER VALUE",
+      "decision_is_authorized_for_betting": false
+    }
+  ],
+  "upcoming_value_diagnostics_count": 2,
+  "upcoming_predictions_without_exact_fresh_pair": 28,
+  "prospective_settled_market_bets_after_cutoff": 160,
   "prospective_minimum_sample_reached": true,
-  "prospective_probability_scored_unique_fixtures": 244,
-  "prospective_probability_settled_unique_fixtures": 244,
+  "prospective_probability_scored_unique_fixtures": 245,
+  "prospective_probability_settled_unique_fixtures": 245,
   "prospective_probability_validation_sample_met": true,
   "live_value_decisions_authorized": false,
   "release_decision": "RESEARCH_ONLY",
@@ -20152,12 +20353,12 @@
   "market_prices_used_as_model_inputs": false,
   "source_data_fingerprint": {
     "data/nba_history.json": "70f30b6bddc5f0dc8b3f83c0b7c3ca1c003fce90b3b53415ffcabb3b1ae2a88e",
-    "data/nba_predictions.json": "a7fd2ee2d465973c35f4766bc97103c309a621df8adac37ef251a0a5624e40a3",
-    "data/nba_totals_ledger.json": "9746120888fb7b64a0c2a2eefcf0e656addaadab53e577dec81486bc476218c8",
-    "data/nba_totals_publication_snapshots.json": "fcab86fc2cbbca91729a7785277e8b3b3a487136b2b2c3b2f117eea63c0f470c",
-    "data/nba_totals_probability_settlements.json": "d9699fb08ab5ffddbb0961fe54b99307448c2c37f5b2b6fab6a54fa9ec161919",
-    "data/nba_totals_price_capture_status.json": "2d9a2a6109a31642082d793988857551cba24efe5c3c5390b8f24d42817c7932",
-    "data/nba_totals_oos_value_test.json": "eb1b5055d544806e7212a8595480aedf6f58ce0f10ccb41430a1d5149f50bd2a",
+    "data/nba_predictions.json": "1b630853ff1e26748cab165deddb659e12cd57be2d2592051193cad45cf872ae",
+    "data/nba_totals_ledger.json": "f67c6dcab57da509957867d78353555742236947cd7d4bc441abd56c3af9416e",
+    "data/nba_totals_publication_snapshots.json": "9a585dfb25f88166a1044b4e2d76dcd45446c67e4ff76ebf3884e50fa866851d",
+    "data/nba_totals_probability_settlements.json": "226628f5f8aa647230e7f742760b8bcf8f0b45ccf66bf681c21184758150bd9f",
+    "data/nba_totals_price_capture_status.json": "a18ca642d31e95d00f723ecb6681824b85892afca22cadcfb58e78719541e94f",
+    "data/nba_totals_oos_value_test.json": "6d783c875691f29fd1bc486ba0c65331a9be86b1c06a4c15178aebfb3c8e2f9d",
     "scripts/expansion_pipeline.py": "b31be5dd45d79b4937f08fbe80b550e80c9add4c4c976b588197f1aa8b1fdbf3",
     "scripts/nba_totals_walk_forward.py": "3decae0437d5e19de07c5866097c2c996d15f0d701b94cee98d283e194d6172f",
     "scripts/refresh_nba_totals_oos_report.py": "5a0062724f2473bf390e8b8898b93dd98ed4db2759645ff62a46a6dfb8ad1ed0",
