@@ -5385,7 +5385,8 @@
     "round": "Group Stage",
     "rankings": {
       "p1": 135,
-      "p2": null
+      "p2": null,
+      "gap": null
     },
     "form": {
       "p1": 0.333,
@@ -5394,15 +5395,15 @@
       "p2_last10": ""
     },
     "probabilities": {
-      "p1": 0.48,
-      "p2": 0.52
+      "p1": 0.4881,
+      "p2": 0.5119
     },
     "pick": "p2",
-    "confidence": 0.52,
+    "confidence": 0.5119,
     "analytics": {
       "set_win_prob": {
-        "p1": 0.4867,
-        "p2": 0.5133
+        "p1": 0.4921,
+        "p2": 0.5079
       },
       "straight_sets": {
         "p1": 0.2368,
@@ -5413,19 +5414,41 @@
       "expected_games": 27.4,
       "total_games": {
         "line": 22.5,
-        "over": 0.8764,
-        "under": 0.1236,
+        "over": 0.7867,
+        "under": 0.2133,
         "pick": "over",
         "base_model_over": 0.8764,
         "base_model_under": 0.1236,
-        "source": "fixture-specific continuous set/game model"
+        "source": "continuous tennis model + walk-forward O/U calibration v4",
+        "pre_calibration_source": "walk-forward tennis set/game model",
+        "calibration_status": "PAPER_RESEARCH",
+        "calibration_features": {
+          "line": 22.5,
+          "three_sets_bin": "mid",
+          "confidence_bin": "low",
+          "tour": "ATP",
+          "empirical_over_rate": 0.4277,
+          "calibration_source": "line+three_sets+confidence+tour",
+          "empirical_weight": 0.2,
+          "prior_model_over": 0.8764,
+          "global_over_rate": 0.4442
+        }
       },
       "games_handicap": {
         "estimated_margin_p1": -0.02,
         "pick": "p2"
-      }
+      },
+      "set_win_prob_source": "stationary per-set probability inverted from the current calibrated ATP match probability; not conditional on set number or prior set outcomes",
+      "elo": {
+        "p1": 1500.0,
+        "p2": 1500.0,
+        "p1_win_prob": 0.5,
+        "weight": 0.0
+      },
+      "walkforward_raw_p1": 0.48,
+      "walkforward_calibrated_p1": 0.4881
     },
-    "model": "ESPN fixture + ATP/WTA ranking + recent form",
+    "model": "ESPN ATP base + prequential player Elo + chronological probability calibration",
     "prediction_status": "watch_projection",
     "projection_tier": "baseline_plus_enrichment",
     "evidence_depth": "tennis_forward_window_ranking_form_watch",
@@ -5438,7 +5461,8 @@
       "fixture_source": "ESPN public tennis scoreboard",
       "model_scope": "active ATP singles only; WTA retired",
       "qualification": "research watch only; canonical betting gates unchanged"
-    }
+    },
+    "model_version": "2026-11-10-atp-prequential-set-win-sync"
   },
   {
     "sport": "tennis",
@@ -5453,7 +5477,8 @@
     "round": "Group Stage",
     "rankings": {
       "p1": 139,
-      "p2": null
+      "p2": null,
+      "gap": null
     },
     "form": {
       "p1": 0.75,
@@ -5462,15 +5487,15 @@
       "p2_last10": "L"
     },
     "probabilities": {
-      "p1": 0.59,
-      "p2": 0.41
+      "p1": 0.5125,
+      "p2": 0.4875
     },
     "pick": "p1",
-    "confidence": 0.59,
+    "confidence": 0.5125,
     "analytics": {
       "set_win_prob": {
-        "p1": 0.5603,
-        "p2": 0.4397
+        "p1": 0.5084,
+        "p2": 0.4916
       },
       "straight_sets": {
         "p1": 0.3139,
@@ -5481,19 +5506,41 @@
       "expected_games": 26.97,
       "total_games": {
         "line": 22.5,
-        "over": 0.8566,
-        "under": 0.1434,
+        "over": 0.7708,
+        "under": 0.2292,
         "pick": "over",
         "base_model_over": 0.8566,
         "base_model_under": 0.1434,
-        "source": "fixture-specific continuous set/game model"
+        "source": "continuous tennis model + walk-forward O/U calibration v4",
+        "pre_calibration_source": "walk-forward tennis set/game model",
+        "calibration_status": "PAPER_RESEARCH",
+        "calibration_features": {
+          "line": 22.5,
+          "three_sets_bin": "mid",
+          "confidence_bin": "low",
+          "tour": "ATP",
+          "empirical_over_rate": 0.4277,
+          "calibration_source": "line+three_sets+confidence+tour",
+          "empirical_weight": 0.2,
+          "prior_model_over": 0.8566,
+          "global_over_rate": 0.4442
+        }
       },
       "games_handicap": {
         "estimated_margin_p1": 0.1,
         "pick": "p1"
-      }
+      },
+      "set_win_prob_source": "stationary per-set probability inverted from the current calibrated ATP match probability; not conditional on set number or prior set outcomes",
+      "elo": {
+        "p1": 1499.2,
+        "p2": 1500.0,
+        "p1_win_prob": 0.4988,
+        "weight": 0.75
+      },
+      "walkforward_raw_p1": 0.5216,
+      "walkforward_calibrated_p1": 0.5125
     },
-    "model": "ESPN fixture + ATP/WTA ranking + recent form",
+    "model": "ESPN ATP base + prequential player Elo + chronological probability calibration",
     "prediction_status": "watch_projection",
     "projection_tier": "baseline_plus_enrichment",
     "evidence_depth": "tennis_forward_window_ranking_form_watch",
@@ -5506,7 +5553,8 @@
       "fixture_source": "ESPN public tennis scoreboard",
       "model_scope": "active ATP singles only; WTA retired",
       "qualification": "research watch only; canonical betting gates unchanged"
-    }
+    },
+    "model_version": "2026-11-10-atp-prequential-set-win-sync"
   },
   {
     "sport": "football",
@@ -6158,7 +6206,8 @@
     "round": "Group Stage",
     "rankings": {
       "p1": 142,
-      "p2": 150
+      "p2": 150,
+      "gap": 8
     },
     "form": {
       "p1": 0.667,
@@ -6167,15 +6216,15 @@
       "p2_last10": ""
     },
     "probabilities": {
-      "p1": 0.5358,
-      "p2": 0.4642
+      "p1": 0.5077,
+      "p2": 0.4923
     },
     "pick": "p1",
-    "confidence": 0.5358,
+    "confidence": 0.5077,
     "analytics": {
       "set_win_prob": {
-        "p1": 0.5239,
-        "p2": 0.4761
+        "p1": 0.5051,
+        "p2": 0.4949
       },
       "straight_sets": {
         "p1": 0.2745,
@@ -6186,19 +6235,41 @@
       "expected_games": 27.31,
       "total_games": {
         "line": 22.5,
-        "over": 0.8725,
-        "under": 0.1275,
+        "over": 0.7835,
+        "under": 0.2165,
         "pick": "over",
         "base_model_over": 0.8725,
         "base_model_under": 0.1275,
-        "source": "fixture-specific continuous set/game model"
+        "source": "continuous tennis model + walk-forward O/U calibration v4",
+        "pre_calibration_source": "walk-forward tennis set/game model",
+        "calibration_status": "PAPER_RESEARCH",
+        "calibration_features": {
+          "line": 22.5,
+          "three_sets_bin": "mid",
+          "confidence_bin": "low",
+          "tour": "ATP",
+          "empirical_over_rate": 0.4277,
+          "calibration_source": "line+three_sets+confidence+tour",
+          "empirical_weight": 0.2,
+          "prior_model_over": 0.8725,
+          "global_over_rate": 0.4442
+        }
       },
       "games_handicap": {
         "estimated_margin_p1": 0.04,
         "pick": "p1"
-      }
+      },
+      "set_win_prob_source": "stationary per-set probability inverted from the current calibrated ATP match probability; not conditional on set number or prior set outcomes",
+      "elo": {
+        "p1": 1500.4,
+        "p2": 1500.0,
+        "p1_win_prob": 0.5006,
+        "weight": 0.75
+      },
+      "walkforward_raw_p1": 0.5094,
+      "walkforward_calibrated_p1": 0.5077
     },
-    "model": "ESPN fixture + ATP/WTA ranking + recent form",
+    "model": "ESPN ATP base + prequential player Elo + chronological probability calibration",
     "prediction_status": "watch_projection",
     "projection_tier": "baseline_plus_enrichment",
     "evidence_depth": "tennis_forward_window_ranking_form_watch",
@@ -6211,7 +6282,8 @@
       "fixture_source": "ESPN public tennis scoreboard",
       "model_scope": "active ATP singles only; WTA retired",
       "qualification": "research watch only; canonical betting gates unchanged"
-    }
+    },
+    "model_version": "2026-11-10-atp-prequential-set-win-sync"
   },
   {
     "sport": "football",
@@ -14245,7 +14317,8 @@
     "round": "Group Stage",
     "rankings": {
       "p1": 71,
-      "p2": null
+      "p2": null,
+      "gap": null
     },
     "form": {
       "p1": 0.0,
@@ -14254,15 +14327,15 @@
       "p2_last10": "LL"
     },
     "probabilities": {
-      "p1": 0.5,
-      "p2": 0.5
+      "p1": 0.5141,
+      "p2": 0.4859
     },
     "pick": "p1",
-    "confidence": 0.5,
+    "confidence": 0.5141,
     "analytics": {
       "set_win_prob": {
-        "p1": 0.5,
-        "p2": 0.5
+        "p1": 0.5094,
+        "p2": 0.4906
       },
       "straight_sets": {
         "p1": 0.25,
@@ -14273,19 +14346,41 @@
       "expected_games": 27.5,
       "total_games": {
         "line": 22.5,
-        "over": 0.8808,
-        "under": 0.1192,
+        "over": 0.7902,
+        "under": 0.2098,
         "pick": "over",
         "base_model_over": 0.8808,
         "base_model_under": 0.1192,
-        "source": "fixture-specific continuous set/game model"
+        "source": "continuous tennis model + walk-forward O/U calibration v4",
+        "pre_calibration_source": "walk-forward tennis set/game model",
+        "calibration_status": "PAPER_RESEARCH",
+        "calibration_features": {
+          "line": 22.5,
+          "three_sets_bin": "mid",
+          "confidence_bin": "low",
+          "tour": "ATP",
+          "empirical_over_rate": 0.4277,
+          "calibration_source": "line+three_sets+confidence+tour",
+          "empirical_weight": 0.2,
+          "prior_model_over": 0.8808,
+          "global_over_rate": 0.4442
+        }
       },
       "games_handicap": {
         "estimated_margin_p1": -0.0,
         "pick": "p1"
-      }
+      },
+      "set_win_prob_source": "stationary per-set probability inverted from the current calibrated ATP match probability; not conditional on set number or prior set outcomes",
+      "elo": {
+        "p1": 1523.6,
+        "p2": 1500.0,
+        "p1_win_prob": 0.5339,
+        "weight": 0.75
+      },
+      "walkforward_raw_p1": 0.5254,
+      "walkforward_calibrated_p1": 0.5141
     },
-    "model": "ESPN fixture + ATP/WTA ranking + recent form",
+    "model": "ESPN ATP base + prequential player Elo + chronological probability calibration",
     "prediction_status": "watch_projection",
     "projection_tier": "baseline_plus_enrichment",
     "evidence_depth": "tennis_forward_window_ranking_form_watch",
@@ -14298,7 +14393,8 @@
       "fixture_source": "ESPN public tennis scoreboard",
       "model_scope": "active ATP singles only; WTA retired",
       "qualification": "research watch only; canonical betting gates unchanged"
-    }
+    },
+    "model_version": "2026-11-10-atp-prequential-set-win-sync"
   },
   {
     "sport": "tennis",
@@ -14313,7 +14409,8 @@
     "round": "Group Stage",
     "rankings": {
       "p1": 150,
-      "p2": null
+      "p2": null,
+      "gap": null
     },
     "form": {
       "p1": 0.5,
@@ -14322,15 +14419,15 @@
       "p2_last10": "LL"
     },
     "probabilities": {
-      "p1": 0.56,
-      "p2": 0.44
+      "p1": 0.4811,
+      "p2": 0.5189
     },
-    "pick": "p1",
-    "confidence": 0.56,
+    "pick": "p2",
+    "confidence": 0.5189,
     "analytics": {
       "set_win_prob": {
-        "p1": 0.5401,
-        "p2": 0.4599
+        "p1": 0.4874,
+        "p2": 0.5126
       },
       "straight_sets": {
         "p1": 0.2917,
@@ -14341,19 +14438,41 @@
       "expected_games": 27.16,
       "total_games": {
         "line": 22.5,
-        "over": 0.866,
-        "under": 0.134,
+        "over": 0.7783,
+        "under": 0.2217,
         "pick": "over",
         "base_model_over": 0.866,
         "base_model_under": 0.134,
-        "source": "fixture-specific continuous set/game model"
+        "source": "continuous tennis model + walk-forward O/U calibration v4",
+        "pre_calibration_source": "walk-forward tennis set/game model",
+        "calibration_status": "PAPER_RESEARCH",
+        "calibration_features": {
+          "line": 22.5,
+          "three_sets_bin": "mid",
+          "confidence_bin": "low",
+          "tour": "ATP",
+          "empirical_over_rate": 0.4277,
+          "calibration_source": "line+three_sets+confidence+tour",
+          "empirical_weight": 0.2,
+          "prior_model_over": 0.866,
+          "global_over_rate": 0.4442
+        }
       },
       "games_handicap": {
         "estimated_margin_p1": 0.06,
         "pick": "p1"
-      }
+      },
+      "set_win_prob_source": "stationary per-set probability inverted from the current calibrated ATP match probability; not conditional on set number or prior set outcomes",
+      "elo": {
+        "p1": 1500.0,
+        "p2": 1500.0,
+        "p1_win_prob": 0.5,
+        "weight": 0.0
+      },
+      "walkforward_raw_p1": 0.56,
+      "walkforward_calibrated_p1": 0.4811
     },
-    "model": "ESPN fixture + ATP/WTA ranking + recent form",
+    "model": "ESPN ATP base + prequential player Elo + chronological probability calibration",
     "prediction_status": "watch_projection",
     "projection_tier": "baseline_plus_enrichment",
     "evidence_depth": "tennis_forward_window_ranking_form_watch",
@@ -14366,7 +14485,8 @@
       "fixture_source": "ESPN public tennis scoreboard",
       "model_scope": "active ATP singles only; WTA retired",
       "qualification": "research watch only; canonical betting gates unchanged"
-    }
+    },
+    "model_version": "2026-11-10-atp-prequential-set-win-sync"
   },
   {
     "sport": "tennis",
@@ -14381,7 +14501,8 @@
     "round": "Group Stage",
     "rankings": {
       "p1": 142,
-      "p2": null
+      "p2": null,
+      "gap": null
     },
     "form": {
       "p1": 0.667,
@@ -14390,15 +14511,15 @@
       "p2_last10": "LL"
     },
     "probabilities": {
-      "p1": 0.58,
-      "p2": 0.42
+      "p1": 0.5121,
+      "p2": 0.4879
     },
     "pick": "p1",
-    "confidence": 0.58,
+    "confidence": 0.5121,
     "analytics": {
       "set_win_prob": {
-        "p1": 0.5535,
-        "p2": 0.4465
+        "p1": 0.5081,
+        "p2": 0.4919
       },
       "straight_sets": {
         "p1": 0.3064,
@@ -14409,19 +14530,41 @@
       "expected_games": 27.04,
       "total_games": {
         "line": 22.5,
-        "over": 0.8599,
-        "under": 0.1401,
+        "over": 0.7735,
+        "under": 0.2265,
         "pick": "over",
         "base_model_over": 0.8599,
         "base_model_under": 0.1401,
-        "source": "fixture-specific continuous set/game model"
+        "source": "continuous tennis model + walk-forward O/U calibration v4",
+        "pre_calibration_source": "walk-forward tennis set/game model",
+        "calibration_status": "PAPER_RESEARCH",
+        "calibration_features": {
+          "line": 22.5,
+          "three_sets_bin": "mid",
+          "confidence_bin": "low",
+          "tour": "ATP",
+          "empirical_over_rate": 0.4277,
+          "calibration_source": "line+three_sets+confidence+tour",
+          "empirical_weight": 0.2,
+          "prior_model_over": 0.8599,
+          "global_over_rate": 0.4442
+        }
       },
       "games_handicap": {
         "estimated_margin_p1": 0.09,
         "pick": "p1"
-      }
+      },
+      "set_win_prob_source": "stationary per-set probability inverted from the current calibrated ATP match probability; not conditional on set number or prior set outcomes",
+      "elo": {
+        "p1": 1500.4,
+        "p2": 1500.0,
+        "p1_win_prob": 0.5006,
+        "weight": 0.75
+      },
+      "walkforward_raw_p1": 0.5205,
+      "walkforward_calibrated_p1": 0.5121
     },
-    "model": "ESPN fixture + ATP/WTA ranking + recent form",
+    "model": "ESPN ATP base + prequential player Elo + chronological probability calibration",
     "prediction_status": "watch_projection",
     "projection_tier": "baseline_plus_enrichment",
     "evidence_depth": "tennis_forward_window_ranking_form_watch",
@@ -14434,7 +14577,8 @@
       "fixture_source": "ESPN public tennis scoreboard",
       "model_scope": "active ATP singles only; WTA retired",
       "qualification": "research watch only; canonical betting gates unchanged"
-    }
+    },
+    "model_version": "2026-11-10-atp-prequential-set-win-sync"
   },
   {
     "sport": "tennis",
@@ -14459,15 +14603,15 @@
       "p2_last10": ""
     },
     "probabilities": {
-      "p1": 0.408,
-      "p2": 0.592
+      "p1": 0.5061,
+      "p2": 0.4939
     },
-    "pick": "p2",
-    "confidence": 0.592,
+    "pick": "p1",
+    "confidence": 0.5061,
     "analytics": {
       "set_win_prob": {
-        "p1": 0.4384,
-        "p2": 0.5616
+        "p1": 0.5041,
+        "p2": 0.4959
       },
       "straight_sets": {
         "p1": 0.1922,
@@ -14546,9 +14690,18 @@
       "games_handicap": {
         "estimated_margin_p1": 0.0,
         "pick": null
-      }
+      },
+      "set_win_prob_source": "stationary per-set probability inverted from the current calibrated ATP match probability; not conditional on set number or prior set outcomes",
+      "elo": {
+        "p1": 1500.0,
+        "p2": 1500.0,
+        "p1_win_prob": 0.5,
+        "weight": 0.0
+      },
+      "walkforward_raw_p1": 0.408,
+      "walkforward_calibrated_p1": 0.5061
     },
-    "model": "recent form only",
+    "model": "ESPN ATP base + prequential player Elo + chronological probability calibration",
     "signal_quality": {
       "components": 0,
       "max_components": 5,
@@ -14586,7 +14739,7 @@
       "empirical": 0.8011,
       "raw": 0.7189
     },
-    "model_version": "5.0 historical-calibrated",
+    "model_version": "2026-11-10-atp-prequential-set-win-sync",
     "calculated_at": "2026-12-08T10:54:22.685136+00:00",
     "architecture": "competition statistical model + current market benchmark + calibration + value",
     "decision": "PAPER ONLY",
@@ -14631,7 +14784,7 @@
     "rankings": {
       "p1": 71,
       "p2": 142,
-      "gap": 71.0
+      "gap": 71
     },
     "form": {
       "p1": 0.0,
@@ -14640,15 +14793,15 @@
       "p2_last10": "WWLWWL"
     },
     "probabilities": {
-      "p1": 0.6087,
-      "p2": 0.3913
+      "p1": 0.478,
+      "p2": 0.522
     },
-    "pick": "p1",
-    "confidence": 0.6087,
+    "pick": "p2",
+    "confidence": 0.522,
     "analytics": {
       "set_win_prob": {
-        "p1": 0.573,
-        "p2": 0.427
+        "p1": 0.4853,
+        "p2": 0.5147
       },
       "straight_sets": {
         "p1": 0.3283,
@@ -14727,9 +14880,18 @@
       "games_handicap": {
         "estimated_margin_p1": 0.09,
         "pick": "p1"
-      }
+      },
+      "set_win_prob_source": "stationary per-set probability inverted from the current calibrated ATP match probability; not conditional on set number or prior set outcomes",
+      "elo": {
+        "p1": 1523.6,
+        "p2": 1500.4,
+        "p1_win_prob": 0.5333,
+        "weight": 0.75
+      },
+      "walkforward_raw_p1": 0.5521,
+      "walkforward_calibrated_p1": 0.478
     },
-    "model": "ATP/WTA ranking + recent form",
+    "model": "ESPN ATP base + prequential player Elo + chronological probability calibration",
     "signal_quality": {
       "components": 4,
       "max_components": 5,
@@ -14767,7 +14929,7 @@
       "empirical": 0.8011,
       "raw": 0.747
     },
-    "model_version": "5.0 historical-calibrated",
+    "model_version": "2026-11-10-atp-prequential-set-win-sync",
     "calculated_at": "2026-12-08T10:54:22.685136+00:00",
     "architecture": "competition statistical model + current market benchmark + calibration + value",
     "decision": "PAPER ONLY",
@@ -14812,7 +14974,7 @@
     "rankings": {
       "p1": 71,
       "p2": 150,
-      "gap": 79.0
+      "gap": 79
     },
     "form": {
       "p1": 0.0,
@@ -14821,15 +14983,15 @@
       "p2_last10": ""
     },
     "probabilities": {
-      "p1": 0.6245,
-      "p2": 0.3755
+      "p1": 0.4797,
+      "p2": 0.5203
     },
-    "pick": "p1",
-    "confidence": 0.6245,
+    "pick": "p2",
+    "confidence": 0.5203,
     "analytics": {
       "set_win_prob": {
-        "p1": 0.5838,
-        "p2": 0.4162
+        "p1": 0.4865,
+        "p2": 0.5135
       },
       "straight_sets": {
         "p1": 0.3408,
@@ -14908,9 +15070,18 @@
       "games_handicap": {
         "estimated_margin_p1": 0.08,
         "pick": "p1"
-      }
+      },
+      "set_win_prob_source": "stationary per-set probability inverted from the current calibrated ATP match probability; not conditional on set number or prior set outcomes",
+      "elo": {
+        "p1": 1523.6,
+        "p2": 1500.0,
+        "p1_win_prob": 0.5339,
+        "weight": 0.75
+      },
+      "walkforward_raw_p1": 0.5565,
+      "walkforward_calibrated_p1": 0.4797
     },
-    "model": "ATP/WTA ranking + recent form",
+    "model": "ESPN ATP base + prequential player Elo + chronological probability calibration",
     "signal_quality": {
       "components": 3,
       "max_components": 5,
@@ -14948,7 +15119,7 @@
       "empirical": 0.8011,
       "raw": 0.7369
     },
-    "model_version": "5.0 historical-calibrated",
+    "model_version": "2026-11-10-atp-prequential-set-win-sync",
     "calculated_at": "2026-12-08T10:54:22.685136+00:00",
     "architecture": "competition statistical model + current market benchmark + calibration + value",
     "decision": "PAPER ONLY",
@@ -14992,7 +15163,8 @@
     "round": "Group Stage",
     "rankings": {
       "p1": 135,
-      "p2": 139
+      "p2": 139,
+      "gap": 4
     },
     "form": {
       "p1": 0.333,
@@ -15001,15 +15173,15 @@
       "p2_last10": "WWWWLWWL"
     },
     "probabilities": {
-      "p1": 0.4584,
-      "p2": 0.5416
+      "p1": 0.4923,
+      "p2": 0.5077
     },
     "pick": "p2",
-    "confidence": 0.5416,
+    "confidence": 0.5077,
     "analytics": {
       "set_win_prob": {
-        "p1": 0.4723,
-        "p2": 0.5277
+        "p1": 0.4949,
+        "p2": 0.5051
       },
       "straight_sets": {
         "p1": 0.223,
@@ -15020,19 +15192,41 @@
       "expected_games": 27.28,
       "total_games": {
         "line": 22.5,
-        "over": 0.871,
-        "under": 0.129,
+        "over": 0.7823,
+        "under": 0.2177,
         "pick": "over",
         "base_model_over": 0.871,
         "base_model_under": 0.129,
-        "source": "fixture-specific continuous set/game model"
+        "source": "continuous tennis model + walk-forward O/U calibration v4",
+        "pre_calibration_source": "walk-forward tennis set/game model",
+        "calibration_status": "PAPER_RESEARCH",
+        "calibration_features": {
+          "line": 22.5,
+          "three_sets_bin": "mid",
+          "confidence_bin": "low",
+          "tour": "ATP",
+          "empirical_over_rate": 0.4277,
+          "calibration_source": "line+three_sets+confidence+tour",
+          "empirical_weight": 0.2,
+          "prior_model_over": 0.871,
+          "global_over_rate": 0.4442
+        }
       },
       "games_handicap": {
         "estimated_margin_p1": -0.04,
         "pick": "p2"
-      }
+      },
+      "set_win_prob_source": "stationary per-set probability inverted from the current calibrated ATP match probability; not conditional on set number or prior set outcomes",
+      "elo": {
+        "p1": 1500.0,
+        "p2": 1499.2,
+        "p1_win_prob": 0.5012,
+        "weight": 0.75
+      },
+      "walkforward_raw_p1": 0.4905,
+      "walkforward_calibrated_p1": 0.4923
     },
-    "model": "ESPN fixture + ATP/WTA ranking + recent form",
+    "model": "ESPN ATP base + prequential player Elo + chronological probability calibration",
     "prediction_status": "watch_projection",
     "projection_tier": "baseline_plus_enrichment",
     "evidence_depth": "tennis_forward_window_ranking_form_watch",
@@ -15045,7 +15239,8 @@
       "fixture_source": "ESPN public tennis scoreboard",
       "model_scope": "active ATP singles only; WTA retired",
       "qualification": "research watch only; canonical betting gates unchanged"
-    }
+    },
+    "model_version": "2026-11-10-atp-prequential-set-win-sync"
   },
   {
     "sport": "tennis",
@@ -15060,7 +15255,8 @@
     "round": "Group Stage",
     "rankings": {
       "p1": 135,
-      "p2": null
+      "p2": null,
+      "gap": null
     },
     "form": {
       "p1": 0.333,
@@ -15069,15 +15265,15 @@
       "p2_last10": "L"
     },
     "probabilities": {
-      "p1": 0.54,
-      "p2": 0.46
+      "p1": 0.5199,
+      "p2": 0.4801
     },
     "pick": "p1",
-    "confidence": 0.54,
+    "confidence": 0.5199,
     "analytics": {
       "set_win_prob": {
-        "p1": 0.5267,
-        "p2": 0.4733
+        "p1": 0.5133,
+        "p2": 0.4867
       },
       "straight_sets": {
         "p1": 0.2774,
@@ -15088,19 +15284,41 @@
       "expected_games": 27.28,
       "total_games": {
         "line": 22.5,
-        "over": 0.8714,
-        "under": 0.1286,
+        "over": 0.7827,
+        "under": 0.2173,
         "pick": "over",
         "base_model_over": 0.8714,
         "base_model_under": 0.1286,
-        "source": "fixture-specific continuous set/game model"
+        "source": "continuous tennis model + walk-forward O/U calibration v4",
+        "pre_calibration_source": "walk-forward tennis set/game model",
+        "calibration_status": "PAPER_RESEARCH",
+        "calibration_features": {
+          "line": 22.5,
+          "three_sets_bin": "mid",
+          "confidence_bin": "low",
+          "tour": "ATP",
+          "empirical_over_rate": 0.4277,
+          "calibration_source": "line+three_sets+confidence+tour",
+          "empirical_weight": 0.2,
+          "prior_model_over": 0.8714,
+          "global_over_rate": 0.4442
+        }
       },
       "games_handicap": {
         "estimated_margin_p1": 0.04,
         "pick": "p1"
-      }
+      },
+      "set_win_prob_source": "stationary per-set probability inverted from the current calibrated ATP match probability; not conditional on set number or prior set outcomes",
+      "elo": {
+        "p1": 1500.0,
+        "p2": 1500.0,
+        "p1_win_prob": 0.5,
+        "weight": 0.0
+      },
+      "walkforward_raw_p1": 0.54,
+      "walkforward_calibrated_p1": 0.5199
     },
-    "model": "ESPN fixture + ATP/WTA ranking + recent form",
+    "model": "ESPN ATP base + prequential player Elo + chronological probability calibration",
     "prediction_status": "watch_projection",
     "projection_tier": "baseline_plus_enrichment",
     "evidence_depth": "tennis_forward_window_ranking_form_watch",
@@ -15113,7 +15331,8 @@
       "fixture_source": "ESPN public tennis scoreboard",
       "model_scope": "active ATP singles only; WTA retired",
       "qualification": "research watch only; canonical betting gates unchanged"
-    }
+    },
+    "model_version": "2026-11-10-atp-prequential-set-win-sync"
   },
   {
     "sport": "tennis",
@@ -15128,7 +15347,8 @@
     "round": "Group Stage",
     "rankings": {
       "p1": 139,
-      "p2": null
+      "p2": null,
+      "gap": null
     },
     "form": {
       "p1": 0.75,
@@ -15137,15 +15357,15 @@
       "p2_last10": ""
     },
     "probabilities": {
-      "p1": 0.53,
-      "p2": 0.47
+      "p1": 0.5065,
+      "p2": 0.4935
     },
     "pick": "p1",
-    "confidence": 0.53,
+    "confidence": 0.5065,
     "analytics": {
       "set_win_prob": {
-        "p1": 0.52,
-        "p2": 0.48
+        "p1": 0.5044,
+        "p2": 0.4956
       },
       "straight_sets": {
         "p1": 0.2704,
@@ -15156,19 +15376,41 @@
       "expected_games": 27.34,
       "total_games": {
         "line": 22.5,
-        "over": 0.874,
-        "under": 0.126,
+        "over": 0.7847,
+        "under": 0.2153,
         "pick": "over",
         "base_model_over": 0.874,
         "base_model_under": 0.126,
-        "source": "fixture-specific continuous set/game model"
+        "source": "continuous tennis model + walk-forward O/U calibration v4",
+        "pre_calibration_source": "walk-forward tennis set/game model",
+        "calibration_status": "PAPER_RESEARCH",
+        "calibration_features": {
+          "line": 22.5,
+          "three_sets_bin": "mid",
+          "confidence_bin": "low",
+          "tour": "ATP",
+          "empirical_over_rate": 0.4277,
+          "calibration_source": "line+three_sets+confidence+tour",
+          "empirical_weight": 0.2,
+          "prior_model_over": 0.874,
+          "global_over_rate": 0.4442
+        }
       },
       "games_handicap": {
         "estimated_margin_p1": 0.03,
         "pick": "p1"
-      }
+      },
+      "set_win_prob_source": "stationary per-set probability inverted from the current calibrated ATP match probability; not conditional on set number or prior set outcomes",
+      "elo": {
+        "p1": 1499.2,
+        "p2": 1500.0,
+        "p1_win_prob": 0.4988,
+        "weight": 0.75
+      },
+      "walkforward_raw_p1": 0.5066,
+      "walkforward_calibrated_p1": 0.5065
     },
-    "model": "ESPN fixture + ATP/WTA ranking + recent form",
+    "model": "ESPN ATP base + prequential player Elo + chronological probability calibration",
     "prediction_status": "watch_projection",
     "projection_tier": "baseline_plus_enrichment",
     "evidence_depth": "tennis_forward_window_ranking_form_watch",
@@ -15181,7 +15423,8 @@
       "fixture_source": "ESPN public tennis scoreboard",
       "model_scope": "active ATP singles only; WTA retired",
       "qualification": "research watch only; canonical betting gates unchanged"
-    }
+    },
+    "model_version": "2026-11-10-atp-prequential-set-win-sync"
   },
   {
     "sport": "football",
