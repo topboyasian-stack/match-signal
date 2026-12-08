@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T02:59:56.259360+00:00",
+  "generated_at": "2026-12-08T03:09:23.021664+00:00",
   "engine_version": "V6.1-RESEARCH-GATED",
   "mode": "PAPER_ONLY",
   "target_legs": "Upcoming Desk is primary only after its own settled-ticket sample (n≥10) and realized flat-stake ROI ≥2% pass; otherwise use a separately qualified fallback or NO_BET. Desk 2–4 legs target 3.00x–4.00x with exact-line walk-forward and fresh-price gates; standard fallback 2.80x minimum / 2.80x preferred; compact eFootball 2.00x+ only when all gates pass",
@@ -73,14 +73,14 @@
       "source": "canonical_predictions",
       "stats": {
         "provider": "SportyBet NG",
-        "fetched_at": "2026-12-08T02:59:47.791699+00:00",
+        "fetched_at": "2026-12-08T03:09:17.865637+00:00",
         "football_events": 0,
         "tennis_events": 0,
         "matched": 0,
         "unmatched": 72,
         "match_errors": [],
         "fetch_errors": [
-          "football: 503 Server Error: Service Unavailable for url: https://match-signal.pages.dev/api/sportybet?sportId=sr%3Asport%3A1&marketId=1%2C18%2C10%2C29%2C11%2C14%2C26%2C36%2C60100%2C186%2C189%2C202%2C204%2C210&pageSize=100&pageNum=1&todayGames=false&timeline=720&_t=1796698787791",
+          "football: SportyBet bizCode 19411",
           "tennis: SportyBet bizCode 19411"
         ],
         "per_sport": {
@@ -138,7 +138,7 @@
                 "reason": "market_feed_empty"
               }
             ],
-            "fetch_error": "503 Server Error: Service Unavailable for url: https://match-signal.pages.dev/api/sportybet?sportId=sr%3Asport%3A1&marketId=1%2C18%2C10%2C29%2C11%2C14%2C26%2C36%2C60100%2C186%2C189%2C202%2C204%2C210&pageSize=100&pageNum=1&todayGames=false&t",
+            "fetch_error": "SportyBet bizCode 19411",
             "match_rate": 0.0,
             "winner_price_coverage": 0.0
           },
@@ -210,7 +210,7 @@
       "rejected_evidence": 0,
       "rejected_ticket_performance": 0,
       "rejected_results_first": 0,
-      "current_feed_events": 241,
+      "current_feed_events": 237,
       "model_templates": 18,
       "current_market_candidates": 0,
       "evidence_value_candidates": 0,
@@ -331,10 +331,10 @@
       "score_derived_evidence": {
         "enabled": true,
         "source": "data/virtual_lab_archive/settlements/*.jsonl final scores",
-        "unique_score_events": 450,
+        "unique_score_events": 472,
         "conflicting_score_events_skipped": 0,
         "derived_product_line_side_pairs": 34,
-        "derived_rows": 15300,
+        "derived_rows": 16048,
         "min_direct_observations_before_replay": 8,
         "max_replayed_half_line": 25.5,
         "policy": "Active eFootball only; half-goal lines only; one row per unique event; used only when direct exact line/side history has fewer than 8 rows; current exact SportyBet quote and all value/quality/ticket gates remain mandatory.",
@@ -349,10 +349,10 @@
       ],
       "discovery_universe": {
         "scope": "all current SportyBet eFootball events and every observed O/U line inside the Builder horizon",
-        "events_scanned": 92,
-        "product_line_pairs_scanned": 11,
+        "events_scanned": 88,
+        "product_line_pairs_scanned": 10,
         "modelable_product_line_side_pairs": 18,
-        "product_line_side_pairs_without_8_settled_observations": 4,
+        "product_line_side_pairs_without_8_settled_observations": 2,
         "score_derived_modelable_product_line_side_pairs": 1,
         "note": "No-evidence lines remain discovery-only. Thin eFootball half-line keys may use one outcome per unique settled score when fewer than 8 direct exact-line/side rows exist; current exact-line SportyBet price and all existing gates remain mandatory."
       },
@@ -365,7 +365,7 @@
         "matched_by_id": 0,
         "matched_by_match": 0,
         "matched_by_participant_time": 0,
-        "unmatched": 1139
+        "unmatched": 1131
       },
       "upcoming_desk_research": {
         "enabled": true,
@@ -379,8 +379,8 @@
         "max_legs": 4,
         "rejections": {
           "outside_active_efootball_scope": 959,
-          "missing_probability_exact_line_or_price": 126,
-          "outside_builder_horizon": 54
+          "missing_probability_exact_line_or_price": 122,
+          "outside_builder_horizon": 50
         },
         "policy": "paper-only Desk lane; base model and model-qualified competition + active Desk calibration + >=100 exact-line walk-forward rows at >=60%; exact-line research can cross the official raw model-line allowlist without changing official qualification; current SportyBet quote and standard Builder price/edge gates remain mandatory"
       },
@@ -391,7 +391,7 @@
         "matched_by_id": 0,
         "matched_by_match": 0,
         "matched_by_participant_time": 0,
-        "unmatched": 1139,
+        "unmatched": 1131,
         "samples": [],
         "source": "live_refresh_unavailable",
         "market_samples": []
