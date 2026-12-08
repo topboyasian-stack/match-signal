@@ -4,24 +4,52 @@
   "qualified_best_quote_coverage_status": "INCOMPLETE",
   "qualified_best_candidate_pool_rows": 0,
   "qualified_best_model_qualified_rows": 0,
-  "booking_api_status": "NO_FUTURE_BATCH",
+  "booking_api_status": "VERIFIED",
   "qualified_alternatives_status": "READY",
-  "qualified_alternatives_count": 68,
+  "qualified_alternatives_count": 82,
   "qualified_alternatives": {
-    "verified_at": "2026-12-08T12:24:30.033Z",
+    "verified_at": "2026-12-08T17:09:10.583Z",
     "endpoint": "/api/public/market-alternatives",
     "api_status": "OK",
     "status": "READY",
-    "alternative_count": 68,
-    "visible_candidate_count": 152,
-    "unique_fixture_count": 63,
-    "builder_qualified_count": 43,
-    "research_only_count": 109,
+    "alternative_count": 82,
+    "visible_candidate_count": 121,
+    "unique_fixture_count": 53,
+    "builder_qualified_count": 0,
+    "research_only_count": 121,
     "sports": [
       "efootball",
       "football"
     ],
     "sample": [
+      {
+        "sport": "football",
+        "product": null,
+        "event_id": "401915287",
+        "match": "Napoli vs Club Brugge",
+        "market": "total",
+        "pick": "over",
+        "line": 0.5,
+        "odds": 1.01,
+        "probability": 0.976623,
+        "start_time": "2026-12-08T20:00Z",
+        "quote_status": "FRESH_EXACT",
+        "qualification_status": "RESEARCH_ONLY"
+      },
+      {
+        "sport": "football",
+        "product": null,
+        "event_id": "401915287",
+        "match": "Napoli vs Club Brugge",
+        "market": "total",
+        "pick": "over",
+        "line": 1.5,
+        "odds": 1.1,
+        "probability": 0.888854,
+        "start_time": "2026-12-08T20:00Z",
+        "quote_status": "STALE",
+        "qualification_status": "RESEARCH_ONLY_QUOTE_NOT_CURRENT"
+      },
       {
         "sport": "football",
         "product": null,
@@ -51,44 +79,16 @@
         "qualification_status": "RESEARCH_ONLY_QUOTE_NOT_CURRENT"
       },
       {
-        "sport": "football",
-        "product": null,
-        "event_id": "401915287",
-        "match": "Napoli vs Club Brugge",
-        "market": "total",
-        "pick": "over",
-        "line": 0.5,
-        "odds": 1.01,
-        "probability": 0.976943,
-        "start_time": "2026-12-08T20:00Z",
-        "quote_status": "STALE",
-        "qualification_status": "RESEARCH_ONLY_QUOTE_NOT_CURRENT"
-      },
-      {
-        "sport": "football",
-        "product": null,
-        "event_id": "401915287",
-        "match": "Napoli vs Club Brugge",
-        "market": "total",
-        "pick": "over",
-        "line": 1.5,
-        "odds": 1.13,
-        "probability": 0.890024,
-        "start_time": "2026-12-08T20:00Z",
-        "quote_status": "STALE",
-        "qualification_status": "RESEARCH_ONLY_QUOTE_NOT_CURRENT"
-      },
-      {
         "sport": "efootball",
         "product": "efootball_gt",
-        "event_id": "sr:match:BAaJJxErDdfiqLADwM6AY7w",
-        "match": "Bayern Munchen (Virtual_10) vs Leverkusen (Virtual_11)",
+        "event_id": "sr:match:BAaJQgUUPfQuSh7hcBX4eVg",
+        "match": "Atleti (pimchik) vs Real Madrid (Andrew)",
         "market": "total",
         "pick": "over",
-        "line": 3.5,
-        "odds": 1.57,
-        "probability": 0.65,
-        "start_time": "2026-12-08T12:40:00+00:00",
+        "line": 4.5,
+        "odds": 1.82,
+        "probability": 0.7,
+        "start_time": "2026-12-08T20:30:00+00:00",
         "quote_status": "STALE",
         "qualification_status": "RESEARCH_ONLY_QUOTE_NOT_CURRENT"
       }
@@ -96,63 +96,91 @@
   },
   "shared_ticket_drawer_status": "READY",
   "provider": "Cloudflare Pages",
-  "source_commit": "6a1607a93180cd980cdbc6fbeb8dee7b3296f596",
-  "verified_at": "2026-12-08T12:24:45.986473+00:00",
+  "source_commit": "4aa0d5c3480be713ac32ec7487ee615cd27a4d9e",
+  "verified_at": "2026-12-08T17:09:29.143326+00:00",
   "live_virtual_feed": {
     "endpoint": "/api/sportybet-virtual",
-    "verified_at": "2026-12-08T12:24:44.719Z",
-    "status": "LIVE",
-    "events_count": 100,
-    "product_counts": {
-      "efootball_gt": 100
-    },
+    "verified_at": "2026-12-08T17:09:28.118Z",
+    "status": "UPSTREAM_EMPTY",
+    "events_count": 0,
+    "product_counts": {},
     "source_status": {
       "efootball_live": {
         "status": "EMPTY",
         "events": 0,
-        "latency_ms": 294,
+        "latency_ms": 239,
         "endpoint": "/api/ng/factsCenter/wapConfigurableIndexLiveEvents"
       },
       "vfootball_live": {
         "status": "EMPTY",
         "events": 0,
-        "latency_ms": 1307,
+        "latency_ms": 661,
         "endpoint": "/api/ng/factsCenter/wapConfigurableIndexLiveEvents"
       },
       "efootball": {
-        "status": "LIVE",
-        "events": 100,
-        "attempts": 1,
-        "retried": false,
-        "latency_ms": 1389,
+        "status": "ERROR",
+        "events": 0,
+        "attempts": 2,
+        "retried": true,
+        "latency_ms": 695,
         "endpoint": "/api/ng/factsCenter/pcUpcomingEvents",
-        "primary_endpoint": "/api/ng/factsCenter/pcUpcomingEvents"
+        "primary_endpoint": "/api/ng/factsCenter/pcUpcomingEvents",
+        "fallback_attempted": true,
+        "fallback_used": false,
+        "fallback_endpoint": "/api/ng/factsCenter/wapConfigurableUpcomingEvents",
+        "error": "primary /api/ng/factsCenter/pcUpcomingEvents failed or was empty: /api/ng/factsCenter/pcUpcomingEvents bizCode 19411; fallback /api/ng/factsCenter/wapConfigurableUpcomingEvents returned no tournaments/events"
       },
       "vfootball": {
         "status": "ERROR",
         "events": 0,
-        "latency_ms": 1836,
+        "latency_ms": 983,
         "error": "/api/ng/factsCenter/pcUpcomingEvents bizCode 19411"
       }
     },
     "errors": [
+      "efootball: primary /api/ng/factsCenter/pcUpcomingEvents failed or was empty: /api/ng/factsCenter/pcUpcomingEvents bizCode 19411; fallback /api/ng/factsCenter/wapConfigurableUpcomingEvents returned no tournaments/events",
       "vfootball: /api/ng/factsCenter/pcUpcomingEvents bizCode 19411"
     ]
   },
   "booking_api": {
-    "verified_at": "2026-12-08T12:24:42.863Z",
-    "status": "NO_FUTURE_BATCH",
-    "http_status": null,
-    "ok": false,
-    "batch_id": null,
-    "selection_count": 0,
+    "verified_at": "2026-12-08T17:09:20.222Z",
+    "status": "VOLATILE_MARKET",
+    "http_status": 409,
+    "ok": true,
+    "batch_id": "DESK-BATCH-03",
+    "selection_count": 2,
     "booking_code_available": false,
-    "error": null,
-    "message": null
+    "error": "EFOOTBALL_SLIP_REJECTED_PARTIAL",
+    "message": "At least one eFootball leg failed current SportyBet validation. No share code was created. Refresh the whole ticket and add the current qualified selections again.",
+    "volatile_market": true,
+    "validation": [
+      {
+        "event_id": "sr:match:BAaJTRMWCd7OQlrtWwbBuJA",
+        "sport": "virtual",
+        "match": "Germany (Noltzer) vs Netherlands (marto1505)",
+        "market": "virtual_total",
+        "pick": "Germany (Noltzer) vs Netherlands (marto1505) \u2014 O/U under 5.5",
+        "line": 5.5,
+        "ok": false,
+        "excluded": true,
+        "reason": "Event is no longer present in SportyBet current catalogue."
+      },
+      {
+        "event_id": "sr:match:D484081226",
+        "sport": "virtual",
+        "match": "France (ASSAULT) vs England (AMBASSADOR)",
+        "market": "virtual_total",
+        "pick": "France (ASSAULT) vs England (AMBASSADOR) \u2014 O/U under 3.5",
+        "line": 3.5,
+        "ok": false,
+        "excluded": true,
+        "reason": "Event is no longer present in SportyBet current catalogue."
+      }
+    ]
   },
   "nba_ticket_gate_probe_status": "PASS",
   "nba_ticket_gate_probe": {
-    "verified_at": "2026-12-08T12:24:45.549Z",
+    "verified_at": "2026-12-08T17:09:28.910Z",
     "status": "PASS",
     "probe_type": "manual_and_automated_nba_release_gate",
     "current_main_release_qualified": false,
@@ -177,7 +205,7 @@
         "booking_code_present": false
       },
       {
-        "base": "https://a901ff74.match-signal.pages.dev",
+        "base": "https://0ebf5a85.match-signal.pages.dev",
         "endpoint_type": "manual_market225_release_gate",
         "http_status": 423,
         "error": "NBA_RELEASE_GATE_LOCKED",
@@ -186,7 +214,7 @@
         "booking_code_present": false
       },
       {
-        "base": "https://a901ff74.match-signal.pages.dev",
+        "base": "https://0ebf5a85.match-signal.pages.dev",
         "endpoint_type": "automated_basketball_builder",
         "http_status": 423,
         "error": "NBA_RELEASE_GATE_LOCKED",
@@ -203,7 +231,7 @@
     "live_virtual_proxy",
     "virtual_lab_live_snapshot",
     "live_production_data",
-    "booking_api_post_not_verified",
+    "booking_api_post",
     "qualified_best_live_quote_diagnostic_incomplete",
     "nba_ticket_gate_fail_closed",
     "qualified_alternatives_live"
