@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T19:07:18.989096+00:00",
+  "generated_at": "2026-12-10T19:09:29.673455+00:00",
   "engine_version": "V6.1-RESEARCH-GATED",
   "mode": "PAPER_ONLY",
   "target_legs": "Upcoming Desk is primary only after its own settled-ticket sample (n≥10) and realized flat-stake ROI ≥2% pass; otherwise use a separately qualified fallback or NO_BET. Desk 2–4 legs target 3.00x–4.00x with exact-line walk-forward and fresh-price gates; standard fallback 2.80x minimum / 2.80x preferred; compact eFootball 2.00x+ only when all gates pass",
@@ -73,7 +73,7 @@
       "source": "canonical_predictions",
       "stats": {
         "provider": "SportyBet NG",
-        "fetched_at": "2026-12-10T19:06:48.068444+00:00",
+        "fetched_at": "2026-12-10T19:08:59.731864+00:00",
         "football_events": 1292,
         "tennis_events": 164,
         "matched": 42,
@@ -634,8 +634,9 @@
       "need >=30 settled active-scope value trials with frozen pregame odds (have 1)"
     ],
     "selection_reasons": {
-      "confidence_below_0.65 + current_quote_has_no_qualifying_value": 1,
-      "confidence_below_0.65 + fixture_outside_12h_builder_horizon": 46,
+      "confidence_below_0.65 + sportybet_quote_older_than_15m": 1,
+      "confidence_below_0.65 + model_prediction_older_than_12h": 2,
+      "confidence_below_0.65 + fixture_outside_12h_builder_horizon": 44,
       "fixture_outside_12h_builder_horizon": 6
     }
   },
@@ -650,7 +651,7 @@
       "rejected_evidence": 0,
       "rejected_ticket_performance": 0,
       "rejected_results_first": 0,
-      "current_feed_events": 0,
+      "current_feed_events": 142,
       "model_templates": 0,
       "current_market_candidates": 0,
       "evidence_value_candidates": 0,
@@ -666,8 +667,8 @@
         ],
         "research_only_counts": {
           "vfootball": {
-            "market_rows": 0,
-            "unique_events": 0
+            "market_rows": 1000,
+            "unique_events": 100
           },
           "zoom": {
             "market_rows": 0,
@@ -703,12 +704,12 @@
       "current_market_line_counts": {},
       "price_snapshot_sources": {},
       "live_quote_refresh": {
-        "source": null,
-        "live_events": 100,
+        "source": "live_refresh_unavailable",
+        "live_events": 0,
         "matched_by_id": 0,
         "matched_by_match": 0,
         "matched_by_participant_time": 0,
-        "unmatched": 217
+        "unmatched": 1042
       },
       "upcoming_desk_research": {
         "enabled": true,
@@ -720,40 +721,22 @@
         "min_combined_odds": 3.0,
         "max_combined_odds": 4.0,
         "max_legs": 4,
-        "rejections": {},
+        "rejections": {
+          "outside_active_efootball_scope": 1042
+        },
         "policy": "paper-only Desk lane; base model and model-qualified competition + active Desk calibration + >=100 exact-line walk-forward rows at >=60%; exact-line research can cross the official raw model-line allowlist without changing official qualification; current SportyBet quote and standard Builder price/edge gates remain mandatory"
       },
       "quote_join": {
-        "live_events": 100,
-        "live_match_keys": 97,
-        "live_pair_keys": 95,
+        "live_events": 0,
+        "live_match_keys": 0,
+        "live_pair_keys": 0,
         "matched_by_id": 0,
         "matched_by_match": 0,
         "matched_by_participant_time": 0,
-        "unmatched": 217,
-        "samples": [
-          {
-            "event_id": "sr:match:200026121021641",
-            "match": null,
-            "participant_1": "ARS",
-            "participant_2": "NFO",
-            "source": "cloudflare_proxy"
-          },
-          {
-            "event_id": "sr:match:200026121021646",
-            "match": null,
-            "participant_1": "BOU",
-            "participant_2": "AST",
-            "source": "cloudflare_proxy"
-          },
-          {
-            "event_id": "sr:match:200026121021649",
-            "match": null,
-            "participant_1": "BRE",
-            "participant_2": "FUL",
-            "source": "cloudflare_proxy"
-          }
-        ]
+        "unmatched": 1042,
+        "samples": [],
+        "source": "live_refresh_unavailable",
+        "market_samples": []
       },
       "stale_unified_prices_used": false,
       "current_feed_is_price_authority": true,
@@ -2349,7 +2332,7 @@
       "product": null,
       "edge_percent": -0.36,
       "odds_fresh": true,
-      "market_odds_age_seconds": 8.1,
+      "market_odds_age_seconds": 4.0,
       "data_quality": 0.6,
       "uncertainty": 0.039,
       "market_complete": true,
@@ -2372,7 +2355,7 @@
         "confidence": 0.0,
         "reason": "not_virtual"
       },
-      "market_odds_timestamp": "2026-12-10T19:07:16.958228+00:00",
+      "market_odds_timestamp": "2026-12-10T19:09:27.888571+00:00",
       "sportybet_event_id": "sr:match:77611286",
       "sportybet_market_id": "186",
       "sportybet_specifier": null,
@@ -2388,7 +2371,7 @@
         "model_probability": 0.6122,
         "model_probability_source": "published tennis winner probability",
         "sportybet_market_id": "186",
-        "quote_timestamp": "2026-12-10T19:07:16.958228+00:00",
+        "quote_timestamp": "2026-12-10T19:09:27.888571+00:00",
         "paper_only": true,
         "real_money_execution": false
       }
@@ -2446,7 +2429,7 @@
       "product": null,
       "edge_percent": -18.94,
       "odds_fresh": true,
-      "market_odds_age_seconds": 8.1,
+      "market_odds_age_seconds": 4.0,
       "data_quality": 0.2,
       "uncertainty": 0.043,
       "market_complete": true,
@@ -2469,7 +2452,7 @@
         "confidence": 0.0,
         "reason": "not_virtual"
       },
-      "market_odds_timestamp": "2026-12-10T19:07:16.975773+00:00",
+      "market_odds_timestamp": "2026-12-10T19:09:27.904493+00:00",
       "sportybet_event_id": "sr:match:77611220",
       "sportybet_market_id": "186",
       "sportybet_specifier": null,
@@ -2485,7 +2468,7 @@
         "model_probability": 0.6227,
         "model_probability_source": "published tennis winner probability",
         "sportybet_market_id": "186",
-        "quote_timestamp": "2026-12-10T19:07:16.975773+00:00",
+        "quote_timestamp": "2026-12-10T19:09:27.904493+00:00",
         "paper_only": true,
         "real_money_execution": false
       }
