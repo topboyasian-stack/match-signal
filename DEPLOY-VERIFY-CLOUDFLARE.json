@@ -4,11 +4,11 @@
   "qualified_best_quote_coverage_status": "INCOMPLETE",
   "qualified_best_candidate_pool_rows": 0,
   "qualified_best_model_qualified_rows": 0,
-  "booking_api_status": "NO_FUTURE_BATCH",
+  "booking_api_status": "VERIFIED",
   "qualified_alternatives_status": "READY",
   "qualified_alternatives_count": 2,
   "qualified_alternatives": {
-    "verified_at": "2026-12-10T03:48:33.640Z",
+    "verified_at": "2026-12-10T04:06:45.498Z",
     "endpoint": "/api/public/market-alternatives",
     "api_status": "OK",
     "status": "READY",
@@ -53,11 +53,11 @@
   },
   "shared_ticket_drawer_status": "READY",
   "provider": "Cloudflare Pages",
-  "source_commit": "48ec7f9f80bac7f01cb3e9560763547ad05d1141",
-  "verified_at": "2026-12-10T03:48:46.818293+00:00",
+  "source_commit": "870c4b226baea9ad8a6f4730984a24f1e76b8bc6",
+  "verified_at": "2026-12-10T04:07:04.611325+00:00",
   "live_virtual_feed": {
     "endpoint": "/api/sportybet-virtual",
-    "verified_at": "2026-12-10T03:48:45.053Z",
+    "verified_at": "2026-12-10T04:07:03.663Z",
     "status": "UPSTREAM_EMPTY",
     "events_count": 0,
     "product_counts": {},
@@ -65,14 +65,13 @@
       "efootball_live": {
         "status": "EMPTY",
         "events": 0,
-        "latency_ms": 261,
+        "latency_ms": 224,
         "endpoint": "/api/ng/factsCenter/wapConfigurableIndexLiveEvents"
       },
       "vfootball_live": {
-        "status": "ERROR",
+        "status": "EMPTY",
         "events": 0,
-        "latency_ms": 642,
-        "error": "/api/ng/factsCenter/wapConfigurableIndexLiveEvents bizCode 19411",
+        "latency_ms": 468,
         "endpoint": "/api/ng/factsCenter/wapConfigurableIndexLiveEvents"
       },
       "efootball": {
@@ -80,7 +79,7 @@
         "events": 0,
         "attempts": 2,
         "retried": true,
-        "latency_ms": 822,
+        "latency_ms": 663,
         "endpoint": "/api/ng/factsCenter/pcUpcomingEvents",
         "primary_endpoint": "/api/ng/factsCenter/pcUpcomingEvents",
         "fallback_attempted": true,
@@ -91,30 +90,54 @@
       "vfootball": {
         "status": "ERROR",
         "events": 0,
-        "latency_ms": 1362,
+        "latency_ms": 878,
         "error": "/api/ng/factsCenter/pcUpcomingEvents bizCode 19411"
       }
     },
     "errors": [
-      "vfootball_live: /api/ng/factsCenter/wapConfigurableIndexLiveEvents bizCode 19411",
       "efootball: primary /api/ng/factsCenter/pcUpcomingEvents failed or was empty: /api/ng/factsCenter/pcUpcomingEvents bizCode 19411; fallback /api/ng/factsCenter/wapConfigurableUpcomingEvents returned no tournaments/events",
       "vfootball: /api/ng/factsCenter/pcUpcomingEvents bizCode 19411"
     ]
   },
   "booking_api": {
-    "verified_at": "2026-12-10T03:48:43.664Z",
-    "status": "NO_FUTURE_BATCH",
-    "http_status": null,
-    "ok": false,
-    "batch_id": null,
-    "selection_count": 0,
+    "verified_at": "2026-12-10T04:06:55.038Z",
+    "status": "VOLATILE_MARKET",
+    "http_status": 409,
+    "ok": true,
+    "batch_id": "DESK-BATCH-04",
+    "selection_count": 2,
     "booking_code_available": false,
-    "error": null,
-    "message": null
+    "error": "EFOOTBALL_SLIP_REJECTED_PARTIAL",
+    "message": "At least one eFootball leg failed current SportyBet validation. No share code was created. Refresh the whole ticket and add the current qualified selections again.",
+    "volatile_market": true,
+    "validation": [
+      {
+        "event_id": "sr:match:BAaJdd04QeFSTs8YfqjP0|A",
+        "sport": "virtual",
+        "match": "Aston Villa (Lukapaja) vs Porto (ZORO)",
+        "market": "virtual_total",
+        "pick": "Aston Villa (Lukapaja) vs Porto (ZORO) \u2014 O/U under 5.5",
+        "line": 5.5,
+        "ok": false,
+        "excluded": true,
+        "reason": "Event is no longer present in SportyBet current catalogue."
+      },
+      {
+        "event_id": "sr:match:BAaJaj9ufesmz2ChZ35Og1w",
+        "sport": "virtual",
+        "match": "Bayern Munchen (Bob) vs Real Madrid (Stasyan)",
+        "market": "virtual_total",
+        "pick": "Bayern Munchen (Bob) vs Real Madrid (Stasyan) \u2014 O/U under 5.5",
+        "line": 5.5,
+        "ok": false,
+        "excluded": true,
+        "reason": "Event is no longer present in SportyBet current catalogue."
+      }
+    ]
   },
   "nba_ticket_gate_probe_status": "PASS",
   "nba_ticket_gate_probe": {
-    "verified_at": "2026-12-10T03:48:46.045Z",
+    "verified_at": "2026-12-10T04:07:04.417Z",
     "status": "PASS",
     "probe_type": "manual_and_automated_nba_release_gate",
     "current_main_release_qualified": false,
@@ -139,7 +162,7 @@
         "booking_code_present": false
       },
       {
-        "base": "https://7a93f29a.match-signal.pages.dev",
+        "base": "https://be509593.match-signal.pages.dev",
         "endpoint_type": "manual_market225_release_gate",
         "http_status": 423,
         "error": "NBA_RELEASE_GATE_LOCKED",
@@ -148,7 +171,7 @@
         "booking_code_present": false
       },
       {
-        "base": "https://7a93f29a.match-signal.pages.dev",
+        "base": "https://be509593.match-signal.pages.dev",
         "endpoint_type": "automated_basketball_builder",
         "http_status": 423,
         "error": "NBA_RELEASE_GATE_LOCKED",
@@ -165,7 +188,7 @@
     "live_virtual_proxy",
     "virtual_lab_live_snapshot",
     "live_production_data",
-    "booking_api_post_not_verified",
+    "booking_api_post",
     "qualified_best_live_quote_diagnostic_incomplete",
     "nba_ticket_gate_fail_closed",
     "qualified_alternatives_live"
