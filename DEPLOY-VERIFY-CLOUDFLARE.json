@@ -4,11 +4,11 @@
   "qualified_best_quote_coverage_status": "INCOMPLETE",
   "qualified_best_candidate_pool_rows": 0,
   "qualified_best_model_qualified_rows": 0,
-  "booking_api_status": "NO_FUTURE_BATCH",
+  "booking_api_status": "VERIFIED",
   "qualified_alternatives_status": "READY",
   "qualified_alternatives_count": 11,
   "qualified_alternatives": {
-    "verified_at": "2026-12-10T23:36:53.535Z",
+    "verified_at": "2026-12-10T23:51:15.675Z",
     "endpoint": "/api/public/market-alternatives",
     "api_status": "OK",
     "status": "READY",
@@ -33,8 +33,8 @@
         "odds": 1.3,
         "probability": 0.5826,
         "start_time": "2026-12-11T05:00Z",
-        "quote_status": "FRESH_EXACT",
-        "qualification_status": "RESEARCH_ONLY"
+        "quote_status": "STALE",
+        "qualification_status": "RESEARCH_ONLY_QUOTE_NOT_CURRENT"
       },
       {
         "sport": "tennis",
@@ -96,11 +96,11 @@
   },
   "shared_ticket_drawer_status": "READY",
   "provider": "Cloudflare Pages",
-  "source_commit": "0364bb6602e41b755ca09012639da5f917835c00",
-  "verified_at": "2026-12-10T23:37:06.031249+00:00",
+  "source_commit": "144b2b520900e791efbc61568d54996e19aa659a",
+  "verified_at": "2026-12-10T23:51:43.055952+00:00",
   "live_virtual_feed": {
     "endpoint": "/api/sportybet-virtual",
-    "verified_at": "2026-12-10T23:37:04.882Z",
+    "verified_at": "2026-12-10T23:51:41.640Z",
     "status": "UPSTREAM_EMPTY",
     "events_count": 0,
     "product_counts": {},
@@ -108,13 +108,13 @@
       "efootball_live": {
         "status": "EMPTY",
         "events": 0,
-        "latency_ms": 194,
+        "latency_ms": 294,
         "endpoint": "/api/ng/factsCenter/wapConfigurableIndexLiveEvents"
       },
       "vfootball_live": {
         "status": "EMPTY",
         "events": 0,
-        "latency_ms": 577,
+        "latency_ms": 669,
         "endpoint": "/api/ng/factsCenter/wapConfigurableIndexLiveEvents"
       },
       "efootball": {
@@ -122,7 +122,7 @@
         "events": 0,
         "attempts": 2,
         "retried": true,
-        "latency_ms": 693,
+        "latency_ms": 819,
         "endpoint": "/api/ng/factsCenter/pcUpcomingEvents",
         "primary_endpoint": "/api/ng/factsCenter/pcUpcomingEvents",
         "fallback_attempted": true,
@@ -133,7 +133,7 @@
       "vfootball": {
         "status": "ERROR",
         "events": 0,
-        "latency_ms": 1204,
+        "latency_ms": 1639,
         "error": "/api/ng/factsCenter/pcUpcomingEvents bizCode 19411"
       }
     },
@@ -143,19 +143,44 @@
     ]
   },
   "booking_api": {
-    "verified_at": "2026-12-10T23:37:03.658Z",
-    "status": "NO_FUTURE_BATCH",
-    "http_status": null,
-    "ok": false,
-    "batch_id": null,
-    "selection_count": 0,
+    "verified_at": "2026-12-10T23:51:28.142Z",
+    "status": "VOLATILE_MARKET",
+    "http_status": 409,
+    "ok": true,
+    "batch_id": "DESK-BATCH-03",
+    "selection_count": 2,
     "booking_code_available": false,
-    "error": null,
-    "message": null
+    "error": "EFOOTBALL_SLIP_REJECTED_PARTIAL",
+    "message": "At least one eFootball leg failed current SportyBet validation. No share code was created. Refresh the whole ticket and add the current qualified selections again.",
+    "volatile_market": true,
+    "validation": [
+      {
+        "event_id": "sr:match:BAaJfrNBNemSGWnroosLN1Q",
+        "sport": "virtual",
+        "match": "Brighton (Kril) vs Nottm Forest (Haiko)",
+        "market": "virtual_total",
+        "pick": "Brighton (Kril) vs Nottm Forest (Haiko) \u2014 O/U under 5.5",
+        "line": 5.5,
+        "ok": false,
+        "excluded": true,
+        "reason": "Event is no longer present in SportyBet current catalogue."
+      },
+      {
+        "event_id": "sr:match:BAaJfrNgIe2SKE0H6VWfxzg",
+        "sport": "virtual",
+        "match": "Newcastle (Icecold) vs Man Utd (Fireline)",
+        "market": "virtual_total",
+        "pick": "Newcastle (Icecold) vs Man Utd (Fireline) \u2014 O/U under 5.5",
+        "line": 5.5,
+        "ok": false,
+        "excluded": true,
+        "reason": "Event is no longer present in SportyBet current catalogue."
+      }
+    ]
   },
   "nba_ticket_gate_probe_status": "PASS",
   "nba_ticket_gate_probe": {
-    "verified_at": "2026-12-10T23:37:05.798Z",
+    "verified_at": "2026-12-10T23:51:42.684Z",
     "status": "PASS",
     "probe_type": "manual_and_automated_nba_release_gate",
     "current_main_release_qualified": false,
@@ -180,7 +205,7 @@
         "booking_code_present": false
       },
       {
-        "base": "https://8b3fa9c7.match-signal.pages.dev",
+        "base": "https://e00a4059.match-signal.pages.dev",
         "endpoint_type": "manual_market225_release_gate",
         "http_status": 423,
         "error": "NBA_RELEASE_GATE_LOCKED",
@@ -189,7 +214,7 @@
         "booking_code_present": false
       },
       {
-        "base": "https://8b3fa9c7.match-signal.pages.dev",
+        "base": "https://e00a4059.match-signal.pages.dev",
         "endpoint_type": "automated_basketball_builder",
         "http_status": 423,
         "error": "NBA_RELEASE_GATE_LOCKED",
@@ -206,7 +231,7 @@
     "live_virtual_proxy",
     "virtual_lab_live_snapshot",
     "live_production_data",
-    "booking_api_post_not_verified",
+    "booking_api_post",
     "qualified_best_live_quote_diagnostic_incomplete",
     "nba_ticket_gate_fail_closed",
     "qualified_alternatives_live"
