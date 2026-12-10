@@ -4,19 +4,19 @@
   "qualified_best_quote_coverage_status": "INCOMPLETE",
   "qualified_best_candidate_pool_rows": 0,
   "qualified_best_model_qualified_rows": 0,
-  "booking_api_status": "NO_FUTURE_BATCH",
+  "booking_api_status": "VERIFIED",
   "qualified_alternatives_status": "READY",
-  "qualified_alternatives_count": 28,
+  "qualified_alternatives_count": 30,
   "qualified_alternatives": {
-    "verified_at": "2026-12-10T08:42:50.307Z",
+    "verified_at": "2026-12-10T10:42:10.544Z",
     "endpoint": "/api/public/market-alternatives",
     "api_status": "OK",
     "status": "READY",
-    "alternative_count": 28,
-    "visible_candidate_count": 42,
-    "unique_fixture_count": 27,
+    "alternative_count": 30,
+    "visible_candidate_count": 44,
+    "unique_fixture_count": 29,
     "builder_qualified_count": 0,
-    "research_only_count": 42,
+    "research_only_count": 44,
     "sports": [
       "efootball",
       "tennis"
@@ -53,20 +53,6 @@
       {
         "sport": "efootball",
         "product": "efootball_gt",
-        "event_id": "sr:match:BAaJUyU8sciinC|0AMa7ydA",
-        "match": "Arsenal (Virtual_1) vs Man Utd (Virtual_2)",
-        "market": "total",
-        "pick": "over",
-        "line": 3.5,
-        "odds": 1.77,
-        "probability": 0.638889,
-        "start_time": "2026-12-10T10:30:00+00:00",
-        "quote_status": "FRESH_EXACT",
-        "qualification_status": "RESEARCH_ONLY"
-      },
-      {
-        "sport": "efootball",
-        "product": "efootball_gt",
         "event_id": "sr:match:BAaJUyVTwflmiK2l2W9m1LA",
         "match": "Man Utd (Virtual_2) vs Liverpool (Virtual_5)",
         "market": "total",
@@ -75,8 +61,8 @@
         "odds": 2.05,
         "probability": 0.638889,
         "start_time": "2026-12-10T10:54:00+00:00",
-        "quote_status": "FRESH_EXACT",
-        "qualification_status": "RESEARCH_ONLY"
+        "quote_status": "STALE",
+        "qualification_status": "RESEARCH_ONLY_QUOTE_NOT_CURRENT"
       },
       {
         "sport": "efootball",
@@ -89,70 +75,112 @@
         "odds": 1.93,
         "probability": 0.638889,
         "start_time": "2026-12-10T11:06:00+00:00",
-        "quote_status": "FRESH_EXACT",
-        "qualification_status": "RESEARCH_ONLY"
+        "quote_status": "STALE",
+        "qualification_status": "RESEARCH_ONLY_QUOTE_NOT_CURRENT"
+      },
+      {
+        "sport": "efootball",
+        "product": "efootball_gt",
+        "event_id": "sr:match:BAaJUyVqmem6JDgSULM|nOA",
+        "match": "Man Utd (Virtual_2) vs Chelsea (Virtual_3)",
+        "market": "total",
+        "pick": "over",
+        "line": 3.5,
+        "odds": 3.05,
+        "probability": 0.638889,
+        "start_time": "2026-12-10T11:18:00+00:00",
+        "quote_status": "STALE",
+        "qualification_status": "RESEARCH_ONLY_QUOTE_NOT_CURRENT"
       }
     ]
   },
   "shared_ticket_drawer_status": "READY",
   "provider": "Cloudflare Pages",
-  "source_commit": "1d238c89fe6ac47fea6651170c10c35179b6e3c2",
-  "verified_at": "2026-12-10T08:43:11.892466+00:00",
+  "source_commit": "dff4804f70b482850c3d18c2a52be6858b9a7094",
+  "verified_at": "2026-12-10T10:42:29.195800+00:00",
   "live_virtual_feed": {
     "endpoint": "/api/sportybet-virtual",
-    "verified_at": "2026-12-10T08:43:10.750Z",
-    "status": "LIVE",
-    "events_count": 100,
-    "product_counts": {
-      "efootball_gt": 100
-    },
+    "verified_at": "2026-12-10T10:42:28.031Z",
+    "status": "UPSTREAM_EMPTY",
+    "events_count": 0,
+    "product_counts": {},
     "source_status": {
       "efootball_live": {
         "status": "EMPTY",
         "events": 0,
-        "latency_ms": 275,
+        "latency_ms": 309,
         "endpoint": "/api/ng/factsCenter/wapConfigurableIndexLiveEvents"
       },
       "vfootball_live": {
         "status": "EMPTY",
         "events": 0,
-        "latency_ms": 810,
+        "latency_ms": 672,
         "endpoint": "/api/ng/factsCenter/wapConfigurableIndexLiveEvents"
+      },
+      "efootball": {
+        "status": "ERROR",
+        "events": 0,
+        "attempts": 2,
+        "retried": true,
+        "latency_ms": 737,
+        "endpoint": "/api/ng/factsCenter/pcUpcomingEvents",
+        "primary_endpoint": "/api/ng/factsCenter/pcUpcomingEvents",
+        "fallback_attempted": true,
+        "fallback_used": false,
+        "fallback_endpoint": "/api/ng/factsCenter/wapConfigurableUpcomingEvents",
+        "error": "primary /api/ng/factsCenter/pcUpcomingEvents failed or was empty: /api/ng/factsCenter/pcUpcomingEvents bizCode 19411; fallback /api/ng/factsCenter/wapConfigurableUpcomingEvents returned no tournaments/events"
       },
       "vfootball": {
         "status": "ERROR",
         "events": 0,
-        "latency_ms": 1360,
+        "latency_ms": 1397,
         "error": "/api/ng/factsCenter/pcUpcomingEvents bizCode 19411"
-      },
-      "efootball": {
-        "status": "LIVE",
-        "events": 100,
-        "attempts": 1,
-        "retried": false,
-        "latency_ms": 1565,
-        "endpoint": "/api/ng/factsCenter/pcUpcomingEvents",
-        "primary_endpoint": "/api/ng/factsCenter/pcUpcomingEvents"
       }
     },
     "errors": [
+      "efootball: primary /api/ng/factsCenter/pcUpcomingEvents failed or was empty: /api/ng/factsCenter/pcUpcomingEvents bizCode 19411; fallback /api/ng/factsCenter/wapConfigurableUpcomingEvents returned no tournaments/events",
       "vfootball: /api/ng/factsCenter/pcUpcomingEvents bizCode 19411"
     ]
   },
   "booking_api": {
-    "verified_at": "2026-12-10T08:43:09.154Z",
-    "status": "NO_FUTURE_BATCH",
-    "http_status": null,
-    "ok": false,
-    "batch_id": null,
-    "selection_count": 0,
+    "verified_at": "2026-12-10T10:42:22.219Z",
+    "status": "VOLATILE_MARKET",
+    "http_status": 409,
+    "ok": true,
+    "batch_id": "DESK-BATCH-01",
+    "selection_count": 2,
     "booking_code_available": false,
-    "error": null,
-    "message": null
+    "error": "EFOOTBALL_SLIP_REJECTED_PARTIAL",
+    "message": "At least one eFootball leg failed current SportyBet validation. No share code was created. Refresh the whole ticket and add the current qualified selections again.",
+    "volatile_market": true,
+    "validation": [
+      {
+        "event_id": "sr:match:BAaJbWWxUd9uKL5cNU5k1xA",
+        "sport": "virtual",
+        "match": "Belgium (Upcake22) vs Netherlands (mko1919)",
+        "market": "virtual_total",
+        "pick": "Belgium (Upcake22) vs Netherlands (mko1919) \u2014 O/U under 6.5",
+        "line": 6.5,
+        "ok": false,
+        "excluded": true,
+        "reason": "Event is no longer present in SportyBet current catalogue."
+      },
+      {
+        "event_id": "sr:match:BAaJbVz4dfkyR9SQzd-BnSw",
+        "sport": "virtual",
+        "match": "Argentina (Lx7ss) vs Brazil (Dov1n)",
+        "market": "virtual_total",
+        "pick": "Argentina (Lx7ss) vs Brazil (Dov1n) \u2014 O/U under 6.5",
+        "line": 6.5,
+        "ok": false,
+        "excluded": true,
+        "reason": "Event is no longer present in SportyBet current catalogue."
+      }
+    ]
   },
   "nba_ticket_gate_probe_status": "PASS",
   "nba_ticket_gate_probe": {
-    "verified_at": "2026-12-10T08:43:11.591Z",
+    "verified_at": "2026-12-10T10:42:28.907Z",
     "status": "PASS",
     "probe_type": "manual_and_automated_nba_release_gate",
     "current_main_release_qualified": false,
@@ -177,7 +205,7 @@
         "booking_code_present": false
       },
       {
-        "base": "https://affaf2df.match-signal.pages.dev",
+        "base": "https://dfe1e47b.match-signal.pages.dev",
         "endpoint_type": "manual_market225_release_gate",
         "http_status": 423,
         "error": "NBA_RELEASE_GATE_LOCKED",
@@ -186,7 +214,7 @@
         "booking_code_present": false
       },
       {
-        "base": "https://affaf2df.match-signal.pages.dev",
+        "base": "https://dfe1e47b.match-signal.pages.dev",
         "endpoint_type": "automated_basketball_builder",
         "http_status": 423,
         "error": "NBA_RELEASE_GATE_LOCKED",
@@ -203,7 +231,7 @@
     "live_virtual_proxy",
     "virtual_lab_live_snapshot",
     "live_production_data",
-    "booking_api_post_not_verified",
+    "booking_api_post",
     "qualified_best_live_quote_diagnostic_incomplete",
     "nba_ticket_gate_fail_closed",
     "qualified_alternatives_live"
