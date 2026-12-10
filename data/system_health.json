@@ -1,26 +1,26 @@
 {
-  "generated_at": "2026-12-10T15:35:24.856771+00:00",
-  "status": "FAIL",
-  "critical_issues": 2,
-  "warning_issues": 4,
+  "generated_at": "2026-12-10T15:41:21.734376+00:00",
+  "status": "DEGRADED",
+  "critical_issues": 0,
+  "warning_issues": 3,
   "info_issues": 1,
   "checks": [
     {
       "engine": "core_prediction_pipeline",
-      "status": "STALE",
-      "age_hours": 8.22,
+      "status": "PASS",
+      "age_hours": 0.08,
       "threshold_hours": 4
     },
     {
       "engine": "odds_builder",
       "status": "PASS",
-      "age_hours": 0.05,
+      "age_hours": 0.07,
       "threshold_hours": 8
     },
     {
       "engine": "expansion",
       "status": "PASS",
-      "age_hours": 0.05,
+      "age_hours": 0.15,
       "threshold_hours": 4
     },
     {
@@ -37,25 +37,25 @@
     },
     {
       "engine": "virtual_participant_history",
-      "status": "STALE",
-      "max_input_age_minutes": 305.5,
-      "virtual_lab_status_age_minutes": 305.9,
+      "status": "PASS",
+      "max_input_age_minutes": 4.6,
+      "virtual_lab_status_age_minutes": 5.3,
       "threshold_minutes": 30.0,
       "stale_inputs": []
     },
     {
       "engine": "tennis_forward_discovery",
       "status": "STALE",
-      "age_hours": 12.08,
+      "age_hours": 12.18,
       "threshold_hours": 8
     },
     {
       "engine": "virtual_live_feed",
-      "status": "STALE",
-      "age_hours": 7.65,
+      "status": "PASS",
+      "age_hours": 0.1,
       "threshold_hours": 0.5,
       "heartbeat_source": "virtual_lab_live.json",
-      "events_count": 200
+      "events_count": 100
     },
     {
       "engine": "nba_live_observation_recorder",
@@ -72,11 +72,11 @@
       "lanes": {
         "darts_x": {
           "status": "RETIRED",
-          "artifact_at": "2026-12-10T10:28:59.271535+00:00"
+          "artifact_at": "2026-12-10T15:36:08.729370+00:00"
         },
         "table_tennis_x": {
           "status": "RETIRED",
-          "artifact_at": "2026-12-10T10:29:12.920286+00:00"
+          "artifact_at": "2026-12-10T15:36:03.262962+00:00"
         },
         "basketball_core_moneyline": {
           "status": "RETIRED",
@@ -103,24 +103,9 @@
   ],
   "issues": [
     {
-      "code": "STALE_CORE_PREDICTION_PIPELINE",
-      "severity": "critical",
-      "detail": "updated_at age 8.22h exceeds 4h"
-    },
-    {
-      "code": "VIRTUAL_PARTICIPANT_HISTORY_STALE",
-      "severity": "warning",
-      "detail": "input older than 30 minutes: participant_lifecycle, collector_status, model_evaluation; oldest participant/settlement/model input is 305.5 minutes old; virtual_lab_status.json is 305.9 minutes old; current eFootball/virtual predictions must remain withheld until the source collector publishes fresh data"
-    },
-    {
       "code": "TENNIS_FORWARD_DISCOVERY_STALE",
       "severity": "warning",
-      "detail": "tennis_forward_status age 12.08h exceeds the 8h threshold; the discovery result is too old to confirm current fixture coverage"
-    },
-    {
-      "code": "VIRTUAL_LIVE_FEED_STALE",
-      "severity": "warning",
-      "detail": "virtual_lab_live.json age 7.65h exceeds 0.50h; a downstream Unified Upcoming refresh cannot substitute for a fresh source snapshot"
+      "detail": "tennis_forward_status age 12.18h exceeds the 8h threshold; the discovery result is too old to confirm current fixture coverage"
     },
     {
       "code": "NBA_LIVE_OBSERVATION_STALE",
@@ -128,24 +113,24 @@
       "detail": "nba_live_observations.json.gz age 999.00h exceeds 0.25h; the in-game observation recorder has not published a recent heartbeat"
     },
     {
+      "code": "VIRTUAL_PRODUCT_EMPTY",
+      "severity": "warning",
+      "detail": "vfootball has no upcoming events in the latest live snapshot"
+    },
+    {
       "code": "SELECTION_GATE_EMPTY",
       "severity": "info",
       "detail": "Current prediction feed exists but the selected-candidate layer returned zero qualified selections; no gate was weakened"
-    },
-    {
-      "code": "PIPELINE_STALE",
-      "severity": "critical",
-      "detail": "pipeline_status age 8.22h exceeds 4h"
     }
   ],
   "policy": "Proactive operational guard. Visibility is never reduced to zero just because an evidence gate is unmet.",
   "paper_only": true,
   "prediction_desk_filters": {
-    "past_kickoff_rows_hidden": 4,
+    "past_kickoff_rows_hidden": 14,
     "stale_live_flags_hidden": 0,
     "expired_settled_rows_hidden": 0,
     "virtual_market_rows_held_for_kickoff_window": 0,
-    "virtual_rows_held_for_stale_participant_history": 54,
-    "virtual_rows_held_for_recent_product_drawdown": 0
+    "virtual_rows_held_for_stale_participant_history": 0,
+    "virtual_rows_held_for_recent_product_drawdown": 8
   }
 }
