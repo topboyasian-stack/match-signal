@@ -1,97 +1,61 @@
 {
   "status": "GENERATED",
-  "generated_at": "2026-12-10T23:28:08.396041+00:00",
+  "generated_at": "2026-12-10T23:32:25.807134+00:00",
   "horizon_days": 7,
-  "event_count": 235,
+  "event_count": 193,
   "live_count": 0,
   "pending_settlement_count": 0,
   "publication_filters": {
-    "past_kickoff_rows_hidden": 2,
+    "past_kickoff_rows_hidden": 10,
     "stale_live_flags_hidden": 0,
     "expired_settled_rows_hidden": 0,
     "virtual_market_rows_held_for_kickoff_window": 0,
-    "virtual_rows_held_for_stale_participant_history": 192,
+    "virtual_rows_held_for_stale_participant_history": 0,
     "virtual_rows_held_for_recent_product_drawdown": 0
   },
   "participant_history_freshness": {
-    "fresh": false,
-    "max_age_minutes": 57.7,
+    "fresh": true,
+    "max_age_minutes": 3.1,
     "max_age_minutes_allowed": 30,
     "input_age_minutes": {
-      "participant_lifecycle": 57.7,
-      "collector_status": 57.6,
-      "model_evaluation": 55.0
+      "participant_lifecycle": 3.1,
+      "collector_status": 3.1,
+      "model_evaluation": 0.8
     },
-    "participant_lifecycle_generated_at": "2026-12-10T22:30:29.220675+00:00",
-    "collector_status_updated_at": "2026-12-10T22:30:30.081890+00:00",
-    "model_evaluation_generated_at": "2026-12-10T22:33:10.103115+00:00",
-    "reason": "input older than 30 minutes: participant_lifecycle, collector_status, model_evaluation"
+    "participant_lifecycle_generated_at": "2026-12-10T23:29:20.007548+00:00",
+    "collector_status_updated_at": "2026-12-10T23:29:20.611915+00:00",
+    "model_evaluation_generated_at": "2026-12-10T23:31:35.954805+00:00",
+    "reason": null
   },
   "high_line_under_evidence": [
     {
       "product": "efootball_gt",
       "line": 6.5,
       "side": "under",
-      "event_rows": 14,
-      "walkforward_n": 194,
-      "walkforward_hit_rate": 0.6134020618556701,
-      "walkforward_brier": 0.23784617956676476,
-      "walkforward_model_variant": "poisson",
-      "qualification_status": "PARTICIPANT_HISTORY_STALE",
-      "betting_qualified": false
-    },
-    {
-      "product": "efootball_gt",
-      "line": 7.5,
-      "side": "under",
-      "event_rows": 9,
-      "walkforward_n": 114,
-      "walkforward_hit_rate": 0.5614035087719298,
-      "walkforward_brier": 0.24298380279258422,
-      "walkforward_model_variant": "poisson",
-      "qualification_status": "PARTICIPANT_HISTORY_STALE",
-      "betting_qualified": false
-    },
-    {
-      "product": "efootball_gt",
-      "line": 8.5,
-      "side": "under",
-      "event_rows": 9,
-      "walkforward_n": 53,
-      "walkforward_hit_rate": 0.6981132075471698,
-      "walkforward_brier": 0.22552290634796024,
-      "walkforward_model_variant": "poisson",
-      "qualification_status": "PARTICIPANT_HISTORY_STALE",
-      "betting_qualified": false
-    },
-    {
-      "product": "efootball_gt",
-      "line": 9.5,
-      "side": "under",
       "event_rows": 2,
-      "walkforward_n": 36,
-      "walkforward_hit_rate": 0.6388888888888888,
-      "walkforward_brier": 0.22810344648830372,
+      "walkforward_n": 196,
+      "walkforward_hit_rate": 0.6071428571428571,
+      "walkforward_brier": 0.2387865583986071,
       "walkforward_model_variant": "poisson",
-      "qualification_status": "PARTICIPANT_HISTORY_STALE",
+      "qualification_status": "DIRECTIONAL_LINE_VALIDATION_GATE_PENDING",
       "betting_qualified": false
     }
   ],
   "prospective_poisson_shadow_coverage": {
     "efootball_gt": {
-      "efootball_rows": 192,
-      "unique_events": 100,
+      "efootball_rows": 150,
+      "unique_events": 75,
       "rows_with_valid_shadow": 0,
       "unique_events_with_valid_shadow": 0,
       "rejection_reason_counts": {
-        "historical_product_fallback_rejected": 192
+        "historical_product_fallback_rejected": 150
       },
       "lambda_fit_source_counts_by_side": {
         "over": {
-          "historical_product_lambda_fallback": 192
+          "historical_product_lambda_fallback": 150
         },
         "under": {
-          "historical_product_lambda_fallback": 192
+          "historical_product_lambda_fallback": 150
         }
       },
       "mode": "PAPER_SHADOW_ONLY",
