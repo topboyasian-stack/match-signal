@@ -4,37 +4,183 @@
   "qualified_best_quote_coverage_status": "INCOMPLETE",
   "qualified_best_candidate_pool_rows": 0,
   "qualified_best_model_qualified_rows": 0,
-  "booking_api_status": "NO_FUTURE_BATCH",
-  "qualified_alternatives_status": "ERROR",
-  "qualified_alternatives_count": 0,
+  "booking_api_status": "VERIFIED",
+  "qualified_alternatives_status": "READY",
+  "qualified_alternatives_count": 12,
   "qualified_alternatives": {
-    "verified_at": "2026-12-11T01:18:16.123Z",
+    "verified_at": "2026-12-11T01:41:42.271Z",
     "endpoint": "/api/public/market-alternatives",
-    "status": "ERROR",
-    "alternative_count": 0,
-    "unique_fixture_count": 0,
-    "sports": [],
-    "error": "HTTP 503 body=<!DOCTYPE html> <!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]--> <!--[if IE 7]> <html class=\"no-js ie7 oldie\" lang=\"en-US\"> <![endif]--> <!--[if IE 8]> <html class=\"no-js ie8 oldie\" lang=\"en-US\"> <![endif]--> <!--["
+    "api_status": "OK",
+    "status": "READY",
+    "alternative_count": 12,
+    "visible_candidate_count": 14,
+    "unique_fixture_count": 5,
+    "builder_qualified_count": 0,
+    "research_only_count": 14,
+    "sports": [
+      "football",
+      "tennis"
+    ],
+    "sample": [
+      {
+        "sport": "tennis",
+        "product": null,
+        "event_id": "187761",
+        "match": "Jan Kumstat vs Pierluigi Basile",
+        "market": "set_winner",
+        "pick": "p1",
+        "line": null,
+        "odds": 1.3,
+        "probability": 0.5826,
+        "start_time": "2026-12-11T05:00Z",
+        "quote_status": "STALE",
+        "qualification_status": "RESEARCH_ONLY_QUOTE_NOT_CURRENT"
+      },
+      {
+        "sport": "tennis",
+        "product": null,
+        "event_id": "187761",
+        "match": "Jan Kumstat vs Pierluigi Basile",
+        "market": "set_winner",
+        "pick": "p1",
+        "line": null,
+        "odds": 1.33,
+        "probability": 0.5826,
+        "start_time": "2026-12-11T05:00Z",
+        "quote_status": "STALE",
+        "qualification_status": "RESEARCH_ONLY_QUOTE_NOT_CURRENT"
+      },
+      {
+        "sport": "football",
+        "product": null,
+        "event_id": "401884704",
+        "match": "Hamburg SV vs Schalke 04",
+        "market": "total",
+        "pick": "under",
+        "line": 5.5,
+        "odds": 1.07,
+        "probability": 0.937815,
+        "start_time": "2026-12-11T19:30Z",
+        "quote_status": "STALE",
+        "qualification_status": "RESEARCH_ONLY_QUOTE_NOT_CURRENT"
+      },
+      {
+        "sport": "football",
+        "product": null,
+        "event_id": "401884704",
+        "match": "Hamburg SV vs Schalke 04",
+        "market": "total",
+        "pick": "over",
+        "line": 0.5,
+        "odds": 1.04,
+        "probability": 0.937087,
+        "start_time": "2026-12-11T19:30Z",
+        "quote_status": "STALE",
+        "qualification_status": "RESEARCH_ONLY_QUOTE_NOT_CURRENT"
+      },
+      {
+        "sport": "football",
+        "product": null,
+        "event_id": "401876375",
+        "match": "AJ Auxerre vs Toulouse",
+        "market": "total",
+        "pick": "under",
+        "line": 5.5,
+        "odds": 1.07,
+        "probability": 0.941246,
+        "start_time": "2026-12-11T19:45Z",
+        "quote_status": "STALE",
+        "qualification_status": "RESEARCH_ONLY_QUOTE_NOT_CURRENT"
+      }
+    ]
   },
-  "shared_ticket_drawer_status": "NOT_VERIFIED",
+  "shared_ticket_drawer_status": "READY",
   "provider": "Cloudflare Pages",
-  "source_commit": "df8560fec1d59203b68a43810f90d4ecd6c8127e",
-  "verified_at": "2026-12-11T01:18:24.614972+00:00",
-  "live_virtual_feed": {},
+  "source_commit": "710963366202d8e1500a78195535c7cb3b57cb08",
+  "verified_at": "2026-12-11T01:42:00.687574+00:00",
+  "live_virtual_feed": {
+    "endpoint": "/api/sportybet-virtual",
+    "verified_at": "2026-12-11T01:41:59.276Z",
+    "status": "UPSTREAM_EMPTY",
+    "events_count": 0,
+    "product_counts": {},
+    "source_status": {
+      "efootball_live": {
+        "status": "EMPTY",
+        "events": 0,
+        "latency_ms": 338,
+        "endpoint": "/api/ng/factsCenter/wapConfigurableIndexLiveEvents"
+      },
+      "efootball": {
+        "status": "ERROR",
+        "events": 0,
+        "attempts": 2,
+        "retried": true,
+        "latency_ms": 774,
+        "endpoint": "/api/ng/factsCenter/pcUpcomingEvents",
+        "primary_endpoint": "/api/ng/factsCenter/pcUpcomingEvents",
+        "fallback_attempted": true,
+        "fallback_used": false,
+        "fallback_endpoint": "/api/ng/factsCenter/wapConfigurableUpcomingEvents",
+        "error": "primary /api/ng/factsCenter/pcUpcomingEvents failed or was empty: /api/ng/factsCenter/pcUpcomingEvents bizCode 19411; fallback /api/ng/factsCenter/wapConfigurableUpcomingEvents returned no tournaments/events"
+      },
+      "vfootball": {
+        "status": "ERROR",
+        "events": 0,
+        "latency_ms": 1069,
+        "error": "/api/ng/factsCenter/pcUpcomingEvents bizCode 19411"
+      },
+      "vfootball_live": {
+        "status": "EMPTY",
+        "events": 0,
+        "latency_ms": 1177,
+        "endpoint": "/api/ng/factsCenter/wapConfigurableIndexLiveEvents"
+      }
+    },
+    "errors": [
+      "efootball: primary /api/ng/factsCenter/pcUpcomingEvents failed or was empty: /api/ng/factsCenter/pcUpcomingEvents bizCode 19411; fallback /api/ng/factsCenter/wapConfigurableUpcomingEvents returned no tournaments/events",
+      "vfootball: /api/ng/factsCenter/pcUpcomingEvents bizCode 19411"
+    ]
+  },
   "booking_api": {
-    "verified_at": "2026-12-11T01:18:22.018Z",
-    "status": "NO_FUTURE_BATCH",
-    "http_status": null,
-    "ok": false,
-    "batch_id": null,
-    "selection_count": 0,
+    "verified_at": "2026-12-11T01:41:53.261Z",
+    "status": "VOLATILE_MARKET",
+    "http_status": 409,
+    "ok": true,
+    "batch_id": "DESK-BATCH-03",
+    "selection_count": 2,
     "booking_code_available": false,
-    "error": null,
-    "message": null
+    "error": "EFOOTBALL_SLIP_REJECTED_PARTIAL",
+    "message": "At least one eFootball leg failed current SportyBet validation. No share code was created. Refresh the whole ticket and add the current qualified selections again.",
+    "volatile_market": true,
+    "validation": [
+      {
+        "event_id": "sr:match:BAaJfrNBNemSGWnroosLN1Q",
+        "sport": "virtual",
+        "match": "Brighton (Kril) vs Nottm Forest (Haiko)",
+        "market": "virtual_total",
+        "pick": "Brighton (Kril) vs Nottm Forest (Haiko) \u2014 O/U under 5.5",
+        "line": 5.5,
+        "ok": false,
+        "excluded": true,
+        "reason": "Event is no longer present in SportyBet current catalogue."
+      },
+      {
+        "event_id": "sr:match:BAaJfrNgIe2SKE0H6VWfxzg",
+        "sport": "virtual",
+        "match": "Newcastle (Icecold) vs Man Utd (Fireline)",
+        "market": "virtual_total",
+        "pick": "Newcastle (Icecold) vs Man Utd (Fireline) \u2014 O/U under 5.5",
+        "line": 5.5,
+        "ok": false,
+        "excluded": true,
+        "reason": "Event is no longer present in SportyBet current catalogue."
+      }
+    ]
   },
   "nba_ticket_gate_probe_status": "PASS",
   "nba_ticket_gate_probe": {
-    "verified_at": "2026-12-11T01:18:24.259Z",
+    "verified_at": "2026-12-11T01:42:00.328Z",
     "status": "PASS",
     "probe_type": "manual_and_automated_nba_release_gate",
     "current_main_release_qualified": false,
@@ -59,7 +205,7 @@
         "booking_code_present": false
       },
       {
-        "base": "https://00f802d8.match-signal.pages.dev",
+        "base": "https://457d7216.match-signal.pages.dev",
         "endpoint_type": "manual_market225_release_gate",
         "http_status": 423,
         "error": "NBA_RELEASE_GATE_LOCKED",
@@ -68,7 +214,7 @@
         "booking_code_present": false
       },
       {
-        "base": "https://00f802d8.match-signal.pages.dev",
+        "base": "https://457d7216.match-signal.pages.dev",
         "endpoint_type": "automated_basketball_builder",
         "http_status": 423,
         "error": "NBA_RELEASE_GATE_LOCKED",
@@ -85,9 +231,9 @@
     "live_virtual_proxy",
     "virtual_lab_live_snapshot",
     "live_production_data",
-    "booking_api_post_not_verified",
+    "booking_api_post",
     "qualified_best_live_quote_diagnostic_incomplete",
     "nba_ticket_gate_fail_closed",
-    "qualified_alternatives_not_verified"
+    "qualified_alternatives_live"
   ]
 }
