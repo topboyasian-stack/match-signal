@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T07:45:07.177917+00:00",
+  "generated_at": "2026-12-13T07:46:56.497112+00:00",
   "engine_version": "V6.1-RESEARCH-GATED",
   "mode": "PAPER_ONLY",
   "target_legs": "Upcoming Desk is primary only after its own settled-ticket sample (n≥10) and realized flat-stake ROI ≥2% pass; otherwise use a separately qualified fallback or NO_BET. Desk 2–4 legs target 3.00x–4.00x with exact-line walk-forward and fresh-price gates; standard fallback 2.80x minimum / 2.80x preferred; compact eFootball 2.00x+ only when all gates pass",
@@ -73,7 +73,7 @@
       "source": "canonical_predictions",
       "stats": {
         "provider": "SportyBet NG",
-        "fetched_at": "2026-12-13T07:44:38.873697+00:00",
+        "fetched_at": "2026-12-13T07:46:30.677998+00:00",
         "football_events": 1070,
         "tennis_events": 182,
         "matched": 33,
@@ -579,22 +579,22 @@
   "candidate_diagnostics": {
     "football_candidates": 61,
     "tennis_candidates": 2,
-    "virtual_candidates": 122,
+    "virtual_candidates": 126,
     "virtual_gate_diagnostics": {
-      "seen": 157,
-      "qualified": 157,
+      "seen": 165,
+      "qualified": 165,
       "evidence_pass": 0,
-      "rejected_evidence": 200,
+      "rejected_evidence": 213,
       "rejected_ticket_performance": 0,
       "rejected_results_first": 0,
-      "current_feed_events": 100,
-      "model_templates": 20,
-      "current_market_candidates": 314,
-      "evidence_value_candidates": 102,
+      "current_feed_events": 200,
+      "model_templates": 18,
+      "current_market_candidates": 330,
+      "evidence_value_candidates": 105,
       "reasons": {
-        "recent_evidence_below_threshold": 192,
+        "recent_evidence_below_threshold": 205,
         "efootball_recent_last10_below_threshold": 8,
-        "efootball_evidence_value_lane": 102,
+        "efootball_evidence_value_lane": 105,
         "no_exact_line_model": 12
       },
       "virtual_scope_policy": {
@@ -608,8 +608,8 @@
         ],
         "research_only_counts": {
           "vfootball": {
-            "market_rows": 0,
-            "unique_events": 0
+            "market_rows": 681,
+            "unique_events": 100
           },
           "zoom": {
             "market_rows": 0,
@@ -627,16 +627,6 @@
         [
           "efootball_gt",
           "1.5",
-          "under"
-        ],
-        [
-          "efootball_gt",
-          "10.5",
-          "over"
-        ],
-        [
-          "efootball_gt",
-          "10.5",
           "under"
         ],
         [
@@ -740,16 +730,6 @@
         ],
         [
           "efootball_gt",
-          "10.5",
-          "over"
-        ],
-        [
-          "efootball_gt",
-          "10.5",
-          "under"
-        ],
-        [
-          "efootball_gt",
           "9.5",
           "over"
         ]
@@ -757,43 +737,43 @@
       "discovery_universe": {
         "scope": "all current SportyBet eFootball events and every observed O/U line inside the Builder horizon",
         "events_scanned": 100,
-        "product_line_pairs_scanned": 13,
-        "modelable_product_line_side_pairs": 20,
+        "product_line_pairs_scanned": 12,
+        "modelable_product_line_side_pairs": 18,
         "product_line_side_pairs_without_8_settled_observations": 6,
-        "score_derived_modelable_product_line_side_pairs": 4,
+        "score_derived_modelable_product_line_side_pairs": 2,
         "note": "No-evidence lines remain discovery-only. Thin eFootball half-line keys may use one outcome per unique settled score when fewer than 8 direct exact-line/side rows exist; current exact-line SportyBet price and all existing gates remain mandatory."
       },
       "current_product_counts": {
-        "efootball_gt": 157
+        "efootball_gt": 165
       },
       "current_market_line_counts": {
         "efootball_gt|8.5": 8,
         "efootball_gt|9.5": 5,
-        "efootball_gt|7.5": 3,
+        "efootball_gt|7.5": 4,
         "efootball_gt|3": 4,
-        "efootball_gt|2.5": 43,
+        "efootball_gt|2.5": 45,
         "efootball_gt|4.5": 21,
-        "efootball_gt|3.5": 33,
+        "efootball_gt|3.5": 34,
         "efootball_gt|4": 1,
         "efootball_gt|2": 1,
-        "efootball_gt|5.5": 13,
-        "efootball_gt|6.5": 5,
-        "efootball_gt|1.5": 20
+        "efootball_gt|5.5": 14,
+        "efootball_gt|6.5": 7,
+        "efootball_gt|1.5": 21
       },
       "price_snapshot_sources": {
-        "fresh_direct_sportybet_match": 157
+        "fresh_direct_sportybet_match": 165
       },
       "live_quote_refresh": {
         "source": null,
-        "live_events": 300,
-        "matched_by_id": 177,
+        "live_events": 100,
+        "matched_by_id": 185,
         "matched_by_match": 0,
         "matched_by_participant_time": 0,
-        "unmatched": 45
+        "unmatched": 1036
       },
       "upcoming_desk_research": {
         "enabled": true,
-        "candidate_count": 20,
+        "candidate_count": 21,
         "min_desk_probability": 0.6,
         "min_raw_model_probability": 0.65,
         "min_walkforward_n": 100,
@@ -802,22 +782,23 @@
         "max_combined_odds": 4.0,
         "max_legs": 4,
         "rejections": {
-          "desk_probability_below_0_60": 115,
-          "outside_builder_horizon": 31,
-          "exact_line_walkforward_hit_rate_below_0_60": 18,
-          "insufficient_exact_line_walkforward_sample": 3,
+          "outside_active_efootball_scope": 681,
+          "desk_probability_below_0_60": 118,
+          "outside_builder_horizon": 22,
+          "exact_line_walkforward_hit_rate_below_0_60": 21,
+          "insufficient_exact_line_walkforward_sample": 4,
           "desk_calibration_not_active": 1
         },
         "policy": "paper-only Desk lane; base model and model-qualified competition + active Desk calibration + >=100 exact-line walk-forward rows at >=60%; exact-line research can cross the official raw model-line allowlist without changing official qualification; current SportyBet quote and standard Builder price/edge gates remain mandatory"
       },
       "quote_join": {
-        "live_events": 300,
-        "live_match_keys": 258,
-        "live_pair_keys": 239,
-        "matched_by_id": 177,
+        "live_events": 100,
+        "live_match_keys": 78,
+        "live_pair_keys": 63,
+        "matched_by_id": 185,
         "matched_by_match": 0,
         "matched_by_participant_time": 0,
-        "unmatched": 45,
+        "unmatched": 1036,
         "samples": [
           {
             "event_id": "sr:match:77733002",
@@ -846,11 +827,11 @@
       "current_feed_is_price_authority": true,
       "price_authority": "fresh SportyBet snapshot collected in-process immediately before Builder qualification"
     },
-    "evaluated": 185,
+    "evaluated": 189,
     "individual_leg_diagnostics": {
-      "builder_eligible_leg_count": 135,
-      "efootball_exact_evidence_leg_candidates": 79,
-      "efootball_exact_evidence_at_65_percent_floor": 64,
+      "builder_eligible_leg_count": 140,
+      "efootball_exact_evidence_leg_candidates": 81,
+      "efootball_exact_evidence_at_65_percent_floor": 66,
       "efootball_exact_evidence_below_65_percent_floor": 15,
       "efootball_exact_evidence_min_probability": 0.65,
       "standard_construction_min_probability": 0.8,
@@ -858,8 +839,8 @@
       "note": "Individual leg eligibility is not a qualified ticket. Whole-ticket odds, ROI, timing, correlation, exact evidence, and current quote gates still apply."
     },
     "rejections": {
-      "REJECTED": 50,
-      "LIVE_VALUE": 135
+      "REJECTED": 49,
+      "LIVE_VALUE": 140
     },
     "selection_diversity": {
       "participant_correlation_skips": 0,
@@ -902,7 +883,7 @@
       "upcoming_desk_research_diagnostics": {
         "enabled": true,
         "source": "Unified Upcoming selected-side desk-calibrated probability + exact-line walk-forward holdout",
-        "candidate_count": 20,
+        "candidate_count": 21,
         "raw_min_probability": 0.65,
         "desk_min_probability": 0.6,
         "walkforward_min_n": 100,
@@ -913,10 +894,10 @@
         "max_legs": 4,
         "max_batches": 4,
         "open_ticket_event_count": 7,
-        "combinations_checked": 6175,
-        "rejected_correlated": 5521,
-        "rejected_kickoff_span": 584,
-        "rejected_outside_odds": 66,
+        "combinations_checked": 7525,
+        "rejected_correlated": 6847,
+        "rejected_kickoff_span": 607,
+        "rejected_outside_odds": 67,
         "rejected_conservative_roi": 4,
         "batches_selected": 0,
         "reason": "no_desk_combination_reached_odds_and_conservative_roi_gates",
@@ -1195,9 +1176,9 @@
           "policy": "Promotion requires the lane's full realized ROI and an adequate, profitable sample of settled tickets whose fixtures do not overlap any other settled Builder ticket. Overlapping tickets remain in the realized ROI but do not inflate independent evidence."
         }
       },
-      "secondary_pool_eligible_legs": 135,
+      "secondary_pool_eligible_legs": 140,
       "secondary_efootball_diagnostics": {
-        "pool_size": 84,
+        "pool_size": 87,
         "top_legs": [
           {
             "match": "Arsenal (Virtual_1) vs Tottenham (Virtual_6)",
@@ -1441,14 +1422,14 @@
           }
         ],
         "pair_scan": {
-          "pairs_total": 3486,
-          "odds_reach_pairs": 2107,
-          "correlation_rejections": 330,
-          "kickoff_span_rejections": 710,
-          "calibration_hold_rejections": 826,
-          "calibration_held_pairs_with_positive_raw_independence_roi": 826,
-          "roi_rejections": 136,
-          "fully_qualified_pairs": 105
+          "pairs_total": 3741,
+          "odds_reach_pairs": 2228,
+          "correlation_rejections": 345,
+          "kickoff_span_rejections": 780,
+          "calibration_hold_rejections": 854,
+          "calibration_held_pairs_with_positive_raw_independence_roi": 854,
+          "roi_rejections": 141,
+          "fully_qualified_pairs": 108
         },
         "best_pair": [
           {
@@ -1574,32 +1555,32 @@
           {
             "legs": [
               {
-                "match": "Arsenal (Virtual_1) vs Tottenham (Virtual_6)",
-                "event_id": "sr:match:BAaJjepRJcYSm2yFzGaju9Q",
+                "match": "Atleti (bucho55) vs Liverpool (Mapiston)",
+                "event_id": "sr:match:BAaJqRX0rcQGLa7v7xEzkdA",
                 "product": "efootball_gt",
                 "market": "virtual_total",
-                "line": 2.5,
+                "line": 3.5,
                 "side": "under",
-                "p": 0.666667,
-                "odds": 3.05,
-                "start": "2026-12-13T11:06:00+00:00"
+                "p": 0.711864,
+                "odds": 2.8,
+                "start": "2026-12-13T15:01:00+00:00"
               },
               {
-                "match": "Barcelona SC (Virtual_16) vs Colo-Colo (Virtual_11)",
-                "event_id": "sr:match:BAaJjewODfNGWKO6x-DxvbQ",
+                "match": "Botafogo (Virtual_12) vs Barcelona SC (Virtual_16)",
+                "event_id": "sr:match:BAaJje0hkdMuuYDozXxbKwA",
                 "product": "efootball_gt",
                 "market": "virtual_total",
                 "line": 1.5,
                 "side": "over",
                 "p": 0.8804,
-                "odds": 1.45,
-                "start": "2026-12-13T12:06:00+00:00"
+                "odds": 1.42,
+                "start": "2026-12-13T19:22:00+00:00"
               }
             ],
-            "combined_odds": 4.422,
-            "combined_probability": 0.283665,
-            "roi": 0.254508,
-            "span_minutes": 60.0
+            "combined_odds": 3.976,
+            "combined_probability": 0.33126,
+            "roi": 0.31709,
+            "span_minutes": 261.0
           }
         ],
         "shadow_only_candidates": [
@@ -1846,7 +1827,7 @@
           "policy": "Promotion requires the lane's full realized ROI and an adequate, profitable sample of settled tickets whose fixtures do not overlap any other settled Builder ticket. Overlapping tickets remain in the realized ROI but do not inflate independent evidence."
         }
       },
-      "mixed_pool_eligible_legs": 79,
+      "mixed_pool_eligible_legs": 81,
       "mixed_max_kickoff_span_minutes": 360,
       "mixed_diagnostics": {
         "vfootball_pool": 0,
@@ -2648,8 +2629,8 @@
   "candidates_considered": {
     "football": 61,
     "tennis": 2,
-    "virtual": 122,
-    "all_built": 185
+    "virtual": 126,
+    "all_built": 189
   },
   "qualified_legs": [],
   "best_available_legs": [
@@ -2706,7 +2687,7 @@
       "product": null,
       "edge_percent": 3.73,
       "odds_fresh": true,
-      "market_odds_age_seconds": 11.0,
+      "market_odds_age_seconds": 5.7,
       "data_quality": 0.75,
       "uncertainty": 0.168,
       "market_complete": true,
@@ -2729,7 +2710,7 @@
         "confidence": 0.0,
         "reason": "not_virtual"
       },
-      "market_odds_timestamp": "2026-12-13T07:45:05.124096+00:00",
+      "market_odds_timestamp": "2026-12-13T07:46:54.253841+00:00",
       "sportybet_event_id": "sr:match:72036354",
       "sportybet_market_id": "18",
       "sportybet_specifier": "total=5.5",
@@ -2745,7 +2726,7 @@
         "model_probability": 0.979038,
         "model_probability_source": "Poisson total-goals probability from existing published expected-goals projection",
         "sportybet_market_id": "18",
-        "quote_timestamp": "2026-12-13T07:45:05.124096+00:00",
+        "quote_timestamp": "2026-12-13T07:46:54.253841+00:00",
         "paper_only": true,
         "real_money_execution": false
       }
@@ -2803,7 +2784,7 @@
       "product": null,
       "edge_percent": 3.49,
       "odds_fresh": true,
-      "market_odds_age_seconds": 10.6,
+      "market_odds_age_seconds": 5.3,
       "data_quality": 0.75,
       "uncertainty": 0.166,
       "market_complete": true,
@@ -2826,7 +2807,7 @@
         "confidence": 0.0,
         "reason": "not_virtual"
       },
-      "market_odds_timestamp": "2026-12-13T07:45:05.437914+00:00",
+      "market_odds_timestamp": "2026-12-13T07:46:54.592212+00:00",
       "sportybet_event_id": "sr:match:72513378",
       "sportybet_market_id": "18",
       "sportybet_specifier": "total=0.5",
@@ -2842,7 +2823,7 @@
         "model_probability": 0.975557,
         "model_probability_source": "Poisson total-goals probability from existing published expected-goals projection",
         "sportybet_market_id": "18",
-        "quote_timestamp": "2026-12-13T07:45:05.437914+00:00",
+        "quote_timestamp": "2026-12-13T07:46:54.592212+00:00",
         "paper_only": true,
         "real_money_execution": false
       }
@@ -2900,7 +2881,7 @@
       "product": null,
       "edge_percent": 2.96,
       "odds_fresh": true,
-      "market_odds_age_seconds": 10.7,
+      "market_odds_age_seconds": 5.4,
       "data_quality": 0.75,
       "uncertainty": 0.164,
       "market_complete": true,
@@ -2923,7 +2904,7 @@
         "confidence": 0.0,
         "reason": "not_virtual"
       },
-      "market_odds_timestamp": "2026-12-13T07:45:05.371023+00:00",
+      "market_odds_timestamp": "2026-12-13T07:46:54.520129+00:00",
       "sportybet_event_id": "sr:match:72036362",
       "sportybet_market_id": "18",
       "sportybet_specifier": "total=0.5",
@@ -2939,7 +2920,7 @@
         "model_probability": 0.969624,
         "model_probability_source": "Poisson total-goals probability from existing published expected-goals projection",
         "sportybet_market_id": "18",
-        "quote_timestamp": "2026-12-13T07:45:05.371023+00:00",
+        "quote_timestamp": "2026-12-13T07:46:54.520129+00:00",
         "paper_only": true,
         "real_money_execution": false
       }
@@ -2997,7 +2978,7 @@
       "product": null,
       "edge_percent": 4.56,
       "odds_fresh": true,
-      "market_odds_age_seconds": 10.9,
+      "market_odds_age_seconds": 5.6,
       "data_quality": 0.75,
       "uncertainty": 0.16,
       "market_complete": true,
@@ -3020,7 +3001,7 @@
         "confidence": 0.0,
         "reason": "not_virtual"
       },
-      "market_odds_timestamp": "2026-12-13T07:45:05.145023+00:00",
+      "market_odds_timestamp": "2026-12-13T07:46:54.276353+00:00",
       "sportybet_event_id": "sr:match:72513370",
       "sportybet_market_id": "18",
       "sportybet_specifier": "total=0.5",
@@ -3036,7 +3017,7 @@
         "model_probability": 0.958423,
         "model_probability_source": "Poisson total-goals probability from existing published expected-goals projection",
         "sportybet_market_id": "18",
-        "quote_timestamp": "2026-12-13T07:45:05.145023+00:00",
+        "quote_timestamp": "2026-12-13T07:46:54.276353+00:00",
         "paper_only": true,
         "real_money_execution": false
       }
@@ -3094,7 +3075,7 @@
       "product": null,
       "edge_percent": 4.57,
       "odds_fresh": true,
-      "market_odds_age_seconds": 10.7,
+      "market_odds_age_seconds": 5.3,
       "data_quality": 0.75,
       "uncertainty": 0.159,
       "market_complete": true,
@@ -3117,7 +3098,7 @@
         "confidence": 0.0,
         "reason": "not_virtual"
       },
-      "market_odds_timestamp": "2026-12-13T07:45:05.415667+00:00",
+      "market_odds_timestamp": "2026-12-13T07:46:54.568072+00:00",
       "sportybet_event_id": "sr:match:72478782",
       "sportybet_market_id": "18",
       "sportybet_specifier": "total=5.5",
@@ -3133,7 +3114,7 @@
         "model_probability": 0.954034,
         "model_probability_source": "Poisson total-goals probability from existing published expected-goals projection",
         "sportybet_market_id": "18",
-        "quote_timestamp": "2026-12-13T07:45:05.415667+00:00",
+        "quote_timestamp": "2026-12-13T07:46:54.568072+00:00",
         "paper_only": true,
         "real_money_execution": false
       }
@@ -3486,7 +3467,7 @@
       "product": null,
       "edge_percent": -6.58,
       "odds_fresh": true,
-      "market_odds_age_seconds": 11.0,
+      "market_odds_age_seconds": 5.7,
       "data_quality": 0.75,
       "uncertainty": 0.039,
       "market_complete": true,
@@ -3509,7 +3490,7 @@
         "confidence": 0.0,
         "reason": "not_virtual"
       },
-      "market_odds_timestamp": "2026-12-13T07:45:05.103619+00:00",
+      "market_odds_timestamp": "2026-12-13T07:46:54.231461+00:00",
       "sportybet_event_id": "sr:match:72478766",
       "sportybet_market_id": "1",
       "sportybet_specifier": null,
@@ -3525,7 +3506,7 @@
         "model_probability": 0.610844,
         "model_probability_source": "football calibrated 1X2 probability",
         "sportybet_market_id": "1",
-        "quote_timestamp": "2026-12-13T07:45:05.103619+00:00",
+        "quote_timestamp": "2026-12-13T07:46:54.231461+00:00",
         "paper_only": true,
         "real_money_execution": false
       }
@@ -3583,7 +3564,7 @@
       "product": null,
       "edge_percent": 1.86,
       "odds_fresh": true,
-      "market_odds_age_seconds": 11.0,
+      "market_odds_age_seconds": 5.7,
       "data_quality": 0.75,
       "uncertainty": 0.157,
       "market_complete": true,
@@ -3606,7 +3587,7 @@
         "confidence": 0.0,
         "reason": "not_virtual"
       },
-      "market_odds_timestamp": "2026-12-13T07:45:05.103619+00:00",
+      "market_odds_timestamp": "2026-12-13T07:46:54.231461+00:00",
       "sportybet_event_id": "sr:match:72478766",
       "sportybet_market_id": "18",
       "sportybet_specifier": "total=0.5",
@@ -3622,7 +3603,7 @@
         "model_probability": 0.947697,
         "model_probability_source": "Poisson total-goals probability from existing published expected-goals projection",
         "sportybet_market_id": "18",
-        "quote_timestamp": "2026-12-13T07:45:05.103619+00:00",
+        "quote_timestamp": "2026-12-13T07:46:54.231461+00:00",
         "paper_only": true,
         "real_money_execution": false
       }
@@ -3680,7 +3661,7 @@
       "product": null,
       "edge_percent": 1.92,
       "odds_fresh": true,
-      "market_odds_age_seconds": 11.0,
+      "market_odds_age_seconds": 5.7,
       "data_quality": 0.75,
       "uncertainty": 0.103,
       "market_complete": true,
@@ -3703,7 +3684,7 @@
         "confidence": 0.0,
         "reason": "not_virtual"
       },
-      "market_odds_timestamp": "2026-12-13T07:45:05.103619+00:00",
+      "market_odds_timestamp": "2026-12-13T07:46:54.231461+00:00",
       "sportybet_event_id": "sr:match:72478766",
       "sportybet_market_id": "18",
       "sportybet_specifier": "total=1.5",
@@ -3719,7 +3700,7 @@
         "model_probability": 0.793366,
         "model_probability_source": "Poisson total-goals probability from existing published expected-goals projection",
         "sportybet_market_id": "18",
-        "quote_timestamp": "2026-12-13T07:45:05.103619+00:00",
+        "quote_timestamp": "2026-12-13T07:46:54.231461+00:00",
         "paper_only": true,
         "real_money_execution": false
       }
@@ -3777,7 +3758,7 @@
       "product": null,
       "edge_percent": -0.99,
       "odds_fresh": true,
-      "market_odds_age_seconds": 11.0,
+      "market_odds_age_seconds": 5.7,
       "data_quality": 0.75,
       "uncertainty": 0.055,
       "market_complete": true,
@@ -3800,7 +3781,7 @@
         "confidence": 0.0,
         "reason": "not_virtual"
       },
-      "market_odds_timestamp": "2026-12-13T07:45:05.103619+00:00",
+      "market_odds_timestamp": "2026-12-13T07:46:54.231461+00:00",
       "sportybet_event_id": "sr:match:72478766",
       "sportybet_market_id": "18",
       "sportybet_specifier": "total=3.5",
@@ -3816,7 +3797,7 @@
         "model_probability": 0.658276,
         "model_probability_source": "Poisson total-goals probability from existing published expected-goals projection",
         "sportybet_market_id": "18",
-        "quote_timestamp": "2026-12-13T07:45:05.103619+00:00",
+        "quote_timestamp": "2026-12-13T07:46:54.231461+00:00",
         "paper_only": true,
         "real_money_execution": false
       }
@@ -3874,7 +3855,7 @@
       "product": null,
       "edge_percent": 0.43,
       "odds_fresh": true,
-      "market_odds_age_seconds": 11.0,
+      "market_odds_age_seconds": 5.7,
       "data_quality": 0.75,
       "uncertainty": 0.113,
       "market_complete": true,
@@ -3897,7 +3878,7 @@
         "confidence": 0.0,
         "reason": "not_virtual"
       },
-      "market_odds_timestamp": "2026-12-13T07:45:05.103619+00:00",
+      "market_odds_timestamp": "2026-12-13T07:46:54.231461+00:00",
       "sportybet_event_id": "sr:match:72478766",
       "sportybet_market_id": "18",
       "sportybet_specifier": "total=4.5",
@@ -3913,7 +3894,7 @@
         "model_probability": 0.823478,
         "model_probability_source": "Poisson total-goals probability from existing published expected-goals projection",
         "sportybet_market_id": "18",
-        "quote_timestamp": "2026-12-13T07:45:05.103619+00:00",
+        "quote_timestamp": "2026-12-13T07:46:54.231461+00:00",
         "paper_only": true,
         "real_money_execution": false
       }
@@ -3971,7 +3952,7 @@
       "product": null,
       "edge_percent": 1.68,
       "odds_fresh": true,
-      "market_odds_age_seconds": 11.0,
+      "market_odds_age_seconds": 5.7,
       "data_quality": 0.75,
       "uncertainty": 0.147,
       "market_complete": true,
@@ -3994,7 +3975,7 @@
         "confidence": 0.0,
         "reason": "not_virtual"
       },
-      "market_odds_timestamp": "2026-12-13T07:45:05.103619+00:00",
+      "market_odds_timestamp": "2026-12-13T07:46:54.231461+00:00",
       "sportybet_event_id": "sr:match:72478766",
       "sportybet_market_id": "18",
       "sportybet_specifier": "total=5.5",
@@ -4010,7 +3991,7 @@
         "model_probability": 0.920971,
         "model_probability_source": "Poisson total-goals probability from existing published expected-goals projection",
         "sportybet_market_id": "18",
-        "quote_timestamp": "2026-12-13T07:45:05.103619+00:00",
+        "quote_timestamp": "2026-12-13T07:46:54.231461+00:00",
         "paper_only": true,
         "real_money_execution": false
       }
@@ -4068,7 +4049,7 @@
       "product": null,
       "edge_percent": 38.7,
       "odds_fresh": true,
-      "market_odds_age_seconds": 11.0,
+      "market_odds_age_seconds": 5.7,
       "data_quality": 0.75,
       "uncertainty": 0.11,
       "market_complete": true,
@@ -4091,7 +4072,7 @@
         "confidence": 0.0,
         "reason": "not_virtual"
       },
-      "market_odds_timestamp": "2026-12-13T07:45:05.103619+00:00",
+      "market_odds_timestamp": "2026-12-13T07:46:54.231461+00:00",
       "sportybet_event_id": "sr:match:72478766",
       "sportybet_market_id": "10",
       "sportybet_specifier": null,
@@ -4107,7 +4088,7 @@
         "model_probability": 0.813616,
         "model_probability_source": "sum of independently published 1X2 probabilities",
         "sportybet_market_id": "10",
-        "quote_timestamp": "2026-12-13T07:45:05.103619+00:00",
+        "quote_timestamp": "2026-12-13T07:46:54.231461+00:00",
         "paper_only": true,
         "real_money_execution": false
       }
@@ -4165,7 +4146,7 @@
       "product": null,
       "edge_percent": 39.93,
       "odds_fresh": true,
-      "market_odds_age_seconds": 11.0,
+      "market_odds_age_seconds": 5.7,
       "data_quality": 0.75,
       "uncertainty": 0.104,
       "market_complete": true,
@@ -4188,7 +4169,7 @@
         "confidence": 0.0,
         "reason": "not_virtual"
       },
-      "market_odds_timestamp": "2026-12-13T07:45:05.103619+00:00",
+      "market_odds_timestamp": "2026-12-13T07:46:54.231461+00:00",
       "sportybet_event_id": "sr:match:72478766",
       "sportybet_market_id": "10",
       "sportybet_specifier": null,
@@ -4204,7 +4185,7 @@
         "model_probability": 0.797227,
         "model_probability_source": "sum of independently published 1X2 probabilities",
         "sportybet_market_id": "10",
-        "quote_timestamp": "2026-12-13T07:45:05.103619+00:00",
+        "quote_timestamp": "2026-12-13T07:46:54.231461+00:00",
         "paper_only": true,
         "real_money_execution": false
       }
@@ -4262,7 +4243,7 @@
       "product": null,
       "edge_percent": -0.24,
       "odds_fresh": true,
-      "market_odds_age_seconds": 11.0,
+      "market_odds_age_seconds": 5.7,
       "data_quality": 0.75,
       "uncertainty": 0.133,
       "market_complete": true,
@@ -4285,7 +4266,7 @@
         "confidence": 0.0,
         "reason": "not_virtual"
       },
-      "market_odds_timestamp": "2026-12-13T07:45:05.124096+00:00",
+      "market_odds_timestamp": "2026-12-13T07:46:54.253841+00:00",
       "sportybet_event_id": "sr:match:72036354",
       "sportybet_market_id": "18",
       "sportybet_specifier": "total=0.5",
@@ -4301,7 +4282,7 @@
         "model_probability": 0.879028,
         "model_probability_source": "Poisson total-goals probability from existing published expected-goals projection",
         "sportybet_market_id": "18",
-        "quote_timestamp": "2026-12-13T07:45:05.124096+00:00",
+        "quote_timestamp": "2026-12-13T07:46:54.253841+00:00",
         "paper_only": true,
         "real_money_execution": false
       }
@@ -4359,7 +4340,7 @@
       "product": null,
       "edge_percent": -3.93,
       "odds_fresh": true,
-      "market_odds_age_seconds": 11.0,
+      "market_odds_age_seconds": 5.7,
       "data_quality": 0.75,
       "uncertainty": 0.043,
       "market_complete": true,
@@ -4382,7 +4363,7 @@
         "confidence": 0.0,
         "reason": "not_virtual"
       },
-      "market_odds_timestamp": "2026-12-13T07:45:05.124096+00:00",
+      "market_odds_timestamp": "2026-12-13T07:46:54.253841+00:00",
       "sportybet_event_id": "sr:match:72036354",
       "sportybet_market_id": "18",
       "sportybet_specifier": "total=1.5",
@@ -4398,7 +4379,7 @@
         "model_probability": 0.623512,
         "model_probability_source": "Poisson total-goals probability from existing published expected-goals projection",
         "sportybet_market_id": "18",
-        "quote_timestamp": "2026-12-13T07:45:05.124096+00:00",
+        "quote_timestamp": "2026-12-13T07:46:54.253841+00:00",
         "paper_only": true,
         "real_money_execution": false
       }
@@ -4456,7 +4437,7 @@
       "product": null,
       "edge_percent": 4.78,
       "odds_fresh": true,
-      "market_odds_age_seconds": 11.0,
+      "market_odds_age_seconds": 5.7,
       "data_quality": 0.75,
       "uncertainty": 0.051,
       "market_complete": true,
@@ -4479,7 +4460,7 @@
         "confidence": 0.0,
         "reason": "not_virtual"
       },
-      "market_odds_timestamp": "2026-12-13T07:45:05.124096+00:00",
+      "market_odds_timestamp": "2026-12-13T07:46:54.253841+00:00",
       "sportybet_event_id": "sr:match:72036354",
       "sportybet_market_id": "18",
       "sportybet_specifier": "total=2.5",
@@ -4495,7 +4476,7 @@
         "model_probability": 0.646338,
         "model_probability_source": "Poisson total-goals probability from existing published expected-goals projection",
         "sportybet_market_id": "18",
-        "quote_timestamp": "2026-12-13T07:45:05.124096+00:00",
+        "quote_timestamp": "2026-12-13T07:46:54.253841+00:00",
         "paper_only": true,
         "real_money_execution": false
       }
@@ -4553,7 +4534,7 @@
       "product": null,
       "edge_percent": 5.1,
       "odds_fresh": true,
-      "market_odds_age_seconds": 11.0,
+      "market_odds_age_seconds": 5.7,
       "data_quality": 0.75,
       "uncertainty": 0.118,
       "market_complete": true,
@@ -4576,7 +4557,7 @@
         "confidence": 0.0,
         "reason": "not_virtual"
       },
-      "market_odds_timestamp": "2026-12-13T07:45:05.124096+00:00",
+      "market_odds_timestamp": "2026-12-13T07:46:54.253841+00:00",
       "sportybet_event_id": "sr:match:72036354",
       "sportybet_market_id": "18",
       "sportybet_specifier": "total=3.5",
@@ -4592,7 +4573,7 @@
         "model_probability": 0.836331,
         "model_probability_source": "Poisson total-goals probability from existing published expected-goals projection",
         "sportybet_market_id": "18",
-        "quote_timestamp": "2026-12-13T07:45:05.124096+00:00",
+        "quote_timestamp": "2026-12-13T07:46:54.253841+00:00",
         "paper_only": true,
         "real_money_execution": false
       }
@@ -4650,7 +4631,7 @@
       "product": null,
       "edge_percent": 4.19,
       "odds_fresh": true,
-      "market_odds_age_seconds": 11.0,
+      "market_odds_age_seconds": 5.7,
       "data_quality": 0.75,
       "uncertainty": 0.153,
       "market_complete": true,
@@ -4673,7 +4654,7 @@
         "confidence": 0.0,
         "reason": "not_virtual"
       },
-      "market_odds_timestamp": "2026-12-13T07:45:05.124096+00:00",
+      "market_odds_timestamp": "2026-12-13T07:46:54.253841+00:00",
       "sportybet_event_id": "sr:match:72036354",
       "sportybet_market_id": "18",
       "sportybet_specifier": "total=4.5",
@@ -4689,7 +4670,7 @@
         "model_probability": 0.936657,
         "model_probability_source": "Poisson total-goals probability from existing published expected-goals projection",
         "sportybet_market_id": "18",
-        "quote_timestamp": "2026-12-13T07:45:05.124096+00:00",
+        "quote_timestamp": "2026-12-13T07:46:54.253841+00:00",
         "paper_only": true,
         "real_money_execution": false
       }
@@ -4747,7 +4728,7 @@
       "product": null,
       "edge_percent": 3.73,
       "odds_fresh": true,
-      "market_odds_age_seconds": 11.0,
+      "market_odds_age_seconds": 5.7,
       "data_quality": 0.75,
       "uncertainty": 0.168,
       "market_complete": true,
@@ -4770,7 +4751,7 @@
         "confidence": 0.0,
         "reason": "not_virtual"
       },
-      "market_odds_timestamp": "2026-12-13T07:45:05.124096+00:00",
+      "market_odds_timestamp": "2026-12-13T07:46:54.253841+00:00",
       "sportybet_event_id": "sr:match:72036354",
       "sportybet_market_id": "18",
       "sportybet_specifier": "total=5.5",
@@ -4786,7 +4767,7 @@
         "model_probability": 0.979038,
         "model_probability_source": "Poisson total-goals probability from existing published expected-goals projection",
         "sportybet_market_id": "18",
-        "quote_timestamp": "2026-12-13T07:45:05.124096+00:00",
+        "quote_timestamp": "2026-12-13T07:46:54.253841+00:00",
         "paper_only": true,
         "real_money_execution": false
       }
@@ -4844,7 +4825,7 @@
       "product": null,
       "edge_percent": 30.63,
       "odds_fresh": true,
-      "market_odds_age_seconds": 11.0,
+      "market_odds_age_seconds": 5.7,
       "data_quality": 0.75,
       "uncertainty": 0.042,
       "market_complete": true,
@@ -4867,7 +4848,7 @@
         "confidence": 0.0,
         "reason": "not_virtual"
       },
-      "market_odds_timestamp": "2026-12-13T07:45:05.124096+00:00",
+      "market_odds_timestamp": "2026-12-13T07:46:54.253841+00:00",
       "sportybet_event_id": "sr:match:72036354",
       "sportybet_market_id": "10",
       "sportybet_specifier": null,
@@ -4883,7 +4864,7 @@
         "model_probability": 0.619941,
         "model_probability_source": "sum of independently published 1X2 probabilities",
         "sportybet_market_id": "10",
-        "quote_timestamp": "2026-12-13T07:45:05.124096+00:00",
+        "quote_timestamp": "2026-12-13T07:46:54.253841+00:00",
         "paper_only": true,
         "real_money_execution": false
       }
@@ -4941,7 +4922,7 @@
       "product": null,
       "edge_percent": 39.58,
       "odds_fresh": true,
-      "market_odds_age_seconds": 11.0,
+      "market_odds_age_seconds": 5.7,
       "data_quality": 0.75,
       "uncertainty": 0.085,
       "market_complete": true,
@@ -4964,7 +4945,7 @@
         "confidence": 0.0,
         "reason": "not_virtual"
       },
-      "market_odds_timestamp": "2026-12-13T07:45:05.124096+00:00",
+      "market_odds_timestamp": "2026-12-13T07:46:54.253841+00:00",
       "sportybet_event_id": "sr:match:72036354",
       "sportybet_market_id": "10",
       "sportybet_specifier": null,
@@ -4980,7 +4961,7 @@
         "model_probability": 0.741479,
         "model_probability_source": "sum of independently published 1X2 probabilities",
         "sportybet_market_id": "10",
-        "quote_timestamp": "2026-12-13T07:45:05.124096+00:00",
+        "quote_timestamp": "2026-12-13T07:46:54.253841+00:00",
         "paper_only": true,
         "real_money_execution": false
       }
@@ -5038,7 +5019,7 @@
       "product": null,
       "edge_percent": 29.79,
       "odds_fresh": true,
-      "market_odds_age_seconds": 11.0,
+      "market_odds_age_seconds": 5.7,
       "data_quality": 0.75,
       "uncertainty": 0.049,
       "market_complete": true,
@@ -5061,7 +5042,7 @@
         "confidence": 0.0,
         "reason": "not_virtual"
       },
-      "market_odds_timestamp": "2026-12-13T07:45:05.124096+00:00",
+      "market_odds_timestamp": "2026-12-13T07:46:54.253841+00:00",
       "sportybet_event_id": "sr:match:72036354",
       "sportybet_market_id": "10",
       "sportybet_specifier": null,
@@ -5077,7 +5058,7 @@
         "model_probability": 0.63858,
         "model_probability_source": "sum of independently published 1X2 probabilities",
         "sportybet_market_id": "10",
-        "quote_timestamp": "2026-12-13T07:45:05.124096+00:00",
+        "quote_timestamp": "2026-12-13T07:46:54.253841+00:00",
         "paper_only": true,
         "real_money_execution": false
       }
@@ -5135,7 +5116,7 @@
       "product": null,
       "edge_percent": 4.56,
       "odds_fresh": true,
-      "market_odds_age_seconds": 10.9,
+      "market_odds_age_seconds": 5.6,
       "data_quality": 0.75,
       "uncertainty": 0.16,
       "market_complete": true,
@@ -5158,7 +5139,7 @@
         "confidence": 0.0,
         "reason": "not_virtual"
       },
-      "market_odds_timestamp": "2026-12-13T07:45:05.145023+00:00",
+      "market_odds_timestamp": "2026-12-13T07:46:54.276353+00:00",
       "sportybet_event_id": "sr:match:72513370",
       "sportybet_market_id": "18",
       "sportybet_specifier": "total=0.5",
@@ -5174,7 +5155,7 @@
         "model_probability": 0.958423,
         "model_probability_source": "Poisson total-goals probability from existing published expected-goals projection",
         "sportybet_market_id": "18",
-        "quote_timestamp": "2026-12-13T07:45:05.145023+00:00",
+        "quote_timestamp": "2026-12-13T07:46:54.276353+00:00",
         "paper_only": true,
         "real_money_execution": false
       }
@@ -5232,7 +5213,7 @@
       "product": null,
       "edge_percent": 8.62,
       "odds_fresh": true,
-      "market_odds_age_seconds": 10.9,
+      "market_odds_age_seconds": 5.6,
       "data_quality": 0.75,
       "uncertainty": 0.114,
       "market_complete": true,
@@ -5255,7 +5236,7 @@
         "confidence": 0.0,
         "reason": "not_virtual"
       },
-      "market_odds_timestamp": "2026-12-13T07:45:05.145023+00:00",
+      "market_odds_timestamp": "2026-12-13T07:46:54.276353+00:00",
       "sportybet_event_id": "sr:match:72513370",
       "sportybet_market_id": "18",
       "sportybet_specifier": "total=1.5",
@@ -5271,7 +5252,7 @@
         "model_probability": 0.826198,
         "model_probability_source": "Poisson total-goals probability from existing published expected-goals projection",
         "sportybet_market_id": "18",
-        "quote_timestamp": "2026-12-13T07:45:05.145023+00:00",
+        "quote_timestamp": "2026-12-13T07:46:54.276353+00:00",
         "paper_only": true,
         "real_money_execution": false
       }
@@ -5329,7 +5310,7 @@
       "product": null,
       "edge_percent": 11.98,
       "odds_fresh": true,
-      "market_odds_age_seconds": 10.9,
+      "market_odds_age_seconds": 5.6,
       "data_quality": 0.75,
       "uncertainty": 0.041,
       "market_complete": true,
@@ -5352,7 +5333,7 @@
         "confidence": 0.0,
         "reason": "not_virtual"
       },
-      "market_odds_timestamp": "2026-12-13T07:45:05.145023+00:00",
+      "market_odds_timestamp": "2026-12-13T07:46:54.276353+00:00",
       "sportybet_event_id": "sr:match:72513370",
       "sportybet_market_id": "18",
       "sportybet_specifier": "total=2.5",
@@ -5368,7 +5349,7 @@
         "model_probability": 0.615949,
         "model_probability_source": "Poisson total-goals probability from existing published expected-goals projection",
         "sportybet_market_id": "18",
-        "quote_timestamp": "2026-12-13T07:45:05.145023+00:00",
+        "quote_timestamp": "2026-12-13T07:46:54.276353+00:00",
         "paper_only": true,
         "real_money_execution": false
       }
