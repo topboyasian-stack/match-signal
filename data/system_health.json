@@ -1,26 +1,26 @@
 {
-  "generated_at": "2026-12-14T00:13:31.192370+00:00",
+  "generated_at": "2026-12-14T00:21:43.880600+00:00",
   "status": "DEGRADED",
   "critical_issues": 0,
-  "warning_issues": 2,
+  "warning_issues": 3,
   "info_issues": 1,
   "checks": [
     {
       "engine": "core_prediction_pipeline",
       "status": "PASS",
-      "age_hours": 1.98,
+      "age_hours": 2.12,
       "threshold_hours": 4
     },
     {
       "engine": "odds_builder",
       "status": "PASS",
-      "age_hours": 0.04,
+      "age_hours": 0.09,
       "threshold_hours": 8
     },
     {
       "engine": "expansion",
       "status": "PASS",
-      "age_hours": 1.98,
+      "age_hours": 2.12,
       "threshold_hours": 4
     },
     {
@@ -38,21 +38,21 @@
     {
       "engine": "virtual_participant_history",
       "status": "PASS",
-      "max_input_age_minutes": 6.0,
-      "virtual_lab_status_age_minutes": 6.5,
+      "max_input_age_minutes": 14.2,
+      "virtual_lab_status_age_minutes": 14.8,
       "threshold_minutes": 30.0,
       "stale_inputs": []
     },
     {
       "engine": "tennis_forward_discovery",
       "status": "PASS",
-      "age_hours": 2.11,
+      "age_hours": 2.25,
       "threshold_hours": 8
     },
     {
       "engine": "virtual_live_feed",
       "status": "PASS",
-      "age_hours": 0.12,
+      "age_hours": 0.26,
       "threshold_hours": 0.5,
       "heartbeat_source": "virtual_lab_live.json",
       "events_count": 100
@@ -72,7 +72,7 @@
       "lanes": {
         "darts_x": {
           "status": "RETIRED",
-          "artifact_at": "2026-12-13T22:14:15.653534+00:00"
+          "artifact_at": "2026-12-14T00:18:32.344228+00:00"
         },
         "table_tennis_x": {
           "status": "RETIRED",
@@ -99,13 +99,6 @@
           "last_error": null
         }
       }
-    },
-    {
-      "engine": "tennis_desk",
-      "status": "INFO",
-      "detail": "Canonical core pipeline has no actionable tennis predictions; separate forward/readiness diagnostics still report active tennis rows.",
-      "autopilot_atp": 1,
-      "autopilot_wta": 0
     }
   ],
   "issues": [
@@ -113,6 +106,11 @@
       "code": "NBA_LIVE_OBSERVATION_STALE",
       "severity": "warning",
       "detail": "nba_live_observations.json.gz age 999.00h exceeds 0.25h; the in-game observation recorder has not published a recent heartbeat"
+    },
+    {
+      "code": "TENNIS_FEED_EMPTY",
+      "severity": "warning",
+      "detail": "No current tennis predictions or forward-window research rows are published"
     },
     {
       "code": "VIRTUAL_PRODUCT_EMPTY",
@@ -128,11 +126,11 @@
   "policy": "Proactive operational guard. Visibility is never reduced to zero just because an evidence gate is unmet.",
   "paper_only": true,
   "prediction_desk_filters": {
-    "past_kickoff_rows_hidden": 8,
+    "past_kickoff_rows_hidden": 0,
     "stale_live_flags_hidden": 0,
     "expired_settled_rows_hidden": 0,
     "virtual_market_rows_held_for_kickoff_window": 0,
     "virtual_rows_held_for_stale_participant_history": 0,
-    "virtual_rows_held_for_recent_product_drawdown": 13
+    "virtual_rows_held_for_recent_product_drawdown": 14
   }
 }
