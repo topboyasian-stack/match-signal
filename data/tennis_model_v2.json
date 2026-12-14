@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-13T13:23:36.430110+00:00",
+  "updated_at": "2026-12-14T06:30:24.226418+00:00",
   "model_version": "2026-11-10-atp-prequential-set-win-sync",
   "status": "PAPER_RESEARCH_ONLY",
   "active_scope": "ATP",
-  "training_records": 210,
-  "archived_valid_records_all_tours": 367,
+  "training_records": 213,
+  "archived_valid_records_all_tours": 370,
   "inactive_tours_retained_as_research": [
     "WTA"
   ],
@@ -16,32 +16,32 @@
         "elo_weight": 0.0,
         "n": 80,
         "accuracy": 0.3625,
-        "brier": 0.30108
+        "brier": 0.30552
       },
       {
         "elo_weight": 0.25,
         "n": 80,
         "accuracy": 0.4,
-        "brier": 0.28447
+        "brier": 0.28766
       },
       {
         "elo_weight": 0.5,
         "n": 80,
         "accuracy": 0.4125,
-        "brier": 0.26984
+        "brier": 0.27179
       },
       {
         "elo_weight": 0.75,
         "n": 80,
         "accuracy": 0.475,
-        "brier": 0.25718
+        "brier": 0.25793
       }
     ],
     "selected": {
       "elo_weight": 0.75,
       "n": 80,
       "accuracy": 0.475,
-      "brier": 0.25718
+      "brier": 0.25793
     },
     "objective": "minimum chronological-window Brier; accuracy tie-breaker",
     "current_candidate_weight": 0.75,
@@ -52,14 +52,14 @@
   "prequential_walkforward": {
     "active_scope": "ATP",
     "prequential_model": {
-      "n": 210,
-      "accuracy": 0.4905,
-      "brier": 0.25623
+      "n": 213,
+      "accuracy": 0.4836,
+      "brier": 0.2566
     },
     "raw_base_model": {
-      "n": 210,
-      "accuracy": 0.4238,
-      "brier": 0.29047
+      "n": 213,
+      "accuracy": 0.4225,
+      "brier": 0.29108
     },
     "brier_improved": true,
     "evaluation": "each fixture is forecast using only earlier ATP results; ELO weight is reselected from prior results only"
@@ -1534,21 +1534,42 @@
       "prior_records": 209,
       "elo_weight": 0.75,
       "selection_reason": "prior_only_chronological_selection"
+    },
+    {
+      "event_id": "187751",
+      "start_time": "2026-12-10T20:00Z",
+      "prior_records": 210,
+      "elo_weight": 0.75,
+      "selection_reason": "prior_only_chronological_selection"
+    },
+    {
+      "event_id": "187761",
+      "start_time": "2026-12-11T13:00Z",
+      "prior_records": 211,
+      "elo_weight": 0.75,
+      "selection_reason": "prior_only_chronological_selection"
+    },
+    {
+      "event_id": "187763",
+      "start_time": "2026-12-12T18:00Z",
+      "prior_records": 212,
+      "elo_weight": 0.75,
+      "selection_reason": "prior_only_chronological_selection"
     }
   ],
-  "players_in_elo": 152,
+  "players_in_elo": 155,
   "ranking_coverage": {
     "ATP": 150
   },
-  "current_predictions_with_rank_enrichment": 1,
-  "current_active_predictions_rewritten": 1,
+  "current_predictions_with_rank_enrichment": 0,
+  "current_active_predictions_rewritten": 0,
   "walkforward_probability_calibration": [
     {
       "low": 0.5,
       "high": 0.55,
-      "n": 158,
-      "accuracy": 0.5063,
-      "calibrated_confidence": 0.5065
+      "n": 161,
+      "accuracy": 0.4969,
+      "calibrated_confidence": 0.4972
     },
     {
       "low": 0.55,
