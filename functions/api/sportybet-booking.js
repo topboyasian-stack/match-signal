@@ -1600,7 +1600,7 @@ async function handlePost(context) {
             quoteAt >= requestedStart || String(selection?.marketId || '') !== expectedMarket ||
             String(selection?.sportybetEventId || selection?.eventId || '') !== String(event?.eventId || '') ||
             !pricesComplete || !Number.isFinite(Number(selection?.odds)) || Number(selection.odds) <= 1) {
-          validation.push(validationFailure(leg, 'Current SportyBet NBA market quote is stale or incomplete; refresh this basketball selection.'));
+          validation.push(validationFailure(leg, 'Current SportyBet basketball market quote is stale or incomplete; refresh this selection.'));
           continue;
         }
       }
