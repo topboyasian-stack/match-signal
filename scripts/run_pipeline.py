@@ -5,6 +5,7 @@ import requests
 from datetime import datetime, timedelta, timezone
 
 from tennis_total_model import over_probability as v51_total_over_probability, recommend_total_line
+from national_youth_womens_games_live import load_context as load_national_youth_context, build_predictions as build_national_youth_predictions, settle_predictions as settle_national_youth_predictions
 
 GENERIC_NAMES = {"", "player 1", "player 2", "tbd", "tba", "unknown", "unknown player", "team 1", "team 2"}
 DOUBLES_MARKERS = ("double", "doubles", "mixed", "team")
@@ -530,7 +531,14 @@ def main():
     accuracy_path = DATA / "accuracy.json"
     history = load_json(history_path, [])
     history = settle_predictions(history)
+    # This is the production entry point used by scoped_pipeline.py; do not
+    # rely on predict_today.py's __main__ block, because run_pipeline imports
+    # its functions and calls fetch_current_predictions() directly.
+    youth_context = load_national_youth_context(DATA / "national_youth_womens_games_2026_research.json")
+    history = settle_national_youth_predictions(history, youth_context)
     predictions, errors, qc = fetch_current_predictions(history=history)
+    youth_predictions = build_national_youth_predictions(youth_context)
+    predictions.extend(youth_predictions)
     sportybet_market_status = attach_sportybet_market_layer(predictions)
     # V5 historical calibration is applied only after settlement and before
     # publication. This keeps the current event out of its own calibration fit.
@@ -558,7 +566,8 @@ def main():
             prediction["calibrated_confidence"] = round(max(calibrated_over, calibrated_under), 4)
             prediction["calibration"] = {"market": "tennis:total_games", **diagnostics}
             prediction["model_version"] = "5.0 historical-calibrated"
-        else:
+        elif not prediction.get("research_only"):
+            # Do not calibrate youth research rows against senior football history.
             calibrate_prediction(prediction, history, calibration_now)
     now = calibration_now.isoformat()
     for prediction in predictions:
@@ -580,9 +589,10 @@ def main():
         "errors": errors,
         "quality_control": qc,
         "market_data": sportybet_market_status,
-        "data_source": "ESPN public scoreboards + ESPN ATP/WTA rankings + recent 60-day results + SportyBet NG live market layer",
+        "national_youth_womens_games": youth_context.get("source_status", {}),
+        "data_source": "ESPN public scoreboards + ESPN ATP/WTA rankings + recent 60-day results + SportyBet NG live market layer + isolated NYWFG U18 research feed",
         "free_server_cost": True,
-        "model_version": "3.2 calibrated tennis signals + fixture QC + SportyBet market baseline",
+        "model_version": "3.2 calibrated tennis signals + fixture QC + isolated NYWFG U18 research lane",
     })
     print(f"Predictions: {len(predictions)} | Football: {sum(p.get('sport') == 'football' for p in predictions)} | Tennis: {sum(p.get('sport') == 'tennis' for p in predictions)} | Settled: {summary['settled']} | QC rejected: {qc['rejected_total']} | Low-confidence filtered: {qc['filtered_low_confidence']} | Deduplicated: {qc['deduplicated_matches']}")
     for error in errors:
