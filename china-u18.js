@@ -349,7 +349,7 @@
       $("forecastButton").addEventListener("click", renderForecast);
       await renderUpcoming();
     } catch (error) {
-      $("archiveStatus").textContent = "Archive failed validation";
+      $("archiveContext").textContent = "Archive failed validation";
       $("archiveLoadError").hidden = false;
       $("archiveLoadError").textContent = "Could not load the research archive: " + String(error && error.message || error);
     }
