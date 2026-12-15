@@ -320,8 +320,8 @@
       var label = String(outcome && (outcome.name || outcome.desc || outcome.title) || "");
       var odds = Number(outcome && outcome.odds);
       var active = outcome && outcome.active !== false && (outcome.isActive == null || outcome.isActive === true || Number(outcome.isActive) === 1);
-      var lineMatch = line == null || !Number.isFinite(marketLine({specifier: "total=" + String((label.match(/[0-9]+(?:\.[0-9]+)?/) || [])[0] || "")})) ||
-        Math.abs(Number((label.match(/[0-9]+(?:\.[0-9]+)?/) || [])[0]) - line) < 1e-9;
+      var statedLine = (label.match(/\\b(?:over|under)\\s+([0-9]+(?:\\.[0-9]+)?)/i) || [])[1];
+      var lineMatch = line == null || statedLine == null || Math.abs(Number(statedLine) - line) < 1e-9;
       return active && Number.isFinite(odds) && odds > 1 && new RegExp("\\b" + side + "\\b", "i").test(label) && lineMatch;
     });
   }
