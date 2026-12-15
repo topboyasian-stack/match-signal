@@ -393,11 +393,11 @@ def yallasport_upcoming():
     response.raise_for_status()
     strings=list(BeautifulSoup(response.text,"html.parser").stripped_strings)
     row_re=re.compile(
-        r"^(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)\\s+"
-        r"(?P<day>\\d{1,2})\\s+(?P<month>[A-Za-z]{3}),?\\s+"
-        r"(?P<hour>\\d{1,2}):(?P<minute>\\d{2})\\s+"
-        r"(?P<home>.+?)#\\d+\\s*·.*?×(?P<away>.+?)#\\d+\\s*·.*?"
-        r"(?:Match Center)?\\s*$",
+        r"^(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)\s+"
+        r"(?P<day>\d{1,2})\s+(?P<month>[A-Za-z]{3}),?\s+"
+        r"(?P<hour>\d{1,2}):(?P<minute>\d{2})\s+"
+        r"(?P<home>.+?)#\d+\s*·.*?×(?P<away>.+?)#\d+\s*·.*?"
+        r"(?:Match Center)?\s*$",
         re.I,
     )
     today=datetime.now(ZoneInfo("Europe/London")).date()
