@@ -94,6 +94,40 @@ class PDLSourceFailureTests(unittest.TestCase):
         self.assertEqual(rows[0]["home"],"Wigan Athletic U21")
         self.assertEqual(rows[0]["away"],"Sheffield Wednesday U21")
 
+    def test_truescores_upcoming_parses_full_league_fixture_list(self):
+        html="""
+        <h1>English U21 Professional Development League 2</h1>
+        <div>Round 12</div>
+        <a>Live 73' ENG U21 League 2 Peterborough U21 1 3 Barnsley U21</a>
+        <a>Live 72' ENG U21 League 2 Wigan Athletic U21 4 3 Sheffield Wed U21</a>
+        <a>18/12 14:00 ENG U21 League 2 Bristol City U21 vs Cardiff City U21</a>
+        <a>20/12 12:00 ENG U21 League 2 Barnsley U21 vs Fleetwood Town U21</a>
+        <a>22/12 13:00 ENG U21 League 2 Bolton Wanderers U21 vs Wigan Athletic U21</a>
+        <a>22/12 13:00 ENG U21 League 2 Sheffield Wed U21 vs Peterborough U21</a>
+        <a>22/12 13:00 ENG U21 League 2 Hull City U21 vs Huddersfield Town U21</a>
+        """
+
+        class Response:
+            text=html
+            def raise_for_status(self):
+                return None
+
+        with patch.object(pdl.S,"get",return_value=Response()):
+            rows=pdl.truescores_upcoming()
+
+        self.assertEqual(len(rows),5)
+        self.assertEqual(
+            {(row["home"],row["away"]) for row in rows},
+            {
+                ("Bristol City U21","Cardiff City U21"),
+                ("Barnsley U21","Fleetwood Town U21"),
+                ("Bolton Wanderers U21","Wigan Athletic U21"),
+                ("Sheffield Wed U21","Peterborough U21"),
+                ("Hull City U21","Huddersfield Town U21"),
+            },
+        )
+        self.assertTrue(all(row["source"]=="TrueScores England U21 PDL2 fixture schedule" for row in rows))
+
     def test_upcoming_unions_schedule_fixtures_with_additional_sportybet_fixtures(self):
         now=datetime(2026,10,27,12,0,tzinfo=timezone.utc)
         schedule=[
@@ -104,7 +138,7 @@ class PDLSourceFailureTests(unittest.TestCase):
             {"event_id":"sporty-duplicate","start_time":"2026-10-28T14:00:00+00:00","home":"Wigan Athletic (R)","away":"Sheffield Wed U21"},
             {"event_id":"sporty-extra","start_time":"2026-10-30T13:00:00+00:00","home":"Bolton Wanderers U21","away":"Wigan Athletic U21"},
         ]
-        with patch.object(pdl,"betstudy_upcoming",return_value=schedule), patch.object(pdl,"sportybet_upcoming",return_value=sporty):
+        with patch.object(pdl,"truescores_upcoming",side_effect=RuntimeError("fixture source test")), patch.object(pdl,"betstudy_upcoming",return_value=schedule), patch.object(pdl,"sportybet_upcoming",return_value=sporty):
             rows,source=pdl.upcoming(now)
 
         self.assertEqual(source,"BetStudy+SportyBet")
@@ -159,7 +193,7 @@ class PDLSourceFailureTests(unittest.TestCase):
         now = datetime(2026, 10, 27, 12, 0, tzinfo=timezone.utc)
         past = [{"event_id":"past", "start_time":"2026-10-26T12:00:00+00:00", "home":"Past Home U21", "away":"Past Away U21"}]
         future = [{"event_id":"future", "start_time":"2026-10-28T12:00:00+00:00", "home":"Future Home U21", "away":"Future Away U21"}]
-        with patch.object(pdl, "sportybet_upcoming", return_value=past), patch.object(pdl, "betstudy_upcoming", return_value=future):
+        with patch.object(pdl, "truescores_upcoming", side_effect=RuntimeError("fixture source test")), patch.object(pdl, "sportybet_upcoming", return_value=past), patch.object(pdl, "betstudy_upcoming", return_value=future):
             rows, source = pdl.upcoming(now)
         self.assertEqual(source, "BetStudy")
         self.assertEqual([row["event_id"] for row in rows], ["future"])
