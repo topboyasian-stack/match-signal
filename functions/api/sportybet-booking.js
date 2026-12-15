@@ -563,6 +563,11 @@ export async function collectBasketballEvents(context, targetIds, timeline = 168
     } catch (_) {
       throw new Error('Current SportyBet basketball feed returned non-JSON content (HTTP ' + response.status + ', content-type ' + String(response.headers.get('content-type') || 'unknown') + ').');
     }
+    if (payload?.stale === true || payload?.quote_freshness === 'STALE_FALLBACK') {
+      // A cached snapshot can help the research UI stay informative, but cannot
+      // validate any manual selection for a share code. Keep booking fail-closed.
+      throw new Error('SportyBet basketball feed is rate-limited; cached market data is research-only. Refresh after a fresh source response.');
+    }
     if (payload?.ok !== true || !Array.isArray(payload.events)) {
       throw new Error(payload?.error || 'Current SportyBet basketball feed unavailable');
     }
