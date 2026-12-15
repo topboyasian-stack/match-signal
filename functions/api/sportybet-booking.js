@@ -1498,7 +1498,7 @@ async function handlePost(context) {
       }
       return [...found.values()].find(event => targetFixtureMatches(leg, event)) || null;
     }
-    const manualNbaTotalsPresent = manualMode && legs.some(leg => {
+    const manualNbaTotalsPresent = manualMode && hasBasketballTotalsLeg && legs.some(leg => {
       if (String(leg?.sport || '').toLowerCase() !== 'basketball' ||
           String(leg?.market || '').toLowerCase() !== 'total' ||
           String(leg?.market_id || '') !== '225') return false;
