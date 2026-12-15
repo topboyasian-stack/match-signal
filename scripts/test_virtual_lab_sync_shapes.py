@@ -102,6 +102,7 @@ def test_shape(label: str, payload: dict, expected_id: str) -> None:
 
 
 def main() -> None:
+    assert sync.compact([]) is None, "malformed proxy rows must be skipped rather than crashing the collector"
     test_shape("nested data.tournaments", NESTED, "array-event-1")
     test_shape("array of tournament groups", GROUP_ARRAY, "array-event-1")
     test_shape("flat event array", FLAT_ARRAY, "array-event-1")
