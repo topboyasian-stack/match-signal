@@ -5,7 +5,7 @@ import io
 import json
 import tempfile
 import unittest
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from unittest.mock import patch
 
@@ -15,6 +15,104 @@ SPEC.loader.exec_module(pdl)
 
 
 class PDLSourceFailureTests(unittest.TestCase):
+    def test_betstudy_upcoming_reads_full_schedule_not_only_three_computer_predictions(self):
+        today=datetime.now(timezone.utc).date()
+        later=today+timedelta(days=3)
+        later2=today+timedelta(days=7)
+        yesterday=today-timedelta(days=1)
+
+        def heading(day):
+            return day.strftime("%d.%m.%Y %A")
+
+        html=f"""
+        <h1>England U21 Professional Development League 2</h1>
+        <div>{heading(today)}</div>
+        <a>Wigan Athletic U21</a><span>13:00</span><a>Sheffield Wednesday U21</a>
+        <a>Fleetwood Town U21</a><span>13:00</span><a>Sheffield United U21</a>
+        <a>Queens Park Rangers U21</a><span>13:30</span><a>Swansea City U21</a>
+        <div>{heading(later)}</div>
+        <a>Bristol City U21</a><span>14:00</span><a>Cardiff City U21</a>
+        <div>{heading(later2)}</div>
+        <a>Bolton Wanderers U21</a><span>13:00</span><a>Wigan Athletic U21</a>
+        <div>{heading(yesterday)}</div>
+        <a>Old Home U21</a><span>3 - 1</span><a>Old Away U21</a>
+        <h3>COMPUTER PREDICTION</h3>
+        <h4>Wigan Athletic U21 - Sheffield Wednesday U21</h4>
+        <div>{today.strftime("%d %B %Y")} 13:00</div>
+        <h3>U21 Professional Development League 2 Predictions</h3>
+        """
+
+        class Response:
+            text=html
+            def raise_for_status(self):
+                return None
+
+        with patch.object(pdl.S,"get",return_value=Response()):
+            rows=pdl.betstudy_upcoming()
+
+        self.assertEqual(len(rows),5)
+        self.assertEqual(
+            {(row["home"],row["away"]) for row in rows},
+            {
+                ("Wigan Athletic U21","Sheffield Wednesday U21"),
+                ("Fleetwood Town U21","Sheffield United U21"),
+                ("Queens Park Rangers U21","Swansea City U21"),
+                ("Bristol City U21","Cardiff City U21"),
+                ("Bolton Wanderers U21","Wigan Athletic U21"),
+            },
+        )
+        self.assertTrue(all(row["source"]=="BetStudy full PDL league fixture schedule" for row in rows))
+        self.assertFalse(any("Old Home" in row["home"] for row in rows))
+
+    def test_sportybet_upcoming_accepts_flat_event_array_for_the_exact_pdl2_competition(self):
+        start=datetime.now(timezone.utc)+timedelta(days=2)
+        payload={
+            "bizCode":10000,
+            "data":[{
+                "eventId":"flat-pdl-event",
+                "estimateStartTime":int(start.timestamp()*1000),
+                "homeTeamName":"Wigan Athletic U21",
+                "awayTeamName":"Sheffield Wednesday U21",
+                "sport":{"category":{
+                    "name":"England Amateur",
+                    "tournament":{"name":"U21 Professional Development League 2","id":"pdl2"}
+                }},
+            }],
+        }
+
+        class Response:
+            def raise_for_status(self):
+                return None
+            def json(self):
+                return payload
+
+        with patch.object(pdl.S,"get",return_value=Response()):
+            rows=pdl.sportybet_upcoming()
+
+        self.assertEqual(len(rows),1)
+        self.assertEqual(rows[0]["event_id"],"flat-pdl-event")
+        self.assertEqual(rows[0]["home"],"Wigan Athletic U21")
+        self.assertEqual(rows[0]["away"],"Sheffield Wednesday U21")
+
+    def test_upcoming_unions_schedule_fixtures_with_additional_sportybet_fixtures(self):
+        now=datetime(2026,10,27,12,0,tzinfo=timezone.utc)
+        schedule=[
+            {"event_id":"schedule-a","start_time":"2026-10-28T13:00:00+00:00","home":"Wigan Athletic U21","away":"Sheffield Wednesday U21"},
+            {"event_id":"schedule-b","start_time":"2026-10-29T13:00:00+00:00","home":"Bristol City U21","away":"Cardiff City U21"},
+        ]
+        sporty=[
+            {"event_id":"sporty-duplicate","start_time":"2026-10-28T14:00:00+00:00","home":"Wigan Athletic (R)","away":"Sheffield Wed U21"},
+            {"event_id":"sporty-extra","start_time":"2026-10-30T13:00:00+00:00","home":"Bolton Wanderers U21","away":"Wigan Athletic U21"},
+        ]
+        with patch.object(pdl,"betstudy_upcoming",return_value=schedule), patch.object(pdl,"sportybet_upcoming",return_value=sporty):
+            rows,source=pdl.upcoming(now)
+
+        self.assertEqual(source,"BetStudy+SportyBet")
+        self.assertEqual(len(rows),3)
+        self.assertIn("schedule-a",{row["event_id"] for row in rows})
+        self.assertNotIn("sporty-duplicate",{row["event_id"] for row in rows})
+        self.assertIn("sporty-extra",{row["event_id"] for row in rows})
+
     def test_provider_failure_preserves_last_good_predictions_and_marks_status_stale(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
