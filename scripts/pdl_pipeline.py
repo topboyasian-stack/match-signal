@@ -8,6 +8,7 @@ from __future__ import annotations
 import json, math, re
 from datetime import datetime, timezone
 from pathlib import Path
+from zoneinfo import ZoneInfo
 import requests
 from bs4 import BeautifulSoup
 
@@ -16,6 +17,7 @@ DATA=ROOT/"data"
 SPORTY="https://match-signal.pages.dev/api/sportybet"
 LEAGUE="England Amateur - U21 Professional Development League"
 RESULTS_URL="https://www.betstudy.com/soccer-stats/c/england/u21-professional-development-league-2/d/results/"
+TRUESCORES_URL="https://truescores.ai/fixtures/english-u21-professional-development-league-2-t1008.html"
 S=requests.Session()
 S.headers.update({"User-Agent":"MatchSignal/PDL/1.1","Accept":"text/html,application/json"})
 
@@ -243,10 +245,28 @@ def sportybet_upcoming():
 def _team_key(value):
     text=str(value or "").lower()
     text=re.sub(r"\(\s*r\s*\)"," ",text)
-    text=re.sub(r"\b(?:u\s*21|under\s*21)\b"," ",text)
+    text=re.sub(r"\b(?:u\s*21|under\s*21|res|reserves)\b"," ",text)
     text=re.sub(r"\butd\b","united",text)
     text=re.sub(r"\bwed\b","wednesday",text)
-    return " ".join(re.sub(r"[^a-z0-9]+"," ",text).split())
+    key=" ".join(re.sub(r"[^a-z0-9]+"," ",text).split())
+    # Competition providers shorten several official team names differently.
+    aliases={
+        "wigan":"wigan athletic",
+        "sheffield wed":"sheffield wednesday",
+        "sheffield utd":"sheffield united",
+        "peterborough":"peterborough united",
+        "colchester":"colchester united",
+        "coventry":"coventry city",
+        "hull":"hull city",
+        "cardiff":"cardiff city",
+        "swansea":"swansea city",
+        "fleetwood":"fleetwood town",
+        "huddersfield":"huddersfield town",
+        "charlton":"charlton athletic",
+        "bolton":"bolton wanderers",
+        "qpr":"queens park rangers",
+    }
+    return aliases.get(key,key)
 
 
 def _fixture_key(row):
@@ -366,16 +386,69 @@ def betstudy_upcoming():
     return rows
 
 
-def upcoming(now=None):
-    """Union the full league schedule with any exact-competition SportyBet extras.
+def truescores_upcoming():
+    """Read the full upcoming schedule from the independent TrueScores PDL2 fixtures page."""
+    response=S.get(TRUESCORES_URL,timeout=30)
+    response.raise_for_status()
+    strings=list(BeautifulSoup(response.text,"html.parser").stripped_strings)
+    row_re=re.compile(
+        r"^(?P<day>\d{1,2})/(?P<month>\d{1,2})(?:/(?P<year>\d{4}))?\s+"
+        r"(?P<hour>\d{1,2}):(?P<minute>\d{2})\s+"
+        r"(?:ENG\s+U21\s+League\s+2|English\s+U21\s+Professional\s+Development\s+League\s+2)\s+"
+        r"(?P<home>.+?)\s+(?:vs\.?|v\.?)\s+(?P<away>.+?)\s*$",
+        re.I,
+    )
+    today=datetime.now(ZoneInfo("Europe/London")).date()
+    rows=[]
+    for value in strings:
+        match=row_re.match(str(value).strip())
+        if not match:
+            continue
+        day=int(match.group("day"))
+        month=int(match.group("month"))
+        year=int(match.group("year") or today.year)
+        if not match.group("year") and month < today.month:
+            year+=1
+        hour=int(match.group("hour"))
+        minute=int(match.group("minute"))
+        try:
+            local_start=datetime(year,month,day,hour,minute,tzinfo=ZoneInfo("Europe/London"))
+        except ValueError:
+            continue
+        start=local_start.astimezone(timezone.utc)
+        home=match.group("home").strip()
+        away=match.group("away").strip()
+        if not home or not away:
+            continue
+        rows.append({
+            "event_id":f"truescores-pdl|{start.date()}|{home}|{away}",
+            "start_time":start.isoformat(),
+            "home":home,
+            "away":away,
+            "home_score":None,
+            "away_score":None,
+            "source":"TrueScores England U21 PDL2 fixture schedule",
+        })
+    deduplicated={_fixture_key(row):row for row in rows}
+    if not deduplicated:
+        raise RuntimeError("TrueScores PDL2 dated fixture rows were not parsed")
+    return sorted(deduplicated.values(),key=lambda row:row["start_time"])
 
-    Schedule data defines fixture coverage; bookmaker availability must not decide
-    which valid league fixtures receive research-only forecasts.
+
+def upcoming(now=None):
+    """Union independent full-fixture schedules and add exact SportyBet fixtures.
+
+    Fixture coverage is based on competition schedules, not the smaller
+    bookmaker-backed/computer-prediction subset. Past kickoffs remain excluded.
     """
     errors=[]
     combined={}
     sources_used=[]
-    for source,fetch in (("BetStudy",betstudy_upcoming),("SportyBet",sportybet_upcoming)):
+    for source,fetch in (
+        ("TrueScores",truescores_upcoming),
+        ("BetStudy",betstudy_upcoming),
+        ("SportyBet",sportybet_upcoming),
+    ):
         try:
             events=future_only(fetch(),now)
             if not events:
