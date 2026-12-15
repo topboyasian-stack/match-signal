@@ -397,7 +397,7 @@ test('NBA ticket resolves SportyBet event ID separately from ESPN prediction ID 
     const body = await response.json();
     assert.ok(mock.calls.raw > 0, 'manual NBA market-225 totals must load independent release evidence before live validation');
     assert.equal(mock.calls.event, 2, 'each stored NBA provider ID must be checked through the single-event details endpoint');
-    assert.equal(mock.calls.feed, 3, 'only the missing NBA leg should fall back to the three bounded market catalog queries');
+    assert.equal(mock.calls.feed, 2, 'only the missing NBA leg should fall back to the sequential standard and exact market-225 catalogue queries');
     assert.equal(mock.calls.share, 0, 'must not request a share code when any NBA leg is missing');
     assert.equal(response.status, 409);
     assert.equal(body.error, 'MANUAL_TICKET_REJECTED_PARTIAL');
@@ -595,7 +595,7 @@ test('manual NBA leg with a mismatched current market-225 line is rejected befor
     assert.equal(body.booking_code_withheld, true);
     assert.ok(mock.calls.raw > 0, 'manual NBA market-225 totals must load independent release evidence before live validation');
     assert.equal(mock.calls.event, 2);
-    assert.equal(mock.calls.feed, 3, 'only the mismatched-line leg should use catalogue fallback');
+    assert.equal(mock.calls.feed, 2, 'only the mismatched-line leg should use the sequential standard and exact market-225 catalogue fallback');
     assert.equal(mock.calls.share, 0, 'a leg with a stale SportyBet line must not reach the share endpoint');
     assert.equal(Object.hasOwn(body, 'booking_code'), false);
     assert.ok(body.validation.some(row => row.event_id === one.espnId && row.ok === false));
