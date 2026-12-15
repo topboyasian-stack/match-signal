@@ -126,6 +126,56 @@ assert.deepEqual(upcomingOnly.requestedPaths, ["/api/ng/factsCenter/pcUpcomingEv
 assert.deepEqual(upcomingOnly.requestedOrigins, ["https://match-signal-sportybet-proxy.topboyasian.workers.dev"],
   "normal upcoming quote collection must use the regional Worker, not call SportyBet from the visitor-local Pages edge");
 
+// SportyBet's response schema can also return a list of tournament groups or
+// a flat data[] event list. Both formats must be normalized into the same live
+// quote contract without substituting markets or inventing fixtures.
+const baseEvent = feed.data.tournaments[0].events[0];
+const groupedArrayFeed = {
+  bizCode: 10000,
+  data: [{
+    id: "array-tournament",
+    name: "GT Leagues",
+    categoryName: "GT Sports League",
+    events: [{ ...baseEvent, eventId: "array-grouped-event", estimateStartTime: Date.now() + 60 * 60 * 1000 }]
+  }]
+};
+const groupedArray = await runQuery(
+  "sources=efootball&pageSize=100&pageNum=1&timeline=168&includeLive=false",
+  [groupedArrayFeed]
+);
+assert.equal(groupedArray.response.status, 200);
+assert.equal(groupedArray.payload.status, "LIVE", "an array of tournament groups should normalize as LIVE");
+assert.equal(groupedArray.payload.events.length, 1);
+assert.equal(groupedArray.payload.events[0].event_id, "array-grouped-event");
+assert.equal(groupedArray.payload.events[0].tournament, "GT Leagues");
+assert.equal(groupedArray.payload.events[0].category, "GT Sports League");
+assert.equal(groupedArray.payload.events[0].markets[0].id, "18");
+
+const flatArrayFeed = {
+  bizCode: 10000,
+  data: [{
+    ...baseEvent,
+    eventId: "flat-array-event",
+    tournamentName: "GT Leagues",
+    categoryName: "GT Sports League",
+    tournamentId: "flat-array-tournament",
+    categoryId: "flat-array-category",
+    estimateStartTime: Date.now() + 60 * 60 * 1000
+  }]
+};
+const flatArray = await runQuery(
+  "sources=efootball&pageSize=100&pageNum=1&timeline=168&includeLive=false",
+  [flatArrayFeed]
+);
+assert.equal(flatArray.response.status, 200);
+assert.equal(flatArray.payload.status, "LIVE", "a flat data[] event list should normalize as LIVE");
+assert.equal(flatArray.payload.events.length, 1);
+assert.equal(flatArray.payload.events[0].event_id, "flat-array-event");
+assert.equal(flatArray.payload.events[0].tournament, "GT Leagues");
+assert.equal(flatArray.payload.events[0].category, "GT Sports League");
+assert.equal(flatArray.payload.events[0].tournament_id, "flat-array-tournament");
+assert.equal(flatArray.payload.events[0].markets[0].id, "18");
+
 const emptyFeed = { bizCode: 10000, data: { tournaments: [] } };
 const recovered = await runQuery(
   "sources=efootball&pageSize=100&pageNum=1&timeline=168&includeLive=false",

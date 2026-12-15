@@ -20,9 +20,46 @@ def request(url, params):
     r=requests.get(url,params=params,headers=HEADERS,timeout=25)
     r.raise_for_status()
     body=r.json()
-    if not isinstance(body,dict): raise RuntimeError("upstream JSON was not an object")
-    if body.get("bizCode") not in (None,10000): raise RuntimeError(f"bizCode={body.get('bizCode')}")
+    if not isinstance(body,(dict,list)): raise RuntimeError("upstream JSON was not an object or event list")
+    if isinstance(body,dict) and body.get("bizCode") not in (None,10000): raise RuntimeError(f"bizCode={body.get('bizCode')}")
     return body
+
+def tournament_event_pairs(body):
+    """Yield (tournament metadata, event) for all supported SportyBet JSON shapes."""
+    data=body.get("data",body) if isinstance(body,dict) else body
+    if isinstance(data,dict):
+        groups=data.get("tournaments")
+        if isinstance(groups,list):
+            pairs=[]
+            for group in groups:
+                if not isinstance(group,dict): continue
+                for event in group.get("events") or []:
+                    if isinstance(event,dict): pairs.append((group,event))
+            if pairs or groups: return pairs
+        events=data.get("events")
+        if isinstance(events,list):
+            return [(data,event) for event in events if isinstance(event,dict)]
+        return []
+    if not isinstance(data,list): return []
+    pairs=[]
+    for item in data:
+        if not isinstance(item,dict): continue
+        nested_category=item.get("category")
+        sport_category=((item.get("sport") or {}).get("category") if isinstance(item.get("sport"),dict) else None)
+        category=sport_category if isinstance(sport_category,dict) else (nested_category if isinstance(nested_category,dict) else {})
+        nested_tournament=category.get("tournament") or item.get("tournament")
+        tournament=(nested_tournament if isinstance(nested_tournament,dict) else {})
+        if isinstance(item.get("events"),list):
+            pairs.extend((item,event) for event in item["events"] if isinstance(event,dict))
+            continue
+        group={
+            "id":item.get("tournamentId") or item.get("tournament_id") or tournament.get("id") or "",
+            "name":item.get("tournamentName") or item.get("competition") or (nested_tournament if isinstance(nested_tournament,str) else tournament.get("name")) or "",
+            "categoryName":item.get("categoryName") or (nested_category if isinstance(nested_category,str) else category.get("name")) or "",
+            "categoryId":item.get("categoryId") or item.get("category_id") or category.get("id") or "",
+        }
+        pairs.append((group,item))
+    return pairs
 
 def product_for(t,c,h,a):
     blob=f"{t} {c} {h} {a}".lower()
@@ -34,6 +71,7 @@ def product_for(t,c,h,a):
     return None
 
 def compact(raw,fallback_product=None):
+    if not isinstance(raw,dict): return None
     t=str(raw.get("tournament") or raw.get("competition") or "")
     c=str(raw.get("category") or "")
     team_h=str(raw.get("homeTeamName") or raw.get("team_1") or "")
@@ -88,18 +126,24 @@ def collect_direct():
             p=dict(base);p["sportId"]=sport_id
             if url==DIRECT_PC:p["marketId"]=SPORTY_MARKETS
             body=request(url,p)
-            data=body.get("data") or {}
-            for t in data.get("tournaments") or []:
-                tn=str(t.get("name") or "");cat=str(t.get("categoryName") or "")
-                for e in t.get("events") or []:
-                    events.append({
-                        "product":product_for(tn,cat,str(e.get("homeTeamName") or ""),str(e.get("awayTeamName") or "")) or product_hint,
-                        "tournament":tn,"category":cat,"event_id":str(e.get("eventId") or e.get("event_id") or ""),
-                        "tournament_id":str(t.get("id") or t.get("tournamentId") or t.get("tournament_id") or e.get("tournamentId") or e.get("tournament_id") or ""),
-                        "category_id":str(t.get("categoryId") or (t.get("category") or {}).get("id") or (t.get("category") or {}).get("categoryId") or t.get("category_id") or e.get("categoryId") or e.get("category_id") or ""),
-                        "participant_1":str(e.get("homeTeamName") or ""),"participant_2":str(e.get("awayTeamName") or ""),
-                        "start_time_ms":e.get("estimateStartTime"),"match_status":e.get("matchStatus"),"markets":e.get("markets") or []
-                    })
+            for t,e in tournament_event_pairs(body):
+                tn=str(t.get("name") or e.get("tournamentName") or e.get("competition") or "")
+                cat=str(t.get("categoryName") or e.get("categoryName") or "")
+                event_category=e.get("sport",{}).get("category",{}) if isinstance(e.get("sport"),dict) else {}
+                event_tournament=event_category.get("tournament",{}) if isinstance(event_category,dict) else {}
+                events.append({
+                    "product":product_for(tn,cat,str(e.get("homeTeamName") or ""),str(e.get("awayTeamName") or "")) or product_hint,
+                    "tournament":tn or str(event_tournament.get("name") or ""),
+                    "category":cat or str(event_category.get("name") or ""),
+                    "event_id":str(e.get("eventId") or e.get("event_id") or e.get("id") or ""),
+                    "tournament_id":str(t.get("id") or t.get("tournamentId") or t.get("tournament_id") or e.get("tournamentId") or e.get("tournament_id") or event_tournament.get("id") or ""),
+                    "category_id":str(t.get("categoryId") or (t.get("category") or {}).get("id") or (t.get("category") or {}).get("categoryId") or t.get("category_id") or e.get("categoryId") or e.get("category_id") or (event_category.get("id") if isinstance(event_category,dict) else "") or ""),
+                    "participant_1":str(e.get("homeTeamName") or e.get("team_1") or ""),
+                    "participant_2":str(e.get("awayTeamName") or e.get("team_2") or ""),
+                    "start_time_ms":e.get("estimateStartTime") or e.get("startTime") or e.get("start_time_ms"),
+                    "match_status":e.get("matchStatus") or e.get("match_status"),
+                    "markets":e.get("markets") or []
+                })
         if not events: break
     return events,"sportybet_web_api_direct"
 
@@ -120,11 +164,25 @@ def main():
             raw,source=collect_direct()
         except Exception as direct_exc:
             errors.append("direct: "+str(direct_exc))
-    rows={}
-    for item in raw:
-        row=compact(item)
-        if row and row["event_id"] and row["product"] in {"efootball_gt","efootball_adriatic","vfootball","zoom","other"}:
-            rows[row["event_id"]]=row
+    def compact_rows(items):
+        result={}
+        for item in items:
+            row=compact(item)
+            if row and row["event_id"] and row["product"] in {"efootball_gt","efootball_adriatic","vfootball","zoom","other"}:
+                result[row["event_id"]]=row
+        return result
+
+    rows=compact_rows(raw)
+    # A proxy response can be non-empty yet contain an unfamiliar row shape.
+    # Treat "no usable rows" like an empty snapshot and retry the direct source.
+    if not rows and source=="cloudflare_proxy":
+        errors.append("proxy: no usable event rows; attempting direct fallback")
+        try:
+            raw,source=collect_direct()
+            rows=compact_rows(raw)
+        except Exception as direct_exc:
+            errors.append("direct: "+str(direct_exc))
+            rows={}
     rows=sorted(rows.values(),key=lambda x:(x.get("start_time") or "",x.get("product") or "",x.get("event_id") or ""))
     counts={}
     for x in rows:counts[x["product"]]=counts.get(x["product"],0)+1

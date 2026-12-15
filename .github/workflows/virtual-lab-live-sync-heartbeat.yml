@@ -9,6 +9,7 @@ on:
     branches: [main]
     paths:
       - 'scripts/virtual_lab_sync.py'
+      - 'scripts/test_virtual_lab_sync_shapes.py'
       - '.github/workflows/virtual-lab-live-sync-heartbeat.yml'
 
 permissions:
@@ -36,6 +37,11 @@ jobs:
 
       - name: Install HTTP dependency
         run: python -m pip install --upgrade requests
+
+      - name: Test SportyBet response-shape compatibility
+        run: |
+          python -m py_compile scripts/virtual_lab_sync.py scripts/test_virtual_lab_sync_shapes.py
+          python scripts/test_virtual_lab_sync_shapes.py
 
       - name: Sync latest virtual/eFootball/SRL feed
         env:

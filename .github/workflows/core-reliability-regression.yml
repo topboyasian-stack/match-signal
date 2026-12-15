@@ -7,6 +7,10 @@ on:
       - "functions/api/sportybet-booking.js"
       - "functions/api/sportybet-basketball-booking.js"
       - "functions/api/sportybet-basketball.js"
+      - "functions/api/sportybet-virtual.js"
+      - "scripts/virtual_lab_sync.py"
+      - "scripts/test_virtual_lab_sync_shapes.py"
+      - "scripts/test_sportybet_virtual_upcoming_mode.mjs"
       - "basketball.html"
       - "basketball-live.js"
       - "basketball-design.css"
@@ -98,6 +102,13 @@ jobs:
 
       - name: Verify Virtual Lab settlement recovery
         run: python scripts/test_virtual_lab_collector_settlement.py
+
+      - name: Verify SportyBet virtual feed response compatibility
+        run: |
+          node --check functions/api/sportybet-virtual.js
+          node scripts/test_sportybet_virtual_upcoming_mode.mjs
+          python -m py_compile scripts/virtual_lab_sync.py scripts/test_virtual_lab_sync_shapes.py
+          python scripts/test_virtual_lab_sync_shapes.py
 
       - name: Verify tennis publication ordering
         run: python scripts/test_tennis_forward_publication.py

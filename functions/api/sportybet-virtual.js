@@ -87,7 +87,28 @@ async function inspectSportyBetEndpoint(path,params){
 }
 
 function tournaments(body){
-  return Array.isArray(body?.data?.tournaments)?body.data.tournaments:[];
+  const data=body?.data;
+  if(Array.isArray(data)){
+    // SportyBet's WAP endpoints can return either grouped tournaments or
+    // a flat list of event objects. Normalize both without inventing events.
+    return data.flatMap(item=>{
+      if(!item || typeof item!=='object') return [];
+      if(Array.isArray(item.events)) return [item];
+      const category=item?.sport?.category||item?.category;
+      const nestedTournament=category?.tournament||item?.tournament;
+      const tournamentName=typeof nestedTournament==='string'?nestedTournament:nestedTournament?.name;
+      return [{
+        id:item?.tournamentId||item?.tournament_id||nestedTournament?.id||'',
+        name:item?.tournamentName||item?.competition||tournamentName||'',
+        categoryName:item?.categoryName||(typeof category==='string'?category:category?.name)||'',
+        categoryId:item?.categoryId||item?.category_id||category?.id||'',
+        events:[item]
+      }];
+    });
+  }
+  if(Array.isArray(data?.tournaments)) return data.tournaments;
+  if(Array.isArray(data?.events)) return [{...data,events:data.events}];
+  return [];
 }
 
 function participantFromName(value){
@@ -162,10 +183,11 @@ function normalize(t, event, source, sportId){
     provider:'SportyBet NG',
     source,
     sport_id:sportId,
-    tournament:String(t?.name||''),
-    category:String(t?.categoryName||''),
-    tournament_id:String(t?.id||t?.tournamentId||t?.tournament_id||event?.tournamentId||event?.tournament?.id||event?.tournament?.tournamentId||''),
-    category_id:String(t?.categoryId||t?.category?.id||t?.category?.categoryId||t?.category_id||event?.categoryId||event?.category?.id||event?.category_id||event?.tournament?.categoryId||''),
+    tournament:String(t?.name||event?.tournamentName||event?.competition||(typeof event?.tournament==='string'?event.tournament:event?.tournament?.name)||event?.sport?.category?.tournament?.name||''),
+    category:String(t?.categoryName||event?.categoryName||(typeof event?.category==='string'?event.category:event?.category?.name)||event?.sport?.category?.name||''),
+    tournament_id:String(t?.id||t?.tournamentId||t?.tournament_id||event?.tournamentId||event?.tournament_id||event?.tournament?.id||event?.tournament?.tournamentId||event?.sport?.category?.tournament?.id||''),
+    category_id:String(t?.categoryId||t?.category?.id||t?.category?.categoryId||t?.category_id||event?.categoryId||event?.category?.id||event?.category_id||event?.tournament?.categoryId||event?.sport?.category?.id||''),
+
     event_id:String(event?.eventId||event?.event_id||''),
     team_1:team1,
     team_2:team2,
