@@ -97,7 +97,22 @@ export async function onRequestGet(context){
     // Sequential calls reduce upstream rate-limit errors while retaining exact market 225.
     attempts.push(await fetchCatalogue(requests[0]));
     attempts.push(await fetchCatalogue(requests[1]));
-    if(!attempts.some(a=>a.payload))attempts.push(await fetchCatalogue(requests[2]));
+    const exactTotalsResponse = attempts.find(a => String(a.request?.marketId || '') === '225' && a.payload);
+    function payloadHasOpenFullGameTotal(payload) {
+      return getTournaments(payload).some(t => (Array.isArray(t?.events) ? t.events : []).some(event =>
+        (Array.isArray(event?.markets) ? event.markets : []).some(market => {
+          const status = String(market?.status == null ? '' : market.status).trim().toLowerCase();
+          if (String(market?.id || '') !== '225' || (status !== '' && status !== '0' && status !== 'open' && status !== 'active')) return false;
+          const outcomes = Array.isArray(market?.outcomes) ? market.outcomes : [];
+          const over = outcomes.some(outcome => /\bover\b/i.test(String(outcome?.desc || outcome?.name || '')) && outcome?.isActive !== 0 && Number(outcome?.odds) > 1);
+          const under = outcomes.some(outcome => /\bunder\b/i.test(String(outcome?.desc || outcome?.name || '')) && outcome?.isActive !== 0 && Number(outcome?.odds) > 1);
+          return over && under;
+        })
+      ));
+    }
+    if (!attempts.some(a => a.payload) || !exactTotalsResponse || !payloadHasOpenFullGameTotal(exactTotalsResponse.payload)) {
+      attempts.push(await fetchCatalogue(requests[2]));
+    }
 
     const eventMap=new Map();
     for(const attempt of attempts){
