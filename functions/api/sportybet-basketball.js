@@ -270,6 +270,16 @@ export async function onRequestGet(context){
         }
       }catch(_){}
     }
-    return new Response(JSON.stringify({ok:false,source:'SportyBet Nigeria',all_tournaments:allTournaments,error:String(error?.message||error),fetched_at:new Date().toISOString(),event_count:0,total_market_event_count:0,catalogue_page_has_more:false,source_diagnostics:attempts.flatMap(a=>a.diagnostics||[]),events:[]}),{status:200,headers:{...headers(),'Cache-Control':'no-store','X-Match-Signal-Cache':'ERROR'}});
+    const errorPayload={ok:false,source:'SportyBet Nigeria',all_tournaments:allTournaments,error:String(error?.message||error),fetched_at:new Date().toISOString(),event_count:0,total_market_event_count:0,catalogue_page_has_more:false,source_diagnostics:attempts.flatMap(a=>a.diagnostics||[]),events:[]};
+    const errorHeaders={...headers(),'Cache-Control':'public, max-age=10, s-maxage=10','X-Match-Signal-Cache':'ERROR'};
+    const errorResponse=new Response(JSON.stringify(errorPayload),{status:200,headers:errorHeaders});
+    // Also cool down completely failed source bursts when no positive snapshot exists.
+    // This keeps repeated dashboard reloads from amplifying a SportyBet rate limit.
+    if(feedCache&&freshCacheKey){
+      try{
+        await feedCache.put(freshCacheKey,new Response(JSON.stringify(errorPayload),{status:200,headers:new Headers(errorHeaders)}));
+      }catch(_){}
+    }
+    return errorResponse;
   }
 }
