@@ -179,7 +179,22 @@ try {
   assert.equal(duplicateEmpty.headers.get("X-Match-Signal-Cache"), "HIT");
   assert.equal(upstreamCalls, callsAfterEmptyCapture, "An empty/rate-limited capture must be cached briefly instead of repeatedly hitting upstream.");
 
-  console.log("SportyBet basketball feed passed: WAP normalization, exact 219/225 lines, market-specific fallback, canonical success/error cache, stale-read-only fallback, and NBA-only default scope.");
+  // If every upstream source is rate-limited and no prior positive snapshot exists,
+  // the error itself must also enter the short cooldown cache.
+  upstreamMode = "rate-limited";
+  const hardError = await get("all=true&pageSize=97&pageNum=1&timeline=168&_t=777");
+  const hardErrorBody = await hardError.json();
+  assert.equal(hardErrorBody.ok, false);
+  assert.equal(hardErrorBody.event_count, 0);
+  assert.equal(hardError.headers.get("X-Match-Signal-Cache"), "ERROR");
+  const callsAfterHardError = upstreamCalls;
+  const hardErrorAgain = await get("all=true&pageSize=97&pageNum=1&timeline=168&_t=778");
+  const hardErrorAgainBody = await hardErrorAgain.json();
+  assert.equal(hardErrorAgainBody.ok, false);
+  assert.equal(hardErrorAgain.headers.get("X-Match-Signal-Cache"), "HIT");
+  assert.equal(upstreamCalls, callsAfterHardError, "A fully rate-limited response without a stale snapshot must not trigger another request burst immediately.");
+
+  console.log("SportyBet basketball feed passed: WAP normalization, exact 219/225 lines, market-specific fallback, canonical success/error cooldown cache, stale-read-only fallback, and NBA-only default scope.");
 } finally {
   globalThis.fetch = originalFetch;
   if (originalCachesDescriptor) {
