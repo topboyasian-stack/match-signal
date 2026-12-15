@@ -361,12 +361,18 @@
       ' data-ticket-match="' + esc(event.home + " vs " + event.away) + '"' +
       ' data-ticket-model-qualified="false">' + esc(label) + '</button>';
   }
+  function isNbaFixture(event) {
+    var id = String(event && event.tournament_id || "").trim().toLowerCase();
+    var name = String(event && event.tournament || "");
+    return id === "sr:tournament:132" || /^nba(?:\b|\s|[-(])/i.test(name) || /national basketball association/i.test(name);
+  }
   function renderLiveFixture(event, emphasizeU18) {
+    var nbaFixture = isNbaFixture(event);
     var winnerMarkets = marketsFor(event, "219");
     var winner = winnerMarkets.map(function (market) {
       var outcomes = Array.isArray(market.outcomes) ? market.outcomes : [];
-      var home = outcomes.find(function (x) { return /\bhome\b/i.test(String(x.name || x.desc || "")) && Number(x.odds) > 1; });
-      var away = outcomes.find(function (x) { return /\baway\b/i.test(String(x.name || x.desc || "")) && Number(x.odds) > 1; });
+      var home = outcomes.find(function (x) { return /\bhome\b/i.test(String(x.name || x.desc || "")) && x.active !== false && (x.isActive == null || x.isActive === true || Number(x.isActive) === 1) && Number(x.odds) > 1; });
+      var away = outcomes.find(function (x) { return /\baway\b/i.test(String(x.name || x.desc || "")) && x.active !== false && (x.isActive == null || x.isActive === true || Number(x.isActive) === 1) && Number(x.odds) > 1; });
       return home && away ? { home: Number(home.odds), away: Number(away.odds) } : null;
     }).filter(Boolean)[0] || null;
     var lines = totalLinesFor(event);
@@ -376,8 +382,16 @@
       var prediction = project(t1, t2, model.fullForms, model.ratings);
       var pick = prediction.p1 >= 0.5 ? t1 : t2;
       var chance = Math.max(prediction.p1, prediction.p2);
+      var totalRead = "";
+      if (lines.length) {
+        var firstLine = lines[0];
+        var pOver = clamp(1 - normalCdf((firstLine.line - prediction.total) / model.sigma), 0.01, 0.99);
+        var pUnder = 1 - pOver;
+        totalRead = ' · line ' + num(firstLine.line, 1) + ': Over ' + pct(pOver) + ' / Under ' + pct(pUnder);
+      }
       modelHtml = '<div class="cu18-note" style="margin-top:10px"><strong>Historical baseline, not roster-current:</strong> ' +
-        esc(pick) + ' ' + pct(chance) + ' · projected total ' + num(prediction.total, 1) + ' points.</div>';
+        esc(pick) + ' ' + pct(chance) + ' · projected total ' + num(prediction.total, 1) + ' points' + esc(totalRead) +
+        '. These are exploratory historical probabilities, not a current roster model or qualification signal.</div>';
     } else {
       modelHtml = '<p class="cu18-micro">No matching team sample in the 2026 archive; no model probability is invented for this fixture.</p>';
     }
@@ -392,11 +406,18 @@
     if (lines.length) {
       marketHtml += '<div class="cu18-market-row"><span class="cu18-market-chip">Market 225 · Full game incl. OT</span>' +
         lines.slice(0, 3).map(function (line) {
+          if (nbaFixture) {
+            return '<span class="cu18-market-chip">Over ' + num(line.line, 1) + ' @ ' + line.over.toFixed(2) +
+              ' · Under @ ' + line.under.toFixed(2) + '</span>';
+          }
           return ticketButton(event, "total", "over", line.line, line.over,
             "Over " + num(line.line, 1) + " @ " + line.over.toFixed(2)) +
             ticketButton(event, "total", "under", line.line, line.under,
             "Under " + num(line.line, 1) + " @ " + line.under.toFixed(2));
         }).join("") + '</div>';
+      if (nbaFixture) {
+        marketHtml += '<p class="cu18-micro">NBA totals are visible for research, but share-code generation remains locked until the independent NBA market-225 release gate passes. No NBA totals selection is offered to the shared ticket before that gate clears.</p>';
+      }
     } else {
       marketHtml += '<div class="cu18-market-row"><span class="cu18-market-chip">No open market 225 lines; regular-time market 18 is not substituted.</span></div>';
     }
