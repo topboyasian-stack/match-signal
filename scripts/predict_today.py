@@ -1391,7 +1391,10 @@ def settle_predictions(history):
 
 
 def accuracy_summary(history):
-    settled = [p for p in history if p.get("settled")]
+    all_settled = [p for p in history if p.get("settled")]
+    # Keep research-only youth matches out of the main production accuracy series.
+    settled = [p for p in all_settled if not p.get("research_only")]
+    research_settled = [p for p in all_settled if p.get("research_only")]
     summary = {"settled": len(settled), "correct": sum(bool(p.get("correct")) for p in settled), "accuracy": 0.0, "brier_score": 0.0, "markets": {}}
     if settled:
         summary["accuracy"] = round(summary["correct"] / len(settled), 4)
@@ -1399,6 +1402,14 @@ def accuracy_summary(history):
     for sport in ("football", "tennis"):
         group = [p for p in settled if p.get("sport") == sport]
         summary[sport] = {"settled": len(group), "correct": sum(bool(p.get("correct")) for p in group), "accuracy": round(sum(bool(p.get("correct")) for p in group) / len(group), 4) if group else 0.0}
+    youth_correct = sum(bool(p.get("correct")) for p in research_settled)
+    summary["research_only"] = {
+        "settled": len(research_settled),
+        "correct": youth_correct,
+        "accuracy": round(youth_correct / len(research_settled), 4) if research_settled else 0.0,
+        "brier_score": round(sum(float(p.get("brier", 0)) for p in research_settled) / len(research_settled), 4) if research_settled else 0.0,
+        "scope": "isolated research-only cohorts; excluded from production metrics and calibration",
+    }
     return summary
 
 
