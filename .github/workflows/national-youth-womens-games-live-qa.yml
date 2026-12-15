@@ -1,0 +1,36 @@
+name: National Youth Women's Games Live Feed QA
+
+on:
+  pull_request:
+    paths:
+      - 'scripts/national_youth_womens_games_live.py'
+      - 'scripts/test_national_youth_womens_games_live.py'
+      - 'scripts/predict_today.py'
+      - 'scripts/odds_builder_core.py'
+      - 'scripts/selection_candidate_collector.py'
+      - 'scripts/selective_prediction_gate.py'
+      - 'data/national_youth_womens_games_2026_research.json'
+      - '.github/workflows/national-youth-womens-games-live-qa.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install runtime dependency
+        run: python -m pip install --upgrade requests
+      - name: Compile production and research modules
+        run: |
+          python -m py_compile scripts/national_youth_womens_games_live.py scripts/test_national_youth_womens_games_live.py scripts/predict_today.py scripts/odds_builder_core.py scripts/selection_candidate_collector.py scripts/selective_prediction_gate.py
+      - name: Test youth fixture generation, score parsing and settlement
+        run: python scripts/test_national_youth_womens_games_live.py
+      - name: Regression-test existing SportyBet fixture identity contract
+        run: python scripts/test_predict_today_market_matching.py
