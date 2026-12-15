@@ -14,6 +14,7 @@ const inferredActive=pagePath.includes('/virtual-lab')?'lab':
   pagePath.endsWith('/analyst.html')?'analyst':
   pagePath.endsWith('/football.html')?'football':
   pagePath.endsWith('/tennis.html')?'tennis':
+  pagePath.endsWith('/china-u18.html')?'basketball':
   pagePath.endsWith('/basketball.html')?'basketball':
   pagePath.endsWith('/live.html')?'live':
   pagePath.endsWith('/odds-builder.html')?'builder':
