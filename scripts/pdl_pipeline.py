@@ -221,8 +221,8 @@ def sportybet_upcoming():
             start=parse_date(raw_start)
         if not start:
             continue
-        home=str(event.get("homeTeamName") or event.get("home") or event.get("team_1") or "").strip()
-        away=str(event.get("awayTeamName") or event.get("away") or event.get("team_2") or "").strip()
+        home=_canonical_pdl_team(event.get("homeTeamName") or event.get("home") or event.get("team_1") or "")
+        away=_canonical_pdl_team(event.get("awayTeamName") or event.get("away") or event.get("team_2") or "")
         if not home or not away:
             continue
         event_id=str(event.get("eventId") or event.get("event_id") or event.get("id") or "").strip()
@@ -268,6 +268,31 @@ def _team_key(value):
         "qpr":"queens park rangers",
     }
     return aliases.get(key,key)
+
+
+def _canonical_pdl_team(value):
+    """Map common provider variants to the team labels used by PDL history."""
+    key=_team_key(value)
+    canonical={
+        "wigan athletic":"Wigan Athletic U21",
+        "huddersfield town":"Huddersfield Town U21",
+        "fleetwood town":"Fleetwood Town U21",
+        "millwall":"Millwall U21",
+        "peterborough united":"Peterborough United U21",
+        "colchester united":"Colchester United U21",
+        "coventry city":"Coventry City U21",
+        "sheffield wednesday":"Sheffield Wednesday U21",
+        "sheffield united":"Sheffield United U21",
+        "barnsley":"Barnsley U21",
+        "bolton wanderers":"Bolton Wanderers U21",
+        "queens park rangers":"Queens Park Rangers U21",
+        "swansea city":"Swansea City U21",
+        "bristol city":"Bristol City U21",
+        "cardiff city":"Cardiff City U21",
+        "hull city":"Hull City U21",
+        "charlton athletic":"Charlton Athletic U21",
+    }
+    return canonical.get(key,str(value or "").strip())
 
 
 def _fixture_key(row):
@@ -416,8 +441,8 @@ def yallasport_upcoming():
         except ValueError:
             continue
         start=local_start.astimezone(timezone.utc)
-        home=match.group("home").strip()
-        away=match.group("away").strip()
+        home=_canonical_pdl_team(match.group("home"))
+        away=_canonical_pdl_team(match.group("away"))
         if not home or not away:
             continue
         rows.append({
