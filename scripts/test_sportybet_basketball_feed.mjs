@@ -54,17 +54,44 @@ const mockYouthEvent = {
     },
   ],
 };
+const mockYouthWinnerOnly = {
+  ...mockYouthEvent,
+  markets: mockYouthEvent.markets.filter((market) => market.id === "219"),
+};
+const mockYouthTotalsOnly = {
+  ...mockYouthEvent,
+  markets: mockYouthEvent.markets.filter((market) => market.id === "225"),
+};
 
 globalThis.fetch = async (input) => {
   upstreamCalls += 1;
-  const url = String(input);
+  const urlString = String(input);
+  const url = new URL(urlString);
+  if (upstreamMode === "market225-fallback") {
+    if (url.pathname.endsWith("wapConfigurableUpcomingEvents") && url.searchParams.get("marketId") === "225") {
+      return new Response(JSON.stringify({
+        bizCode: 10000,
+        data: [mockYouthTotalsOnly],
+      }), { status: 200, headers: { "Content-Type": "application/json" } });
+    }
+    if (url.pathname.endsWith("wapConfigurableUpcomingEvents") && !url.searchParams.has("marketId")) {
+      return new Response(JSON.stringify({
+        bizCode: 10000,
+        data: [mockYouthWinnerOnly],
+      }), { status: 200, headers: { "Content-Type": "application/json" } });
+    }
+    return new Response(JSON.stringify({
+      bizCode: 19411,
+      message: "Rate Limit Exceeded",
+    }), { status: 200, headers: { "Content-Type": "application/json" } });
+  }
   if (upstreamMode === "rate-limited") {
     return new Response(JSON.stringify({
       bizCode: 19411,
       message: "Rate Limit Exceeded",
     }), { status: 200, headers: { "Content-Type": "application/json" } });
   }
-  if (url.includes("wapConfigurableUpcomingEvents")) {
+  if (urlString.includes("wapConfigurableUpcomingEvents")) {
     return new Response(JSON.stringify({
       bizCode: 10000,
       data: [mockYouthEvent],
@@ -125,13 +152,34 @@ try {
   assert.equal(fallback.headers.get("X-Match-Signal-Cache"), "STALE_FALLBACK");
   assert.equal(fallbackBody.events[0].feed_stale, true, "Stale source values must be explicitly marked non-current.");
 
+  // If WAP supplies fixtures and winner prices but omits market 225, the feed
+  // should make one sequential market-specific WAP request and merge the lines.
+  upstreamMode = "market225-fallback";
+  const fallbackResponse = await get("all=true&pageSize=99&pageNum=1&timeline=168&_t=444");
+  const fallbackPayload = await fallbackResponse.json();
+  assert.equal(fallbackPayload.event_count, 1);
+  assert.ok(fallbackPayload.events[0].markets.some((market) => market.id === "219"),
+    "The standard WAP fixture capture must retain market-219 winner prices.");
+  assert.ok(fallbackPayload.events[0].markets.some((market) => market.id === "225" && market.specifier === "total=172.5"),
+    "A filtered WAP market-225 response must merge exact full-game totals into the captured fixture.");
+  assert.ok(upstreamCalls > callsAfterFreshCapture, "The market-specific WAP fallback should make a new source request.");
+
   // The default feed must remain NBA-scoped; the same youth fixture cannot leak into it.
+  // Empty/error captures must also be briefly cached, preventing every refresh from
+  // amplifying SportyBet rate limits when no prior successful snapshot exists.
   upstreamMode = "success";
-  const nbaDefault = await get("pageSize=100&pageNum=1&timeline=168&_t=444");
+  const nbaDefault = await get("pageSize=98&pageNum=1&timeline=168&_t=555");
   const nbaBody = await nbaDefault.json();
   assert.equal(nbaBody.event_count, 0, "Youth events must not enter the default NBA-only endpoint.");
+  assert.ok(nbaBody.source_errors.length > 0, "The mocked PC feed errors should remain diagnosable.");
+  const callsAfterEmptyCapture = upstreamCalls;
+  const duplicateEmpty = await get("pageSize=98&pageNum=1&timeline=168&_t=556");
+  const duplicateEmptyBody = await duplicateEmpty.json();
+  assert.equal(duplicateEmptyBody.event_count, 0);
+  assert.equal(duplicateEmpty.headers.get("X-Match-Signal-Cache"), "HIT");
+  assert.equal(upstreamCalls, callsAfterEmptyCapture, "An empty/rate-limited capture must be cached briefly instead of repeatedly hitting upstream.");
 
-  console.log("SportyBet basketball feed passed: WAP normalization, exact 219/225 lines, canonical cache, stale-read-only fallback, and NBA-only default scope.");
+  console.log("SportyBet basketball feed passed: WAP normalization, exact 219/225 lines, market-specific fallback, canonical success/error cache, stale-read-only fallback, and NBA-only default scope.");
 } finally {
   globalThis.fetch = originalFetch;
   if (originalCachesDescriptor) {
