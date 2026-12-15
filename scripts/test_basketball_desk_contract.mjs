@@ -7,6 +7,9 @@ const [html, css, ui, api, workflow, booking, recorder, nbaRecorderWorkflow] = a
   read("functions/api/sportybet-basketball.js"), read(".github/workflows/cloudflare-pages.yml"), read("functions/api/sportybet-basketball-booking.js"), read("scripts/record_nba_live_behavior.py"), read(".github/workflows/nba-live-observation.yml")
 ]);
 const sharedBooking = await read("functions/api/sportybet-booking.js");
+const [chinaU18Html, chinaU18Ui, liveBasketballFeed, sharedTicketDrawer] = await Promise.all([
+  read("china-u18.html"), read("china-u18.js"), read("functions/api/sportybet-basketball.js"), read("ticket-drawer.js")
+]);
 assert.ok(html.includes("MS-BASKETBALL-DESK-2026.10.24-V11"), "Basketball must publish the new design marker");
 assert.ok(ui.includes("https://raw.githubusercontent.com/topboyasian-stack/match-signal/main/") && ui.includes("cache:'no-store'"), "Basketball must prefer current main predictions and totals evidence over stale static deployment copies");
 assert.ok(sharedBooking.includes("https://raw.githubusercontent.com/topboyasian-stack/match-signal/main/") && sharedBooking.includes("loadNbaReleaseContext"), "NBA ticket release checks must read the current main evidence and remain fail-closed when evidence cannot be loaded");
@@ -84,4 +87,28 @@ assert.ok(ui.includes("Live behavior snapshot is stale or unavailable") && ui.in
 assert.ok(ui.includes("Pregame probability is unchanged") && ui.includes("Paper research only"), "Live insights must preserve the pre-game forecast and research-only boundary.");
 assert.ok(nbaRecorderWorkflow.includes("data/nba_live_current.json") && nbaRecorderWorkflow.includes("data/nba_live_observation_shards") && nbaRecorderWorkflow.includes("git add -A data/nba_live_observation_shards"), "NBA recorder must publish the compact live artifact alongside its bounded sharded audit history.");
 assert.ok(recorder.includes("def live_total_projection") && recorder.includes("pace_total = live_total / elapsed * 48") && recorder.includes("pregame + 18") && recorder.includes("OVERTIME_CONTEXT_ONLY"), "NBA live projection must use score/clock pace, cap the live adjustment, and withhold regulation estimates in overtime.");
+assert.ok(chinaU18Html.includes("MS-CHINA-U18-RESEARCH-2026.12.15-V1") &&
+  chinaU18Html.includes("ticket-drawer.js?v=20261110-tennis-set-winner2") &&
+  chinaU18Html.includes("Upcoming fixtures &amp; live SportyBet lines"),
+  "China U18 desk must ship with the shared ticket drawer and honest live-feed wording.");
+assert.ok(chinaU18Ui.includes("./api/sportybet-basketball") &&
+  chinaU18Ui.includes("&all=true") &&
+  chinaU18Ui.includes("data-ticket-market-id") &&
+  chinaU18Ui.includes("marketsFor(event, \"225\")") &&
+  chinaU18Ui.includes("No open market 225 lines"),
+  "China U18 live board must capture SportyBet basketball fixtures and show only exact, open market-225 full-game lines.");
+assert.ok(liveBasketballFeed.includes("allTournaments=String(u.searchParams.get('all')||'').toLowerCase()==='true'") &&
+  liveBasketballFeed.includes("total_including_overtime:'225'") &&
+  liveBasketballFeed.includes("attempts.push(await fetchCatalogue(requests[0]))") &&
+  liveBasketballFeed.includes("attempts.push(await fetchCatalogue(requests[1]))") &&
+  !liveBasketballFeed.includes("attempts=await Promise.all(requests.map"),
+  "Basketball feed must expose all-tournament mode and request exact market 225 without the previous parallel upstream burst.");
+assert.ok(sharedBooking.includes("&all=true") &&
+  sharedBooking.includes("function isNbaTournamentEvent") &&
+  sharedBooking.includes("manualNbaTotalsPresent && !nbaReleaseContext") &&
+  sharedBooking.includes("if (!manualMode && hasBasketballLeg)"),
+  "Manual non-NBA basket tickets must be routed by provider-verified competition while automated basket tickets and NBA totals retain the strict gate.");
+assert.ok(sharedTicketDrawer.includes("if(item.sport==='basketball')return item.market==='winner'") &&
+  sharedTicketDrawer.includes("String(item.market_id||'')==='219'"),
+  "The shared ticket drawer must retain manual NBA market-219 winner legs on reload.");
 console.log("Basketball desk contract passed: shared UI, scoped responsive design, exact SportyBet event matching, fresh totals, and separate timestamp-gated live score-pace insights.");
