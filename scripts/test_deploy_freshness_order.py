@@ -337,8 +337,6 @@ class FreshnessDeployOrderingTests(unittest.TestCase):
             "sport-hubs.css",
             "sport-hubs.js",
             "qualified-alternatives.js",
-            "ticket-drawer.js",
-            "ticket-drawer.css",
             "ms-design-system.css",
             "core-workspaces-design.css",
             "league-logos.js",
@@ -365,10 +363,16 @@ class FreshnessDeployOrderingTests(unittest.TestCase):
             "basketball-live.js",
             "functions/api/sportybet-basketball.js",
             "functions/api/sportybet-basketball-booking.js",
+            "ticket-drawer.js",
+            "ticket-drawer.css",
             ".github/workflows/unified-upcoming.yml",
         }
         self.assertTrue(builder_owned_paths.isdisjoint(direct_paths),
-                        "Builder data/code and Pages workflow changes must deploy only after a fresh Unified Upcoming board")
+                        "Builder data/code and shared-ticket changes must deploy only after a fresh Unified Upcoming board")
+        self.assertIn('"ticket-drawer.js"', PROMOTION_WORKFLOW)
+        self.assertIn('"ticket-drawer.css"', PROMOTION_WORKFLOW)
+        self.assertIn('"china-u18.html"', PROMOTION_WORKFLOW)
+        self.assertIn('"china-u18.js"', PROMOTION_WORKFLOW)
         self.assertIn("name: Guard cache-only direct promotion", PAGES_WORKFLOW)
         allowed_line = next(line for line in PAGES_WORKFLOW.splitlines() if "allowed='|" in line)
         self.assertNotIn("|functions/api/sportybet-booking.js|", allowed_line,
