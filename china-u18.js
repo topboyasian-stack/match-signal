@@ -119,16 +119,18 @@
     var totalSq = predictions.reduce(function (s, p) { return s + p.totalError * p.totalError; }, 0);
     var marginAbs = predictions.reduce(function (s, p) { return s + Math.abs(p.marginError); }, 0);
     var byLine = LINE_GRID.map(function (line) {
-      var nPicks = 0, correct = 0;
+      var nPicks = 0, correct = 0, actualOvers = 0, actualUnders = 0;
       predictions.forEach(function (p) {
         var gap = p.forecast.total - line;
         var pick = gap >= 3 ? "Over" : gap <= -3 ? "Under" : null;
         if (!pick) return;
         nPicks += 1;
         var actual = p.actualTotal > line ? "Over" : "Under";
+        if (actual === "Over") actualOvers += 1; else actualUnders += 1;
         if (pick === actual) correct += 1;
       });
-      return { line: line, n: nPicks, correct: correct, hitRate: nPicks ? correct / nPicks : null };
+      var baselineHitRate = nPicks ? Math.max(actualOvers, actualUnders) / nPicks : null;
+      return { line: line, n: nPicks, correct: correct, hitRate: nPicks ? correct / nPicks : null, baselineHitRate: baselineHitRate };
     });
     return {
       predictions: predictions,
@@ -196,10 +198,10 @@
       }).join("") + '</tbody></table></div>';
   }
   function renderSyntheticLines() {
-    $("syntheticLines").innerHTML = '<div class="cu18-table-wrap"><table class="cu18-table"><thead><tr><th>Test line</th><th>Historical forecasts with ≥3 pt gap</th><th>Correct</th><th>Hit rate</th></tr></thead><tbody>' +
+    $("syntheticLines").innerHTML = '<div class="cu18-table-wrap"><table class="cu18-table"><thead><tr><th>Test line</th><th>Forecasts with ≥3 pt gap</th><th>Correct</th><th>Model hit rate</th><th>Constant-side baseline</th></tr></thead><tbody>' +
       model.byLine.map(function (r) {
-        return '<tr><td>' + num(r.line, 1) + '</td><td>' + r.n + '</td><td>' + (r.n ? r.correct : "—") + '</td><td>' + pct(r.hitRate) + '</td></tr>';
-      }).join("") + '</tbody></table></div><p class="cu18-micro">These are synthetic test lines evaluated against walk-forward forecasts. They are not historical sportsbook prices or proof of a betting edge.</p>';
+        return '<tr><td>' + num(r.line, 1) + '</td><td>' + r.n + '</td><td>' + (r.n ? r.correct : "—") + '</td><td>' + pct(r.hitRate) + '</td><td>' + pct(r.baselineHitRate) + '</td></tr>';
+      }).join("") + '</tbody></table></div><p class="cu18-micro">The baseline always chooses the more common actual side within the same eligible set. These are synthetic test lines, not historical sportsbook prices or proof of a betting edge.</p>';
   }
   function setTeamOptions() {
     var names = teamNames();
