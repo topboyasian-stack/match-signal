@@ -13,6 +13,11 @@ on:
       - 'scripts/test_basketball_booking_guard.mjs'
       - 'scripts/test_nba_ticket_guard.mjs'
       - 'scripts/test_basketball_desk_contract.mjs'
+      - 'scripts/test_china_u18_live_feed.mjs'
+      - 'china-u18.html'
+      - 'china-u18.js'
+      - 'data/china_u18_history.json'
+      - 'ticket-drawer.js'
       - 'scripts/test_ticket_drawer_contract.py'
       - '.github/workflows/nba-totals-price-capture.yml'
       - '.github/workflows/nba-totals-settlement.yml'
@@ -39,6 +44,11 @@ on:
       - 'scripts/test_basketball_booking_guard.mjs'
       - 'scripts/test_nba_ticket_guard.mjs'
       - 'scripts/test_basketball_desk_contract.mjs'
+      - 'scripts/test_china_u18_live_feed.mjs'
+      - 'china-u18.html'
+      - 'china-u18.js'
+      - 'data/china_u18_history.json'
+      - 'ticket-drawer.js'
       - '.github/workflows/nba-totals-price-capture.yml'
       - '.github/workflows/nba-totals-settlement.yml'
       - '.github/workflows/nba-totals-probability-value.yml'
@@ -79,7 +89,11 @@ jobs:
             scripts/test_nba_ticket_guard.mjs
             scripts/test_basketball_booking_guard.mjs
             scripts/test_basketball_desk_contract.mjs
+            scripts/test_china_u18_live_feed.mjs
             scripts/test_ticket_drawer_contract.py
+            china-u18.html
+            china-u18.js
+            data/china_u18_history.json
             scripts/record_nba_live_behavior.py
             functions/api/sportybet-booking.js
             functions/api/sportybet-basketball.js
@@ -115,5 +129,7 @@ jobs:
         run: node --test scripts/test_nba_ticket_guard.mjs scripts/test_basketball_booking_guard.mjs
       - name: Run Basketball page, live feed, odds-display and shared-ticket contract
         run: node scripts/test_basketball_desk_contract.mjs
+      - name: Run China U18 live feed and market-selection contract
+        run: node scripts/test_china_u18_live_feed.mjs
       - name: Run cross-sport ticket contract and NBA release-gate assertions
         run: python scripts/test_ticket_drawer_contract.py
