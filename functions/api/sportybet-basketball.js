@@ -207,11 +207,12 @@ export async function onRequestGet(context){
       const attemptsSummary=attempts.map(a=>a.request.path+' marketId='+(a.request.marketId||'default')+': '+(a.error||('events='+a.event_count))).join('; ');
       throw new Error('SportyBet basketball feed returned no usable event-list response. '+attemptsSummary);
     }
-    return new Response(JSON.stringify({
+    const responsePayload={
       ok:true,source:'SportyBet Nigeria',all_tournaments:allTournaments,
       source_origins:Array.from(new Set(attempts.filter(a=>a.payload).map(a=>a.source_origin))),
       market_contract:{winner_including_overtime:'219',handicap_including_overtime:'223',total_including_overtime:'225',team_total_points:['227','228']},
       fetched_at:new Date().toISOString(),elapsed_ms:Date.now()-started,event_count:events.length,
+      normalized_source_event_count:normalizedSourceEvents,skipped_missing_event_id:skippedNoId,skipped_missing_kickoff:skippedNoStart,
       total_market_event_count:totalMarketEvents,winner_market_event_count:winnerMarketEvents,source_errors:sourceErrors,
       catalogue_page_has_more:attempts.some(attempt=>{
         if(!attempt.payload)return false;
@@ -220,8 +221,49 @@ export async function onRequestGet(context){
         return Number(attempt.event_count)>=pageSize||(Number.isFinite(total)&&total>pageNum*pageSize);
       }),
       source_diagnostics:attempts.flatMap(a=>a.diagnostics||[]),events
-    }),{status:200,headers:headers()});
+    };
+    if(events.length===0&&sourceErrors.length&&staleCached){
+      try{
+        const stalePayload=await staleCached.clone().json();
+        if(Array.isArray(stalePayload?.events)&&stalePayload.events.length){
+          stalePayload.stale=true;
+          stalePayload.quote_freshness='STALE_FALLBACK';
+          stalePayload.stale_fallback_reason=sourceErrors.join('; ').slice(0,220);
+          stalePayload.events=stalePayload.events.map(event=>({...event,feed_stale:true}));
+          return new Response(JSON.stringify(stalePayload),{status:200,headers:{...headers(),'Cache-Control':'no-store','X-Match-Signal-Cache':'STALE_FALLBACK'}});
+        }
+      }catch(_){}
+    }
+    const response=new Response(JSON.stringify(responsePayload),{status:200,headers:headers()});
+    response.headers.set('X-Match-Signal-Cache','MISS');
+    if(feedCache&&freshCacheKey&&(!sourceErrors.length||events.length)){
+      try{
+        const cachedHeaders=new Headers(headers());
+        cachedHeaders.set('Cache-Control','public, max-age=15, s-maxage=15, stale-while-revalidate=20');
+        cachedHeaders.set('X-Match-Signal-Cache','HIT');
+        await feedCache.put(freshCacheKey,new Response(JSON.stringify(responsePayload),{status:200,headers:cachedHeaders}));
+        if(events.length&&staleCacheKey){
+          const staleHeaders=new Headers(headers());
+          staleHeaders.set('Cache-Control','public, max-age=600');
+          staleHeaders.set('X-Match-Signal-Cache','STALE');
+          await feedCache.put(staleCacheKey,new Response(JSON.stringify(responsePayload),{status:200,headers:staleHeaders}));
+        }
+      }catch(_){}
+    }
+    return response;
   }catch(error){
-    return new Response(JSON.stringify({ok:false,source:'SportyBet Nigeria',all_tournaments:allTournaments,error:String(error?.message||error),fetched_at:new Date().toISOString(),event_count:0,total_market_event_count:0,catalogue_page_has_more:false,source_diagnostics:attempts.flatMap(a=>a.diagnostics||[]),events:[]}),{status:200,headers:{...headers(),'Cache-Control':'no-store'}});
+    if(staleCached){
+      try{
+        const stalePayload=await staleCached.clone().json();
+        if(Array.isArray(stalePayload?.events)&&stalePayload.events.length){
+          stalePayload.stale=true;
+          stalePayload.quote_freshness='STALE_FALLBACK';
+          stalePayload.stale_fallback_reason=String(error?.message||error).slice(0,220);
+          stalePayload.events=stalePayload.events.map(event=>({...event,feed_stale:true}));
+          return new Response(JSON.stringify(stalePayload),{status:200,headers:{...headers(),'Cache-Control':'no-store','X-Match-Signal-Cache':'STALE_FALLBACK'}});
+        }
+      }catch(_){}
+    }
+    return new Response(JSON.stringify({ok:false,source:'SportyBet Nigeria',all_tournaments:allTournaments,error:String(error?.message||error),fetched_at:new Date().toISOString(),event_count:0,total_market_event_count:0,catalogue_page_has_more:false,source_diagnostics:attempts.flatMap(a=>a.diagnostics||[]),events:[]}),{status:200,headers:{...headers(),'Cache-Control':'no-store','X-Match-Signal-Cache':'ERROR'}});
   }
 }
