@@ -1052,9 +1052,9 @@ jobs:
                       const status=String(m.status==null?'':m.status).trim().toLowerCase();
                       if (status!=='' && status!=='0' && status!=='open' && status!=='active') return false;
                       const outcomes=Array.isArray(m.outcomes)?m.outcomes:[];
-                      const over=outcomes.find(o=>/\\bover\\b/i.test(String(o.name||o.desc||''))&&o.active!==false&&Number(o.odds)>1);
-                      const under=outcomes.find(o=>/\\bunder\\b/i.test(String(o.name||o.desc||''))&&o.active!==false&&Number(o.odds)>1);
-                      const line=Number(String(m.specifier||'').match(/total=([0-9]+(?:\\.[0-9]+)?)/i)?.[1]);
+                      const over=outcomes.find(o=>/\bover\b/i.test(String(o.name||o.desc||''))&&o.active!==false&&Number(o.odds)>1);
+                      const under=outcomes.find(o=>/\bunder\b/i.test(String(o.name||o.desc||''))&&o.active!==false&&Number(o.odds)>1);
+                      const line=Number(String(m.specifier||'').match(/total=([0-9]+(?:\.[0-9]+)?)/i)?.[1]);
                       return over&&under&&Number.isFinite(line);
                     });
                   });
