@@ -8,7 +8,7 @@
   "qualified_alternatives_status": "READY",
   "qualified_alternatives_count": 34,
   "qualified_alternatives": {
-    "verified_at": "2026-12-15T08:23:16.227Z",
+    "verified_at": "2026-12-15T09:11:32.870Z",
     "endpoint": "/api/public/market-alternatives",
     "api_status": "OK",
     "status": "READY",
@@ -95,51 +95,54 @@
   },
   "shared_ticket_drawer_status": "READY",
   "provider": "Cloudflare Pages",
-  "source_commit": "73a11ec0fc4cd82ab3c1278b20ada1c51acfeff9",
-  "verified_at": "2026-12-15T08:23:28.087983+00:00",
+  "source_commit": "216e26fd3976d93febc8d9d2b31de6f86dd60706",
+  "verified_at": "2026-12-15T09:11:53.882913+00:00",
   "live_virtual_feed": {
     "endpoint": "/api/sportybet-virtual",
-    "verified_at": "2026-12-15T08:23:27.127Z",
-    "status": "LIVE",
-    "events_count": 100,
-    "product_counts": {
-      "efootball_gt": 100
-    },
+    "verified_at": "2026-12-15T09:11:47.682Z",
+    "status": "UPSTREAM_EMPTY",
+    "events_count": 0,
+    "product_counts": {},
     "source_status": {
       "efootball_live": {
         "status": "EMPTY",
         "events": 0,
-        "latency_ms": 259,
+        "latency_ms": 306,
         "endpoint": "/api/ng/factsCenter/wapConfigurableIndexLiveEvents"
       },
       "vfootball_live": {
         "status": "EMPTY",
         "events": 0,
-        "latency_ms": 610,
+        "latency_ms": 804,
         "endpoint": "/api/ng/factsCenter/wapConfigurableIndexLiveEvents"
+      },
+      "efootball": {
+        "status": "ERROR",
+        "events": 0,
+        "attempts": 2,
+        "retried": true,
+        "latency_ms": 813,
+        "endpoint": "/api/ng/factsCenter/pcUpcomingEvents",
+        "primary_endpoint": "/api/ng/factsCenter/pcUpcomingEvents",
+        "fallback_attempted": true,
+        "fallback_used": false,
+        "fallback_endpoint": "/api/ng/factsCenter/wapConfigurableUpcomingEvents",
+        "error": "primary /api/ng/factsCenter/pcUpcomingEvents failed or was empty: /api/ng/factsCenter/pcUpcomingEvents bizCode 19411; fallback /api/ng/factsCenter/wapConfigurableUpcomingEvents returned no tournaments/events"
       },
       "vfootball": {
         "status": "ERROR",
         "events": 0,
-        "latency_ms": 877,
+        "latency_ms": 1230,
         "error": "/api/ng/factsCenter/pcUpcomingEvents bizCode 19411"
-      },
-      "efootball": {
-        "status": "LIVE",
-        "events": 100,
-        "attempts": 1,
-        "retried": false,
-        "latency_ms": 1501,
-        "endpoint": "/api/ng/factsCenter/pcUpcomingEvents",
-        "primary_endpoint": "/api/ng/factsCenter/pcUpcomingEvents"
       }
     },
     "errors": [
+      "efootball: primary /api/ng/factsCenter/pcUpcomingEvents failed or was empty: /api/ng/factsCenter/pcUpcomingEvents bizCode 19411; fallback /api/ng/factsCenter/wapConfigurableUpcomingEvents returned no tournaments/events",
       "vfootball: /api/ng/factsCenter/pcUpcomingEvents bizCode 19411"
     ]
   },
   "booking_api": {
-    "verified_at": "2026-12-15T08:23:25.600Z",
+    "verified_at": "2026-12-15T09:11:46.432Z",
     "status": "NO_FUTURE_BATCH",
     "http_status": null,
     "ok": false,
@@ -151,7 +154,7 @@
   },
   "nba_ticket_gate_probe_status": "PASS",
   "nba_ticket_gate_probe": {
-    "verified_at": "2026-12-15T08:23:27.883Z",
+    "verified_at": "2026-12-15T09:11:48.393Z",
     "status": "PASS",
     "probe_type": "manual_and_automated_nba_release_gate",
     "current_main_release_qualified": false,
@@ -176,7 +179,7 @@
         "booking_code_present": false
       },
       {
-        "base": "https://476396af.match-signal.pages.dev",
+        "base": "https://5ea2918b.match-signal.pages.dev",
         "endpoint_type": "manual_market225_release_gate",
         "http_status": 423,
         "error": "NBA_RELEASE_GATE_LOCKED",
@@ -185,7 +188,7 @@
         "booking_code_present": false
       },
       {
-        "base": "https://476396af.match-signal.pages.dev",
+        "base": "https://5ea2918b.match-signal.pages.dev",
         "endpoint_type": "automated_basketball_builder",
         "http_status": 423,
         "error": "NBA_RELEASE_GATE_LOCKED",
