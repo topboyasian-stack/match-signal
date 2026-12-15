@@ -12,7 +12,7 @@ def require(condition, message):
 
 def main():
     css_version = "ticket-drawer.css?v=20261102-single-ticket1"
-    js_version = "ticket-drawer.js?v=20261110-tennis-set-winner2"
+    js_version = "ticket-drawer.js?v=20261215-market219persist1"
     pages = ("basketball.html", "football.html", "tennis.html", "league.html", "index.html", "upcoming.html", "qualified-best.html")
     for page in pages:
         source = (ROOT / page).read_text(encoding="utf-8")
@@ -122,7 +122,7 @@ def main():
             "nbaTotalsReleaseQualified(S.totalsOos,S.totalsProbability,S.totalLedger,S.priceCaptureStatus)" in nba and
             "nbaTotalRowQualified(p,S.totalsOos,S.totalsProbability,S.totalSnapshots,fresh,S.totalLedger,S.priceCaptureStatus)" in nba,
             "NBA ticket generation must retain independent release/per-row gates and live ledger/capture freshness evidence")
-    require("../ticket-drawer.css?v=20261102-efootball-shared-ticket1" in lab_html and "../ticket-drawer.js?v=20261110-tennis-set-winner2" in lab_html,
+    require("../ticket-drawer.css?v=20261102-efootball-shared-ticket1" in lab_html and "../ticket-drawer.js?v=20261215-market219persist1" in lab_html,
             "Virtual Lab must load the shared floating ticket from its nested route")
     require("data-ms-ticket-add" in lab_app and 'data-ticket-sport="efootball"' in lab_app and "data-ticket-product" in lab_app and "efootballTicketReady" in lab_app,
             "Only qualified eFootball GT/eAdriatic exact-line prediction cards may add to the shared ticket")
