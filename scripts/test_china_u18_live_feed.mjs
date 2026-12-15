@@ -64,7 +64,7 @@ async function render(events) {
   function getElementById(id) {
     if (!elements.has(id)) {
       elements.set(id, {
-        id, value: "", textContent: "", innerHTML: "", hidden: false, handlers: {},
+        id, value: "", textContent: "", innerHTML: "", hidden: false, handlers: {}, dataset: {},
         addEventListener(type, callback) { this.handlers[type] = callback; },
       });
     }
