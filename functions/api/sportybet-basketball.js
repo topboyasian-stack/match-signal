@@ -156,26 +156,32 @@ export async function onRequestGet(context){
     }
 
     const eventMap=new Map();
+    let skippedNoId=0,skippedNoStart=0,normalizedSourceEvents=0;
     for(const attempt of attempts){
       if(!attempt.payload)continue;
       for(const t of getTournaments(attempt.payload))for(const e of (Array.isArray(t?.events)?t.events:[])){
-        const nestedTournament=e?.sport?.category?.tournament||{};
-        const eventTournamentId=String(t?.id??t?.tournamentId??e?.tournamentId??nestedTournament?.id??'');
+        normalizedSourceEvents++;
+        const nestedTournament=e?.sport?.category?.tournament||e?.tournament||e?.competition||{};
+        const eventTournamentId=String(t?.id??t?.tournamentId??t?.tournament_id??e?.tournamentId??e?.tournament_id??nestedTournament?.id??nestedTournament?.tournamentId??'');
         if(!allTournaments&&eventTournamentId!==NBA_TOURNAMENT_ID)continue;
-        const id=String(e?.eventId??e?.id??'');
-        const rawStart=Number(e?.estimateStartTime??e?.startTime??e?.start_time_ms);
-        if(!id||!Number.isFinite(rawStart))continue;
-        const start=rawStart<100000000000?rawStart*1000:rawStart;
-        const tournamentName=String(t?.name??t?.tournamentName??nestedTournament?.name??e?.tournamentName??'');
+        const id=readEventId(e);
+        if(!id){skippedNoId++;continue;}
+        const start=readEventStart(e);
+        if(!Number.isFinite(start)){skippedNoStart++;continue;}
+        const tournamentName=String(t?.name??t?.tournamentName??nestedTournament?.name??nestedTournament?.tournamentName??e?.tournamentName??e?.competitionName??'');
+        const home=readTeamName(e?.homeTeamName,e?.homeTeam?.name,e?.home,e?.homeTeam,e?.hostTeamName,e?.homeName,e?.competitors?.find?.(x=>x?.homeAway==='home')?.team?.name,e?.competitors?.find?.(x=>x?.homeAway==='home')?.name);
+        const away=readTeamName(e?.awayTeamName,e?.awayTeam?.name,e?.away,e?.awayTeam,e?.awayName,e?.competitors?.find?.(x=>x?.homeAway==='away')?.team?.name,e?.competitors?.find?.(x=>x?.homeAway==='away')?.name);
+        if(!home||!away)continue;
         const existing=eventMap.get(id)||{
-          event_id:id,home:String(e?.homeTeamName??e?.homeTeam?.name??e?.home??''),
-          away:String(e?.awayTeamName??e?.awayTeam?.name??e?.away??''),
-          start_time:new Date(start).toISOString(),tournament:tournamentName,tournament_id:eventTournamentId,
+          event_id:id,home,away,start_time:new Date(start).toISOString(),tournament:tournamentName,tournament_id:eventTournamentId,
+          status:String(e?.matchStatus??e?.status??e?.eventStatus??'Scheduled'),
           source:'SportyBet Nigeria',source_endpoints:[],fetched_at:new Date().toISOString(),markets:[]
         };
+        const rawMarkets=Array.isArray(e?.markets)?e.markets:Array.isArray(e?.marketList)?e.marketList:Array.isArray(e?.eventMarkets)?e.eventMarkets:Array.isArray(e?.event?.markets)?e.event.markets:[];
         const marketMap=new Map((existing.markets||[]).map(m=>[String(m.id)+'|'+String(m.specifier||''),m]));
-        for(const market of (Array.isArray(e?.markets)?e.markets:[])){
+        for(const market of rawMarkets){
           const normalized=normMarket(market);
+          if(!normalized.id)continue;
           marketMap.set(String(normalized.id)+'|'+String(normalized.specifier||''),normalized);
         }
         existing.markets=Array.from(marketMap.values());
