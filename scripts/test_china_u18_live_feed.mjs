@@ -136,6 +136,10 @@ const nbaOnly = await render([nbaEvent]);
 const nbaOnlyHtml = nbaOnly.elements.get("upcomingFixtures").innerHTML;
 assert.match(nbaOnlyHtml, /No future U18\/youth fixture is currently listed/);
 assert.match(nbaOnlyHtml, /Cleveland Cavaliers vs San Antonio Spurs/);
+assert.match(nbaOnlyHtml, /Market 225 · Full game incl\. OT/);
+assert.match(nbaOnlyHtml, /NBA totals are visible for research/);
+assert.match(nbaOnlyHtml, /Over 172\.5 @ 1\.91/);
+assert.ok(!nbaOnlyHtml.includes('data-ticket-market="total"'), "NBA total odds must remain visible but must not be added to the shared ticket while the release gate is locked.");
 assert.ok(!nbaOnlyHtml.includes("China U18 vs Australia U18"), "An NBA fixture must not be mislabeled as a China U18 fixture.");
 
 const empty = await render([]);
