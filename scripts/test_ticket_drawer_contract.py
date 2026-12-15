@@ -181,11 +181,15 @@ def main():
     require("leg?.model_qualified!==true" in api and "leg?.market_id!=='225'" in api and
             "leg.market === 'winner'" in api and "leg.market_id !== '219'" in api and
             "!leg.sportybet_event_id" in api and "NBA_RELEASE_GATE_LOCKED" in api and
-            "nbaTotalTicketLegQualified" in api and "if (hasBasketballTotalsLeg || (!manualMode && hasBasketballLeg))" in api and
-            "if (basketballLeg && !manualMode)" in api and
+            "nbaTotalTicketLegQualified" in api and
+            "if (!manualMode && hasBasketballLeg)" in api and
+            "if (manualNbaTotalsPresent && !nbaReleaseContext)" in api and
+            "function isNbaTournamentEvent(event)" in api and
+            "BASKETBALL_TOURNAMENT_UNVERIFIED" in api and
+            "nbaTotalsReleaseQualified(context.evidence, context.probability, context.sourceEvidenceFresh === true)" in api and
             "const expectedMarket = isWinner ? '219' : '225'" in api and
             "15 * 60 * 1000" in api,
-            "Manual and automated NBA market-225 totals require the full release gate before provider lookup or share-code creation; automated NBA Builder batches gate all Basketball legs, while manual market-219 winners remain separate")
+            "Automated basketball tickets and provider-verified NBA market-225 totals require the full release gate; non-NBA totals require identified tournament metadata and exact current market validation, while manual market-219 winners remain separate")
     require("prospective_probability_fixture_coverage" in api and
             "valid_unique_settled_fixtures" in api and "binary_scored_unique_fixtures" in api and
             "snapshot_linkage_failure_count" in api and
