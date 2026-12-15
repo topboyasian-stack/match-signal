@@ -6,6 +6,8 @@ on:
       - 'scripts/national_youth_womens_games_live.py'
       - 'scripts/test_national_youth_womens_games_live.py'
       - 'scripts/predict_today.py'
+      - 'scripts/run_pipeline.py'
+      - 'scripts/test_national_youth_womens_games_runner_contract.py'
       - 'scripts/odds_builder_core.py'
       - 'scripts/selection_candidate_collector.py'
       - 'scripts/selective_prediction_gate.py'
@@ -29,8 +31,10 @@ jobs:
         run: python -m pip install --upgrade requests
       - name: Compile production and research modules
         run: |
-          python -m py_compile scripts/national_youth_womens_games_live.py scripts/test_national_youth_womens_games_live.py scripts/predict_today.py scripts/calibration.py scripts/odds_builder_core.py scripts/selection_candidate_collector.py scripts/selective_prediction_gate.py
+          python -m py_compile scripts/national_youth_womens_games_live.py scripts/test_national_youth_womens_games_live.py scripts/test_national_youth_womens_games_runner_contract.py scripts/run_pipeline.py scripts/predict_today.py scripts/calibration.py scripts/odds_builder_core.py scripts/selection_candidate_collector.py scripts/selective_prediction_gate.py
       - name: Test youth fixture generation, score parsing and settlement
         run: python scripts/test_national_youth_womens_games_live.py
+      - name: Test the actual production runner publication hook
+        run: python scripts/test_national_youth_womens_games_runner_contract.py
       - name: Regression-test existing SportyBet fixture identity contract
         run: python scripts/test_predict_today_market_matching.py
