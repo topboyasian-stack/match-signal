@@ -200,7 +200,8 @@ function normalizeEvent(event, tournament) {
     awayTeamName: String(event?.awayTeamName || event?.awayTeam?.name || event?.away || ''),
     estimateStartTime,
     matchStatus: String(event?.matchStatus || event?.status || 'Not start'),
-    tournament: String(tournament?.name || event?.tournamentName || ''),
+    tournament: String(tournament?.name || event?.sport?.category?.tournament?.name || event?.tournamentName || ''),
+    tournament_id: String(tournament?.id || event?.sport?.category?.tournament?.id || event?.tournamentId || ''),
     markets: Array.isArray(event?.markets) ? event.markets : []
   };
 }
@@ -592,6 +593,7 @@ export async function collectBasketballEvents(context, targetIds, timeline = 168
         estimateStartTime: Number.isFinite(start) ? start : 0,
         matchStatus: 'Not start',
         tournament: String(row?.tournament || ''),
+        tournament_id: String(row?.tournament_id || ''),
         fetchedAt: String(row?.fetched_at || payload?.fetched_at || ''),
         markets
       };
@@ -1321,22 +1323,29 @@ async function handlePost(context) {
     // Keep the lookup bounded by SportyBet's supported 30-day catalogue window.
     const catalogueTimeline = manualMode ? ticketCatalogueTimeline(legs) : 168;
     let nbaReleaseContext = null;
-    if (hasBasketballTotalsLeg || (!manualMode && hasBasketballLeg)) {
-      // Every NBA market-225 totals slip, manual or automated, must pass the full
-      // independent prospective release gate before provider lookup or share-code creation.
-      // Automated NBA Builder batches also gate every Basketball leg. Manual market-219
-      // match-winner slips remain a separate path; market-225 totals are never exempt.
-      // Cheap report-only precheck: when any published release predicate fails, reject before
-      // downloading/parsing the large immutable snapshot archive. This can only keep the gate
-      // closed; any possible pass still requires the full current-source fingerprint and snapshots.
+    async function requireNbaReleaseGate() {
       try {
         const precheck = await loadNbaReleasePrecheck(requestDeadlineAt);
-        if (!precheck.reportsMeetReleaseCriteria) return json({ ok: false, error: 'NBA_RELEASE_GATE_LOCKED', booking_code_withheld: true, message: 'The independent NBA release gate has not passed. No NBA share code was requested.' }, 423);
-        nbaReleaseContext = await loadNbaReleaseContext(requestDeadlineAt);
+        if (!precheck.reportsMeetReleaseCriteria) {
+          return { response: json({ ok: false, error: 'NBA_RELEASE_GATE_LOCKED', booking_code_withheld: true, message: 'The independent NBA release gate has not passed. No NBA share code was requested.' }, 423) };
+        }
+        const context = await loadNbaReleaseContext(requestDeadlineAt);
+        if (!nbaTotalsReleaseQualified(context.evidence, context.probability, context.sourceEvidenceFresh === true)) {
+          return { response: json({ ok: false, error: 'NBA_RELEASE_GATE_LOCKED', booking_code_withheld: true, message: 'The independent NBA release gate has not passed. No NBA share code was requested.' }, 423) };
+        }
+        return { context };
       } catch (error) {
-        return json({ ok: false, error: 'NBA_RELEASE_EVIDENCE_UNAVAILABLE', message: 'NBA release evidence could not be verified. No NBA share code was requested.' }, 503);
+        return { response: json({ ok: false, error: 'NBA_RELEASE_EVIDENCE_UNAVAILABLE', booking_code_withheld: true, message: 'NBA release evidence could not be verified. No NBA share code was requested.' }, 503) };
       }
-      if (!nbaTotalsReleaseQualified(nbaReleaseContext.evidence, nbaReleaseContext.probability, nbaReleaseContext.sourceEvidenceFresh===true)) return json({ ok: false, error: 'NBA_RELEASE_GATE_LOCKED', booking_code_withheld: true, message: 'The independent NBA release gate has not passed. No NBA share code was requested.' }, 423);
+    }
+    // Automated Builder basketball tickets remain NBA-only and must pass the gate
+    // before provider lookups. For manual market-225 totals, first resolve the
+    // actual SportyBet tournament so youth/international basketball is never
+    // incorrectly treated as NBA, while NBA totals remain fail-closed.
+    if (!manualMode && hasBasketballLeg) {
+      const gate = await requireNbaReleaseGate();
+      if (gate.response) return gate.response;
+      nbaReleaseContext = gate.context;
     }
     // Started selections cannot be pre-match bookable. Avoid looking them up
     // as upcoming fixtures; final validation reports the precise reason.
@@ -1475,6 +1484,33 @@ async function handlePost(context) {
     for (const [id, event] of footballEvents) found.set(id, event);
     for (const [id, event] of tennisEvents) found.set(id, event);
     for (const [id, event] of basketballEvents) found.set(id, event);
+
+    function isNbaTournamentEvent(event) {
+      const id = String(event?.tournament_id || event?.tournamentId || '').trim().toLowerCase();
+      if (id === 'sr:tournament:132') return true;
+      const name = String(event?.tournament || event?.competition || '').trim();
+      return /^nba(?:\b|\s|[-(])/i.test(name) || /national basketball association/i.test(name);
+    }
+    function eventForManualLeg(leg) {
+      const ids = [leg?.sportybet_event_id, leg?.event_id].map(v => String(v || '').trim()).filter(Boolean);
+      for (const id of ids) {
+        if (found.has(id)) return found.get(id);
+      }
+      return [...found.values()].find(event => targetFixtureMatches(leg, event)) || null;
+    }
+    const manualNbaTotalsPresent = manualMode && legs.some(leg => {
+      if (String(leg?.sport || '').toLowerCase() !== 'basketball' ||
+          String(leg?.market || '').toLowerCase() !== 'total' ||
+          String(leg?.market_id || '') !== '225') return false;
+      const event = eventForManualLeg(leg);
+      return Boolean(event && isNbaTournamentEvent(event));
+    });
+    if (manualNbaTotalsPresent && !nbaReleaseContext) {
+      const gate = await requireNbaReleaseGate();
+      if (gate.response) return gate.response;
+      nbaReleaseContext = gate.context;
+    }
+
     const selections = [];
     const validation = [];
     for (const leg of legs) {
