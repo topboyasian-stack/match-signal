@@ -88,7 +88,7 @@ assert.ok(ui.includes("Pregame probability is unchanged") && ui.includes("Paper 
 assert.ok(nbaRecorderWorkflow.includes("data/nba_live_current.json") && nbaRecorderWorkflow.includes("data/nba_live_observation_shards") && nbaRecorderWorkflow.includes("git add -A data/nba_live_observation_shards"), "NBA recorder must publish the compact live artifact alongside its bounded sharded audit history.");
 assert.ok(recorder.includes("def live_total_projection") && recorder.includes("pace_total = live_total / elapsed * 48") && recorder.includes("pregame + 18") && recorder.includes("OVERTIME_CONTEXT_ONLY"), "NBA live projection must use score/clock pace, cap the live adjustment, and withhold regulation estimates in overtime.");
 assert.ok(chinaU18Html.includes("MS-CHINA-U18-RESEARCH-2026.12.15-V1") &&
-  chinaU18Html.includes("ticket-drawer.js?v=20261110-tennis-set-winner2") &&
+  chinaU18Html.includes("ticket-drawer.js?v=20261215-market219persist1") &&
   chinaU18Html.includes("Upcoming fixtures &amp; live SportyBet lines"),
   "China U18 desk must ship with the shared ticket drawer and honest live-feed wording.");
 assert.ok(chinaU18Ui.includes("./api/sportybet-basketball") &&
