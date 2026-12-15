@@ -12,6 +12,7 @@ from football_competition_match import football_market_identity_matches, footbal
 
 from calibration import calibrate_prediction, calibrate_binary_market
 from prediction_identity import append_new_predictions, football_result_participants_match, prediction_identity_key
+from national_youth_womens_games_live import load_context as load_national_youth_context, build_predictions as build_national_youth_predictions, settle_predictions as settle_national_youth_predictions
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
@@ -564,6 +565,13 @@ def attach_sportybet_market_layer(predictions):
             "odds_timestamp","bookmaker_odds","sportybet_odds",
         ):
             prediction.pop(stale_key, None)
+        # Research-only youth projections are visible on Football but cannot receive prices/edges.
+        if prediction.get("research_only") or prediction.get("model_scope") == "national-youth-u18-research":
+            prediction["sportybet_market"] = {"available": False, "provider": "SportyBet NG",
+                "reason": "Research-only youth competition is excluded from market-value qualification.", "fetched_at": fetched_at}
+            prediction["market_insights"] = {"provider": "SportyBet NG", "available": False,
+                "reason": "RESEARCH_ONLY_NOT_BETTING_QUALIFIED"}
+            continue
         sport = prediction.get("sport")
         if sport not in stats["per_sport"]:
             continue
@@ -1400,7 +1408,11 @@ def main():
     accuracy_path = DATA / "accuracy.json"
     history = load_json(history_path, [])
     history = settle_predictions(history)
+    youth_context = load_national_youth_context(DATA / "national_youth_womens_games_2026_research.json")
+    history = settle_national_youth_predictions(history, youth_context)
     predictions, errors, qc = fetch_current_predictions()
+    youth_predictions = build_national_youth_predictions(youth_context)
+    predictions.extend(youth_predictions)
     sportybet_market_status = attach_sportybet_market_layer(predictions)
     calibration_now = datetime.now(timezone.utc)
 
@@ -1408,7 +1420,9 @@ def main():
     # historical records. No current/unsettled prediction is allowed into the
     # calibration sample, preventing future-result leakage.
     for prediction in predictions:
-        calibrate_prediction(prediction, history, calibration_now)
+        # Do not apply senior/other-competition calibration to this uncalibrated U18 research lane.
+        if not prediction.get("research_only"):
+            calibrate_prediction(prediction, history, calibration_now)
 
         if prediction.get("sport") == "tennis":
             total = (prediction.get("analytics") or {}).get("total_games") or {}
@@ -1450,9 +1464,10 @@ def main():
         "errors": errors,
         "quality_control": qc,
         "market_data": sportybet_market_status,
+        "national_youth_womens_games": youth_context.get("source_status", {}),
         "data_source": "ESPN public scoreboards + ESPN ATP/WTA rankings + recent 60-day results + SportyBet NG live market layer",
         "free_server_cost": True,
-        "model_version": "5.0 historical-calibrated analytical markets + SportyBet market baseline",
+        "model_version": "5.0 historical-calibrated analytical markets + isolated NYWFG U18 research lane",
     })
     print(f"Predictions: {len(predictions)} | Football: {sum(p.get('sport') == 'football' for p in predictions)} | Tennis: {sum(p.get('sport') == 'tennis' for p in predictions)} | Settled: {summary['settled']} | QC rejected: {qc['rejected_total']}")
     for error in errors:
