@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="./ms-design-system.css?v=20261014-core1">
 <link rel="stylesheet" href="./core-workspaces-design.css?v=20261014-full-v1">
 <link rel="stylesheet" href="./basketball-design.css?v=20261024-builder-dark-v3">
+<link rel="stylesheet" href="./ticket-drawer.css?v=20261102-single-ticket1">
 <title>Match Signal — China U18 Research</title>
 <style>
 body[data-page="hub"][data-sport="basketball"] .cu18-board {display:grid;gap:14px}
@@ -74,6 +75,20 @@ body[data-page="hub"][data-sport="basketball"] .cu18-source-list li {color:#5871
 body[data-page="hub"][data-sport="basketball"] .cu18-source-list a {color:#176c5b;font-weight:800}
 body[data-page="hub"][data-sport="basketball"] .cu18-source-list span {display:block;color:#778991;font-size:10px;margin-top:2px}
 body[data-page="hub"][data-sport="basketball"] .cu18-error {border:1px solid #e6b9ba;background:#fff1f1;color:#933c3d;border-radius:10px;padding:12px;font-size:12px}
+
+body[data-page="hub"][data-sport="basketball"] .cu18-fixture-list {display:grid;gap:10px;margin-top:12px}
+body[data-page="hub"][data-sport="basketball"] .cu18-fixture {border:1px solid #d8e4e7;border-radius:12px;padding:13px;background:#fbfdfd}
+body[data-page="hub"][data-sport="basketball"] .cu18-fixture-head {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:start}
+body[data-page="hub"][data-sport="basketball"] .cu18-fixture-head strong {display:block;font-size:12px;color:#203d48;margin:4px 0}
+body[data-page="hub"][data-sport="basketball"] .cu18-fixture-head small {display:block;font-size:10px;color:#70848c}
+body[data-page="hub"][data-sport="basketball"] .cu18-live-price {text-align:right;color:#1f554e;font-size:10px;font-weight:800}
+body[data-page="hub"][data-sport="basketball"] .cu18-market-row {display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:10px}
+body[data-page="hub"][data-sport="basketball"] .cu18-market-chip {border:1px solid #d7e4e7;background:#f2f7f8;color:#385763;padding:6px 8px;border-radius:8px;font-size:10px}
+body[data-page="hub"][data-sport="basketball"] .cu18-ticket-pick {border:1px solid #286f63;background:#fff;color:#1c6b5c;border-radius:8px;padding:7px 9px;font-size:10px;font-weight:800;cursor:pointer}
+body[data-page="hub"][data-sport="basketball"] .cu18-ticket-pick:hover {background:#e9f6f2}
+body[data-page="hub"][data-sport="basketball"] .cu18-feed-status {display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px;color:#5f747d;font-size:10px}
+body[data-page="hub"][data-sport="basketball"] .cu18-feed-status strong {color:#203d48}
+@media(max-width:600px){body[data-page="hub"][data-sport="basketball"] .cu18-fixture-head{grid-template-columns:1fr}body[data-page="hub"][data-sport="basketball"] .cu18-live-price{text-align:left}}
 @media(max-width:850px){body[data-page="hub"][data-sport="basketball"] .cu18-fields{grid-template-columns:1fr 1fr}body[data-page="hub"][data-sport="basketball"] .cu18-line-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){body[data-page="hub"][data-sport="basketball"] .cd-shell{padding:12px 10px 36px}body[data-page="hub"][data-sport="basketball"] .cd-page-header{grid-template-columns:1fr;padding:18px}body[data-page="hub"][data-sport="basketball"] .cu18-fields,body[data-page="hub"][data-sport="basketball"] .cu18-h2h-controls,body[data-page="hub"][data-sport="basketball"] .cu18-forecast-head,body[data-page="hub"][data-sport="basketball"] .cu18-ou-result{grid-template-columns:1fr}body[data-page="hub"][data-sport="basketball"] .cu18-scoreline{text-align:left}body[data-page="hub"][data-sport="basketball"] .cu18-h2h-row{grid-template-columns:1fr;gap:6px}body[data-page="hub"][data-sport="basketball"] .cu18-h2h-score{justify-content:flex-start}body[data-page="hub"][data-sport="basketball"] .cu18-h2h-winner{text-align:left}body[data-page="hub"][data-sport="basketball"] .cu18-line-grid{grid-template-columns:repeat(2,minmax(0,1fr))}body[data-page="hub"][data-sport="basketball"] .cu18-upcoming-row{grid-template-columns:1fr}body[data-page="hub"][data-sport="basketball"] .cu18-upcoming-row>div:last-child{text-align:left}}
 </style>
@@ -127,8 +142,8 @@ body[data-page="hub"][data-sport="basketball"] .cu18-error {border:1px solid #e6
   </section>
   <section id="upcoming-fixtures" class="cu18-panel">
     <span class="cu18-kicker">PUBLISHED FEED CHECK</span>
-    <h2>Upcoming China U18 fixtures</h2>
-    <p>This section checks Match Signal’s published prediction data for a future China U18 fixture. It will not treat completed games as upcoming events.</p>
+    <h2>Upcoming fixtures &amp; live SportyBet lines</h2>
+    <p>This checks the current pre-match basketball catalogue and prioritizes U18/youth fixtures when SportyBet lists them. If no future U18 fixture exists, other basketball matches are shown only to verify fixture capture and exact market prices. NBA / other-league data is never presented as a China U18 match.</p>
     <div id="upcomingFixtures"><p class="cu18-note">Checking the published feed…</p></div>
   </section>
   <section id="head-to-head" class="cu18-panel">
@@ -181,6 +196,7 @@ body[data-page="hub"][data-sport="basketball"] .cu18-error {border:1px solid #e6
 <footer class="cd-footer"><span>Match Signal · China U18 research desk</span><span>Historical archive · Model predictions are research-only · No auto-betting</span></footer>
 </div>
 <script src="./workspace-ui.js?v=20261023-basketball-nav1"></script>
-<script src="./china-u18.js?v=20261215-archive-walkforward1"></script>
+<script src="./ticket-drawer.js?v=20261215-market219persist1"></script>
+<script src="./china-u18.js?v=20261215-live-catalogue-cache1"></script>
 </body>
 </html>

@@ -59,8 +59,6 @@ on:
       - 'sport-hubs.css'
       - 'sport-hubs.js'
       - 'qualified-alternatives.js'
-      - 'ticket-drawer.js'
-      - 'ticket-drawer.css'
       - 'ms-design-system.css'
       - 'core-workspaces-design.css'
       - 'league-logos.js'
@@ -87,6 +85,16 @@ on:
       - 'scripts/test_prediction_desk_gates.mjs'
       - 'scripts/test_live_virtual_quote_coverage.mjs'
       - 'scripts/test_live_virtual_quote_coverage_policy.mjs'
+      - 'china-u18.html'
+      - 'china-u18.js'
+      - 'data/china_u18_history.json'
+      - 'functions/api/sportybet-basketball.js'
+      - 'functions/api/sportybet-booking.js'
+      - 'ticket-drawer.js'
+      - 'scripts/test_basketball_desk_contract.mjs'
+      - 'scripts/test_china_u18_live_feed.mjs'
+      - 'scripts/test_sportybet_basketball_feed.mjs'
+      - 'scripts/test_sportybet_booking_resilience.mjs'
       - 'analyst.html'
       - 'analyst.js'
       - 'workspace-ui.css'
@@ -143,6 +151,18 @@ jobs:
         run: node scripts/test_virtual_lab_recent_performance_gate.mjs
       - name: Validate Virtual Lab page and renderer contract
         run: python scripts/validate_virtual_lab_v1.py
+      - name: Check China U18 and SportyBet feed JavaScript syntax
+        run: |
+          node --check china-u18.js
+          node --check functions/api/sportybet-basketball.js
+          node --check functions/api/sportybet-booking.js
+          node --check ticket-drawer.js
+      - name: Exercise China U18 live feed and shared ticket contracts
+        run: |
+          node scripts/test_china_u18_live_feed.mjs
+          node scripts/test_sportybet_basketball_feed.mjs
+          node scripts/test_basketball_desk_contract.mjs
+          node scripts/test_sportybet_booking_resilience.mjs
 
   deploy:
     if: ${{ github.event_name != 'pull_request' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success') && !(github.event_name == 'push' && contains(toJSON(github.event.commits), '.github/workflows/cloudflare-pages.yml')) && (github.event_name != 'workflow_dispatch' || inputs.source == 'ordered-promotion') }}
@@ -192,6 +212,23 @@ jobs:
           test -s index.html
           test -s expansion.html
           test -s basketball.html
+          test -s china-u18.html
+          test -s china-u18.js
+          test -s data/china_u18_history.json
+          node --check china-u18.js
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          archive=json.loads(Path("data/china_u18_history.json").read_text(encoding="utf-8"))
+          assert archive.get("status")=="completed", "China U18 archive status must remain historical/completed"
+          assert isinstance(archive.get("matches"), list) and len(archive["matches"])==40, "China U18 archive must contain the full 40-match tournament"
+          assert archive.get("match_count")==len(archive["matches"]), "China U18 archive count does not match its rows"
+          assert len({team for match in archive["matches"] for team in (match["team1"],match["team2"])})==16, "China U18 archive must retain all 16 tournament teams"
+          print("China U18 historical archive schema validated: 40 games, 16 teams.")
+          PY
+          node scripts/test_china_u18_live_feed.mjs
+          test -s scripts/test_sportybet_basketball_feed.mjs
+          node scripts/test_sportybet_basketball_feed.mjs
           test -s basketball-live.js
           test -s basketball-design.css
           test -s functions/api/sportybet-basketball.js
@@ -588,8 +625,8 @@ jobs:
           import { readFileSync, writeFileSync } from 'node:fs';
           const base = 'https://match-signal.pages.dev';
           const deploymentBase = String(process.env.CLOUDFLARE_DEPLOYMENT_URL || '').replace(/\/+$/, '');
-          const pages = ['/', '/upcoming.html', '/qualified-best', '/qualified-best.html', '/odds-builder.html', '/football.html', '/tennis.html', '/basketball.html', '/darts.html', '/table-tennis.html', '/league.html?sport=football&league=England%20Amateur%20-%20U21%20Professional%20Development%20League', '/reports.html', '/live.html', '/api-access.html', '/expansion.html', '/virtual-lab/', '/virtual-lab', '/research.html', '/virtual-lab.html', '/analyst.html'];
-          const assets = ['/api/sportybet-virtual','/api/sportybet-darts','/api/sportybet-table-tennis','/api/virtual-lab-history','/expansion.js', '/expansion-odds-builder.js', '/live-analysis.js', '/live-data-worker.js', '/virtual-lab-app.js', '/virtual-lab-confirmed-watch.js', '/virtual-lab.css', '/_redirects', '/data/predictions.json', '/data/nba_predictions.json', '/data/unified_upcoming.json', '/data/selection_candidates.json', '/data/expansion_status.json', '/data/odds_builder.json', '/data/odds_ticket_tracker.json', '/data/system_health.json', '/data/tennis_forward_status.json', '/data/prediction_desk_health.json', '/data/results_first_evidence_report.json', '/data/virtual_lab_live.json','/data/virtual_lab_model_eval.json','/data/virtual_lab_eligibility.json','/data/virtual_lab_participants/registry.json','/data/virtual_lab_participant_lifecycle.json','/data/virtual_lab_participants/efootball_confirmed_watch.json','/data/efootball_desk_learning.json','/data/efootball_desk_prediction_history.json.gz','/data/efootball_market_research.json.gz','/data/club-logo-registry.json','/sport-hubs.js','/ticket-drawer.css','/ticket-drawer.js','/qualified-alternatives.js','/analyst.js','/workspace-ui.css','/workspace-ui.js','/api/public/market-alternatives','/match-signal-ip.js','/basketball-live.js','/api/espn?path=%2Fapis%2Fsite%2Fv2%2Fsports%2Fbasketball%2Fnba%2Fscoreboard%3Fdates%3D20261031','/basketball-design.css','/api/sportybet-basketball','/league-logos.js','/sport-hubs.css','/ms-design-system.css','/core-workspaces-design.css','/qualified-best-design.css','/sport-hubs-design.css','/independent-sport-design.css','/odds-builder-design.css','/reports-design.css','/virtual-lab-terminal.css','/workspace-ui.js','/workspace-ui.css','/analyst.js'];
+          const pages = ['/', '/upcoming.html', '/qualified-best', '/qualified-best.html', '/odds-builder.html', '/football.html', '/tennis.html', '/basketball.html', '/china-u18.html', '/darts.html', '/table-tennis.html', '/league.html?sport=football&league=England%20Amateur%20-%20U21%20Professional%20Development%20League', '/reports.html', '/live.html', '/api-access.html', '/expansion.html', '/virtual-lab/', '/virtual-lab', '/research.html', '/virtual-lab.html', '/analyst.html'];
+          const assets = ['/api/sportybet-virtual','/api/sportybet-darts','/api/sportybet-table-tennis','/api/virtual-lab-history','/expansion.js', '/expansion-odds-builder.js', '/live-analysis.js', '/live-data-worker.js', '/virtual-lab-app.js', '/virtual-lab-confirmed-watch.js', '/virtual-lab.css', '/_redirects', '/data/predictions.json', '/data/nba_predictions.json', '/data/unified_upcoming.json', '/data/selection_candidates.json', '/data/expansion_status.json', '/data/odds_builder.json', '/data/odds_ticket_tracker.json', '/data/system_health.json', '/data/tennis_forward_status.json', '/data/prediction_desk_health.json', '/data/results_first_evidence_report.json', '/data/virtual_lab_live.json','/data/virtual_lab_model_eval.json','/data/virtual_lab_eligibility.json','/data/virtual_lab_participants/registry.json','/data/virtual_lab_participant_lifecycle.json','/data/virtual_lab_participants/efootball_confirmed_watch.json','/data/efootball_desk_learning.json','/data/efootball_desk_prediction_history.json.gz','/data/efootball_market_research.json.gz','/data/club-logo-registry.json','/sport-hubs.js','/ticket-drawer.css','/ticket-drawer.js','/qualified-alternatives.js','/analyst.js','/workspace-ui.css','/workspace-ui.js','/api/public/market-alternatives','/match-signal-ip.js','/basketball-live.js','/china-u18.js','/data/china_u18_history.json','/api/espn?path=%2Fapis%2Fsite%2Fv2%2Fsports%2Fbasketball%2Fnba%2Fscoreboard%3Fdates%3D20261031','/basketball-design.css','/api/sportybet-basketball?all=true&pageSize=20&timeline=168&pageNum=1','/league-logos.js','/sport-hubs.css','/ms-design-system.css','/core-workspaces-design.css','/qualified-best-design.css','/sport-hubs-design.css','/independent-sport-design.css','/odds-builder-design.css','/reports-design.css','/virtual-lab-terminal.css','/workspace-ui.js','/workspace-ui.css','/analyst.js'];
           const failures = [];
           const sourceBuilderArtifact = JSON.parse(readFileSync('data/odds_builder.json', 'utf8'));
           const sourceBoardArtifact = JSON.parse(readFileSync('data/unified_upcoming.json', 'utf8'));
@@ -683,6 +720,7 @@ jobs:
             football: {ticketDrawer: sourceScriptRef('football.html','ticket-drawer'), qualifiedAlternatives: sourceScriptRef('football.html','qualified-alternatives')},
             tennis: {ticketDrawer: sourceScriptRef('tennis.html','ticket-drawer'), qualifiedAlternatives: sourceScriptRef('tennis.html','qualified-alternatives')},
             basketball: {ticketDrawer: sourceScriptRef('basketball.html','ticket-drawer'), qualifiedAlternatives: sourceScriptRef('basketball.html','qualified-alternatives')},
+            chinaU18: {ticketDrawer: sourceScriptRef('china-u18.html','ticket-drawer'), researchUi: sourceScriptRef('china-u18.html','china-u18')},
             league: {ticketDrawer: sourceScriptRef('league.html','ticket-drawer'), qualifiedAlternatives: sourceScriptRef('league.html','qualified-alternatives')},
             virtualLab: {qualifiedAlternatives: sourceScriptRef('virtual-lab/index.html','qualified-alternatives')}
           };
@@ -703,6 +741,7 @@ jobs:
             {path:'/football.html', css:'/core-workspaces-design.css', markers:['MS-FOOTBALL-DESK-2026.10.14-V1','core-workspaces-design.css?v=20261014-full-v1','class="cd-page-header"','id="leagueGrid"','data-sport="football"','league-logos.js?v=20261013-competition-logos2','sport-hubs.js?v=20261102-single-ticket1','ticket-drawer.css?v=20261102-single-ticket1',scriptRefs.football.ticketDrawer,scriptRefs.football.qualifiedAlternatives], cssMarker:'MATCH-SIGNAL-FULL-RECOMPOSITION-V1: CORE DESK / FOOTBALL / TENNIS'},
             {path:'/tennis.html', css:'/core-workspaces-design.css', markers:['MS-TENNIS-DESK-2026.10.14-V1','core-workspaces-design.css?v=20261014-full-v1','class="cd-page-header"','id="leagueGrid"','data-sport="tennis"','sport-hubs.js?v=20261102-single-ticket1','ticket-drawer.css?v=20261102-single-ticket1',scriptRefs.tennis.ticketDrawer,scriptRefs.tennis.qualifiedAlternatives], cssMarker:'MATCH-SIGNAL-FULL-RECOMPOSITION-V1: CORE DESK / FOOTBALL / TENNIS'},
             {path:'/basketball.html', css:'/basketball-design.css', markers:['MS-BASKETBALL-DESK-2026.10.24-V11','core-workspaces-design.css?v=20261014-full-v1','basketball-design.css?v=20261024-builder-dark-v3','basketball-live.js?v=20261104-nba-probability-cohort1','id="msNav"','workspace-ui.js?v=20261023-basketball-nav1','id="totalsBoard"','id="marketStatus"','ticket-drawer.css?v=20261102-single-ticket1',scriptRefs.basketball.ticketDrawer,scriptRefs.basketball.qualifiedAlternatives], cssMarker:'MATCH-SIGNAL-BASKETBALL-DESK-V1'},
+            {path:'/china-u18.html', css:'/basketball-design.css', markers:['MS-CHINA-U18-RESEARCH-2026.12.15-V1','data-sport="basketball"','id="upcomingFixtures"','Market 225','ticket-drawer.css?v=20261102-single-ticket1',scriptRefs.chinaU18.ticketDrawer,scriptRefs.chinaU18.researchUi], cssMarker:'MATCH-SIGNAL-BASKETBALL-DESK-V1'},
             {path:'/league.html?sport=football&league=England%20Amateur%20-%20U21%20Professional%20Development%20League', css:'/ticket-drawer.css', markers:['data-page="league"','sport-hubs.js?v=20261102-single-ticket1','ticket-drawer.css?v=20261102-single-ticket1',scriptRefs.league.ticketDrawer,scriptRefs.league.qualifiedAlternatives], cssMarker:'.ms-ticket-launcher'},
             {path:'/odds-builder.html', css:'/odds-builder-design.css', markers:[currentBuilderBuildMarker,currentBuilderCssHref.replace(/^\.\//,''),currentBuilderEngineSrc.replace(/^\.\//,''),'class="ob-page-header"','class="ob-section-nav"','class="ob-guide-grid"','id="oddsBuilder"'], cssMarker:'MATCH-SIGNAL-FULL-RECOMPOSITION-V3: ODDS BUILDER PAGE LAYOUT'},
             {path:'/reports.html', css:'/reports-design.css', markers:['MS-REPORTS-2026.10.14-V3','reports-design.css?v=20261014-full-v3','class="rp-dashboard-grid"','id="report-scoreboard"','id="researchLabSummary"'], cssMarker:'MATCH-SIGNAL-FULL-RECOMPOSITION-V3: REPORTS PAGE LAYOUT'},
@@ -1005,7 +1044,35 @@ jobs:
               const {r,body}=await get(path);
               if (!r.ok) failures.push(path+' HTTP '+r.status);
               if (!body.trim()) failures.push(path+' empty response');
-              if (path==='/qualified-alternatives.js' && (!body.includes("querySelectorAll('[data-ms-fixture-id]')") || !body.includes('data-ticket-model-qualified=') || !body.includes('String(x.builder_qualified===true)') || !body.includes('data-ticket-sportybet-event'))) failures.push('/qualified-alternatives.js missing exact-fixture mounting or qualified shared-ticket metadata');
+              if (path.startsWith('/api/sportybet-basketball')) {
+                const feed=JSON.parse(body);
+                if (feed.ok!==true || !Array.isArray(feed.events) || !feed.fetched_at) {
+                  failures.push(path+' missing fresh basketball feed response schema');
+                } else {
+                  const observed=feed.events.filter(event=>{
+                    const markets=Array.isArray(event.markets)?event.markets:[];
+                    return markets.some(m=>{
+                      if (String(m.id)!=='225') return false;
+                      const status=String(m.status==null?'':m.status).trim().toLowerCase();
+                      if (status!=='' && status!=='0' && status!=='open' && status!=='active') return false;
+                      const outcomes=Array.isArray(m.outcomes)?m.outcomes:[];
+                      const over=outcomes.find(o=>/\bover\b/i.test(String(o.name||o.desc||''))&&o.active!==false&&Number(o.odds)>1);
+                      const under=outcomes.find(o=>/\bunder\b/i.test(String(o.name||o.desc||''))&&o.active!==false&&Number(o.odds)>1);
+                      const line=Number(String(m.specifier||'').match(/total=([0-9]+(?:\.[0-9]+)?)/i)?.[1]);
+                      return over&&under&&Number.isFinite(line);
+                    });
+                  });
+                  if (feed.events.length && !observed.length) {
+                    failures.push(path+' returned upcoming basketball events but no exact active full-game market-225 O/U line with both prices');
+                  }
+                  const stamp=Date.parse(String(feed.fetched_at||''));
+                  if (!Number.isFinite(stamp) || stamp>Date.now()+120000 || Date.now()-stamp>15*60*1000) {
+                    failures.push(path+' basketball feed timestamp is missing, future-dated, or older than 15 minutes');
+                  }
+                  if (observed.length) console.log(path+' market-225 prices verified on '+observed.length+' upcoming fixture(s).');
+                }
+              }
+                            if (path==='/qualified-alternatives.js' && (!body.includes("querySelectorAll('[data-ms-fixture-id]')") || !body.includes('data-ticket-model-qualified=') || !body.includes('String(x.builder_qualified===true)') || !body.includes('data-ticket-sportybet-event'))) failures.push('/qualified-alternatives.js missing exact-fixture mounting or qualified shared-ticket metadata');
               if (path==='/analyst.js' && (
                 !body.includes('VERIFIED SOURCE FACTS') ||
                 !body.includes('High-line Under exact-line evidence') ||

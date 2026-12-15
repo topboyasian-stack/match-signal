@@ -16,6 +16,7 @@
     if(item.sport==='efootball')return !!(item.sportybet_event_id&&['efootball_gt','efootball_adriatic'].includes(item.product)&&item.market==='total'&&['over','under'].includes(item.pick)&&Number.isFinite(Number(item.line))&&Number(item.line)>0&&['18','189'].includes(String(item.market_id||'')));
     if(item.market==='set_winner')return item.sport==='tennis'&&!!item.sportybet_event_id&&['p1','p2'].includes(item.pick)&&[1,2].includes(Number(item.set_number))&&String(item.market_id||'')==='202';
     if(item.market==='total')return ['over','under'].includes(item.pick)&&Number.isFinite(Number(item.line))&&Number(item.line)>0&&(item.sport==='basketball'?(Number(item.line)>=100&&Number(item.line)<=300&&item.market_id==='225'):(['football','tennis'].includes(item.sport)&&item.market_id===(item.sport==='football'?'18':'189')));
+    if(item.sport==='basketball')return item.market==='winner'&&!!item.sportybet_event_id&&['p1','p2'].includes(item.pick)&&String(item.market_id||'')==='219';
     return item.market==='winner'&&['p1','p2','draw'].includes(item.pick)&&['football','tennis'].includes(item.sport)&&!(item.sport==='tennis'&&item.pick==='draw');
   }
   function loadSlip(){try{var current=localStorage.getItem(STORE_KEY),legacy=current==null?localStorage.getItem(LEGACY_KEY):null,parsed=JSON.parse(current==null?(legacy||'[]'):current);return Array.isArray(parsed)?parsed.filter(validStoredLeg).slice(0,MAX_LEGS):[];}catch(_){return[];}}

@@ -200,7 +200,8 @@ function normalizeEvent(event, tournament) {
     awayTeamName: String(event?.awayTeamName || event?.awayTeam?.name || event?.away || ''),
     estimateStartTime,
     matchStatus: String(event?.matchStatus || event?.status || 'Not start'),
-    tournament: String(tournament?.name || event?.tournamentName || ''),
+    tournament: String(tournament?.name || event?.sport?.category?.tournament?.name || event?.tournament || event?.competition || event?.tournamentName || ''),
+    tournament_id: String(tournament?.id || event?.sport?.category?.tournament?.id || event?.tournament_id || event?.tournamentId || ''),
     markets: Array.isArray(event?.markets) ? event.markets : []
   };
 }
@@ -547,7 +548,7 @@ export async function collectBasketballEvents(context, targetIds, timeline = 168
   for (let page = 1; page <= 5 && !targetsComplete(); page++) {
     const remainingMs = deadlineAt == null ? 10000 : deadlineAt - Date.now();
     if (remainingMs < 250) break;
-    const url = new URL('/api/sportybet-basketball?pageSize=100&timeline=' + encodeURIComponent(String(timeline)) + '&pageNum=' + page + '&_t=' + Date.now(), context.request.url);
+    const url = new URL('/api/sportybet-basketball?pageSize=100&timeline=' + encodeURIComponent(String(timeline)) + '&pageNum=' + page + '&all=true&_t=' + Date.now(), context.request.url);
     // Call the sibling Pages Function directly; do not HTTP self-fetch the public hostname.
     const feedRequest = new Request(url.toString(), {
       headers: { 'Accept': 'application/json', 'Cache-Control': 'no-cache' },
@@ -561,6 +562,11 @@ export async function collectBasketballEvents(context, targetIds, timeline = 168
       payload = JSON.parse(body);
     } catch (_) {
       throw new Error('Current SportyBet basketball feed returned non-JSON content (HTTP ' + response.status + ', content-type ' + String(response.headers.get('content-type') || 'unknown') + ').');
+    }
+    if (payload?.stale === true || payload?.quote_freshness === 'STALE_FALLBACK') {
+      // A cached snapshot can help the research UI stay informative, but cannot
+      // validate any manual selection for a share code. Keep booking fail-closed.
+      throw new Error('SportyBet basketball feed is rate-limited; cached market data is research-only. Refresh after a fresh source response.');
     }
     if (payload?.ok !== true || !Array.isArray(payload.events)) {
       throw new Error(payload?.error || 'Current SportyBet basketball feed unavailable');
@@ -592,6 +598,7 @@ export async function collectBasketballEvents(context, targetIds, timeline = 168
         estimateStartTime: Number.isFinite(start) ? start : 0,
         matchStatus: 'Not start',
         tournament: String(row?.tournament || ''),
+        tournament_id: String(row?.tournament_id || ''),
         fetchedAt: String(row?.fetched_at || payload?.fetched_at || ''),
         markets
       };
@@ -1321,22 +1328,29 @@ async function handlePost(context) {
     // Keep the lookup bounded by SportyBet's supported 30-day catalogue window.
     const catalogueTimeline = manualMode ? ticketCatalogueTimeline(legs) : 168;
     let nbaReleaseContext = null;
-    if (hasBasketballTotalsLeg || (!manualMode && hasBasketballLeg)) {
-      // Every NBA market-225 totals slip, manual or automated, must pass the full
-      // independent prospective release gate before provider lookup or share-code creation.
-      // Automated NBA Builder batches also gate every Basketball leg. Manual market-219
-      // match-winner slips remain a separate path; market-225 totals are never exempt.
-      // Cheap report-only precheck: when any published release predicate fails, reject before
-      // downloading/parsing the large immutable snapshot archive. This can only keep the gate
-      // closed; any possible pass still requires the full current-source fingerprint and snapshots.
+    async function requireNbaReleaseGate() {
       try {
         const precheck = await loadNbaReleasePrecheck(requestDeadlineAt);
-        if (!precheck.reportsMeetReleaseCriteria) return json({ ok: false, error: 'NBA_RELEASE_GATE_LOCKED', booking_code_withheld: true, message: 'The independent NBA release gate has not passed. No NBA share code was requested.' }, 423);
-        nbaReleaseContext = await loadNbaReleaseContext(requestDeadlineAt);
+        if (!precheck.reportsMeetReleaseCriteria) {
+          return { response: json({ ok: false, error: 'NBA_RELEASE_GATE_LOCKED', booking_code_withheld: true, message: 'The independent NBA release gate has not passed. No NBA share code was requested.' }, 423) };
+        }
+        const context = await loadNbaReleaseContext(requestDeadlineAt);
+        if (!nbaTotalsReleaseQualified(context.evidence, context.probability, context.sourceEvidenceFresh === true)) {
+          return { response: json({ ok: false, error: 'NBA_RELEASE_GATE_LOCKED', booking_code_withheld: true, message: 'The independent NBA release gate has not passed. No NBA share code was requested.' }, 423) };
+        }
+        return { context };
       } catch (error) {
-        return json({ ok: false, error: 'NBA_RELEASE_EVIDENCE_UNAVAILABLE', message: 'NBA release evidence could not be verified. No NBA share code was requested.' }, 503);
+        return { response: json({ ok: false, error: 'NBA_RELEASE_EVIDENCE_UNAVAILABLE', booking_code_withheld: true, message: 'NBA release evidence could not be verified. No NBA share code was requested.' }, 503) };
       }
-      if (!nbaTotalsReleaseQualified(nbaReleaseContext.evidence, nbaReleaseContext.probability, nbaReleaseContext.sourceEvidenceFresh===true)) return json({ ok: false, error: 'NBA_RELEASE_GATE_LOCKED', booking_code_withheld: true, message: 'The independent NBA release gate has not passed. No NBA share code was requested.' }, 423);
+    }
+    // Automated Builder basketball tickets remain NBA-only and must pass the gate
+    // before provider lookups. For manual market-225 totals, first resolve the
+    // actual SportyBet tournament so youth/international basketball is never
+    // incorrectly treated as NBA, while NBA totals remain fail-closed.
+    if (!manualMode && hasBasketballLeg) {
+      const gate = await requireNbaReleaseGate();
+      if (gate.response) return gate.response;
+      nbaReleaseContext = gate.context;
     }
     // Started selections cannot be pre-match bookable. Avoid looking them up
     // as upcoming fixtures; final validation reports the precise reason.
@@ -1475,6 +1489,49 @@ async function handlePost(context) {
     for (const [id, event] of footballEvents) found.set(id, event);
     for (const [id, event] of tennisEvents) found.set(id, event);
     for (const [id, event] of basketballEvents) found.set(id, event);
+
+    function isNbaTournamentEvent(event) {
+      const id = String(event?.tournament_id || event?.tournamentId || '').trim().toLowerCase();
+      if (id === 'sr:tournament:132') return true;
+      const name = String(event?.tournament || event?.competition || '').trim();
+      return /^nba(?:\b|\s|[-(])/i.test(name) || /national basketball association/i.test(name);
+    }
+    function eventForManualLeg(leg) {
+      const ids = [leg?.sportybet_event_id, leg?.event_id].map(v => String(v || '').trim()).filter(Boolean);
+      for (const id of ids) {
+        if (found.has(id)) return found.get(id);
+      }
+      return [...found.values()].find(event => targetFixtureMatches(leg, event)) || null;
+    }
+    const manualBasketballTotalsLegs = legs.filter(leg =>
+      String(leg?.sport || '').toLowerCase() === 'basketball' &&
+      String(leg?.market || '').toLowerCase() === 'total' &&
+      String(leg?.market_id || '') === '225'
+    );
+    const unresolvedCompetitionLeg = manualMode && manualBasketballTotalsLegs.some(leg => {
+      const event = eventForManualLeg(leg);
+      if (!event) return false; // Final exact-event validation rejects a missing fixture below.
+      return !String(event?.tournament_id || event?.tournamentId || '').trim() &&
+        !String(event?.tournament || event?.competition || '').trim();
+    });
+    if (unresolvedCompetitionLeg) {
+      return json({
+        ok: false,
+        error: 'BASKETBALL_TOURNAMENT_UNVERIFIED',
+        booking_code_withheld: true,
+        message: 'SportyBet did not identify the competition for this full-game total. Refresh the fixture; no share code was requested.'
+      }, 409);
+    }
+    const manualNbaTotalsPresent = manualMode && hasBasketballTotalsLeg && manualBasketballTotalsLegs.some(leg => {
+      const event = eventForManualLeg(leg);
+      return Boolean(event && isNbaTournamentEvent(event));
+    });
+    if (manualNbaTotalsPresent && !nbaReleaseContext) {
+      const gate = await requireNbaReleaseGate();
+      if (gate.response) return gate.response;
+      nbaReleaseContext = gate.context;
+    }
+
     const selections = [];
     const validation = [];
     for (const leg of legs) {
@@ -1543,7 +1600,7 @@ async function handlePost(context) {
             quoteAt >= requestedStart || String(selection?.marketId || '') !== expectedMarket ||
             String(selection?.sportybetEventId || selection?.eventId || '') !== String(event?.eventId || '') ||
             !pricesComplete || !Number.isFinite(Number(selection?.odds)) || Number(selection.odds) <= 1) {
-          validation.push(validationFailure(leg, 'Current SportyBet NBA market quote is stale or incomplete; refresh this basketball selection.'));
+          validation.push(validationFailure(leg, 'Current SportyBet basketball market quote is stale or incomplete; refresh this selection.'));
           continue;
         }
       }

@@ -12,7 +12,7 @@ def require(condition, message):
 
 def main():
     css_version = "ticket-drawer.css?v=20261102-single-ticket1"
-    js_version = "ticket-drawer.js?v=20261110-tennis-set-winner2"
+    js_version = "ticket-drawer.js?v=20261215-market219persist1"
     pages = ("basketball.html", "football.html", "tennis.html", "league.html", "index.html", "upcoming.html", "qualified-best.html")
     for page in pages:
         source = (ROOT / page).read_text(encoding="utf-8")
@@ -122,7 +122,7 @@ def main():
             "nbaTotalsReleaseQualified(S.totalsOos,S.totalsProbability,S.totalLedger,S.priceCaptureStatus)" in nba and
             "nbaTotalRowQualified(p,S.totalsOos,S.totalsProbability,S.totalSnapshots,fresh,S.totalLedger,S.priceCaptureStatus)" in nba,
             "NBA ticket generation must retain independent release/per-row gates and live ledger/capture freshness evidence")
-    require("../ticket-drawer.css?v=20261102-efootball-shared-ticket1" in lab_html and "../ticket-drawer.js?v=20261110-tennis-set-winner2" in lab_html,
+    require("../ticket-drawer.css?v=20261102-efootball-shared-ticket1" in lab_html and "../ticket-drawer.js?v=20261215-market219persist1" in lab_html,
             "Virtual Lab must load the shared floating ticket from its nested route")
     require("data-ms-ticket-add" in lab_app and 'data-ticket-sport="efootball"' in lab_app and "data-ticket-product" in lab_app and "efootballTicketReady" in lab_app,
             "Only qualified eFootball GT/eAdriatic exact-line prediction cards may add to the shared ticket")
@@ -181,11 +181,19 @@ def main():
     require("leg?.model_qualified!==true" in api and "leg?.market_id!=='225'" in api and
             "leg.market === 'winner'" in api and "leg.market_id !== '219'" in api and
             "!leg.sportybet_event_id" in api and "NBA_RELEASE_GATE_LOCKED" in api and
-            "nbaTotalTicketLegQualified" in api and "if (hasBasketballTotalsLeg || (!manualMode && hasBasketballLeg))" in api and
-            "if (basketballLeg && !manualMode)" in api and
+            "nbaTotalTicketLegQualified" in api and
+            "if (!manualMode && hasBasketballLeg)" in api and
+            "if (manualNbaTotalsPresent && !nbaReleaseContext)" in api and
+            "function isNbaTournamentEvent(event)" in api and
+            "BASKETBALL_TOURNAMENT_UNVERIFIED" in api and
+            "nbaTotalsReleaseQualified(context.evidence, context.probability, context.sourceEvidenceFresh === true)" in api and
             "const expectedMarket = isWinner ? '219' : '225'" in api and
             "15 * 60 * 1000" in api,
-            "Manual and automated NBA market-225 totals require the full release gate before provider lookup or share-code creation; automated NBA Builder batches gate all Basketball legs, while manual market-219 winners remain separate")
+            "Automated basketball tickets and provider-verified NBA market-225 totals require the full release gate; non-NBA totals require identified tournament metadata and exact current market validation, while manual market-219 winners remain separate")
+    require("payload?.stale === true" in api and
+            "quote_freshness === 'STALE_FALLBACK'" in api and
+            "cached market data is research-only" in api,
+            "The shared booking endpoint must refuse a stale cached basketball catalogue even when the research UI can display the snapshot")
     require("prospective_probability_fixture_coverage" in api and
             "valid_unique_settled_fixtures" in api and "binary_scored_unique_fixtures" in api and
             "snapshot_linkage_failure_count" in api and
