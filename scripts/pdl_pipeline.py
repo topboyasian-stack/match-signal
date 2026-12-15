@@ -8,6 +8,7 @@ from __future__ import annotations
 import json, math, re
 from datetime import datetime, timezone
 from pathlib import Path
+from zoneinfo import ZoneInfo
 import requests
 from bs4 import BeautifulSoup
 
@@ -16,6 +17,8 @@ DATA=ROOT/"data"
 SPORTY="https://match-signal.pages.dev/api/sportybet"
 LEAGUE="England Amateur - U21 Professional Development League"
 RESULTS_URL="https://www.betstudy.com/soccer-stats/c/england/u21-professional-development-league-2/d/results/"
+TRUESCORES_URL="https://truescores.ai/fixtures/english-u21-professional-development-league-2-t1008.html"
+YALLASPORT_URL="https://yallasport.com/en/league/professional-development-league-703/fixtures"
 S=requests.Session()
 S.headers.update({"User-Agent":"MatchSignal/PDL/1.1","Accept":"text/html,application/json"})
 
@@ -117,47 +120,250 @@ def history():
 
 
 
+def _competition_text(value):
+    if isinstance(value, dict):
+        return str(value.get("name") or value.get("tournamentName") or value.get("competition") or "")
+    return str(value or "")
+
+
+def _is_pdl2_competition(tournament_name, category_name=""):
+    """Match the specific English U21 PDL2 competition, not other youth leagues."""
+    combined=" ".join((str(tournament_name or ""),str(category_name or ""))).lower()
+    normalized=re.sub(r"[^a-z0-9]+"," ",combined).strip()
+    canonical=re.sub(r"[^a-z0-9]+"," ",LEAGUE.lower()).strip()
+    if canonical in normalized:
+        return True
+    has_age_group=("u21" in normalized) or ("under 21" in normalized)
+    return (
+        "professional development league" in normalized
+        and has_age_group
+        and ("league 2" in normalized or "england amateur" in normalized)
+    )
+
+
+def _sportybet_tournament_event_pairs(body):
+    """Return (tournament metadata, event) pairs from nested or array responses."""
+    data=body.get("data",body) if isinstance(body,dict) else body
+    if isinstance(data,dict):
+        groups=data.get("tournaments")
+        if isinstance(groups,list):
+            pairs=[]
+            for group in groups:
+                if not isinstance(group,dict):
+                    continue
+                for event in group.get("events") or []:
+                    if isinstance(event,dict):
+                        pairs.append((group,event))
+            return pairs
+        if isinstance(data.get("events"),list):
+            return [(data,event) for event in data["events"] if isinstance(event,dict)]
+        return []
+    if isinstance(data,list):
+        pairs=[]
+        for item in data:
+            if not isinstance(item,dict):
+                continue
+            if isinstance(item.get("events"),list):
+                pairs.extend((item,event) for event in item["events"] if isinstance(event,dict))
+            else:
+                pairs.append(({},item))
+        return pairs
+    return []
+
+
+def _sportybet_pair_labels(tournament,event):
+    event_sport=event.get("sport") if isinstance(event.get("sport"),dict) else {}
+    event_category=event_sport.get("category") if isinstance(event_sport.get("category"),dict) else {}
+    tournament_obj=event_category.get("tournament") or event.get("tournament")
+    tournament_name=(
+        _competition_text(tournament.get("name") or tournament.get("tournamentName") or tournament.get("competition"))
+        or _competition_text(tournament_obj)
+        or _competition_text(event.get("tournamentName") or event.get("competition"))
+    )
+    category_obj=tournament.get("category") or event.get("category") or event_category
+    if isinstance(category_obj,dict):
+        category_name=str(
+            tournament.get("categoryName")
+            or category_obj.get("name")
+            or event.get("categoryName")
+            or ""
+        )
+    else:
+        category_name=str(tournament.get("categoryName") or event.get("categoryName") or category_obj or "")
+    return tournament_name,category_name
+
+
 def sportybet_upcoming():
     params={"sportId":"sr:sport:1","marketId":"1,18,10,14,16,29,45,47","pageSize":"100","pageNum":"1","timeline":"168"}
     r=S.get(SPORTY,params=params,timeout=30)
     r.raise_for_status()
     body=r.json()
+    if isinstance(body,dict) and body.get("bizCode") not in (None,10000):
+        raise RuntimeError(f"SportyBet bizCode {body.get('bizCode')}")
+    if isinstance(body,dict) and body.get("ok") is False:
+        raise RuntimeError(str(body.get("error") or "SportyBet proxy returned ok=false"))
     events=[]
-    for t in (body.get("data") or {}).get("tournaments") or []:
-        if str(t.get("name") or "").strip()!=LEAGUE:
+    for tournament,event in _sportybet_tournament_event_pairs(body):
+        tournament_name,category_name=_sportybet_pair_labels(tournament,event)
+        if not _is_pdl2_competition(tournament_name,category_name):
             continue
-        for e in t.get("events") or []:
+        raw_start=event.get("estimateStartTime") or event.get("start_time_ms") or event.get("startTime") or event.get("start_time")
+        start=None
+        if isinstance(raw_start,(int,float)) or (isinstance(raw_start,str) and raw_start.strip().isdigit()):
             try:
-                start=datetime.fromtimestamp(float(e.get("estimateStartTime"))/1000,tz=timezone.utc)
-            except Exception:
-                continue
-            h=str(e.get("homeTeamName") or "").strip()
-            a=str(e.get("awayTeamName") or "").strip()
-            if not h or not a:
-                continue
-            events.append({
-                "event_id":str(e.get("eventId") or ""),
-                "start_time":start.isoformat(),
-                "home":h,
-                "away":a,
-                "home_score":None,
-                "away_score":None,
-                "source":"SportyBet NG via Match Signal Cloudflare proxy",
-            })
+                numeric=float(raw_start)
+                if numeric>0:
+                    seconds=numeric/1000 if numeric>100000000000 else numeric
+                    start=datetime.fromtimestamp(seconds,tz=timezone.utc)
+            except (TypeError,ValueError,OverflowError,OSError):
+                start=None
+        elif raw_start:
+            start=parse_date(raw_start)
+        if not start:
+            continue
+        home=_canonical_pdl_team(event.get("homeTeamName") or event.get("home") or event.get("team_1") or "")
+        away=_canonical_pdl_team(event.get("awayTeamName") or event.get("away") or event.get("team_2") or "")
+        if not home or not away:
+            continue
+        event_id=str(event.get("eventId") or event.get("event_id") or event.get("id") or "").strip()
+        if not event_id:
+            event_id=f"sportybet-pdl|{start.date()}|{home}|{away}"
+        events.append({
+            "event_id":event_id,
+            "start_time":start.isoformat(),
+            "home":home,
+            "away":away,
+            "home_score":None,
+            "away_score":None,
+            "source":"SportyBet NG via Match Signal proxy",
+        })
     return sorted(
-        {x["event_id"]:x for x in events if x["event_id"]}.values(),
+        {x["event_id"]:x for x in events}.values(),
         key=lambda x:x["start_time"]
     )
 
 
-def betstudy_upcoming():
-    response=S.get(RESULTS_URL,timeout=30)
-    response.raise_for_status()
-    soup=BeautifulSoup(response.text,"html.parser")
-    strings=list(soup.stripped_strings)
+def _team_key(value):
+    text=str(value or "").lower()
+    text=re.sub(r"\(\s*r\s*\)"," ",text)
+    text=re.sub(r"\b(?:u\s*21|under\s*21|res|reserves)\b"," ",text)
+    text=re.sub(r"\butd\b","united",text)
+    text=re.sub(r"\bwed\b","wednesday",text)
+    key=" ".join(re.sub(r"[^a-z0-9]+"," ",text).split())
+    # Competition providers shorten several official team names differently.
+    aliases={
+        "wigan":"wigan athletic",
+        "sheffield wed":"sheffield wednesday",
+        "sheffield utd":"sheffield united",
+        "peterborough":"peterborough united",
+        "colchester":"colchester united",
+        "coventry":"coventry city",
+        "hull":"hull city",
+        "cardiff":"cardiff city",
+        "swansea":"swansea city",
+        "fleetwood":"fleetwood town",
+        "huddersfield":"huddersfield town",
+        "charlton":"charlton athletic",
+        "bolton":"bolton wanderers",
+        "qpr":"queens park rangers",
+    }
+    return aliases.get(key,key)
+
+
+def _canonical_pdl_team(value):
+    """Map common provider variants to the team labels used by PDL history."""
+    key=_team_key(value)
+    canonical={
+        "wigan athletic":"Wigan Athletic U21",
+        "huddersfield town":"Huddersfield Town U21",
+        "fleetwood town":"Fleetwood Town U21",
+        "millwall":"Millwall U21",
+        "peterborough united":"Peterborough United U21",
+        "colchester united":"Colchester United U21",
+        "coventry city":"Coventry City U21",
+        "sheffield wednesday":"Sheffield Wednesday U21",
+        "sheffield united":"Sheffield United U21",
+        "barnsley":"Barnsley U21",
+        "bolton wanderers":"Bolton Wanderers U21",
+        "queens park rangers":"Queens Park Rangers U21",
+        "swansea city":"Swansea City U21",
+        "bristol city":"Bristol City U21",
+        "cardiff city":"Cardiff City U21",
+        "hull city":"Hull City U21",
+        "charlton athletic":"Charlton Athletic U21",
+    }
+    return canonical.get(key,str(value or "").strip())
+
+
+def _fixture_key(row):
+    start=parse_date(row.get("start_time"))
+    return (
+        start.date().isoformat() if start else "",
+        _team_key(row.get("home")),
+        _team_key(row.get("away")),
+    )
+
+
+def _betstudy_schedule_fixtures(strings):
+    """Parse all dated fixture cards before the page switches to historical results."""
+    now_date=datetime.now(timezone.utc).date()
+    date_re=re.compile(r"^(\d{1,2})\.(\d{1,2})\.(\d{4})(?:\s+.*)?$")
+    time_re=re.compile(r"^(\d{1,2}):(\d{2})$")
+    rows=[]
+    current_date=None
+    started_schedule=False
+    blocked={"SHOW MORE","HOME","AWAY","ODDS","RESULTS","PREDICTIONS"}
+    for i,value in enumerate(strings):
+        dm=date_re.match(str(value).strip())
+        if dm:
+            try:
+                candidate=datetime(int(dm.group(3)),int(dm.group(2)),int(dm.group(1))).date()
+            except ValueError:
+                current_date=None
+                continue
+            if candidate>=now_date:
+                current_date=candidate
+                started_schedule=True
+            elif started_schedule:
+                # The BetStudy page lists the current/future fixture cards first,
+                # then switches to past results. Stop at that boundary.
+                break
+            else:
+                current_date=None
+            continue
+        tm=time_re.match(str(value).strip())
+        if not tm or current_date is None or i==0 or i+1>=len(strings):
+            continue
+        home=_canonical_pdl_team(strings[i-1])
+        away=_canonical_pdl_team(strings[i+1])
+        if not home or not away or home.upper() in blocked or away.upper() in blocked:
+            continue
+        hour,minute=int(tm.group(1)),int(tm.group(2))
+        if hour>23 or minute>59:
+            continue
+        start=datetime(
+            current_date.year,current_date.month,current_date.day,hour,minute,
+            tzinfo=timezone.utc
+        )
+        rows.append({
+            "event_id":f"betstudy-upcoming|{start.date()}|{home}|{away}",
+            "start_time":start.isoformat(),
+            "home":home,
+            "away":away,
+            "home_score":None,
+            "away_score":None,
+            "source":"BetStudy full PDL league fixture schedule",
+        })
+    return sorted(
+        {_fixture_key(row):row for row in rows if row.get("home") and row.get("away")}.values(),
+        key=lambda row:row["start_time"]
+    )
+
+
+def _betstudy_computer_prediction_fixtures(strings):
+    """Legacy fallback for pages where the full fixture schedule is not rendered."""
     start_idx=next(
-        (i for i,value in enumerate(strings)
-         if "computer prediction" in value.lower()),
+        (i for i,value in enumerate(strings) if "computer prediction" in value.lower()),
         0,
     )
     stop=next(
@@ -171,40 +377,183 @@ def betstudy_upcoming():
         dm=date_re.match(strings[i])
         if not dm or i==0:
             continue
-        match_name=strings[i-1].strip()
+        match_name=str(strings[i-1]).strip()
         parts=[x.strip() for x in match_name.split(" - ",1)]
         if len(parts)!=2:
             continue
         try:
-            dt=datetime.strptime(strings[i],"%d %B %Y %H:%M").replace(tzinfo=timezone.utc)
+            start=datetime.strptime(strings[i],"%d %B %Y %H:%M").replace(tzinfo=timezone.utc)
         except Exception:
             continue
         rows.append({
-            "event_id":f"betstudy-upcoming|{dt.date()}|{parts[0]}|{parts[1]}",
-            "start_time":dt.isoformat(),
-            "home":parts[0],
-            "away":parts[1],
+            "event_id":f"betstudy-upcoming|{start.date()}|{parts[0]}|{parts[1]}",
+            "start_time":start.isoformat(),
+            "home":_canonical_pdl_team(parts[0]),
+            "away":_canonical_pdl_team(parts[1]),
             "home_score":None,
             "away_score":None,
-            "source":"BetStudy PDL computer-prediction fixture feed",
+            "source":"BetStudy PDL computer-prediction fixture fallback",
         })
     return sorted(
-        {x["event_id"]:x for x in rows}.values(),
-        key=lambda x:x["start_time"]
+        {_fixture_key(row):row for row in rows}.values(),
+        key=lambda row:row["start_time"]
     )
 
 
-def upcoming(now=None):
-    errors = []
-    for source, fetch in (("SportyBet", sportybet_upcoming), ("BetStudy", betstudy_upcoming)):
+def betstudy_upcoming():
+    response=S.get(RESULTS_URL,timeout=30)
+    response.raise_for_status()
+    strings=list(BeautifulSoup(response.text,"html.parser").stripped_strings)
+    rows=_betstudy_schedule_fixtures(strings)
+    if not rows:
+        rows=_betstudy_computer_prediction_fixtures(strings)
+    if not rows:
+        raise RuntimeError("BetStudy PDL upcoming schedule cards were not parsed")
+    return rows
+
+
+def yallasport_upcoming():
+    """Read the broad 2026/27 Professional Development League fixture agenda."""
+    response=S.get(YALLASPORT_URL,timeout=30)
+    response.raise_for_status()
+    strings=list(BeautifulSoup(response.text,"html.parser").stripped_strings)
+    row_re=re.compile(
+        r"^(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)\s+"
+        r"(?P<day>\d{1,2})\s+(?P<month>[A-Za-z]{3}),?\s+"
+        r"(?P<hour>\d{1,2}):(?P<minute>\d{2})\s+"
+        r"(?P<home>.+?)#\d+\s*·.*?×(?P<away>.+?)#\d+\s*·.*?"
+        r"(?:Match Center)?\s*$",
+        re.I,
+    )
+    today=datetime.now(ZoneInfo("Europe/London")).date()
+    rows=[]
+    for value in strings:
+        match=row_re.match(str(value).strip())
+        if not match:
+            continue
+        day=int(match.group("day"))
+        month=datetime.strptime(match.group("month"),"%b").month
+        year=today.year+(1 if month < today.month else 0)
+        hour=int(match.group("hour"))
+        minute=int(match.group("minute"))
         try:
-            events = future_only(fetch(), now)
-            if events:
-                return events, source
-            errors.append(f"{source}: no future fixtures")
+            local_start=datetime(year,month,day,hour,minute,tzinfo=ZoneInfo("Europe/London"))
+        except ValueError:
+            continue
+        start=local_start.astimezone(timezone.utc)
+        home=_canonical_pdl_team(match.group("home"))
+        away=_canonical_pdl_team(match.group("away"))
+        if not home or not away:
+            continue
+        rows.append({
+            "event_id":f"yallasport-pdl|{start.date()}|{home}|{away}",
+            "start_time":start.isoformat(),
+            "home":home,
+            "away":away,
+            "home_score":None,
+            "away_score":None,
+            "source":"Yalla Sport 2026/27 Professional Development League fixture agenda",
+        })
+    deduplicated={_fixture_key(row):row for row in rows}
+    if not deduplicated:
+        raise RuntimeError("Yalla Sport PDL fixture cards were not parsed")
+    return sorted(deduplicated.values(),key=lambda row:row["start_time"])
+
+
+def truescores_upcoming():
+    """Read the full upcoming schedule from the independent TrueScores PDL2 fixtures page."""
+    response=S.get(TRUESCORES_URL,timeout=30)
+    response.raise_for_status()
+    strings=list(BeautifulSoup(response.text,"html.parser").stripped_strings)
+    row_re=re.compile(
+        r"^(?P<day>\d{1,2})/(?P<month>\d{1,2})(?:/(?P<year>\d{4}))?\s+"
+        r"(?P<hour>\d{1,2}):(?P<minute>\d{2})\s+"
+        r"(?:ENG\s+U21\s+League\s+2|English\s+U21\s+Professional\s+Development\s+League\s+2)\s+"
+        r"(?P<home>.+?)\s+(?:vs\.?|v\.?)\s+(?P<away>.+?)\s*$",
+        re.I,
+    )
+    today=datetime.now(ZoneInfo("Europe/London")).date()
+    rows=[]
+    for value in strings:
+        match=row_re.match(str(value).strip())
+        if not match:
+            continue
+        day=int(match.group("day"))
+        month=int(match.group("month"))
+        year=int(match.group("year") or today.year)
+        if not match.group("year") and month < today.month:
+            year+=1
+        hour=int(match.group("hour"))
+        minute=int(match.group("minute"))
+        try:
+            local_start=datetime(year,month,day,hour,minute,tzinfo=ZoneInfo("Europe/London"))
+        except ValueError:
+            continue
+        start=local_start.astimezone(timezone.utc)
+        home=_canonical_pdl_team(match.group("home"))
+        away=_canonical_pdl_team(match.group("away"))
+        if not home or not away:
+            continue
+        rows.append({
+            "event_id":f"truescores-pdl|{start.date()}|{home}|{away}",
+            "start_time":start.isoformat(),
+            "home":home,
+            "away":away,
+            "home_score":None,
+            "away_score":None,
+            "source":"TrueScores England U21 PDL2 fixture schedule",
+        })
+    deduplicated={_fixture_key(row):row for row in rows}
+    if not deduplicated:
+        raise RuntimeError("TrueScores PDL2 dated fixture rows were not parsed")
+    return sorted(deduplicated.values(),key=lambda row:row["start_time"])
+
+
+def upcoming(now=None):
+    """Union independent full-fixture schedules and add exact SportyBet fixtures.
+
+    Fixture coverage is based on competition schedules, not the smaller
+    bookmaker-backed/computer-prediction subset. Past kickoffs remain excluded.
+    """
+    errors=[]
+    combined={}
+    sources_used=[]
+    effective_now=now or datetime.now(timezone.utc)
+    for source,fetch in (
+        ("TrueScores",truescores_upcoming),
+        ("BetStudy",betstudy_upcoming),
+        ("SportyBet",sportybet_upcoming),
+        ("YallaSport",yallasport_upcoming),
+    ):
+        try:
+            events=future_only(fetch(),effective_now)
+            # Yalla provides wide fixture coverage but its displayed kick-off
+            # timezone can differ from the exact provider/event timestamp.
+            # Do not let an uncorroborated same-day Yalla row appear future
+            # when its actual kickoff may already have started. Same-day
+            # fixtures must be confirmed by SportyBet, TrueScores, or BetStudy.
+            if source=="YallaSport":
+                current_date=effective_now.astimezone(ZoneInfo("Europe/London")).date()
+                events=[row for row in events if (parse_date(row.get("start_time")) or effective_now).astimezone(ZoneInfo("Europe/London")).date()>current_date]
+            if not events:
+                errors.append(f"{source}: no future fixtures")
+                continue
+            added=0
+            for event in events:
+                key=_fixture_key(event)
+                if not key[1] or not key[2]:
+                    continue
+                if key not in combined:
+                    combined[key]=event
+                    added+=1
+            if added:
+                sources_used.append(source)
         except Exception as exc:
             errors.append(f"{source}: {exc}")
-    raise RuntimeError("No future PDL fixtures from configured sources: " + "; ".join(errors))
+    if combined:
+        rows=sorted(combined.values(),key=lambda row:(row.get("start_time") or "",row.get("home") or "",row.get("away") or ""))
+        return rows,"+".join(sources_used)
+    raise RuntimeError("No future PDL fixtures from configured sources: "+"; ".join(errors))
 
 
 def pois(lam,k):return math.exp(-lam)*lam**k/math.factorial(k)

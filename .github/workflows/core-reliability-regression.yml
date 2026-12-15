@@ -7,6 +7,9 @@ on:
       - "functions/api/sportybet-booking.js"
       - "functions/api/sportybet-basketball-booking.js"
       - "functions/api/sportybet-basketball.js"
+      - "scripts/pdl_pipeline.py"
+      - "scripts/test_pdl_pipeline.py"
+      - ".github/workflows/pdl-pipeline.yml"
       - "functions/api/sportybet-virtual.js"
       - "scripts/virtual_lab_sync.py"
       - "scripts/test_virtual_lab_sync_shapes.py"
@@ -85,8 +88,8 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install Python test dependency
-        run: python -m pip install --disable-pip-version-check requests
+      - name: Install Python test dependencies
+        run: python -m pip install --disable-pip-version-check requests beautifulsoup4
 
       - name: Verify shared ticket API and mixed-sport regressions
         run: node scripts/test_sportybet_booking_resilience.mjs
@@ -102,6 +105,11 @@ jobs:
 
       - name: Verify Virtual Lab settlement recovery
         run: python scripts/test_virtual_lab_collector_settlement.py
+
+      - name: Verify England U21 PDL full fixture coverage
+        run: |
+          python -m py_compile scripts/pdl_pipeline.py scripts/test_pdl_pipeline.py
+          python scripts/test_pdl_pipeline.py
 
       - name: Verify SportyBet virtual feed response compatibility
         run: |

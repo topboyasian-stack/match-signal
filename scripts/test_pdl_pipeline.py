@@ -5,7 +5,7 @@ import io
 import json
 import tempfile
 import unittest
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from unittest.mock import patch
 
@@ -15,6 +15,176 @@ SPEC.loader.exec_module(pdl)
 
 
 class PDLSourceFailureTests(unittest.TestCase):
+    def test_betstudy_upcoming_reads_full_schedule_not_only_three_computer_predictions(self):
+        today=datetime.now(timezone.utc).date()
+        later=today+timedelta(days=3)
+        later2=today+timedelta(days=7)
+        yesterday=today-timedelta(days=1)
+
+        def heading(day):
+            return day.strftime("%d.%m.%Y %A")
+
+        html=f"""
+        <h1>England U21 Professional Development League 2</h1>
+        <div>{heading(today)}</div>
+        <a>Wigan Athletic U21</a><span>13:00</span><a>Sheffield Wednesday U21</a>
+        <a>Fleetwood Town U21</a><span>13:00</span><a>Sheffield United U21</a>
+        <a>Queens Park Rangers U21</a><span>13:30</span><a>Swansea City U21</a>
+        <div>{heading(later)}</div>
+        <a>Bristol City U21</a><span>14:00</span><a>Cardiff City U21</a>
+        <div>{heading(later2)}</div>
+        <a>Bolton Wanderers U21</a><span>13:00</span><a>Wigan Athletic U21</a>
+        <div>{heading(yesterday)}</div>
+        <a>Old Home U21</a><span>3 - 1</span><a>Old Away U21</a>
+        <h3>COMPUTER PREDICTION</h3>
+        <h4>Wigan Athletic U21 - Sheffield Wednesday U21</h4>
+        <div>{today.strftime("%d %B %Y")} 13:00</div>
+        <h3>U21 Professional Development League 2 Predictions</h3>
+        """
+
+        class Response:
+            text=html
+            def raise_for_status(self):
+                return None
+
+        with patch.object(pdl.S,"get",return_value=Response()):
+            rows=pdl.betstudy_upcoming()
+
+        self.assertEqual(len(rows),5)
+        self.assertEqual(
+            {(row["home"],row["away"]) for row in rows},
+            {
+                ("Wigan Athletic U21","Sheffield Wednesday U21"),
+                ("Fleetwood Town U21","Sheffield United U21"),
+                ("Queens Park Rangers U21","Swansea City U21"),
+                ("Bristol City U21","Cardiff City U21"),
+                ("Bolton Wanderers U21","Wigan Athletic U21"),
+            },
+        )
+        self.assertTrue(all(row["source"]=="BetStudy full PDL league fixture schedule" for row in rows))
+        self.assertFalse(any("Old Home" in row["home"] for row in rows))
+
+    def test_sportybet_upcoming_accepts_flat_event_array_for_the_exact_pdl2_competition(self):
+        start=datetime.now(timezone.utc)+timedelta(days=2)
+        payload={
+            "bizCode":10000,
+            "data":[{
+                "eventId":"flat-pdl-event",
+                "estimateStartTime":int(start.timestamp()*1000),
+                "homeTeamName":"Wigan Athletic U21",
+                "awayTeamName":"Sheffield Wednesday U21",
+                "sport":{"category":{
+                    "name":"England Amateur",
+                    "tournament":{"name":"U21 Professional Development League 2","id":"pdl2"}
+                }},
+            }],
+        }
+
+        class Response:
+            def raise_for_status(self):
+                return None
+            def json(self):
+                return payload
+
+        with patch.object(pdl.S,"get",return_value=Response()):
+            rows=pdl.sportybet_upcoming()
+
+        self.assertEqual(len(rows),1)
+        self.assertEqual(rows[0]["event_id"],"flat-pdl-event")
+        self.assertEqual(rows[0]["home"],"Wigan Athletic U21")
+        self.assertEqual(rows[0]["away"],"Sheffield Wednesday U21")
+
+    def test_yallasport_upcoming_parses_full_fixture_agenda_and_rolls_year(self):
+        html="""
+        <h1>Professional Development League 2026/27 fixtures</h1>
+        <a>Tue 15 Dec, 16:00 Huddersfield Town U21#7 · 12p WWWLL×Bolton Wanderers Res.#1 · 21p DLWLW Match Center</a>
+        <a>Fri 18 Dec, 17:00 Bristol City U21#8 · 12p WLLLW×Cardiff City U21#5 · 13p WLLDD Match Center</a>
+        <a>Tue 5 Jan, 16:00 Barnsley U21#14 · 8p WLLDL×Millwall U21#16 · 6p LWWLL Match Center</a>
+        """
+
+        class Response:
+            text=html
+            def raise_for_status(self):
+                return None
+
+        with patch.object(pdl.S,"get",return_value=Response()):
+            rows=pdl.yallasport_upcoming()
+
+        self.assertEqual(len(rows),3)
+        by_pair={(row["home"],row["away"]):row for row in rows}
+        self.assertIn(("Huddersfield Town U21","Bolton Wanderers U21"),by_pair)
+        self.assertIn(("Bristol City U21","Cardiff City U21"),by_pair)
+        january=by_pair[("Barnsley U21","Millwall U21")]
+        self.assertTrue(january["start_time"].startswith("2027-01-05T16:00"))
+
+    def test_truescores_upcoming_parses_full_league_fixture_list(self):
+        html="""
+        <h1>English U21 Professional Development League 2</h1>
+        <div>Round 12</div>
+        <a>Live 73' ENG U21 League 2 Peterborough U21 1 3 Barnsley U21</a>
+        <a>Live 72' ENG U21 League 2 Wigan Athletic U21 4 3 Sheffield Wed U21</a>
+        <a>18/12 14:00 ENG U21 League 2 Bristol City U21 vs Cardiff City U21</a>
+        <a>20/12 12:00 ENG U21 League 2 Barnsley U21 vs Fleetwood Town U21</a>
+        <a>22/12 13:00 ENG U21 League 2 Bolton Wanderers U21 vs Wigan Athletic U21</a>
+        <a>22/12 13:00 ENG U21 League 2 Sheffield Wed U21 vs Peterborough U21</a>
+        <a>22/12 13:00 ENG U21 League 2 Hull City U21 vs Huddersfield Town U21</a>
+        """
+
+        class Response:
+            text=html
+            def raise_for_status(self):
+                return None
+
+        with patch.object(pdl.S,"get",return_value=Response()):
+            rows=pdl.truescores_upcoming()
+
+        self.assertEqual(len(rows),5)
+        self.assertEqual(
+            {(row["home"],row["away"]) for row in rows},
+            {
+                ("Bristol City U21","Cardiff City U21"),
+                ("Barnsley U21","Fleetwood Town U21"),
+                ("Bolton Wanderers U21","Wigan Athletic U21"),
+                ("Sheffield Wednesday U21","Peterborough United U21"),
+                ("Hull City U21","Huddersfield Town U21"),
+            },
+        )
+        self.assertTrue(all(row["source"]=="TrueScores England U21 PDL2 fixture schedule" for row in rows))
+
+    def test_uncorroborated_same_day_yalla_rows_are_not_promoted_as_future(self):
+        now=datetime(2026,10,27,12,0,tzinfo=timezone.utc)
+        rows=[
+            {"event_id":"yalla-today","start_time":"2026-10-27T16:00:00+00:00","home":"Wigan Athletic U21","away":"Sheffield Wednesday U21"},
+            {"event_id":"yalla-tomorrow","start_time":"2026-10-28T13:00:00+00:00","home":"Bristol City U21","away":"Cardiff City U21"},
+        ]
+        with patch.object(pdl,"yallasport_upcoming",return_value=rows), \
+             patch.object(pdl,"truescores_upcoming",side_effect=RuntimeError("not available")), \
+             patch.object(pdl,"betstudy_upcoming",side_effect=RuntimeError("not available")), \
+             patch.object(pdl,"sportybet_upcoming",side_effect=RuntimeError("not available")):
+            fixtures,source=pdl.upcoming(now)
+
+        self.assertEqual(source,"YallaSport")
+        self.assertEqual([row["event_id"] for row in fixtures],["yalla-tomorrow"])
+
+    def test_upcoming_unions_schedule_fixtures_with_additional_sportybet_fixtures(self):
+        now=datetime(2026,10,27,12,0,tzinfo=timezone.utc)
+        schedule=[
+            {"event_id":"schedule-a","start_time":"2026-10-28T13:00:00+00:00","home":"Wigan Athletic U21","away":"Sheffield Wednesday U21"},
+            {"event_id":"schedule-b","start_time":"2026-10-29T13:00:00+00:00","home":"Bristol City U21","away":"Cardiff City U21"},
+        ]
+        sporty=[
+            {"event_id":"sporty-duplicate","start_time":"2026-10-28T14:00:00+00:00","home":"Wigan Athletic (R)","away":"Sheffield Wed U21"},
+            {"event_id":"sporty-extra","start_time":"2026-10-30T13:00:00+00:00","home":"Bolton Wanderers U21","away":"Wigan Athletic U21"},
+        ]
+        with patch.object(pdl,"yallasport_upcoming",side_effect=RuntimeError("fixture source test")), patch.object(pdl,"truescores_upcoming",side_effect=RuntimeError("fixture source test")), patch.object(pdl,"betstudy_upcoming",return_value=schedule), patch.object(pdl,"sportybet_upcoming",return_value=sporty):
+            rows,source=pdl.upcoming(now)
+
+        self.assertEqual(source,"BetStudy+SportyBet")
+        self.assertEqual(len(rows),3)
+        self.assertIn("schedule-a",{row["event_id"] for row in rows})
+        self.assertNotIn("sporty-duplicate",{row["event_id"] for row in rows})
+        self.assertIn("sporty-extra",{row["event_id"] for row in rows})
+
     def test_provider_failure_preserves_last_good_predictions_and_marks_status_stale(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
@@ -59,9 +229,9 @@ class PDLSourceFailureTests(unittest.TestCase):
 
     def test_upcoming_falls_back_only_to_future_fixtures(self):
         now = datetime(2026, 10, 27, 12, 0, tzinfo=timezone.utc)
-        past = [{"event_id":"past", "start_time":"2026-10-26T12:00:00+00:00"}]
-        future = [{"event_id":"future", "start_time":"2026-10-28T12:00:00+00:00"}]
-        with patch.object(pdl, "sportybet_upcoming", return_value=past), patch.object(pdl, "betstudy_upcoming", return_value=future):
+        past = [{"event_id":"past", "start_time":"2026-10-26T12:00:00+00:00", "home":"Past Home U21", "away":"Past Away U21"}]
+        future = [{"event_id":"future", "start_time":"2026-10-28T12:00:00+00:00", "home":"Future Home U21", "away":"Future Away U21"}]
+        with patch.object(pdl, "yallasport_upcoming", side_effect=RuntimeError("fixture source test")), patch.object(pdl, "truescores_upcoming", side_effect=RuntimeError("fixture source test")), patch.object(pdl, "sportybet_upcoming", return_value=past), patch.object(pdl, "betstudy_upcoming", return_value=future):
             rows, source = pdl.upcoming(now)
         self.assertEqual(source, "BetStudy")
         self.assertEqual([row["event_id"] for row in rows], ["future"])

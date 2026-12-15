@@ -3,10 +3,17 @@ on:
   schedule:
     - cron: '*/15 * * * *'
   workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - scripts/pdl_pipeline.py
+      - scripts/test_pdl_pipeline.py
+      - .github/workflows/pdl-pipeline.yml
   push:
     branches: [main]
     paths:
       - scripts/pdl_pipeline.py
+      - scripts/test_pdl_pipeline.py
       - .github/workflows/pdl-pipeline.yml
 permissions:
   contents: write
@@ -14,8 +21,24 @@ concurrency:
   group: match-signal-data-publish
   cancel-in-progress: false
 jobs:
+  validate-pr:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install PDL parser test dependencies
+        run: python -m pip install --disable-pip-version-check requests beautifulsoup4
+      - name: Run full PDL fixture coverage regressions
+        run: |
+          python -m py_compile scripts/pdl_pipeline.py scripts/test_pdl_pipeline.py
+          python scripts/test_pdl_pipeline.py
+
   pdl:
-    if: true
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
