@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="match-signal-build" content="MS-CHINA-U18-RESEARCH-2026.12.15-V1">
+<link rel="stylesheet" href="./ms-design-system.css?v=20261014-core1">
+<link rel="stylesheet" href="./core-workspaces-design.css?v=20261014-full-v1">
+<link rel="stylesheet" href="./basketball-design.css?v=20261024-builder-dark-v3">
+<title>Match Signal — China U18 Research</title>
+<style>
+body[data-page="hub"][data-sport="basketball"] .cu18-board {display:grid;gap:14px}
+body[data-page="hub"][data-sport="basketball"] .cu18-panel {background:#fff;border:1px solid var(--nba-border);border-radius:14px;padding:18px;min-width:0}
+body[data-page="hub"][data-sport="basketball"] .cu18-panel h2 {font-size:20px;line-height:1.25;color:var(--nba-ink);margin:4px 0 8px}
+body[data-page="hub"][data-sport="basketball"] .cu18-panel p {color:#60747e;font-size:12px;line-height:1.65}
+body[data-page="hub"][data-sport="basketball"] .cu18-kicker {display:block;color:var(--nba-accent);font-size:10px;font-weight:900;letter-spacing:.13em;text-transform:uppercase}
+body[data-page="hub"][data-sport="basketball"] .cu18-note {border:1px solid #d7e4e7;background:#f5f9fa;border-radius:10px;padding:12px;color:#4d646f;font-size:12px;line-height:1.65}
+body[data-page="hub"][data-sport="basketball"] .cu18-note strong {color:#193a46}
+body[data-page="hub"][data-sport="basketball"] .cu18-micro {font-size:10px!important;color:#72858d!important;margin:10px 0 0}
+body[data-page="hub"][data-sport="basketball"] .cu18-fields {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:end;margin:14px 0}
+body[data-page="hub"][data-sport="basketball"] .cu18-field label {display:block;color:#526b77;font-size:11px;font-weight:800;margin-bottom:6px}
+body[data-page="hub"][data-sport="basketball"] .cu18-field select,body[data-page="hub"][data-sport="basketball"] .cu18-field input {width:100%;box-sizing:border-box;min-height:42px;border:1px solid #d0dde2;border-radius:9px;background:#fbfdfd;color:#16313d;padding:9px 10px;font:inherit;font-size:12px}
+body[data-page="hub"][data-sport="basketball"] .cu18-btn {min-height:42px;border:1px solid #1e7466;border-radius:9px;padding:10px 14px;background:#236f63;color:white;font-weight:800;font-size:12px;cursor:pointer}
+body[data-page="hub"][data-sport="basketball"] .cu18-btn:hover {background:#1a5f55}
+body[data-page="hub"][data-sport="basketball"] .cu18-forecast-head {display:grid;grid-template-columns:minmax(0,1fr) minmax(170px,.55fr);gap:14px;align-items:center;border:1px solid #d8e6e7;border-radius:12px;background:linear-gradient(120deg,#f3faf7,#fff);padding:16px}
+body[data-page="hub"][data-sport="basketball"] .cu18-forecast-head h3 {font-size:23px;line-height:1.2;color:#163d43;margin:6px 0}
+body[data-page="hub"][data-sport="basketball"] .cu18-forecast-head p {margin:0}
+body[data-page="hub"][data-sport="basketball"] .cu18-scoreline {text-align:right}
+body[data-page="hub"][data-sport="basketball"] .cu18-scoreline span,body[data-page="hub"][data-sport="basketball"] .cu18-scoreline small {display:block;color:#6c8188;font-size:10px}
+body[data-page="hub"][data-sport="basketball"] .cu18-scoreline strong {display:block;font-size:25px;color:#193c46;font-variant-numeric:tabular-nums;margin:3px 0}
+body[data-page="hub"][data-sport="basketball"] .cu18-prob-track {height:10px;border-radius:99px;overflow:hidden;background:#dce6e9;margin:14px 0 5px}
+body[data-page="hub"][data-sport="basketball"] .cu18-prob-track span {display:block;height:100%;background:#2f8b79;border-radius:99px}
+body[data-page="hub"][data-sport="basketball"] .cu18-prob-labels {display:flex;justify-content:space-between;gap:10px;color:#526b77;font-size:10px;font-weight:800}
+body[data-page="hub"][data-sport="basketball"] .cu18-ou-empty {border:1px dashed #cbdadd;background:#f8fbfb;border-radius:10px;margin-top:13px;padding:12px;color:#687e86;font-size:11px}
+body[data-page="hub"][data-sport="basketball"] .cu18-ou-result {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:13px}
+body[data-page="hub"][data-sport="basketball"] .cu18-ou-result>div {border:1px solid #dbe5e8;border-radius:10px;padding:10px;background:#fbfdfd;min-width:0}
+body[data-page="hub"][data-sport="basketball"] .cu18-ou-result span {display:block;color:#687c85;font-size:10px}
+body[data-page="hub"][data-sport="basketball"] .cu18-ou-result strong {display:block;color:#213d47;font-size:16px;margin-top:5px}
+body[data-page="hub"][data-sport="basketball"] .cu18-ou-result small {display:block;color:#71828a;font-size:10px;margin-top:3px}
+body[data-page="hub"][data-sport="basketball"] .cu18-pos {color:#15755d!important;font-weight:800}
+body[data-page="hub"][data-sport="basketball"] .cu18-neg {color:#a44748!important;font-weight:800}
+body[data-page="hub"][data-sport="basketball"] .cu18-table-wrap {width:100%;overflow:auto;border:1px solid #dbe5e8;border-radius:10px}
+body[data-page="hub"][data-sport="basketball"] .cu18-table {width:100%;border-collapse:collapse;min-width:780px;font-size:11px;font-variant-numeric:tabular-nums}
+body[data-page="hub"][data-sport="basketball"] .cu18-table th {text-align:left;background:#f1f6f7;color:#526b77;padding:10px 11px;white-space:nowrap;font-size:9px;letter-spacing:.05em;text-transform:uppercase}
+body[data-page="hub"][data-sport="basketball"] .cu18-table td {padding:10px 11px;border-top:1px solid #e6edef;color:#29444f;white-space:nowrap}
+body[data-page="hub"][data-sport="basketball"] .cu18-table tbody tr:hover {background:#f7fbfb}
+body[data-page="hub"][data-sport="basketball"] .cu18-table td .cu18-vs {display:block;color:#92a1a7;font-size:9px;margin:2px 0}
+body[data-page="hub"][data-sport="basketball"] .cu18-h2h-controls {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+body[data-page="hub"][data-sport="basketball"] .cu18-h2h-list {display:grid;gap:8px}
+body[data-page="hub"][data-sport="basketball"] .cu18-h2h-row {display:grid;grid-template-columns:minmax(100px,.5fr) minmax(0,1.4fr) minmax(100px,.7fr);gap:10px;align-items:center;border:1px solid #dce6e8;border-radius:10px;padding:12px}
+body[data-page="hub"][data-sport="basketball"] .cu18-h2h-row>div:first-child strong,body[data-page="hub"][data-sport="basketball"] .cu18-h2h-row>div:first-child span {display:block}
+body[data-page="hub"][data-sport="basketball"] .cu18-h2h-row>div:first-child strong {color:#23414b;font-size:11px}
+body[data-page="hub"][data-sport="basketball"] .cu18-h2h-row>div:first-child span {color:#70848c;font-size:10px}
+body[data-page="hub"][data-sport="basketball"] .cu18-h2h-score {display:flex;gap:7px;align-items:center;justify-content:center;color:#193d46;font-size:11px;flex-wrap:wrap}
+body[data-page="hub"][data-sport="basketball"] .cu18-h2h-winner {text-align:right;color:#16745b;font-size:10px;font-weight:800}
+body[data-page="hub"][data-sport="basketball"] .cu18-filterbar {display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:12px 0}
+body[data-page="hub"][data-sport="basketball"] .cu18-filterbar input,body[data-page="hub"][data-sport="basketball"] .cu18-filterbar select {min-height:38px;border:1px solid #d2dfe3;border-radius:8px;padding:8px 10px;color:#203e49;background:#fff;font:inherit;font-size:11px}
+body[data-page="hub"][data-sport="basketball"] .cu18-filterbar #gameSearch {flex:1;min-width:180px}
+body[data-page="hub"][data-sport="basketball"] .cu18-results-head {display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;color:#6b8088;font-size:10px}
+body[data-page="hub"][data-sport="basketball"] .cu18-line-grid {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:12px}
+body[data-page="hub"][data-sport="basketball"] .cu18-line-item {border:1px solid #dae4e7;background:#f7fafb;border-radius:9px;padding:10px}
+body[data-page="hub"][data-sport="basketball"] .cu18-line-item strong,body[data-page="hub"][data-sport="basketball"] .cu18-line-item span {display:block}
+body[data-page="hub"][data-sport="basketball"] .cu18-line-item strong {font-size:13px;color:#1e3c46}
+body[data-page="hub"][data-sport="basketball"] .cu18-line-item span {font-size:10px;color:#647a84;margin-top:3px}
+body[data-page="hub"][data-sport="basketball"] .cu18-upcoming-row {display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,.75fr);gap:12px;border:1px solid #d8e4e7;border-radius:10px;padding:12px;margin-top:8px}
+body[data-page="hub"][data-sport="basketball"] .cu18-upcoming-row strong,body[data-page="hub"][data-sport="basketball"] .cu18-upcoming-row small,body[data-page="hub"][data-sport="basketball"] .cu18-upcoming-row span {display:block}
+body[data-page="hub"][data-sport="basketball"] .cu18-upcoming-row strong {font-size:12px;color:#1c3b46;margin:4px 0}
+body[data-page="hub"][data-sport="basketball"] .cu18-upcoming-row small {color:#72858d;font-size:10px}
+body[data-page="hub"][data-sport="basketball"] .cu18-upcoming-row>div:last-child {text-align:right}
+body[data-page="hub"][data-sport="basketball"] .cu18-upcoming-row>div:last-child b {display:block;color:#1b705e;font-size:12px}
+body[data-page="hub"][data-sport="basketball"] .cu18-upcoming-row>div:last-child span {color:#72858d;font-size:10px;margin-top:4px}
+body[data-page="hub"][data-sport="basketball"] .cu18-source-list {display:grid;gap:10px;margin:12px 0 0;padding-left:18px}
+body[data-page="hub"][data-sport="basketball"] .cu18-source-list li {color:#58717c;font-size:11px;line-height:1.45}
+body[data-page="hub"][data-sport="basketball"] .cu18-source-list a {color:#176c5b;font-weight:800}
+body[data-page="hub"][data-sport="basketball"] .cu18-source-list span {display:block;color:#778991;font-size:10px;margin-top:2px}
+body[data-page="hub"][data-sport="basketball"] .cu18-error {border:1px solid #e6b9ba;background:#fff1f1;color:#933c3d;border-radius:10px;padding:12px;font-size:12px}
+@media(max-width:850px){body[data-page="hub"][data-sport="basketball"] .cu18-fields{grid-template-columns:1fr 1fr}body[data-page="hub"][data-sport="basketball"] .cu18-line-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){body[data-page="hub"][data-sport="basketball"] .cd-shell{padding:12px 10px 36px}body[data-page="hub"][data-sport="basketball"] .cd-page-header{grid-template-columns:1fr;padding:18px}body[data-page="hub"][data-sport="basketball"] .cu18-fields,body[data-page="hub"][data-sport="basketball"] .cu18-h2h-controls,body[data-page="hub"][data-sport="basketball"] .cu18-forecast-head,body[data-page="hub"][data-sport="basketball"] .cu18-ou-result{grid-template-columns:1fr}body[data-page="hub"][data-sport="basketball"] .cu18-scoreline{text-align:left}body[data-page="hub"][data-sport="basketball"] .cu18-h2h-row{grid-template-columns:1fr;gap:6px}body[data-page="hub"][data-sport="basketball"] .cu18-h2h-score{justify-content:flex-start}body[data-page="hub"][data-sport="basketball"] .cu18-h2h-winner{text-align:left}body[data-page="hub"][data-sport="basketball"] .cu18-line-grid{grid-template-columns:repeat(2,minmax(0,1fr))}body[data-page="hub"][data-sport="basketball"] .cu18-upcoming-row{grid-template-columns:1fr}body[data-page="hub"][data-sport="basketball"] .cu18-upcoming-row>div:last-child{text-align:left}}
+</style>
+</head>
+<body data-page="hub" data-sport="basketball">
+<div class="cd-shell">
+<div id="msNav"></div>
+<header class="cd-page-header">
+  <div class="cd-header-copy">
+    <div class="cd-eyebrow">MATCH SIGNAL / INTERNATIONAL BASKETBALL RESEARCH</div>
+    <h1>China U18 research desk</h1>
+    <p>A separate historical archive and exploratory winner / full-game total model for the completed men’s FIBA U18 Asia Cup 2026. This desk does not reuse the NBA model, claim live odds, or auto-generate bets.</p>
+    <div class="cd-header-chips"><span class="cd-chip cd-chip-primary"><i></i> Tournament completed</span><span class="cd-chip">Historical evidence imported</span><span class="cd-chip">No auto-betting</span></div>
+  </div>
+  <aside class="cd-header-aside" aria-label="Archive status">
+    <div class="cd-aside-kicker">RESEARCH STATUS</div>
+    <strong id="archiveContext">Loading archive…</strong>
+    <p id="archiveUpdate">Validating imported results.</p>
+    <p>The team’s tournament schedule is historical. No current fixture or bookmaker quote is inferred from these old games.</p>
+  </aside>
+</header>
+<nav class="cd-section-nav" aria-label="China U18 research sections">
+  <a href="#archive-overview"><span>01</span>Overview</a>
+  <a href="#matchup-predictor"><span>02</span>Matchup predictor</a>
+  <a href="#upcoming-fixtures"><span>03</span>Upcoming feed</a>
+  <a href="#head-to-head"><span>04</span>Head-to-head</a>
+  <a href="#team-stats"><span>05</span>Team stats</a>
+  <a href="#results-audit"><span>06</span>Results &amp; backtest</a>
+  <a href="./basketball.html"><span>↗</span>NBA desk</a>
+</nav>
+<div id="archiveLoadError" class="cu18-error" hidden></div>
+<section id="archive-overview" class="cd-metric-grid" aria-label="China U18 historical summary">
+  <article class="ms-metric"><small>Archived tournament games</small><strong id="archiveGames">—</strong><span>Full 2026 Asia Cup results list</span></article>
+  <article class="ms-metric"><small>China U18 tournament record</small><strong id="archiveRecord">—</strong><span>Men’s FIBA U18 Asia Cup 2026</span></article>
+  <article class="ms-metric"><small>China points / allowed per game</small><strong id="archivePpg">—</strong><span>Completed tournament average</span></article>
+  <article class="ms-metric"><small>Average tournament total</small><strong id="archiveTotal">—</strong><span>Both teams’ points per game</span></article>
+</section>
+<div class="cu18-board">
+  <section id="matchup-predictor" class="cu18-panel">
+    <span class="cu18-kicker">RESEARCH MODEL · HYPOTHETICAL MATCHUPS</span>
+    <h2>Winner probability and Over/Under lean</h2>
+    <p>Choose two teams in the archived tournament. The model combines tournament scoring averages with Elo-style ratings. Enter a total line only when you have one for the exact matchup; the app does not invent odds.</p>
+    <div class="cu18-fields">
+      <div class="cu18-field"><label for="team1Select">Team 1</label><select id="team1Select" class="cu18-select"></select></div>
+      <div class="cu18-field"><label for="team2Select">Team 2</label><select id="team2Select" class="cu18-select"></select></div>
+      <div class="cu18-field"><label for="modelLine">Exact full-game total line (points)</label><input id="modelLine" type="number" step="0.5" min="80" max="250" placeholder="Enter line, e.g. 160.5"></div>
+    </div>
+    <button id="forecastButton" type="button" class="cu18-btn">Refresh prediction</button>
+    <div id="forecastResult" aria-live="polite" style="margin-top:14px"></div>
+    <p class="cu18-micro">The completed-tournament baseline is not roster-current. Model output is research only; it is not a verified live fixture, sportsbook price, market edge, or qualified selection.</p>
+  </section>
+  <section id="upcoming-fixtures" class="cu18-panel">
+    <span class="cu18-kicker">PUBLISHED FEED CHECK</span>
+    <h2>Upcoming China U18 fixtures</h2>
+    <p>This section checks Match Signal’s published prediction data for a future China U18 fixture. It will not treat completed games as upcoming events.</p>
+    <div id="upcomingFixtures"><p class="cu18-note">Checking the published feed…</p></div>
+  </section>
+  <section id="head-to-head" class="cu18-panel">
+    <span class="cu18-kicker">DIRECT MEETINGS</span>
+    <h2>Head-to-head in this tournament</h2>
+    <p>Only direct matchups in this archive are shown; no missing results are imputed.</p>
+    <div class="cu18-h2h-controls">
+      <div class="cu18-field"><label for="h2hTeam1">Team 1</label><select id="h2hTeam1"></select></div>
+      <div class="cu18-field"><label for="h2hTeam2">Team 2</label><select id="h2hTeam2"></select></div>
+    </div>
+    <div id="h2hBox"></div>
+  </section>
+  <section id="team-stats" class="cu18-panel">
+    <span class="cu18-kicker">FULL TOURNAMENT SAMPLE</span>
+    <h2>Team performance table</h2>
+    <p>Win/loss and scoring metrics are recalculated from the imported 40-game result set. Teams played different numbers of games because the bracket has classification rounds.</p>
+    <div id="teamStats"><p class="cu18-note">Calculating team statistics…</p></div>
+  </section>
+  <section id="results-audit" class="cu18-panel">
+    <span class="cu18-kicker">WALK-FORWARD AUDIT</span>
+    <h2>Historical prediction validation</h2>
+    <p>Each game is forecast using only results from earlier dates. Fixtures on the same date share the same pre-date information set, preventing same-day score leakage. This small retrospective sample is diagnostic, not proof of future profitability.</p>
+    <div class="cd-metric-grid">
+      <article class="ms-metric"><small>Winner calls correct</small><strong id="backtestWinner">—</strong><span id="backtestGames">—</span></article>
+      <article class="ms-metric"><small>Total points MAE</small><strong id="backtestTotalMae">—</strong><span>Mean absolute projection error</span></article>
+      <article class="ms-metric"><small>Point margin MAE</small><strong id="backtestMarginMae">—</strong><span>Predicted vs actual margin</span></article>
+      <article class="ms-metric"><small>Total error scale</small><strong id="sigmaValue">—</strong><span>Conservative O/U uncertainty input</span></article>
+    </div>
+    <div class="cu18-results-head"><span>All archived fixtures with pregame model estimates</span><span id="resultCount">40 matches</span></div>
+    <div class="cu18-filterbar">
+      <select id="teamFilter" aria-label="Filter results by team"><option value="">All teams</option></select>
+      <input id="gameSearch" type="search" aria-label="Search historical matches" placeholder="Search team or stage…">
+    </div>
+    <div id="historyResults"><p class="cu18-note">Loading the historic backtest…</p></div>
+  </section>
+  <section class="cu18-panel">
+    <span class="cu18-kicker">SYNTHETIC LINE TEST · NOT BOOKMAKER HISTORY</span>
+    <h2>Historical Over/Under diagnostics</h2>
+    <p>These illustrative thresholds test the model’s pregame total forecasts against final scores. A forecast is counted only when it was at least 3 points away from the threshold. The actual historical SportyBet totals were not available in this import, so these results must not be described as sportsbook-line performance.</p>
+    <div id="syntheticLines"><p class="cu18-note">Calculating line diagnostics…</p></div>
+  </section>
+  <section class="cu18-panel">
+    <span class="cu18-kicker">PROVENANCE</span>
+    <h2>Sources and limits</h2>
+    <p>The archive contains completed tournament results only. FIBA pages are the primary source for the competition and key China knockout games; the full score list is cross-checked with a tournament results provider. No prediction or odds source is being passed off as official match data.</p>
+    <ul id="sources" class="cu18-source-list"></ul>
+    <div class="cu18-note" style="margin-top:14px"><strong>Operational boundary:</strong> the 2026 tournament ended on August 23. The published feed currently needs to contain a future China U18 event before this desk can show an automatic upcoming fixture. For any new competition, import recent results and revalidate the roster and scoring environment before trusting a forecast.</div>
+  </section>
+</div>
+<footer class="cd-footer"><span>Match Signal · China U18 research desk</span><span>Historical archive · Model predictions are research-only · No auto-betting</span></footer>
+</div>
+<script src="./workspace-ui.js?v=20261023-basketball-nav1"></script>
+<script src="./china-u18.js?v=20261215-archive-walkforward1"></script>
+</body>
+</html>
