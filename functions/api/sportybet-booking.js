@@ -200,8 +200,8 @@ function normalizeEvent(event, tournament) {
     awayTeamName: String(event?.awayTeamName || event?.awayTeam?.name || event?.away || ''),
     estimateStartTime,
     matchStatus: String(event?.matchStatus || event?.status || 'Not start'),
-    tournament: String(tournament?.name || event?.sport?.category?.tournament?.name || event?.tournamentName || ''),
-    tournament_id: String(tournament?.id || event?.sport?.category?.tournament?.id || event?.tournamentId || ''),
+    tournament: String(tournament?.name || event?.sport?.category?.tournament?.name || event?.tournament || event?.competition || event?.tournamentName || ''),
+    tournament_id: String(tournament?.id || event?.sport?.category?.tournament?.id || event?.tournament_id || event?.tournamentId || ''),
     markets: Array.isArray(event?.markets) ? event.markets : []
   };
 }
