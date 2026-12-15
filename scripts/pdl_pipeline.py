@@ -518,14 +518,23 @@ def upcoming(now=None):
     errors=[]
     combined={}
     sources_used=[]
+    effective_now=now or datetime.now(timezone.utc)
     for source,fetch in (
-        ("YallaSport",yallasport_upcoming),
         ("TrueScores",truescores_upcoming),
         ("BetStudy",betstudy_upcoming),
         ("SportyBet",sportybet_upcoming),
+        ("YallaSport",yallasport_upcoming),
     ):
         try:
-            events=future_only(fetch(),now)
+            events=future_only(fetch(),effective_now)
+            # Yalla provides wide fixture coverage but its displayed kick-off
+            # timezone can differ from the exact provider/event timestamp.
+            # Do not let an uncorroborated same-day Yalla row appear future
+            # when its actual kickoff may already have started. Same-day
+            # fixtures must be confirmed by SportyBet, TrueScores, or BetStudy.
+            if source=="YallaSport":
+                current_date=effective_now.astimezone(ZoneInfo("Europe/London")).date()
+                events=[row for row in events if (parse_date(row.get("start_time")) or effective_now).astimezone(ZoneInfo("Europe/London")).date()>current_date]
             if not events:
                 errors.append(f"{source}: no future fixtures")
                 continue
