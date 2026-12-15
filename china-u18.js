@@ -443,7 +443,7 @@
         if (!response.ok) throw new Error("HTTP " + response.status);
         var payload = await response.json();
         if (payload.ok !== true || !Array.isArray(payload.events)) throw new Error(payload.error || "SportyBet basketball feed unavailable");
-        stale = stale || payload.stale === true || response.headers.get("X-Match-Signal-Cache") === "STALE_FALLBACK";
+        stale = stale || payload.stale === true || (response.headers && typeof response.headers.get === "function" && response.headers.get("X-Match-Signal-Cache") === "STALE_FALLBACK");
         fetchedAt = payload.fetched_at || fetchedAt;
         if (Array.isArray(payload.source_errors) && payload.source_errors.length) sourceErrors.push.apply(sourceErrors, payload.source_errors);
         payload.events.forEach(function (rawEvent) {
