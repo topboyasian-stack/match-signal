@@ -88,8 +88,8 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install Python test dependency
-        run: python -m pip install --disable-pip-version-check requests
+      - name: Install Python test dependencies
+        run: python -m pip install --disable-pip-version-check requests beautifulsoup4
 
       - name: Verify shared ticket API and mixed-sport regressions
         run: node scripts/test_sportybet_booking_resilience.mjs
