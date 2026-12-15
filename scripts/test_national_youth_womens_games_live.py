@@ -1,4 +1,5 @@
 import json, unittest
+from unittest.mock import patch
 from datetime import datetime, timezone
 from pathlib import Path
 from national_youth_womens_games_live import SCOREBOARD_URL, fixture_id, all_fixtures, build_predictions, load_context, parse_scoreboard_results, settle_predictions
@@ -26,7 +27,8 @@ class LiveYouthTests(unittest.TestCase):
   res={**f,"event_id":eid,"home_goals":0,"away_goals":2,"source_url":SCOREBOARD_URL}
   got=settle_predictions([row],{"results":[res]},now=datetime(2026,12,17,10,0,tzinfo=timezone.utc))[0]
   self.assertTrue(got["settled"]); self.assertTrue(got["correct"]); self.assertTrue(got["actual_markets"]["over_under_correct"])
- def test_scoreboard_unavailability_falls_back(self):
+ @patch("national_youth_womens_games_live.SESSION.get", side_effect=RuntimeError("offline test"))
+ def test_scoreboard_unavailability_falls_back(self, _mock_get):
   c=load_context(DATA,now=datetime(2026,12,15,5,0,tzinfo=timezone.utc))
-  self.assertIn(c["source_status"]["refresh_status"],{"updated","refreshed_no_new_results","degraded_using_pinned_results"})
+  self.assertEqual(c["source_status"]["refresh_status"],"degraded_using_pinned_results")
 if __name__=="__main__": unittest.main()
