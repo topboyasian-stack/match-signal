@@ -504,9 +504,9 @@ test('manual NBA market-225 totals stay locked when model evidence is research-o
     assert.equal(body.booking_code_withheld, true);
     assert.equal(Object.hasOwn(body, 'booking_code'), false);
     assert.equal(mock.calls.raw, 2, 'research-only precheck reads only the two compact reports, not the large snapshot archive');
-    assert.equal(mock.calls.event, 0, 'an unqualified totals slip must be rejected before SportyBet event lookup');
-    assert.equal(mock.calls.feed, 0, 'an unqualified totals slip must be rejected before catalogue lookup');
-    assert.equal(mock.calls.share, 0, 'an unqualified totals slip must never request a share code');
+    assert.ok(mock.calls.event > 0, 'the provider event identity must be checked to distinguish NBA market-225 totals from non-NBA basketball totals');
+    assert.equal(mock.calls.feed, 0, 'a known NBA event ID must not need broad catalogue paging before the release gate rejects it');
+    assert.equal(mock.calls.share, 0, 'an unqualified NBA totals slip must never request a share code');
   } finally {
     mock.restore();
   }
