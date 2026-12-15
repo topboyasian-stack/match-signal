@@ -1,10 +1,10 @@
 {
-  "checked_at": "2026-12-15T09:22:16.152058+00:00",
+  "checked_at": "2026-12-15T09:44:16.881252+00:00",
   "prediction_source_sha256": "ae4837173d13ce7b27b367caf9aa63072ce21a5afb742507ddd78970941b0963",
   "paper_only": true,
   "model_version": "nba-total-v5.1-pace-efficiency-calibrated",
   "source": "SportyBet Nigeria public NBA feed via Match Signal regional proxy",
-  "feed_error": "SportyBet feed unavailable: page 1: SportyBet NBA feed returned no usable event-list response. /api/ng/factsCenter/pcUpcomingEvents marketId=1,18,10,29,11,26,36,14,60100,186,189,202,204,210,219: https://match-signal-sportybet-proxy.topboyasian.workers.dev: bizCode 19411 || https://www.sportybet.com: returned non-JSON data; /api/ng/factsCenter/pcUpcomingEvents marketId=225: https://match-signal-sportybet-proxy.topboyasian.workers.dev: bizCode 19411 || https://www.sportybet.com: returned non-JSON data; /api/ng/factsCenter/wapConfigurableUpcomingEvents marketId=default: https://match-signal-sportybet-proxy.topboyasian.workers.dev: bizCode 19411 || https://www.sportybet.com: returned non-JSON data",
+  "feed_error": "SportyBet source returned zero upcoming basketball events",
   "feed_diagnostics": [
     {
       "collector_page_num": 1,
@@ -77,27 +77,17 @@
       "timeline_hours": 168,
       "source_origin": "https://match-signal-sportybet-proxy.topboyasian.workers.dev",
       "http_status": 200,
-      "biz_code": 19411,
+      "biz_code": 10000,
       "top_level_keys": [
         "bizCode",
-        "innerMsg",
-        "message"
+        "message",
+        "data"
       ],
       "data_keys": [],
       "upstream_total_events": null,
-      "tournament_count": 0,
-      "event_count": 0,
-      "response_shape": "TOURNAMENTS_FIELD_MISSING"
-    },
-    {
-      "collector_page_num": 1,
-      "endpoint": "/api/ng/factsCenter/wapConfigurableUpcomingEvents",
-      "market_id": null,
-      "page_num": 1,
-      "page_size": 100,
-      "timeline_hours": 168,
-      "source_origin": "https://www.sportybet.com",
-      "request_error": "returned non-JSON data"
+      "tournament_count": 1,
+      "event_count": 10,
+      "response_shape": "FLAT_EVENT_ARRAY_PRESENT"
     }
   ],
   "feed_events": 0,
@@ -107,7 +97,7 @@
   "exact_fresh_market_matches": 0,
   "prediction_price_updates": 0,
   "started_or_finished_skipped": 11,
-  "fresh_price_snapshots_considered": 2,
+  "fresh_price_snapshots_considered": 0,
   "price_match_status_counts": {
     "SPORTYBET_FIXTURE_NOT_LISTED_IN_FEED": 54
   },
