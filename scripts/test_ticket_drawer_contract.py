@@ -190,6 +190,10 @@ def main():
             "const expectedMarket = isWinner ? '219' : '225'" in api and
             "15 * 60 * 1000" in api,
             "Automated basketball tickets and provider-verified NBA market-225 totals require the full release gate; non-NBA totals require identified tournament metadata and exact current market validation, while manual market-219 winners remain separate")
+    require("payload?.stale === true" in api and
+            "quote_freshness === 'STALE_FALLBACK'" in api and
+            "cached market data is research-only" in api,
+            "The shared booking endpoint must refuse a stale cached basketball catalogue even when the research UI can display the snapshot")
     require("prospective_probability_fixture_coverage" in api and
             "valid_unique_settled_fixtures" in api and "binary_scored_unique_fixtures" in api and
             "snapshot_linkage_failure_count" in api and
