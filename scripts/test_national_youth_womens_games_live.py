@@ -3,6 +3,7 @@ from unittest.mock import patch
 from datetime import datetime, timezone
 from pathlib import Path
 from national_youth_womens_games_live import SCOREBOARD_URL, fixture_id, all_fixtures, build_predictions, load_context, parse_scoreboard_results, settle_predictions
+from calibration import _observations
 
 DATA=Path(__file__).resolve().parents[1]/"data"/"national_youth_womens_games_2026_research.json"
 class LiveYouthTests(unittest.TestCase):
@@ -28,6 +29,15 @@ class LiveYouthTests(unittest.TestCase):
   got=settle_predictions([row],{"results":[res]},now=datetime(2026,12,17,10,0,tzinfo=timezone.utc))[0]
   self.assertTrue(got["settled"]); self.assertTrue(got["correct"]); self.assertTrue(got["actual_markets"]["over_under_correct"])
  @patch("national_youth_womens_games_live.SESSION.get", side_effect=RuntimeError("offline test"))
+ def test_research_results_do_not_enter_production_calibration(self):
+  now=datetime(2026,12,15,8,0,tzinfo=timezone.utc)
+  history=[
+   {"sport":"football","settled":True,"research_only":True,"league":"National Youth Women's Football Games","probabilities":{"p1":.8,"draw":.1,"p2":.1},"pick":"p1","correct":False},
+   {"sport":"football","settled":True,"league":"Premier League","probabilities":{"p1":.8,"draw":.1,"p2":.1},"pick":"p1","correct":True},
+  ]
+  observations=_observations(history,"football:1x2",now)
+  self.assertEqual(len(observations),1)
+  self.assertEqual(observations[0][1],1.0)
  def test_scoreboard_unavailability_falls_back(self, _mock_get):
   c=load_context(DATA,now=datetime(2026,12,15,5,0,tzinfo=timezone.utc))
   self.assertEqual(c["source_status"]["refresh_status"],"degraded_using_pinned_results")
