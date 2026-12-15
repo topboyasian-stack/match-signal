@@ -89,6 +89,8 @@ on:
       - 'china-u18.js'
       - 'data/china_u18_history.json'
       - 'functions/api/sportybet-basketball.js'
+      - 'functions/api/sportybet-virtual.js'
+      - 'scripts/test_sportybet_virtual_upcoming_mode.mjs'
       - 'functions/api/sportybet-booking.js'
       - 'ticket-drawer.js'
       - 'scripts/test_basketball_desk_contract.mjs'
@@ -155,12 +157,14 @@ jobs:
         run: |
           node --check china-u18.js
           node --check functions/api/sportybet-basketball.js
+          node --check functions/api/sportybet-virtual.js
           node --check functions/api/sportybet-booking.js
           node --check ticket-drawer.js
       - name: Exercise China U18 live feed and shared ticket contracts
         run: |
           node scripts/test_china_u18_live_feed.mjs
           node scripts/test_sportybet_basketball_feed.mjs
+          node scripts/test_sportybet_virtual_upcoming_mode.mjs
           node scripts/test_basketball_desk_contract.mjs
           node scripts/test_sportybet_booking_resilience.mjs
 
