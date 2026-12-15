@@ -18,6 +18,7 @@ SPORTY="https://match-signal.pages.dev/api/sportybet"
 LEAGUE="England Amateur - U21 Professional Development League"
 RESULTS_URL="https://www.betstudy.com/soccer-stats/c/england/u21-professional-development-league-2/d/results/"
 TRUESCORES_URL="https://truescores.ai/fixtures/english-u21-professional-development-league-2-t1008.html"
+YALLASPORT_URL="https://yallasport.com/en/league/professional-development-league-703/fixtures"
 S=requests.Session()
 S.headers.update({"User-Agent":"MatchSignal/PDL/1.1","Accept":"text/html,application/json"})
 
@@ -386,6 +387,54 @@ def betstudy_upcoming():
     return rows
 
 
+def yallasport_upcoming():
+    """Read the broad 2026/27 Professional Development League fixture agenda."""
+    response=S.get(YALLASPORT_URL,timeout=30)
+    response.raise_for_status()
+    strings=list(BeautifulSoup(response.text,"html.parser").stripped_strings)
+    row_re=re.compile(
+        r"^(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)\\s+"
+        r"(?P<day>\\d{1,2})\\s+(?P<month>[A-Za-z]{3}),?\\s+"
+        r"(?P<hour>\\d{1,2}):(?P<minute>\\d{2})\\s+"
+        r"(?P<home>.+?)#\\d+\\s*·.*?×(?P<away>.+?)#\\d+\\s*·.*?"
+        r"(?:Match Center)?\\s*$",
+        re.I,
+    )
+    today=datetime.now(ZoneInfo("Europe/London")).date()
+    rows=[]
+    for value in strings:
+        match=row_re.match(str(value).strip())
+        if not match:
+            continue
+        day=int(match.group("day"))
+        month=datetime.strptime(match.group("month"),"%b").month
+        year=today.year+(1 if month < today.month else 0)
+        hour=int(match.group("hour"))
+        minute=int(match.group("minute"))
+        try:
+            local_start=datetime(year,month,day,hour,minute,tzinfo=ZoneInfo("Europe/London"))
+        except ValueError:
+            continue
+        start=local_start.astimezone(timezone.utc)
+        home=match.group("home").strip()
+        away=match.group("away").strip()
+        if not home or not away:
+            continue
+        rows.append({
+            "event_id":f"yallasport-pdl|{start.date()}|{home}|{away}",
+            "start_time":start.isoformat(),
+            "home":home,
+            "away":away,
+            "home_score":None,
+            "away_score":None,
+            "source":"Yalla Sport 2026/27 Professional Development League fixture agenda",
+        })
+    deduplicated={_fixture_key(row):row for row in rows}
+    if not deduplicated:
+        raise RuntimeError("Yalla Sport PDL fixture cards were not parsed")
+    return sorted(deduplicated.values(),key=lambda row:row["start_time"])
+
+
 def truescores_upcoming():
     """Read the full upcoming schedule from the independent TrueScores PDL2 fixtures page."""
     response=S.get(TRUESCORES_URL,timeout=30)
@@ -445,6 +494,7 @@ def upcoming(now=None):
     combined={}
     sources_used=[]
     for source,fetch in (
+        ("YallaSport",yallasport_upcoming),
         ("TrueScores",truescores_upcoming),
         ("BetStudy",betstudy_upcoming),
         ("SportyBet",sportybet_upcoming),
