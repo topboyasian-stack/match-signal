@@ -28,7 +28,6 @@ class LiveYouthTests(unittest.TestCase):
   res={**f,"event_id":eid,"home_goals":0,"away_goals":3,"source_url":SCOREBOARD_URL}
   got=settle_predictions([row],{"results":[res]},now=datetime(2026,12,17,10,0,tzinfo=timezone.utc))[0]
   self.assertTrue(got["settled"]); self.assertTrue(got["correct"]); self.assertTrue(got["actual_markets"]["over_under_correct"])
- @patch("national_youth_womens_games_live.SESSION.get", side_effect=RuntimeError("offline test"))
  def test_research_results_do_not_enter_production_calibration(self):
   now=datetime(2026,12,15,8,0,tzinfo=timezone.utc)
   history=[
@@ -38,6 +37,7 @@ class LiveYouthTests(unittest.TestCase):
   observations=_observations(history,"football:1x2",now)
   self.assertEqual(len(observations),1)
   self.assertEqual(observations[0][1],1.0)
+ @patch("national_youth_womens_games_live.SESSION.get", side_effect=RuntimeError("offline test"))
  def test_scoreboard_unavailability_falls_back(self, _mock_get):
   c=load_context(DATA,now=datetime(2026,12,15,5,0,tzinfo=timezone.utc))
   self.assertEqual(c["source_status"]["refresh_status"],"degraded_using_pinned_results")
