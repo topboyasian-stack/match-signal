@@ -162,13 +162,13 @@ export async function onRequestGet(context){
       for(const t of getTournaments(attempt.payload))for(const e of (Array.isArray(t?.events)?t.events:[])){
         normalizedSourceEvents++;
         const nestedTournament=e?.sport?.category?.tournament||e?.tournament||e?.competition||{};
-        const eventTournamentId=String(t?.id??t?.tournamentId??t?.tournament_id??e?.tournamentId??e?.tournament_id??nestedTournament?.id??nestedTournament?.tournamentId??'');
+        const eventTournamentId=String(t?.id||t?.tournamentId||t?.tournament_id||e?.tournamentId||e?.tournament_id||nestedTournament?.id||nestedTournament?.tournamentId||'');
         if(!allTournaments&&eventTournamentId!==NBA_TOURNAMENT_ID)continue;
         const id=readEventId(e);
         if(!id){skippedNoId++;continue;}
         const start=readEventStart(e);
         if(!Number.isFinite(start)){skippedNoStart++;continue;}
-        const tournamentName=String(t?.name??t?.tournamentName??nestedTournament?.name??nestedTournament?.tournamentName??e?.tournamentName??e?.competitionName??'');
+        const tournamentName=String(t?.name||t?.tournamentName||nestedTournament?.name||nestedTournament?.tournamentName||e?.tournamentName||e?.competitionName||'');
         const home=readTeamName(e?.homeTeamName,e?.homeTeam?.name,e?.home,e?.homeTeam,e?.hostTeamName,e?.homeName,e?.competitors?.find?.(x=>x?.homeAway==='home')?.team?.name,e?.competitors?.find?.(x=>x?.homeAway==='home')?.name);
         const away=readTeamName(e?.awayTeamName,e?.awayTeam?.name,e?.away,e?.awayTeam,e?.awayName,e?.competitors?.find?.(x=>x?.homeAway==='away')?.team?.name,e?.competitors?.find?.(x=>x?.homeAway==='away')?.name);
         if(!home||!away)continue;
