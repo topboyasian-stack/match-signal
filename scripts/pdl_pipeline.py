@@ -334,8 +334,8 @@ def _betstudy_schedule_fixtures(strings):
         tm=time_re.match(str(value).strip())
         if not tm or current_date is None or i==0 or i+1>=len(strings):
             continue
-        home=str(strings[i-1]).strip()
-        away=str(strings[i+1]).strip()
+        home=_canonical_pdl_team(strings[i-1])
+        away=_canonical_pdl_team(strings[i+1])
         if not home or not away or home.upper() in blocked or away.upper() in blocked:
             continue
         hour,minute=int(tm.group(1)),int(tm.group(2))
@@ -388,8 +388,8 @@ def _betstudy_computer_prediction_fixtures(strings):
         rows.append({
             "event_id":f"betstudy-upcoming|{start.date()}|{parts[0]}|{parts[1]}",
             "start_time":start.isoformat(),
-            "home":parts[0],
-            "away":parts[1],
+            "home":_canonical_pdl_team(parts[0]),
+            "away":_canonical_pdl_team(parts[1]),
             "home_score":None,
             "away_score":None,
             "source":"BetStudy PDL computer-prediction fixture fallback",
@@ -490,8 +490,8 @@ def truescores_upcoming():
         except ValueError:
             continue
         start=local_start.astimezone(timezone.utc)
-        home=match.group("home").strip()
-        away=match.group("away").strip()
+        home=_canonical_pdl_team(match.group("home"))
+        away=_canonical_pdl_team(match.group("away"))
         if not home or not away:
             continue
         rows.append({
