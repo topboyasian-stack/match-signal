@@ -1,6 +1,6 @@
 const ORIGIN='https://match-signal-sportybet-proxy.topboyasian.workers.dev';
 const STANDARD_MARKET_IDS='1,18,10,29,11,26,36,14,60100,186,189,202,204,210,219';
-// Scope the bounded feed to NBA so NCAA events cannot crowd out market-225 fixtures.
+// The default feed is NBA-only; all=true explicitly opts the research desk into youth/international competitions.
 const NBA_TOURNAMENT_ID='sr:tournament:132';
 function headers(){return {'Content-Type':'application/json; charset=utf-8','Cache-Control':'public, max-age=15, s-maxage=15, stale-while-revalidate=15','Access-Control-Allow-Origin':'*','Access-Control-Allow-Methods':'GET,OPTIONS'}}
 function normMarket(m){
@@ -84,7 +84,8 @@ export async function onRequestGet(context){
   const requests=[
     {path:'/api/ng/factsCenter/pcUpcomingEvents',marketId:STANDARD_MARKET_IDS},
     {path:'/api/ng/factsCenter/pcUpcomingEvents',marketId:'225'},
-    {path:'/api/ng/factsCenter/wapConfigurableUpcomingEvents',marketId:null}
+    {path:'/api/ng/factsCenter/wapConfigurableUpcomingEvents',marketId:null},
+    {path:'/api/ng/factsCenter/wapConfigurableUpcomingEvents',marketId:'225'}
   ];
   const attempts=[];
   async function fetchCatalogue(request){
@@ -153,6 +154,11 @@ export async function onRequestGet(context){
     }
     if (!attempts.some(a => a.payload) || !exactTotalsResponse || !payloadHasOpenFullGameTotal(exactTotalsResponse.payload)) {
       attempts.push(await fetchCatalogue(requests[2]));
+    }
+    // WAP may return the fixtures and winner market while omitting the full-game
+    // total line. Fetch the exact market only as a last resort, sequentially.
+    if (!attempts.some(a => a.payload && payloadHasOpenFullGameTotal(a.payload))) {
+      attempts.push(await fetchCatalogue(requests[3]));
     }
 
     const eventMap=new Map();
@@ -236,7 +242,7 @@ export async function onRequestGet(context){
     }
     const response=new Response(JSON.stringify(responsePayload),{status:200,headers:headers()});
     response.headers.set('X-Match-Signal-Cache','MISS');
-    if(feedCache&&freshCacheKey&&(!sourceErrors.length||events.length)){
+    if(feedCache&&freshCacheKey){
       try{
         const cachedHeaders=new Headers(headers());
         cachedHeaders.set('Cache-Control','public, max-age=15, s-maxage=15, stale-while-revalidate=20');
