@@ -66,6 +66,9 @@ def _observations(history, market_key, now):
     for item in history:
         if not isinstance(item, dict) or not item.get("settled"):
             continue
+        # Short-cohort research predictions must never calibrate production models.
+        if item.get("research_only"):
+            continue
         if _market_key(item) != market_key:
             continue
         probs = item.get("probabilities") or {}

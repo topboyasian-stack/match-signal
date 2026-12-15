@@ -355,6 +355,8 @@ def football_candidates(now):
     if not isinstance(raw,list):return out
     for x in raw:
         if not isinstance(x,dict) or x.get("sport")!="football" or not within_builder_horizon(x,now):continue
+        if x.get("research_only") or x.get("qualification_status") == "RESEARCH_ONLY_NOT_BETTING_QUALIFIED":
+            continue
         probs=x.get("calibrated_probabilities") or x.get("probabilities") or {}
         pick=x.get("pick")
         try:p=float(probs.get(pick,x.get("calibrated_confidence",x.get("confidence",0))) or 0)

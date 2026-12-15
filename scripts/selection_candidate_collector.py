@@ -170,6 +170,10 @@ def winner_market_sides(row):
 
 
 def compact(row, now):
+    # These predictions are available for research on the Football desk only.
+    if row.get("research_only") or row.get("qualification_status") == "RESEARCH_ONLY_NOT_BETTING_QUALIFIED":
+        return None
+
     start = dt(row.get("start_time"))
     if start is None or start <= now or start > now + timedelta(days=7):
         return None

@@ -196,6 +196,14 @@ def main():
 
     for original in predictions:
         row = dict(original)
+        if row.get("research_only") or row.get("qualification_status") == "RESEARCH_ONLY_NOT_BETTING_QUALIFIED":
+            row["candidate_status"] = "RESEARCH_ONLY_NOT_BETTING_QUALIFIED"
+            row["live_eligible"] = False
+            row["qualification_basis"] = {"confidence_ok": False, "value_ok": False,
+                "not_selected_reasons": ["youth_cohort_not_calibrated_or_value_validated"]}
+            rejected += 1
+            reasons["research_only_youth_cohort"] = reasons.get("research_only_youth_cohort", 0) + 1
+            continue
         sport = str(row.get("sport") or "").lower()
         tour = tournament(row)
         pick = selection(row)
