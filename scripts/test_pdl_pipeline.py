@@ -151,6 +151,21 @@ class PDLSourceFailureTests(unittest.TestCase):
         )
         self.assertTrue(all(row["source"]=="TrueScores England U21 PDL2 fixture schedule" for row in rows))
 
+    def test_uncorroborated_same_day_yalla_rows_are_not_promoted_as_future(self):
+        now=datetime(2026,10,27,12,0,tzinfo=timezone.utc)
+        rows=[
+            {"event_id":"yalla-today","start_time":"2026-10-27T16:00:00+00:00","home":"Wigan Athletic U21","away":"Sheffield Wednesday U21"},
+            {"event_id":"yalla-tomorrow","start_time":"2026-10-28T13:00:00+00:00","home":"Bristol City U21","away":"Cardiff City U21"},
+        ]
+        with patch.object(pdl,"yallasport_upcoming",return_value=rows), \
+             patch.object(pdl,"truescores_upcoming",side_effect=RuntimeError("not available")), \
+             patch.object(pdl,"betstudy_upcoming",side_effect=RuntimeError("not available")), \
+             patch.object(pdl,"sportybet_upcoming",side_effect=RuntimeError("not available")):
+            fixtures,source=pdl.upcoming(now)
+
+        self.assertEqual(source,"YallaSport")
+        self.assertEqual([row["event_id"] for row in fixtures],["yalla-tomorrow"])
+
     def test_upcoming_unions_schedule_fixtures_with_additional_sportybet_fixtures(self):
         now=datetime(2026,10,27,12,0,tzinfo=timezone.utc)
         schedule=[
