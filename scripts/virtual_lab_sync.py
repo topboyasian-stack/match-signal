@@ -71,6 +71,7 @@ def product_for(t,c,h,a):
     return None
 
 def compact(raw,fallback_product=None):
+    if not isinstance(raw,dict): return None
     t=str(raw.get("tournament") or raw.get("competition") or "")
     c=str(raw.get("category") or "")
     team_h=str(raw.get("homeTeamName") or raw.get("team_1") or "")
@@ -163,11 +164,25 @@ def main():
             raw,source=collect_direct()
         except Exception as direct_exc:
             errors.append("direct: "+str(direct_exc))
-    rows={}
-    for item in raw:
-        row=compact(item)
-        if row and row["event_id"] and row["product"] in {"efootball_gt","efootball_adriatic","vfootball","zoom","other"}:
-            rows[row["event_id"]]=row
+    def compact_rows(items):
+        result={}
+        for item in items:
+            row=compact(item)
+            if row and row["event_id"] and row["product"] in {"efootball_gt","efootball_adriatic","vfootball","zoom","other"}:
+                result[row["event_id"]]=row
+        return result
+
+    rows=compact_rows(raw)
+    # A proxy response can be non-empty yet contain an unfamiliar row shape.
+    # Treat "no usable rows" like an empty snapshot and retry the direct source.
+    if not rows and source=="cloudflare_proxy":
+        errors.append("proxy: no usable event rows; attempting direct fallback")
+        try:
+            raw,source=collect_direct()
+            rows=compact_rows(raw)
+        except Exception as direct_exc:
+            errors.append("direct: "+str(direct_exc))
+            rows={}
     rows=sorted(rows.values(),key=lambda x:(x.get("start_time") or "",x.get("product") or "",x.get("event_id") or ""))
     counts={}
     for x in rows:counts[x["product"]]=counts.get(x["product"],0)+1
