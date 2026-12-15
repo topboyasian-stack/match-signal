@@ -283,35 +283,188 @@
     var league = [row.league, row.competition, row.tournament].filter(Boolean).join(" ");
     return /china[\s_-]*u[\s_-]*18|中国u18/i.test(names) || /fiba u18 asia cup/i.test(league);
   }
-  function renderUpcomingRow(row) {
-    var t1 = row.team1 || row.home || row.player_1 || "Team 1";
-    var t2 = row.team2 || row.away || row.player_2 || "Team 2";
-    var f = project(t1, t2, model.fullForms, model.ratings);
-    var line = row.markets && row.markets.over_under ? n(row.markets.over_under.line) : n(row.total_line);
-    var ou = line != null ? "Line " + num(line, 1) + " · model total " + num(f.total, 1) : "No verified total line available";
-    return '<article class="cu18-upcoming-row"><div><span class="cu18-kicker">' + esc(row.league || row.competition || "Published system feed") + '</span><strong>' + esc(t1) + ' vs ' + esc(t2) + '</strong><small>' + esc(row.start_time || row.date || "Kickoff time not supplied") + '</small></div><div><b>' + esc(winnerText(f)) + '</b><span>' + pct(Math.max(f.p1, f.p2)) + ' · ' + esc(ou) + '</span></div></article>';
+  function localKickoff(value) {
+    var d = new Date(String(value || ""));
+    if (isNaN(d.getTime())) return "Kickoff TBC";
+    return new Intl.DateTimeFormat("en-NG", {
+      timeZone: "Africa/Lagos", weekday: "short", day: "numeric", month: "short",
+      hour: "2-digit", minute: "2-digit"
+    }).format(d) + " WAT";
+  }
+  function normalizedTeamName(value) {
+    return String(value || "").toLowerCase().replace(/under[\s-]*18/g, "")
+      .replace(/\bu[\s-]*18\b/g, "").replace(/\b18s?\b/g, "")
+      .replace(/[^a-z0-9]+/g, " ").trim().replace(/\s+/g, " ");
+  }
+  function archiveTeamName(value) {
+    var target = normalizedTeamName(value);
+    return teamNames().find(function (name) {
+      return normalizedTeamName(name) === target;
+    }) || null;
+  }
+  function marketLine(market) {
+    var specifier = String(market && market.specifier || "");
+    var match = specifier.match(/(?:^|[|,;\s])total\s*=\s*([0-9]+(?:\.[0-9]+)?)/i);
+    if (match) return Number(match[1]);
+    var label = String(market && (market.name || market.desc || market.title) || "");
+    match = label.match(/(?:over\s*\/?\s*under|total)[^0-9]{0,18}([0-9]+(?:\.[0-9]+)?)/i);
+    return match ? Number(match[1]) : null;
+  }
+  function marketOpen(market) {
+    var status = String(market && market.status != null ? market.status : "").trim().toLowerCase();
+    return status === "" || status === "0" || status === "open" || status === "active";
+  }
+  function activeOutcome(market, side, line) {
+    var outcomes = Array.isArray(market && market.outcomes) ? market.outcomes : [];
+    return outcomes.find(function (outcome) {
+      var label = String(outcome && (outcome.name || outcome.desc || outcome.title) || "");
+      var odds = Number(outcome && outcome.odds);
+      var active = outcome && outcome.active !== false && (outcome.isActive == null || outcome.isActive === true || Number(outcome.isActive) === 1);
+      var lineMatch = line == null || !Number.isFinite(marketLine({specifier: "total=" + String((label.match(/[0-9]+(?:\.[0-9]+)?/) || [])[0] || "")})) ||
+        Math.abs(Number((label.match(/[0-9]+(?:\.[0-9]+)?/) || [])[0]) - line) < 1e-9;
+      return active && Number.isFinite(odds) && odds > 1 && new RegExp("\\b" + side + "\\b", "i").test(label) && lineMatch;
+    });
+  }
+  function marketsFor(event, id) {
+    return (Array.isArray(event.markets) ? event.markets : []).filter(function (market) {
+      return String(market.id || "") === String(id) && marketOpen(market);
+    });
+  }
+  function totalLinesFor(event) {
+    return marketsFor(event, "225").map(function (market) {
+      var line = marketLine(market);
+      var over = activeOutcome(market, "over", line);
+      var under = activeOutcome(market, "under", line);
+      if (!Number.isFinite(line) || !over || !under) return null;
+      return {
+        line: line, over: Number(over.odds), under: Number(under.odds),
+        market: market
+      };
+    }).filter(Boolean).sort(function (a, b) {
+      // The mainline usually has balanced prices; prefer it for the first display.
+      return Math.abs(Math.log(a.over / a.under)) - Math.abs(Math.log(b.over / b.under));
+    });
+  }
+  function ticketButton(event, market, pick, line, odds, label) {
+    return '<button type="button" class="cu18-ticket-pick" data-ms-ticket-add' +
+      ' data-ticket-sport="basketball"' +
+      ' data-ticket-event="' + esc(event.event_id) + '"' +
+      ' data-ticket-sportybet-event="' + esc(event.event_id) + '"' +
+      ' data-ticket-market="' + esc(market) + '"' +
+      ' data-ticket-pick="' + esc(pick) + '"' +
+      ' data-ticket-line="' + (line == null ? "" : esc(line)) + '"' +
+      ' data-ticket-market-id="' + (market === "winner" ? "219" : "225") + '"' +
+      ' data-ticket-odds="' + esc(odds) + '"' +
+      ' data-ticket-start="' + esc(event.start_time) + '"' +
+      ' data-ticket-player1="' + esc(event.home) + '"' +
+      ' data-ticket-player2="' + esc(event.away) + '"' +
+      ' data-ticket-match="' + esc(event.home + " vs " + event.away) + '"' +
+      ' data-ticket-model-qualified="false">' + esc(label) + '</button>';
+  }
+  function renderLiveFixture(event, emphasizeU18) {
+    var winnerMarkets = marketsFor(event, "219");
+    var winner = winnerMarkets.map(function (market) {
+      var outcomes = Array.isArray(market.outcomes) ? market.outcomes : [];
+      var home = outcomes.find(function (x) { return /\bhome\b/i.test(String(x.name || x.desc || "")) && Number(x.odds) > 1; });
+      var away = outcomes.find(function (x) { return /\baway\b/i.test(String(x.name || x.desc || "")) && Number(x.odds) > 1; });
+      return home && away ? { home: Number(home.odds), away: Number(away.odds) } : null;
+    }).filter(Boolean)[0] || null;
+    var lines = totalLinesFor(event);
+    var t1 = archiveTeamName(event.home), t2 = archiveTeamName(event.away);
+    var modelHtml = "";
+    if (t1 && t2 && t1 !== t2) {
+      var prediction = project(t1, t2, model.fullForms, model.ratings);
+      var pick = prediction.p1 >= 0.5 ? t1 : t2;
+      var chance = Math.max(prediction.p1, prediction.p2);
+      modelHtml = '<div class="cu18-note" style="margin-top:10px"><strong>Historical baseline, not roster-current:</strong> ' +
+        esc(pick) + ' ' + pct(chance) + ' · projected total ' + num(prediction.total, 1) + ' points.</div>';
+    } else {
+      modelHtml = '<p class="cu18-micro">No matching team sample in the 2026 archive; no model probability is invented for this fixture.</p>';
+    }
+    var marketHtml = "";
+    if (winner) {
+      marketHtml += '<div class="cu18-market-row"><span class="cu18-market-chip">Market 219 · Winner incl. OT</span>' +
+        ticketButton(event, "winner", "p1", null, winner.home, "Add home @ " + winner.home.toFixed(2)) +
+        ticketButton(event, "winner", "p2", null, winner.away, "Add away @ " + winner.away.toFixed(2)) + '</div>';
+    } else {
+      marketHtml += '<div class="cu18-market-row"><span class="cu18-market-chip">Current market 219 winner prices unavailable</span></div>';
+    }
+    if (lines.length) {
+      marketHtml += '<div class="cu18-market-row"><span class="cu18-market-chip">Market 225 · Full game incl. OT</span>' +
+        lines.slice(0, 3).map(function (line) {
+          return ticketButton(event, "total", "over", line.line, line.over,
+            "Over " + num(line.line, 1) + " @ " + line.over.toFixed(2)) +
+            ticketButton(event, "total", "under", line.line, line.under,
+            "Under " + num(line.line, 1) + " @ " + line.under.toFixed(2));
+        }).join("") + '</div>';
+    } else {
+      marketHtml += '<div class="cu18-market-row"><span class="cu18-market-chip">No open market 225 lines; regular-time market 18 is not substituted.</span></div>';
+    }
+    return '<article class="cu18-fixture"><div class="cu18-fixture-head"><div>' +
+      '<span class="cu18-kicker">' + esc(event.tournament || "Basketball competition") + (emphasizeU18 ? " · U18 / youth" : "") + '</span>' +
+      '<strong>' + esc(event.home + " vs " + event.away) + '</strong>' +
+      '<small>' + esc(localKickoff(event.start_time)) + ' · exact SportyBet fixture ' + esc(event.event_id) + '</small></div>' +
+      '<div class="cu18-live-price">' + (winner ? 'Home ' + winner.home.toFixed(2) + ' · Away ' + winner.away.toFixed(2) : "Winner prices unavailable") + '</div></div>' +
+      marketHtml + modelHtml + '</article>';
+  }
+  async function fetchBasketballCatalogue() {
+    var byId = new Map(), sourceErrors = [], page = 1, hasMore = true;
+    while (page <= 3 && hasMore) {
+      var url = "./api/sportybet-basketball?pageSize=100&timeline=168&pageNum=" + page + "&all=true&_t=" + Date.now();
+      try {
+        var response = await fetch(url, { cache: "no-store" });
+        if (!response.ok) throw new Error("HTTP " + response.status);
+        var payload = await response.json();
+        if (payload.ok !== true || !Array.isArray(payload.events)) throw new Error(payload.error || "SportyBet basketball feed unavailable");
+        payload.events.forEach(function (event) {
+          if (event && event.event_id && !byId.has(String(event.event_id))) byId.set(String(event.event_id), event);
+          else if (event && event.event_id) {
+            var existing = byId.get(String(event.event_id));
+            var marketKey = new Set((existing.markets || []).map(function (m) { return String(m.id) + "|" + String(m.specifier || ""); }));
+            (event.markets || []).forEach(function (m) {
+              var key = String(m.id) + "|" + String(m.specifier || "");
+              if (!marketKey.has(key)) { existing.markets.push(m); marketKey.add(key); }
+            });
+          }
+        });
+        hasMore = payload.catalogue_page_has_more === true;
+      } catch (error) {
+        sourceErrors.push(String(error && error.message || error));
+        hasMore = false;
+      }
+      page += 1;
+    }
+    return { events: Array.from(byId.values()), errors: sourceErrors };
   }
   async function renderUpcoming() {
     var box = $("upcomingFixtures");
-    var paths = ["./data/predictions.json", "./data/pdl_predictions.json"];
-    var payloads = await Promise.all(paths.map(async function (path) {
-      try {
-        var response = await fetch(path + "?v=" + Date.now(), { cache: "no-store" });
-        if (!response.ok) return [];
-        var value = await response.json();
-        return Array.isArray(value) ? value : [];
-      } catch (e) { return []; }
-    }));
+    var payload = await fetchBasketballCatalogue();
     var now = Date.now();
-    var upcoming = payloads.reduce(function (all, rows) { return all.concat(rows); }, []).filter(function (row) {
-      var start = Date.parse(row.start_time || row.date || "");
-      return Number.isFinite(start) && start > now && isChinaU18Fixture(row);
+    var upcoming = payload.events.filter(function (event) {
+      var start = Date.parse(String(event.start_time || ""));
+      var label = [event.home, event.away, event.tournament].join(" ").toLowerCase();
+      return Number.isFinite(start) && start > now && !/live|started|finished|settled/.test(String(event.status || "")) && label.length > 0;
+    }).sort(function (a, b) { return Date.parse(a.start_time) - Date.parse(b.start_time); });
+    var youth = upcoming.filter(function (event) {
+      var label = [event.home, event.away, event.tournament].join(" ").toLowerCase();
+      return /u\s*18|under\s*-?\s*18|under18|\bu18\b|youth|junior/.test(label);
     });
-    if (!upcoming.length) {
-      box.innerHTML = '<p class="cu18-note"><strong>No verified upcoming China U18 fixture is currently present in Match Signal’s published prediction feed.</strong> The archive and manual matchup predictor are available now; automatic fixture predictions will require a new fixture to enter the published feed. This page does not manufacture future matches or bookmaker lines.</p>';
+    var relevant = youth.length ? youth : upcoming.slice(0, 8);
+    var status = '<div class="cu18-feed-status"><strong>SportyBet catalogue:</strong> ' + upcoming.length +
+      ' future basketball fixture(s) returned over the next 7 days; ' + youth.length +
+      ' labelled U18/youth. ' + (youth.length ? "Youth fixtures are shown first." :
+      "No future U18/youth fixture is currently listed; current basketball fixtures are shown below as a feed/market check, not as China U18 matches.") + '</div>';
+    if (payload.errors.length) status += '<p class="cu18-note">Feed warning: ' + esc(payload.errors.join(" · ")) + '</p>';
+    if (!relevant.length) {
+      box.innerHTML = status + '<p class="cu18-note"><strong>No upcoming basketball fixture could be confirmed from SportyBet right now.</strong> The 2026 China U18 tournament remains in the historical archive; refresh the page when the provider publishes new events.</p>';
       return;
     }
-    box.innerHTML = '<div class="cu18-upcoming-list">' + upcoming.map(renderUpcomingRow).join("") + '</div>';
+    box.innerHTML = status + '<div class="cu18-fixture-list">' +
+      relevant.map(function (event) {
+        var label = [event.home, event.away, event.tournament].join(" ").toLowerCase();
+        var isYouth = /u\s*18|under\s*-?\s*18|under18|\bu18\b|youth|junior/.test(label);
+        return renderLiveFixture(event, isYouth);
+      }).join("") + '</div>';
   }
   function renderSources() {
     $("sources").innerHTML = archive.sources.map(function (s) {
