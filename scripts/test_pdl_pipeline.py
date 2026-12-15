@@ -112,7 +112,7 @@ class PDLSourceFailureTests(unittest.TestCase):
 
         self.assertEqual(len(rows),3)
         by_pair={(row["home"],row["away"]):row for row in rows}
-        self.assertIn(("Huddersfield Town U21","Bolton Wanderers Res."),by_pair)
+        self.assertIn(("Huddersfield Town U21","Bolton Wanderers U21"),by_pair)
         self.assertIn(("Bristol City U21","Cardiff City U21"),by_pair)
         january=by_pair[("Barnsley U21","Millwall U21")]
         self.assertTrue(january["start_time"].startswith("2027-01-05T16:00"))
@@ -145,7 +145,7 @@ class PDLSourceFailureTests(unittest.TestCase):
                 ("Bristol City U21","Cardiff City U21"),
                 ("Barnsley U21","Fleetwood Town U21"),
                 ("Bolton Wanderers U21","Wigan Athletic U21"),
-                ("Sheffield Wed U21","Peterborough U21"),
+                ("Sheffield Wednesday U21","Peterborough United U21"),
                 ("Hull City U21","Huddersfield Town U21"),
             },
         )
