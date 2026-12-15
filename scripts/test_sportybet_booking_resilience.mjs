@@ -158,6 +158,78 @@ try {
   assert.equal(mixedCalls.filter(url=>url.pathname==='/api/ng/orders/share').length,1,
     'A successful mixed ticket must request exactly one SportyBet share code.');
 
+  // A manual non-NBA U18 full-game total must be revalidated against the exact
+  // provider event and market 225, then produce one non-staking share code without
+  // consulting the independent NBA totals release artifacts.
+  const youthKickoff = Date.now() + 8 * 60 * 60 * 1000;
+  const youthEventId = 'sr:match:china-u18-ticket-test';
+  const youthProviderEvent = {
+    eventId: youthEventId,
+    estimateStartTime: youthKickoff,
+    homeTeamName: 'China U18',
+    awayTeamName: 'Australia U18',
+    matchStatus: 'Not start',
+    sport: { category: { tournament: { id: 'sr:tournament:china-u18-test', name: 'FIBA U18 Asia Cup' } } },
+    markets: [{
+      id: '225',
+      desc: 'Full Game Total incl. OT',
+      specifier: 'total=172.5',
+      status: '0',
+      outcomes: [
+        { id: 'u18-over', desc: 'Over 172.5', odds: 1.91, isActive: 1 },
+        { id: 'u18-under', desc: 'Under 172.5', odds: 1.89, isActive: 1 }
+      ]
+    }]
+  };
+  const youthCalls = [];
+  globalThis.fetch = async input => {
+    const url = new URL(typeof input === 'string' ? input : input.url);
+    youthCalls.push(url);
+    if (url.hostname === 'raw.githubusercontent.com') {
+      throw new Error('Non-NBA youth totals must not load NBA release artifacts.');
+    }
+    if (url.pathname === '/api/ng/factsCenter/event') {
+      return jsonResponse({ bizCode: 10000, data: { event: youthProviderEvent } });
+    }
+    if (url.pathname === '/api/ng/orders/share') {
+      return jsonResponse({ bizCode: 10000, data: { shareCode: 'CHINA-U18-TOTAL-OK', outcomes: [{ odds: 1.91 }] } });
+    }
+    throw new Error('Unexpected China U18 ticket request: ' + url.toString());
+  };
+  const youthTicketResponse = await onRequest({ request: new Request('https://match-signal.pages.dev/api/sportybet-booking', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      mode: 'manual',
+      manual_selections: [{
+        event_id: youthEventId,
+        sportybet_event_id: youthEventId,
+        sport: 'basketball',
+        market: 'total',
+        pick: 'over',
+        line: 172.5,
+        market_id: '225',
+        player_1: 'China U18',
+        player_2: 'Australia U18',
+        match: 'China U18 vs Australia U18',
+        start_time: new Date(youthKickoff).toISOString(),
+        model_qualified: false
+      }]
+    })
+  }) });
+  const youthTicketPayload = await youthTicketResponse.json();
+  assert.equal(youthTicketResponse.status, 200, JSON.stringify(youthTicketPayload));
+  assert.equal(youthTicketPayload.ok, true, JSON.stringify(youthTicketPayload));
+  assert.equal(youthTicketPayload.booking_code, 'CHINA-U18-TOTAL-OK');
+  assert.equal(youthTicketPayload.selection_count, 1);
+  assert.equal(youthTicketPayload.selections[0].market_id, '225');
+  assert.equal(youthTicketPayload.selections[0].current_line, 172.5);
+  assert.equal(youthTicketPayload.selections[0].current_odds, 1.91);
+  assert.equal(youthCalls.filter(url => url.pathname === '/api/ng/orders/share').length, 1,
+    'exactly one share code must be requested only after the U18 total validates');
+  assert.equal(youthCalls.some(url => url.hostname === 'raw.githubusercontent.com'), false,
+    'non-NBA U18 totals must not require NBA release evidence');
+
   // Already-started selections are rejected explicitly and never trigger an
   // upcoming-catalogue lookup or a share-code request.
   const staleCatalogueRequests=[];
