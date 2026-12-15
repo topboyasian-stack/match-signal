@@ -158,29 +158,31 @@ try {
   assert.equal(mixedCalls.filter(url=>url.pathname==='/api/ng/orders/share').length,1,
     'A successful mixed ticket must request exactly one SportyBet share code.');
 
-  // A manual non-NBA U18 full-game total must be revalidated against the exact
-  // provider event and market 225, then produce one non-staking share code without
-  // consulting the independent NBA totals release artifacts.
+  // A manual non-NBA U18 full-game total must be revalidated against exact
+  // provider events and market 225, then produce one complete non-staking share code.
   const youthKickoff = Date.now() + 8 * 60 * 60 * 1000;
-  const youthEventId = 'sr:match:china-u18-ticket-test';
-  const youthProviderEvent = {
-    eventId: youthEventId,
-    estimateStartTime: youthKickoff,
-    homeTeamName: 'China U18',
-    awayTeamName: 'Australia U18',
+  const youthFixtures = [
+    { id: 'sr:match:china-u18-ticket-test', home: 'China U18', away: 'Australia U18', start: youthKickoff, line: 172.5, over: 1.91, under: 1.89 },
+    { id: 'sr:match:japan-u18-ticket-test', home: 'Japan U18', away: 'South Korea U18', start: youthKickoff + 60 * 60 * 1000, line: 164.5, over: 1.87, under: 1.93 }
+  ];
+  const youthProviderEvents = new Map(youthFixtures.map(fixture => [fixture.id, {
+    eventId: fixture.id,
+    estimateStartTime: fixture.start,
+    homeTeamName: fixture.home,
+    awayTeamName: fixture.away,
     matchStatus: 'Not start',
     sport: { category: { tournament: { id: 'sr:tournament:china-u18-test', name: 'FIBA U18 Asia Cup' } } },
     markets: [{
       id: '225',
       desc: 'Full Game Total incl. OT',
-      specifier: 'total=172.5',
+      specifier: 'total=' + fixture.line,
       status: '0',
       outcomes: [
-        { id: 'u18-over', desc: 'Over 172.5', odds: 1.91, isActive: 1 },
-        { id: 'u18-under', desc: 'Under 172.5', odds: 1.89, isActive: 1 }
+        { id: 'over-' + fixture.id, desc: 'Over ' + fixture.line, odds: fixture.over, isActive: 1 },
+        { id: 'under-' + fixture.id, desc: 'Under ' + fixture.line, odds: fixture.under, isActive: 1 }
       ]
     }]
-  };
+  }]));
   const youthCalls = [];
   globalThis.fetch = async input => {
     const url = new URL(typeof input === 'string' ? input : input.url);
@@ -189,10 +191,15 @@ try {
       throw new Error('Non-NBA youth totals must not load NBA release artifacts.');
     }
     if (url.pathname === '/api/ng/factsCenter/event') {
-      return jsonResponse({ bizCode: 10000, data: { event: youthProviderEvent } });
+      const eventId = url.searchParams.get('eventId');
+      const event = youthProviderEvents.get(eventId);
+      return jsonResponse(event ? { bizCode: 10000, data: { event } } : { bizCode: 10000, data: {} });
     }
     if (url.pathname === '/api/ng/orders/share') {
-      return jsonResponse({ bizCode: 10000, data: { shareCode: 'CHINA-U18-TOTAL-OK', outcomes: [{ odds: 1.91 }] } });
+      return jsonResponse({ bizCode: 10000, data: {
+        shareCode: 'CHINA-U18-TOTALS-OK',
+        outcomes: [{ odds: 1.91 }, { odds: 1.87 }]
+      } });
     }
     throw new Error('Unexpected China U18 ticket request: ' + url.toString());
   };
@@ -201,32 +208,36 @@ try {
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
       mode: 'manual',
-      manual_selections: [{
-        event_id: youthEventId,
-        sportybet_event_id: youthEventId,
+      manual_selections: youthFixtures.map(fixture => ({
+        event_id: fixture.id,
+        sportybet_event_id: fixture.id,
         sport: 'basketball',
         market: 'total',
         pick: 'over',
-        line: 172.5,
+        line: fixture.line,
         market_id: '225',
-        player_1: 'China U18',
-        player_2: 'Australia U18',
-        match: 'China U18 vs Australia U18',
-        start_time: new Date(youthKickoff).toISOString(),
+        player_1: fixture.home,
+        player_2: fixture.away,
+        match: fixture.home + ' vs ' + fixture.away,
+        start_time: new Date(fixture.start).toISOString(),
         model_qualified: false
-      }]
+      }))
     })
   }) });
   const youthTicketPayload = await youthTicketResponse.json();
   assert.equal(youthTicketResponse.status, 200, JSON.stringify(youthTicketPayload));
   assert.equal(youthTicketPayload.ok, true, JSON.stringify(youthTicketPayload));
-  assert.equal(youthTicketPayload.booking_code, 'CHINA-U18-TOTAL-OK');
-  assert.equal(youthTicketPayload.selection_count, 1);
+  assert.equal(youthTicketPayload.booking_code, 'CHINA-U18-TOTALS-OK');
+  assert.equal(youthTicketPayload.initial_selection_count, 2);
+  assert.equal(youthTicketPayload.selection_count, 2);
+  assert.equal(youthTicketPayload.selections.length, 2);
+  assert.ok(youthTicketPayload.selections.every(selection => selection.ok === true));
   assert.equal(youthTicketPayload.selections[0].market_id, '225');
   assert.equal(youthTicketPayload.selections[0].current_line, 172.5);
   assert.equal(youthTicketPayload.selections[0].current_odds, 1.91);
+  assert.equal(youthTicketPayload.selections[1].current_line, 164.5);
   assert.equal(youthCalls.filter(url => url.pathname === '/api/ng/orders/share').length, 1,
-    'exactly one share code must be requested only after the U18 total validates');
+    'exactly one share code must be requested after both U18 totals validate');
   assert.equal(youthCalls.some(url => url.hostname === 'raw.githubusercontent.com'), false,
     'non-NBA U18 totals must not require NBA release evidence');
 
