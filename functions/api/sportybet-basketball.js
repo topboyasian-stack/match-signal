@@ -28,6 +28,26 @@ function getTournaments(payload){
   if(Array.isArray(data?.events))return [{name:String(data?.name||''),events:data.events}];
   return [];
 }
+function readEventId(e){
+  return String(e?.eventId??e?.eventID??e?.event_id??e?.id??e?.matchId??e?.event?.eventId??e?.event?.id??'').trim();
+}
+function readEventStart(e){
+  const value=e?.estimateStartTime??e?.startTime??e?.start_time_ms??e?.start_time??e?.kickoffTime??e?.beginTime??e?.eventDate??e?.date??e?.event?.estimateStartTime??e?.event?.startTime;
+  const numeric=typeof value==='number'?value:Number(String(value??'').trim());
+  if(Number.isFinite(numeric)&&numeric>0)return numeric<100000000000?numeric*1000:numeric;
+  const parsed=Date.parse(String(value??''));
+  return Number.isFinite(parsed)?parsed:null;
+}
+function readTeamName(...values){
+  for(const value of values){
+    if(typeof value==='string'&&value.trim())return value.trim();
+    if(value&&typeof value==='object'){
+      const name=value.name??value.teamName??value.displayName??value.shortName??value.title;
+      if(typeof name==='string'&&name.trim())return name.trim();
+    }
+  }
+  return '';
+}
 export async function onRequestOptions(){return new Response(null,{status:204,headers:headers()})}
 export async function onRequestGet(context){
   const u=new URL(context.request.url);
@@ -39,6 +59,27 @@ export async function onRequestGet(context){
   if(!allTournaments&&tournamentId!==NBA_TOURNAMENT_ID){
     return new Response(JSON.stringify({ok:false,error:'UNSUPPORTED_TOURNAMENT_ID'}),{status:400,headers:headers()});
   }
+  // Cache by canonical query, ignoring browser cache-busters so repeated page loads
+  // do not turn into fresh SportyBet upstream bursts.
+  let feedCache=null,freshCacheKey=null,staleCacheKey=null,staleCached=null;
+  try{
+    feedCache=globalThis.caches&&globalThis.caches.default?globalThis.caches.default:null;
+    if(feedCache){
+      const keyUrl=new URL(u.toString());
+      ['_t','t','timestamp','v'].forEach(k=>keyUrl.searchParams.delete(k));
+      freshCacheKey=new Request(keyUrl.toString(),{method:'GET'});
+      const staleUrl=new URL(keyUrl.toString());
+      staleUrl.searchParams.set('__ms_feed_cache','stale');
+      staleCacheKey=new Request(staleUrl.toString(),{method:'GET'});
+      const fresh=await feedCache.match(freshCacheKey);
+      if(fresh){
+        const response=new Response(fresh.body,{status:fresh.status,headers:new Headers(fresh.headers)});
+        response.headers.set('X-Match-Signal-Cache','HIT');
+        return response;
+      }
+      staleCached=await feedCache.match(staleCacheKey);
+    }
+  }catch(_){feedCache=null;freshCacheKey=null;staleCacheKey=null;staleCached=null;}
   const started=Date.now();
   const requests=[
     {path:'/api/ng/factsCenter/pcUpcomingEvents',marketId:STANDARD_MARKET_IDS},
