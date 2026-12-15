@@ -1498,10 +1498,26 @@ async function handlePost(context) {
       }
       return [...found.values()].find(event => targetFixtureMatches(leg, event)) || null;
     }
-    const manualNbaTotalsPresent = manualMode && hasBasketballTotalsLeg && legs.some(leg => {
-      if (String(leg?.sport || '').toLowerCase() !== 'basketball' ||
-          String(leg?.market || '').toLowerCase() !== 'total' ||
-          String(leg?.market_id || '') !== '225') return false;
+    const manualBasketballTotalsLegs = legs.filter(leg =>
+      String(leg?.sport || '').toLowerCase() === 'basketball' &&
+      String(leg?.market || '').toLowerCase() === 'total' &&
+      String(leg?.market_id || '') === '225'
+    );
+    const unresolvedCompetitionLeg = manualMode && manualBasketballTotalsLegs.some(leg => {
+      const event = eventForManualLeg(leg);
+      if (!event) return false; // Final exact-event validation rejects a missing fixture below.
+      return !String(event?.tournament_id || event?.tournamentId || '').trim() &&
+        !String(event?.tournament || event?.competition || '').trim();
+    });
+    if (unresolvedCompetitionLeg) {
+      return json({
+        ok: false,
+        error: 'BASKETBALL_TOURNAMENT_UNVERIFIED',
+        booking_code_withheld: true,
+        message: 'SportyBet did not identify the competition for this full-game total. Refresh the fixture; no share code was requested.'
+      }, 409);
+    }
+    const manualNbaTotalsPresent = manualMode && hasBasketballTotalsLeg && manualBasketballTotalsLegs.some(leg => {
       const event = eventForManualLeg(leg);
       return Boolean(event && isNbaTournamentEvent(event));
     });
