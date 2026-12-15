@@ -9,8 +9,8 @@ const archive = JSON.parse(read("data/china_u18_history.json"));
 const ui = read("china-u18.js");
 const page = read("china-u18.html");
 
-assert.match(page, /ticket-drawer\.js\?v=20261110-tennis-set-winner2/);
-assert.match(page, /china-u18\.js\?v=20261215-archive-walkforward2/);
+assert.match(page, /ticket-drawer\.js\?v=20261215-market219persist1/);
+assert.match(page, /china-u18\.js\?v=20261215-live-catalogue-cache1/);
 
 function makeEvent({ id, home, away, tournament, hoursAhead = 8 }) {
   return {
