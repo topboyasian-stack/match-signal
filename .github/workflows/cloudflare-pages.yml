@@ -93,6 +93,7 @@ on:
       - 'ticket-drawer.js'
       - 'scripts/test_basketball_desk_contract.mjs'
       - 'scripts/test_china_u18_live_feed.mjs'
+      - 'scripts/test_sportybet_basketball_feed.mjs'
       - 'scripts/test_sportybet_booking_resilience.mjs'
       - 'analyst.html'
       - 'analyst.js'
@@ -159,6 +160,7 @@ jobs:
       - name: Exercise China U18 live feed and shared ticket contracts
         run: |
           node scripts/test_china_u18_live_feed.mjs
+          node scripts/test_sportybet_basketball_feed.mjs
           node scripts/test_basketball_desk_contract.mjs
           node scripts/test_sportybet_booking_resilience.mjs
 
@@ -225,6 +227,8 @@ jobs:
           print("China U18 historical archive schema validated: 40 games, 16 teams.")
           PY
           node scripts/test_china_u18_live_feed.mjs
+          test -s scripts/test_sportybet_basketball_feed.mjs
+          node scripts/test_sportybet_basketball_feed.mjs
           test -s basketball-live.js
           test -s basketball-design.css
           test -s functions/api/sportybet-basketball.js
