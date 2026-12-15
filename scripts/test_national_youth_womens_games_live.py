@@ -24,7 +24,7 @@ class LiveYouthTests(unittest.TestCase):
  def test_settlement_matches_exact_event(self):
   f={"date":"2026-12-17","group":"D","round":2,"home":"Henan U18 Women","away":"Shanghai U18 Women","kickoff_utc":"2026-12-17T07:00:00Z"}; eid=fixture_id(f)
   row={"sport":"football","league":"National Youth Women's Football Games","event_id":eid,"research_only":True,"start_time":f["kickoff_utc"],"pick":"p2","probabilities":{"p1":.15,"draw":.2,"p2":.65},"markets":{"over_under":{"line":2.5,"pick":"over"}}}
-  res={**f,"event_id":eid,"home_goals":0,"away_goals":2,"source_url":SCOREBOARD_URL}
+  res={**f,"event_id":eid,"home_goals":0,"away_goals":3,"source_url":SCOREBOARD_URL}
   got=settle_predictions([row],{"results":[res]},now=datetime(2026,12,17,10,0,tzinfo=timezone.utc))[0]
   self.assertTrue(got["settled"]); self.assertTrue(got["correct"]); self.assertTrue(got["actual_markets"]["over_under_correct"])
  @patch("national_youth_womens_games_live.SESSION.get", side_effect=RuntimeError("offline test"))
