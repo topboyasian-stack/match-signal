@@ -547,7 +547,7 @@ export async function collectBasketballEvents(context, targetIds, timeline = 168
   for (let page = 1; page <= 5 && !targetsComplete(); page++) {
     const remainingMs = deadlineAt == null ? 10000 : deadlineAt - Date.now();
     if (remainingMs < 250) break;
-    const url = new URL('/api/sportybet-basketball?pageSize=100&timeline=' + encodeURIComponent(String(timeline)) + '&pageNum=' + page + '&_t=' + Date.now(), context.request.url);
+    const url = new URL('/api/sportybet-basketball?pageSize=100&timeline=' + encodeURIComponent(String(timeline)) + '&pageNum=' + page + '&all=true&_t=' + Date.now(), context.request.url);
     // Call the sibling Pages Function directly; do not HTTP self-fetch the public hostname.
     const feedRequest = new Request(url.toString(), {
       headers: { 'Accept': 'application/json', 'Cache-Control': 'no-cache' },
