@@ -4,11 +4,11 @@
   "qualified_best_quote_coverage_status": "INCOMPLETE",
   "qualified_best_candidate_pool_rows": 0,
   "qualified_best_model_qualified_rows": 0,
-  "booking_api_status": "NO_FUTURE_BATCH",
+  "booking_api_status": "VERIFIED",
   "qualified_alternatives_status": "ERROR",
   "qualified_alternatives_count": 0,
   "qualified_alternatives": {
-    "verified_at": "2026-12-17T13:27:04.862Z",
+    "verified_at": "2026-12-17T14:44:34.434Z",
     "endpoint": "/api/public/market-alternatives",
     "status": "ERROR",
     "alternative_count": 0,
@@ -18,57 +18,44 @@
   },
   "shared_ticket_drawer_status": "NOT_VERIFIED",
   "provider": "Cloudflare Pages",
-  "source_commit": "b2c7ba018013b054c2a4af467a14a69b9d7b66a5",
-  "verified_at": "2026-12-17T13:27:23.601410+00:00",
-  "live_virtual_feed": {
-    "endpoint": "/api/sportybet-virtual",
-    "verified_at": "2026-12-17T13:27:21.429Z",
-    "status": "LIVE",
-    "events_count": 120,
-    "product_counts": {
-      "efootball_gt": 105,
-      "vfootball": 15
-    },
-    "source_status": {
-      "efootball_live": {
-        "status": "LIVE",
-        "events": 5,
-        "latency_ms": 419,
-        "endpoint": "/api/ng/factsCenter/wapConfigurableIndexLiveEvents"
-      },
-      "vfootball_live": {
-        "status": "LIVE",
-        "events": 5,
-        "latency_ms": 602,
-        "endpoint": "/api/ng/factsCenter/wapConfigurableIndexLiveEvents"
-      },
-      "vfootball": {
-        "status": "LIVE",
-        "events": 10,
-        "latency_ms": 649
-      },
-      "efootball": {
-        "status": "LIVE",
-        "events": 100,
-        "attempts": 2,
-        "retried": true,
-        "latency_ms": 2630,
-        "endpoint": "/api/ng/factsCenter/pcUpcomingEvents",
-        "primary_endpoint": "/api/ng/factsCenter/pcUpcomingEvents"
-      }
-    },
-    "errors": []
-  },
+  "source_commit": "34fc8464131677eea1b79d2bf59d12af885c695f",
+  "verified_at": "2026-12-17T14:44:50.265781+00:00",
+  "live_virtual_feed": {},
   "booking_api": {
-    "verified_at": "2026-12-17T13:27:18.773Z",
-    "status": "NO_FUTURE_BATCH",
-    "http_status": null,
-    "ok": false,
-    "batch_id": null,
-    "selection_count": 0,
+    "verified_at": "2026-12-17T14:44:38.398Z",
+    "status": "VOLATILE_MARKET",
+    "http_status": 409,
+    "ok": true,
+    "batch_id": "DESK-BATCH-02",
+    "selection_count": 2,
     "booking_code_available": false,
-    "error": null,
-    "message": null
+    "error": "EFOOTBALL_SLIP_REJECTED_PARTIAL",
+    "message": "At least one eFootball leg failed current SportyBet validation. No share code was created. Refresh the whole ticket and add the current qualified selections again.",
+    "volatile_market": true,
+    "validation": [
+      {
+        "event_id": "sr:match:BAaKBkn8TfsumLVCmWG6BHQ",
+        "sport": "virtual",
+        "match": "England (steeffant) vs Argentina (Bosko)",
+        "market": "virtual_total",
+        "pick": "England (steeffant) vs Argentina (Bosko) \u2014 O/U under 7.5",
+        "line": 7.5,
+        "ok": false,
+        "excluded": true,
+        "reason": "Event is no longer present in SportyBet current catalogue."
+      },
+      {
+        "event_id": "sr:match:BAaJ4Z9XpdKmAOFzCej1IzA",
+        "sport": "virtual",
+        "match": "Al Nassr (Virtual_13) vs Shanghai Port (Virtual_14)",
+        "market": "virtual_total",
+        "pick": "Al Nassr (Virtual_13) vs Shanghai Port (Virtual_14) \u2014 O/U over 1.5",
+        "line": 1.5,
+        "ok": false,
+        "excluded": true,
+        "reason": "Event is no longer present in SportyBet current catalogue."
+      }
+    ]
   },
   "nba_ticket_gate_probe_status": "NOT_RECORDED",
   "nba_ticket_gate_probe": {},
@@ -79,7 +66,7 @@
     "live_virtual_proxy",
     "virtual_lab_live_snapshot",
     "live_production_data",
-    "booking_api_post_not_verified",
+    "booking_api_post",
     "qualified_best_live_quote_diagnostic_incomplete",
     "nba_ticket_gate_probe_not_verified",
     "qualified_alternatives_not_verified"
