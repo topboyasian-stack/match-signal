@@ -4,11 +4,11 @@
   "qualified_best_quote_coverage_status": "INCOMPLETE",
   "qualified_best_candidate_pool_rows": 0,
   "qualified_best_model_qualified_rows": 0,
-  "booking_api_status": "NO_FUTURE_BATCH",
+  "booking_api_status": "FAIL",
   "qualified_alternatives_status": "ERROR",
   "qualified_alternatives_count": 0,
   "qualified_alternatives": {
-    "verified_at": "2026-12-17T16:43:17.692Z",
+    "verified_at": "2026-12-17T17:01:01.202Z",
     "endpoint": "/api/public/market-alternatives",
     "status": "ERROR",
     "alternative_count": 0,
@@ -18,57 +18,61 @@
   },
   "shared_ticket_drawer_status": "NOT_VERIFIED",
   "provider": "Cloudflare Pages",
-  "source_commit": "50a881f5ebf60ea2357eecb9076ce83ec1c1b73c",
-  "verified_at": "2026-12-17T16:44:04.124989+00:00",
+  "source_commit": "07976e17c042caa35271df606f7520f1aafcfe35",
+  "verified_at": "2026-12-17T17:01:21.341221+00:00",
   "live_virtual_feed": {
     "endpoint": "/api/sportybet-virtual",
-    "verified_at": "2026-12-17T16:44:01.549Z",
+    "verified_at": "2026-12-17T17:01:14.449Z",
     "status": "LIVE",
-    "events_count": 120,
+    "events_count": 30,
     "product_counts": {
-      "vfootball": 15,
-      "efootball_gt": 105
+      "efootball_gt": 15,
+      "vfootball": 15
     },
     "source_status": {
-      "vfootball_live": {
-        "status": "LIVE",
-        "events": 5,
-        "latency_ms": 354,
-        "endpoint": "/api/ng/factsCenter/wapConfigurableIndexLiveEvents"
-      },
       "efootball_live": {
         "status": "LIVE",
         "events": 5,
-        "latency_ms": 386,
+        "latency_ms": 227,
         "endpoint": "/api/ng/factsCenter/wapConfigurableIndexLiveEvents"
       },
       "vfootball": {
         "status": "LIVE",
         "events": 10,
-        "latency_ms": 746
+        "latency_ms": 309
+      },
+      "vfootball_live": {
+        "status": "LIVE",
+        "events": 5,
+        "latency_ms": 370,
+        "endpoint": "/api/ng/factsCenter/wapConfigurableIndexLiveEvents"
       },
       "efootball": {
         "status": "LIVE",
-        "events": 100,
-        "attempts": 1,
-        "retried": false,
-        "latency_ms": 1789,
-        "endpoint": "/api/ng/factsCenter/pcUpcomingEvents",
-        "primary_endpoint": "/api/ng/factsCenter/pcUpcomingEvents"
+        "events": 10,
+        "attempts": 2,
+        "retried": true,
+        "latency_ms": 704,
+        "endpoint": "/api/ng/factsCenter/wapConfigurableUpcomingEvents",
+        "primary_endpoint": "/api/ng/factsCenter/pcUpcomingEvents",
+        "fallback_attempted": true,
+        "fallback_used": true,
+        "fallback_endpoint": "/api/ng/factsCenter/wapConfigurableUpcomingEvents"
       }
     },
     "errors": []
   },
   "booking_api": {
-    "verified_at": "2026-12-17T16:43:59.725Z",
-    "status": "NO_FUTURE_BATCH",
-    "http_status": null,
+    "verified_at": "2026-12-17T17:01:09.489Z",
+    "status": "FAIL",
+    "http_status": 503,
     "ok": false,
-    "batch_id": null,
-    "selection_count": 0,
+    "batch_id": "DESK-BATCH-03",
+    "selection_count": 2,
     "booking_code_available": false,
     "error": null,
-    "message": null
+    "message": null,
+    "volatile_market": false
   },
   "nba_ticket_gate_probe_status": "NOT_RECORDED",
   "nba_ticket_gate_probe": {},
