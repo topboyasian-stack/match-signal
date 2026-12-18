@@ -1,26 +1,26 @@
 {
-  "generated_at": "2026-12-18T00:57:26.800785+00:00",
+  "generated_at": "2026-12-18T01:39:51.908791+00:00",
   "status": "DEGRADED",
   "critical_issues": 0,
-  "warning_issues": 2,
+  "warning_issues": 3,
   "info_issues": 1,
   "checks": [
     {
       "engine": "core_prediction_pipeline",
       "status": "PASS",
-      "age_hours": 0.11,
+      "age_hours": 0.81,
       "threshold_hours": 4
     },
     {
       "engine": "odds_builder",
       "status": "PASS",
-      "age_hours": 0.05,
+      "age_hours": 0.02,
       "threshold_hours": 8
     },
     {
       "engine": "expansion",
       "status": "PASS",
-      "age_hours": 1.9,
+      "age_hours": 0.05,
       "threshold_hours": 4
     },
     {
@@ -37,25 +37,25 @@
     },
     {
       "engine": "virtual_participant_history",
-      "status": "PASS",
-      "max_input_age_minutes": 5.4,
-      "virtual_lab_status_age_minutes": 6.4,
+      "status": "STALE",
+      "max_input_age_minutes": 47.5,
+      "virtual_lab_status_age_minutes": 48.9,
       "threshold_minutes": 30.0,
       "stale_inputs": []
     },
     {
       "engine": "tennis_forward_discovery",
       "status": "PASS",
-      "age_hours": 2.56,
+      "age_hours": 3.26,
       "threshold_hours": 8
     },
     {
       "engine": "virtual_live_feed",
       "status": "PASS",
-      "age_hours": 0.12,
+      "age_hours": 0.03,
       "threshold_hours": 0.5,
       "heartbeat_source": "virtual_lab_live.json",
-      "events_count": 120
+      "events_count": 220
     },
     {
       "engine": "nba_live_observation_recorder",
@@ -85,8 +85,8 @@
         "nba_totals_desk": {
           "status": "LIVE_EXPERIMENTAL",
           "paper_only": true,
-          "historical_events": 1235,
-          "current_fixtures": 70
+          "historical_events": 1233,
+          "current_fixtures": 57
         },
         "pdl_experimental_prediction_feed": {
           "status": "CURRENT",
@@ -94,14 +94,19 @@
           "historical_rows_last_success": 94,
           "upcoming_rows_last_success": 3,
           "published_prediction_rows": 3,
-          "last_attempt_at": "2026-12-17T22:29:32.100167+00:00",
-          "last_successful_update_at": "2026-12-17T22:29:32.100167+00:00",
+          "last_attempt_at": "2026-12-18T01:39:36.485353+00:00",
+          "last_successful_update_at": "2026-12-18T01:39:36.485353+00:00",
           "last_error": null
         }
       }
     }
   ],
   "issues": [
+    {
+      "code": "VIRTUAL_PARTICIPANT_HISTORY_STALE",
+      "severity": "warning",
+      "detail": "input older than 30 minutes: participant_lifecycle, collector_status, model_evaluation; oldest participant/settlement/model input is 47.5 minutes old; virtual_lab_status.json is 48.9 minutes old; current eFootball/virtual predictions must remain withheld until the source collector publishes fresh data"
+    },
     {
       "code": "NBA_LIVE_OBSERVATION_STALE",
       "severity": "warning",
@@ -121,11 +126,11 @@
   "policy": "Proactive operational guard. Visibility is never reduced to zero just because an evidence gate is unmet.",
   "paper_only": true,
   "prediction_desk_filters": {
-    "past_kickoff_rows_hidden": 169,
+    "past_kickoff_rows_hidden": 163,
     "stale_live_flags_hidden": 0,
     "expired_settled_rows_hidden": 0,
     "virtual_market_rows_held_for_kickoff_window": 0,
-    "virtual_rows_held_for_stale_participant_history": 0,
-    "virtual_rows_held_for_recent_product_drawdown": 84
+    "virtual_rows_held_for_stale_participant_history": 810,
+    "virtual_rows_held_for_recent_product_drawdown": 139
   }
 }
