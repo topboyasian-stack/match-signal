@@ -4,38 +4,24 @@
   "qualified_best_quote_coverage_status": "INCOMPLETE",
   "qualified_best_candidate_pool_rows": 0,
   "qualified_best_model_qualified_rows": 0,
-  "booking_api_status": "FAIL",
+  "booking_api_status": "VERIFIED",
   "qualified_alternatives_status": "READY",
-  "qualified_alternatives_count": 59,
+  "qualified_alternatives_count": 57,
   "qualified_alternatives": {
-    "verified_at": "2026-12-18T06:11:47.823Z",
+    "verified_at": "2026-12-18T06:26:08.362Z",
     "endpoint": "/api/public/market-alternatives",
     "api_status": "OK",
     "status": "READY",
-    "alternative_count": 59,
-    "visible_candidate_count": 104,
-    "unique_fixture_count": 56,
-    "builder_qualified_count": 1,
-    "research_only_count": 103,
+    "alternative_count": 57,
+    "visible_candidate_count": 98,
+    "unique_fixture_count": 54,
+    "builder_qualified_count": 0,
+    "research_only_count": 98,
     "sports": [
       "efootball",
       "football"
     ],
     "sample": [
-      {
-        "sport": "efootball",
-        "product": "efootball_gt",
-        "event_id": "sr:match:BAaJ9unEYcACZESrl4dUAjg",
-        "match": "Atleti (Virtual_5) vs Athletic Club (Virtual_1)",
-        "market": "total",
-        "pick": "over",
-        "line": 3.5,
-        "odds": 2.9,
-        "probability": 0.728261,
-        "start_time": "2026-12-18T06:24:00+00:00",
-        "quote_status": "STALE",
-        "qualification_status": "RESEARCH_ONLY_QUOTE_NOT_CURRENT"
-      },
       {
         "sport": "football",
         "product": null,
@@ -91,25 +77,104 @@
         "start_time": "2026-12-18T06:48:00+00:00",
         "quote_status": "STALE",
         "qualification_status": "RESEARCH_ONLY_QUOTE_NOT_CURRENT"
+      },
+      {
+        "sport": "efootball",
+        "product": "efootball_gt",
+        "event_id": "sr:match:BAaJ9uopSe7aODfnGZoAo9g",
+        "match": "Atleti (Virtual_5) vs Villarreal (Virtual_4)",
+        "market": "total",
+        "pick": "over",
+        "line": 3.5,
+        "odds": 2.9,
+        "probability": 0.728261,
+        "start_time": "2026-12-18T07:00:00+00:00",
+        "quote_status": "STALE",
+        "qualification_status": "RESEARCH_ONLY_QUOTE_NOT_CURRENT"
       }
     ]
   },
   "shared_ticket_drawer_status": "READY",
   "provider": "Cloudflare Pages",
-  "source_commit": "64d4fbaab04f736081a464efd46d0ab862819796",
-  "verified_at": "2026-12-18T06:12:14.057137+00:00",
-  "live_virtual_feed": {},
+  "source_commit": "77cc2a13b1fe25753d89fbcaea337bf0ce986c3c",
+  "verified_at": "2026-12-18T06:26:31.031722+00:00",
+  "live_virtual_feed": {
+    "endpoint": "/api/sportybet-virtual",
+    "verified_at": "2026-12-18T06:26:29.047Z",
+    "status": "LIVE",
+    "events_count": 30,
+    "product_counts": {
+      "efootball_gt": 15,
+      "vfootball": 15
+    },
+    "source_status": {
+      "efootball_live": {
+        "status": "LIVE",
+        "events": 5,
+        "latency_ms": 322,
+        "endpoint": "/api/ng/factsCenter/wapConfigurableIndexLiveEvents"
+      },
+      "vfootball": {
+        "status": "LIVE",
+        "events": 10,
+        "latency_ms": 341
+      },
+      "vfootball_live": {
+        "status": "LIVE",
+        "events": 5,
+        "latency_ms": 430,
+        "endpoint": "/api/ng/factsCenter/wapConfigurableIndexLiveEvents"
+      },
+      "efootball": {
+        "status": "LIVE",
+        "events": 10,
+        "attempts": 2,
+        "retried": true,
+        "latency_ms": 989,
+        "endpoint": "/api/ng/factsCenter/wapConfigurableUpcomingEvents",
+        "primary_endpoint": "/api/ng/factsCenter/pcUpcomingEvents",
+        "fallback_attempted": true,
+        "fallback_used": true,
+        "fallback_endpoint": "/api/ng/factsCenter/wapConfigurableUpcomingEvents"
+      }
+    },
+    "errors": []
+  },
   "booking_api": {
-    "verified_at": "2026-12-18T06:12:07.609Z",
-    "status": "FAIL",
-    "http_status": 503,
-    "ok": false,
-    "batch_id": "DESK-BATCH-01",
-    "selection_count": 3,
+    "verified_at": "2026-12-18T06:26:19.021Z",
+    "status": "VOLATILE_MARKET",
+    "http_status": 409,
+    "ok": true,
+    "batch_id": "DESK-BATCH-03",
+    "selection_count": 2,
     "booking_code_available": false,
-    "error": null,
-    "message": null,
-    "volatile_market": false
+    "error": "EFOOTBALL_SLIP_REJECTED_PARTIAL",
+    "message": "At least one eFootball leg failed current SportyBet validation. No share code was created. Refresh the whole ticket and add the current qualified selections again.",
+    "volatile_market": true,
+    "validation": [
+      {
+        "event_id": "sr:match:BAaKDrG5qfz2yI-xfPJ5S-w",
+        "sport": "virtual",
+        "match": "Newcastle (Legion) vs Man Utd (Kril)",
+        "market": "virtual_total",
+        "pick": "Newcastle (Legion) vs Man Utd (Kril) \u2014 O/U under 5.5",
+        "line": 5.5,
+        "ok": false,
+        "excluded": true,
+        "reason": "Event is no longer present in SportyBet current catalogue."
+      },
+      {
+        "event_id": "sr:match:BAaJ9vARhcxi1jFpU4DdmAw",
+        "sport": "virtual",
+        "match": "Ulsan HD FC (Virtual_12) vs FC Seoul (Virtual_15)",
+        "market": "virtual_total",
+        "pick": "Ulsan HD FC (Virtual_12) vs FC Seoul (Virtual_15) \u2014 O/U over 1.5",
+        "line": 1.5,
+        "ok": false,
+        "excluded": true,
+        "reason": "Event is no longer present in SportyBet current catalogue."
+      }
+    ]
   },
   "nba_ticket_gate_probe_status": "NOT_RECORDED",
   "nba_ticket_gate_probe": {},
@@ -120,7 +185,7 @@
     "live_virtual_proxy",
     "virtual_lab_live_snapshot",
     "live_production_data",
-    "booking_api_post_not_verified",
+    "booking_api_post",
     "qualified_best_live_quote_diagnostic_incomplete",
     "nba_ticket_gate_probe_not_verified",
     "qualified_alternatives_live"
