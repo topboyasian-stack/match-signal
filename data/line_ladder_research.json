@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T05:29:44.606473+00:00",
+  "generated_at": "2026-12-18T05:38:10.660713+00:00",
   "version": "1.0.0-shadow",
   "mode": "PAPER_RESEARCH_ONLY",
   "status": "SHADOW_RESEARCH_ONLY",
@@ -11,11 +11,11 @@
   "inputs": {
     "history_rows": 30000,
     "normalized_observations": 23684,
-    "builder_generated_at": "2026-12-18T05:29:31.094424+00:00",
+    "builder_generated_at": "2026-12-18T05:37:59.009552+00:00",
     "live_updated_at": "2026-12-18T05:02:43.173728+00:00",
     "live_status": "LIVE",
     "live_events": 30,
-    "desk_events": 48
+    "desk_events": 555
   },
   "policy": {
     "anchor_min_probability": 0.8,
@@ -1155,9 +1155,58 @@
       }
     }
   ],
-  "current_anchor_count": 0,
-  "current_anchor_sources": [],
-  "current_anchors": [],
+  "current_anchor_count": 1,
+  "current_anchor_sources": [
+    "desk_directional_anchors"
+  ],
+  "current_anchors": [
+    {
+      "source": "desk_directional_anchors",
+      "product": "efootball_gt",
+      "competition": "GT Leagues",
+      "event_id": "sr:match:77945934",
+      "match": "FC Inter Milano (Jose) vs FC Barcelona (Habibi)",
+      "anchor_line": 6.0,
+      "anchor_side": "under",
+      "anchor_model_probability": 0.8558,
+      "anchor_current_odds": 1.96,
+      "start_time": "2026-12-18T05:45:00+00:00",
+      "desk_model_probability": 0.8558,
+      "live_snapshot_at": "2026-12-18T05:02:43.173728+00:00",
+      "anchor_historical_evidence": {
+        "scope": "product_line",
+        "n": 13,
+        "wins": 6,
+        "hit_rate": 0.461538,
+        "avg_odds": 1.693077,
+        "roi": -0.223846
+      },
+      "safe_rungs": [
+        {
+          "line": 6.5,
+          "side": "under",
+          "sportybet": {
+            "odds": 1.69,
+            "de_vig_probability": 0.5331491712707183,
+            "fair_odds": 1.704663212435233,
+            "expected_roi": -0.008601823708206613,
+            "edge_vs_de_vig": 0.053476968546910975
+          },
+          "estimated_probability": 0.586626,
+          "historical_evidence": {
+            "scope": "product_line",
+            "n": 658,
+            "wins": 386,
+            "hit_rate": 0.586626,
+            "avg_odds": 1.565274,
+            "roi": -0.093754
+          },
+          "estimation_method": "historical_safe_line_rate",
+          "shadow_value_eligible": false
+        }
+      ]
+    }
+  ],
   "shadow_value_candidates": [],
   "promotion_gate": {
     "status": "HOLD",
