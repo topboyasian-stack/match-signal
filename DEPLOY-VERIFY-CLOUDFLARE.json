@@ -4,19 +4,19 @@
   "qualified_best_quote_coverage_status": "INCOMPLETE",
   "qualified_best_candidate_pool_rows": 0,
   "qualified_best_model_qualified_rows": 0,
-  "booking_api_status": "NO_FUTURE_BATCH",
+  "booking_api_status": "VERIFIED",
   "qualified_alternatives_status": "READY",
-  "qualified_alternatives_count": 18,
+  "qualified_alternatives_count": 55,
   "qualified_alternatives": {
-    "verified_at": "2026-12-17T23:16:49.343Z",
+    "verified_at": "2026-12-18T00:09:31.864Z",
     "endpoint": "/api/public/market-alternatives",
     "api_status": "OK",
     "status": "READY",
-    "alternative_count": 18,
-    "visible_candidate_count": 52,
-    "unique_fixture_count": 17,
+    "alternative_count": 55,
+    "visible_candidate_count": 79,
+    "unique_fixture_count": 50,
     "builder_qualified_count": 0,
-    "research_only_count": 52,
+    "research_only_count": 79,
     "sports": [
       "efootball",
       "football"
@@ -96,11 +96,11 @@
   },
   "shared_ticket_drawer_status": "READY",
   "provider": "Cloudflare Pages",
-  "source_commit": "69fec6d996278971e37d881b3ed0548c7e8a835d",
-  "verified_at": "2026-12-17T23:16:55.479700+00:00",
+  "source_commit": "8560842c04ba4ac932081c1a03eb03d5924b2633",
+  "verified_at": "2026-12-18T00:09:56.335704+00:00",
   "live_virtual_feed": {
     "endpoint": "/api/sportybet-virtual",
-    "verified_at": "2026-12-17T23:16:53.293Z",
+    "verified_at": "2026-12-18T00:09:50.628Z",
     "status": "LIVE",
     "events_count": 120,
     "product_counts": {
@@ -111,26 +111,26 @@
       "efootball_live": {
         "status": "LIVE",
         "events": 5,
-        "latency_ms": 281,
-        "endpoint": "/api/ng/factsCenter/wapConfigurableIndexLiveEvents"
-      },
-      "vfootball_live": {
-        "status": "LIVE",
-        "events": 5,
-        "latency_ms": 299,
+        "latency_ms": 692,
         "endpoint": "/api/ng/factsCenter/wapConfigurableIndexLiveEvents"
       },
       "vfootball": {
         "status": "LIVE",
         "events": 10,
-        "latency_ms": 516
+        "latency_ms": 805
+      },
+      "vfootball_live": {
+        "status": "LIVE",
+        "events": 5,
+        "latency_ms": 994,
+        "endpoint": "/api/ng/factsCenter/wapConfigurableIndexLiveEvents"
       },
       "efootball": {
         "status": "LIVE",
         "events": 100,
-        "attempts": 1,
-        "retried": false,
-        "latency_ms": 1609,
+        "attempts": 2,
+        "retried": true,
+        "latency_ms": 2388,
         "endpoint": "/api/ng/factsCenter/pcUpcomingEvents",
         "primary_endpoint": "/api/ng/factsCenter/pcUpcomingEvents"
       }
@@ -138,15 +138,40 @@
     "errors": []
   },
   "booking_api": {
-    "verified_at": "2026-12-17T23:16:51.660Z",
-    "status": "NO_FUTURE_BATCH",
-    "http_status": null,
-    "ok": false,
-    "batch_id": null,
-    "selection_count": 0,
+    "verified_at": "2026-12-18T00:09:44.607Z",
+    "status": "VOLATILE_MARKET",
+    "http_status": 409,
+    "ok": true,
+    "batch_id": "DESK-BATCH-01",
+    "selection_count": 2,
     "booking_code_available": false,
-    "error": null,
-    "message": null
+    "error": "EFOOTBALL_SLIP_REJECTED_PARTIAL",
+    "message": "At least one eFootball leg failed current SportyBet validation. No share code was created. Refresh the whole ticket and add the current qualified selections again.",
+    "volatile_market": true,
+    "validation": [
+      {
+        "event_id": "sr:match:BAaJ-5TtCc9e|2607uuQ2vA",
+        "sport": "virtual",
+        "match": "Man City (Kostolom89) vs River Plate (Groma)",
+        "market": "virtual_total",
+        "pick": "Man City (Kostolom89) vs River Plate (Groma) \u2014 O/U under 5.5",
+        "line": 5.5,
+        "ok": false,
+        "excluded": true,
+        "reason": "Event is no longer present in SportyBet current catalogue."
+      },
+      {
+        "event_id": "sr:match:BAaJ-5R3weI6MKNDjOqKQXQ",
+        "sport": "virtual",
+        "match": "Boca Juniors (Andrew) vs Paris (pimchik)",
+        "market": "virtual_total",
+        "pick": "Boca Juniors (Andrew) vs Paris (pimchik) \u2014 O/U under 5.5",
+        "line": 5.5,
+        "ok": false,
+        "excluded": true,
+        "reason": "Event is no longer present in SportyBet current catalogue."
+      }
+    ]
   },
   "nba_ticket_gate_probe_status": "NOT_RECORDED",
   "nba_ticket_gate_probe": {},
@@ -157,7 +182,7 @@
     "live_virtual_proxy",
     "virtual_lab_live_snapshot",
     "live_production_data",
-    "booking_api_post_not_verified",
+    "booking_api_post",
     "qualified_best_live_quote_diagnostic_incomplete",
     "nba_ticket_gate_probe_not_verified",
     "qualified_alternatives_live"
