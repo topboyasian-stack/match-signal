@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T02:30:42.929228+00:00",
+  "generated_at": "2026-12-19T02:49:04.547087+00:00",
   "paper_only": true,
   "experiment": "NBA_TOTALS_EMPIRICAL_RESIDUAL_VALUE_V3",
   "model_version": "nba-total-v5.1-pace-efficiency-calibrated",
@@ -14682,10 +14682,10 @@
   "prospective_pregame_snapshot_coverage": {
     "cutoff_utc": "2026-11-02T02:00:00+00:00",
     "snapshot_source": "data/nba_totals_publication_snapshots.json",
-    "prospective_v5_snapshot_records": 17488,
-    "prospective_unique_fixtures_with_any_snapshot": 318,
-    "prospective_verified_fresh_market_225_snapshot_records": 17488,
-    "prospective_unique_fixtures_with_verified_fresh_market_225_snapshot": 318,
+    "prospective_v5_snapshot_records": 17490,
+    "prospective_unique_fixtures_with_any_snapshot": 320,
+    "prospective_verified_fresh_market_225_snapshot_records": 17490,
+    "prospective_unique_fixtures_with_verified_fresh_market_225_snapshot": 320,
     "prospective_settled_unique_market_selections": 204,
     "prospective_settled_selections_with_exact_snapshot_match": 204,
     "prospective_settled_selections_missing_or_mismatched_snapshot": 0,
@@ -14697,11 +14697,11 @@
   "prospective_probability_fixture_coverage": {
     "cutoff_utc": "2026-11-02T02:00:00+00:00",
     "source": "data/nba_totals_probability_settlements.json",
-    "candidate_unique_events": 307,
-    "valid_unique_settled_fixtures": 307,
-    "binary_scored_unique_fixtures": 307,
+    "candidate_unique_events": 308,
+    "valid_unique_settled_fixtures": 308,
+    "binary_scored_unique_fixtures": 308,
     "push_fixtures_excluded_from_binary_scores": 0,
-    "neutral_no_bet_fixtures_included": 175,
+    "neutral_no_bet_fixtures_included": 176,
     "directional_selection_fixtures_also_tracked_in_bet_ledger": 132,
     "snapshot_linkage_failures": [],
     "snapshot_linkage_failure_count": 0,
@@ -19927,15 +19927,32 @@
       "line": 213.5,
       "pick": "over",
       "probability_validation_only": true
+    },
+    {
+      "event_id": "401910135",
+      "settled_result": "under",
+      "model_probability": {
+        "over": 0.5532646048109966,
+        "under": 0.44673539518900346,
+        "push": 0.0
+      },
+      "market_no_vig_probability": {
+        "over": 0.5,
+        "under": 0.5
+      },
+      "publication_snapshot_id": "nba-total-pub:b81aa07e51766a8040cfb14f",
+      "line": 219.5,
+      "pick": null,
+      "probability_validation_only": true
     }
   ],
   "prospective_probability_score_summary": {
-    "n": 307,
+    "n": 308,
     "pushes_excluded_from_binary_metrics": 0,
-    "model_brier": 0.255682,
-    "market_no_vig_brier": 0.250623,
-    "model_log_loss": 0.705102,
-    "market_no_vig_log_loss": 0.694392,
+    "model_brier": 0.255846,
+    "market_no_vig_brier": 0.250621,
+    "model_log_loss": 0.705429,
+    "market_no_vig_log_loss": 0.694388,
     "over_probability_buckets": [
       {
         "range": "0.3-0.4",
@@ -19951,9 +19968,9 @@
       },
       {
         "range": "0.5-0.6",
-        "n": 157,
+        "n": 158,
         "mean_model_over_probability": 0.5518,
-        "observed_over_rate": 0.4777
+        "observed_over_rate": 0.4747
       },
       {
         "range": "0.6-0.7",
@@ -25664,13 +25681,98 @@
   },
   "archived_history_rows_with_any_market_data": 0,
   "historical_market_line_backtest_available": false,
-  "upcoming_exact_fresh_market_225_value_diagnostics": [],
-  "upcoming_value_diagnostics_count": 0,
-  "upcoming_predictions_without_exact_fresh_pair": 42,
+  "upcoming_exact_fresh_market_225_value_diagnostics": [
+    {
+      "event_id": "401910146",
+      "matchup": "Atlanta Hawks vs Orlando Magic",
+      "start_time": "2026-12-20T00:00:00+00:00",
+      "quote_timestamp": "2026-12-19T02:47:31.516000+00:00",
+      "quote_age_minutes": 1.5505,
+      "forecast_total": 220.674,
+      "sportybet_line": 218.5,
+      "over_odds": 1.87,
+      "under_odds": 1.94,
+      "model_probability": {
+        "over": 0.5945,
+        "under": 0.4055,
+        "push": 0.0
+      },
+      "market_no_vig_probability": {
+        "over": 0.5092,
+        "under": 0.4908
+      },
+      "model_probability_conditional_on_no_push": {
+        "over": 0.5945,
+        "under": 0.4055
+      },
+      "model_probability_edge": {
+        "over": 0.0853,
+        "under": -0.0853
+      },
+      "expected_value_per_unit": {
+        "over": 0.1117,
+        "under": -0.2133
+      },
+      "bootstrap_95_lower_bound": {
+        "over_probability_edge": 0.0303,
+        "under_probability_edge": -0.1404,
+        "over_expected_value": 0.0089,
+        "under_expected_value": -0.3202,
+        "method": "deterministic paired empirical-residual bootstrap; 4,000 resamples"
+      },
+      "calibration_check": "PASS",
+      "decision": "NO BET",
+      "decision_is_authorized_for_betting": false
+    },
+    {
+      "event_id": "401910147",
+      "matchup": "Dallas Mavericks vs Chicago Bulls",
+      "start_time": "2026-12-20T01:00:00+00:00",
+      "quote_timestamp": "2026-12-19T02:47:31.516000+00:00",
+      "quote_age_minutes": 1.5505,
+      "forecast_total": 226.9898,
+      "sportybet_line": 228.5,
+      "over_odds": 1.94,
+      "under_odds": 1.87,
+      "model_probability": {
+        "over": 0.5395,
+        "under": 0.4605,
+        "push": 0.0
+      },
+      "market_no_vig_probability": {
+        "over": 0.4908,
+        "under": 0.5092
+      },
+      "model_probability_conditional_on_no_push": {
+        "over": 0.5395,
+        "under": 0.4605
+      },
+      "model_probability_edge": {
+        "over": 0.0487,
+        "under": -0.0487
+      },
+      "expected_value_per_unit": {
+        "over": 0.0467,
+        "under": -0.1389
+      },
+      "bootstrap_95_lower_bound": {
+        "over_probability_edge": -0.0097,
+        "under_probability_edge": -0.1037,
+        "over_expected_value": -0.0667,
+        "under_expected_value": -0.2417,
+        "method": "deterministic paired empirical-residual bootstrap; 4,000 resamples"
+      },
+      "calibration_check": "PASS",
+      "decision": "NO BET",
+      "decision_is_authorized_for_betting": false
+    }
+  ],
+  "upcoming_value_diagnostics_count": 2,
+  "upcoming_predictions_without_exact_fresh_pair": 40,
   "prospective_settled_market_bets_after_cutoff": 204,
   "prospective_minimum_sample_reached": true,
-  "prospective_probability_scored_unique_fixtures": 307,
-  "prospective_probability_settled_unique_fixtures": 307,
+  "prospective_probability_scored_unique_fixtures": 308,
+  "prospective_probability_settled_unique_fixtures": 308,
   "prospective_probability_validation_sample_met": true,
   "live_value_decisions_authorized": false,
   "release_decision": "RESEARCH_ONLY",
@@ -25678,12 +25780,12 @@
   "market_prices_used_as_model_inputs": false,
   "source_data_fingerprint": {
     "data/nba_history.json": "0e3ff63c1711f3aee4aa386f87da87a9a735c0b955be74588edca7e1dd022f9e",
-    "data/nba_predictions.json": "374048cf136d487dbcc6d389068832c539ced4238f35a17775ea58b28fe09167",
-    "data/nba_totals_ledger.json": "73dcf0e4d8e1f7101fc032ea2fd54759b8bedf1b1b733721582fcc622c404e7f",
-    "data/nba_totals_publication_snapshots.json": "a83663239396d85c33b4554a5e7e39e4c66777473c4acb11328de52f1bf8f94e",
-    "data/nba_totals_probability_settlements.json": "c206030419a0f2ca2acf75420d0ee2e39e6547683ef0f460673213f8acfef506",
-    "data/nba_totals_price_capture_status.json": "183357a36a8b201dab250bad61a15761dac1c411d2ac0241bce059b1bb76d323",
-    "data/nba_totals_oos_value_test.json": "8b8577d91c0ec40b34d3f0c4b03db1074680f3bbc5dcc1356fadf2b419943a56",
+    "data/nba_predictions.json": "486cd8cf1bd7d71083f0c66c740f55bee3de4894543eadc714ce67bba1299745",
+    "data/nba_totals_ledger.json": "ca3edc3fdcf4e2999392f2b3e19ac4c29c56b8cba619cd025a630e32690c5c2e",
+    "data/nba_totals_publication_snapshots.json": "96ea6d27c42936ccf4b0d1d6693f184e89bc586ad701f125443605bfefec44ae",
+    "data/nba_totals_probability_settlements.json": "560ab823f0eecc552b886bebfbd9a1d4f17e6370367e975f3d0b20715a7ef5d2",
+    "data/nba_totals_price_capture_status.json": "cc9864b7a2f91f4ab8419a8f2fcb519d07474a405fb4db2aec6efa8914defd76",
+    "data/nba_totals_oos_value_test.json": "b42a92e1ed425fcec12fe8a96154dcedd47d6c50161a1ca8288862e3df6818b8",
     "scripts/expansion_pipeline.py": "b31be5dd45d79b4937f08fbe80b550e80c9add4c4c976b588197f1aa8b1fdbf3",
     "scripts/nba_totals_walk_forward.py": "3decae0437d5e19de07c5866097c2c996d15f0d701b94cee98d283e194d6172f",
     "scripts/refresh_nba_totals_oos_report.py": "5a0062724f2473bf390e8b8898b93dd98ed4db2759645ff62a46a6dfb8ad1ed0",
