@@ -4,19 +4,19 @@
   "qualified_best_quote_coverage_status": "INCOMPLETE",
   "qualified_best_candidate_pool_rows": 0,
   "qualified_best_model_qualified_rows": 0,
-  "booking_api_status": "FAIL",
+  "booking_api_status": "VERIFIED",
   "qualified_alternatives_status": "READY",
-  "qualified_alternatives_count": 159,
+  "qualified_alternatives_count": 167,
   "qualified_alternatives": {
-    "verified_at": "2026-12-19T07:17:57.141Z",
+    "verified_at": "2026-12-19T07:35:30.070Z",
     "endpoint": "/api/public/market-alternatives",
     "api_status": "OK",
     "status": "READY",
-    "alternative_count": 159,
-    "visible_candidate_count": 160,
-    "unique_fixture_count": 121,
-    "builder_qualified_count": 5,
-    "research_only_count": 155,
+    "alternative_count": 167,
+    "visible_candidate_count": 168,
+    "unique_fixture_count": 125,
+    "builder_qualified_count": 4,
+    "research_only_count": 164,
     "sports": [
       "efootball",
       "football"
@@ -96,61 +96,88 @@
   },
   "shared_ticket_drawer_status": "READY",
   "provider": "Cloudflare Pages",
-  "source_commit": "7e922a1432cfff35ff0ea0d3024509b286a863e4",
-  "verified_at": "2026-12-19T07:18:33.131697+00:00",
+  "source_commit": "119ef9ee522ba2adb8ed1e7d1b90c7b68221dc88",
+  "verified_at": "2026-12-19T07:36:02.906617+00:00",
   "live_virtual_feed": {
     "endpoint": "/api/sportybet-virtual",
-    "verified_at": "2026-12-19T07:18:30.700Z",
+    "verified_at": "2026-12-19T07:36:00.282Z",
     "status": "LIVE",
-    "events_count": 30,
+    "events_count": 20,
     "product_counts": {
-      "efootball_gt": 15,
+      "efootball_gt": 5,
       "vfootball": 15
     },
     "source_status": {
       "efootball_live": {
         "status": "LIVE",
         "events": 5,
-        "latency_ms": 516,
+        "latency_ms": 508,
+        "endpoint": "/api/ng/factsCenter/wapConfigurableIndexLiveEvents"
+      },
+      "vfootball_live": {
+        "status": "LIVE",
+        "events": 5,
+        "latency_ms": 711,
         "endpoint": "/api/ng/factsCenter/wapConfigurableIndexLiveEvents"
       },
       "vfootball": {
         "status": "LIVE",
         "events": 10,
-        "latency_ms": 542
-      },
-      "vfootball_live": {
-        "status": "LIVE",
-        "events": 5,
-        "latency_ms": 583,
-        "endpoint": "/api/ng/factsCenter/wapConfigurableIndexLiveEvents"
+        "latency_ms": 883
       },
       "efootball": {
-        "status": "LIVE",
-        "events": 10,
+        "status": "ERROR",
+        "events": 0,
         "attempts": 2,
         "retried": true,
-        "latency_ms": 1346,
-        "endpoint": "/api/ng/factsCenter/wapConfigurableUpcomingEvents",
+        "latency_ms": 1197,
+        "endpoint": "/api/ng/factsCenter/pcUpcomingEvents",
         "primary_endpoint": "/api/ng/factsCenter/pcUpcomingEvents",
         "fallback_attempted": true,
-        "fallback_used": true,
-        "fallback_endpoint": "/api/ng/factsCenter/wapConfigurableUpcomingEvents"
+        "fallback_used": false,
+        "fallback_endpoint": "/api/ng/factsCenter/wapConfigurableUpcomingEvents",
+        "error": "primary /api/ng/factsCenter/pcUpcomingEvents failed or was empty: /api/ng/factsCenter/pcUpcomingEvents bizCode 19411; fallback /api/ng/factsCenter/wapConfigurableUpcomingEvents failed: /api/ng/factsCenter/wapConfigurableUpcomingEvents HTTP 403 <!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.01 Transitional//EN\" \"http://www.w3.org/TR/html4/loose.dtd\">\n<HTML><HEAD><META HTTP-EQUIV=\"Content-Type\" CONTENT=\"text/html; charset=iso-8"
       }
     },
-    "errors": []
+    "errors": [
+      "efootball: primary /api/ng/factsCenter/pcUpcomingEvents failed or was empty: /api/ng/factsCenter/pcUpcomingEvents bizCode 19411; fallback /api/ng/factsCenter/wapConfigurableUpcomingEvents failed: /api/ng/factsCenter/wapConfigurableUpcomingEvents HTTP 403 <!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.01 Transitional//EN\" \"http://www.w3.org/TR/html4/loose.dtd\">\n<HTML><HEAD><META HTTP-EQUIV=\"Content-Type\" CONTENT=\"text/html; charset=iso-8"
+    ]
   },
   "booking_api": {
-    "verified_at": "2026-12-19T07:18:18.009Z",
-    "status": "FAIL",
-    "http_status": 503,
-    "ok": false,
+    "verified_at": "2026-12-19T07:35:45.229Z",
+    "status": "VOLATILE_MARKET",
+    "http_status": 409,
+    "ok": true,
     "batch_id": "DESK-BATCH-03",
     "selection_count": 2,
     "booking_code_available": false,
-    "error": null,
-    "message": null,
-    "volatile_market": false
+    "error": "EFOOTBALL_SLIP_REJECTED_PARTIAL",
+    "message": "At least one eFootball leg failed current SportyBet validation. No share code was created. Refresh the whole ticket and add the current qualified selections again.",
+    "volatile_market": true,
+    "validation": [
+      {
+        "event_id": "sr:match:BAaKCluz|feK5nUIzJ0Xnkw",
+        "sport": "virtual",
+        "match": "Al Nassr (Virtual_13) vs Shanghai Port (Virtual_14)",
+        "market": "virtual_total",
+        "pick": "Al Nassr (Virtual_13) vs Shanghai Port (Virtual_14) \u2014 O/U over 1.5",
+        "line": 1.5,
+        "ok": false,
+        "excluded": true,
+        "reason": "Event is no longer present in SportyBet current catalogue."
+      },
+      {
+        "event_id": "sr:match:BAaKL2MiqdlKGtJLwKEaZmw",
+        "sport": "virtual",
+        "match": "Juventus (Dicca) vs Sporting CP (lzrn)",
+        "market": "virtual_total",
+        "pick": "Juventus (Dicca) vs Sporting CP (lzrn) \u2014 O/U under 5.5",
+        "line": 5.5,
+        "ok": false,
+        "excluded": true,
+        "reason": "Event is no longer present in SportyBet current catalogue."
+      }
+    ]
   },
   "nba_ticket_gate_probe_status": "NOT_RECORDED",
   "nba_ticket_gate_probe": {},
@@ -161,7 +188,7 @@
     "live_virtual_proxy",
     "virtual_lab_live_snapshot",
     "live_production_data",
-    "booking_api_post_not_verified",
+    "booking_api_post",
     "qualified_best_live_quote_diagnostic_incomplete",
     "nba_ticket_gate_probe_not_verified",
     "qualified_alternatives_live"
