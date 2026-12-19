@@ -1,10 +1,10 @@
 {
-  "generated_at_utc": "2026-12-18T20:33:10+00:00",
+  "generated_at_utc": "2026-12-19T00:47:13+00:00",
   "mode": "PAPER_RESEARCH_ONLY",
   "model_version": "5.1-fixture-ready-prequential-ensemble",
   "validation_report_status": "EVALUATED",
-  "validation_total_eligible": 661,
-  "validation_development_n": 462,
+  "validation_total_eligible": 662,
+  "validation_development_n": 463,
   "validation_holdout_n": 199,
   "global_blend_promotion_allowed": true,
   "global_blend_scope_gates": {
@@ -15,7 +15,7 @@
       "competition_development_minimum": 30,
       "competition_development_sample_required": false,
       "competition_development_sample_informational_passed": true,
-      "holdout_n": 45,
+      "holdout_n": 46,
       "minimum_holdout": 20,
       "holdout_sample_passed": true,
       "minimum_brier_improvement": 0.005,
@@ -79,12 +79,12 @@
     },
     "Ligue 1": {
       "passed": true,
-      "development_n": 53,
-      "competition_development_n": 53,
+      "development_n": 54,
+      "competition_development_n": 54,
       "competition_development_minimum": 30,
       "competition_development_sample_required": false,
       "competition_development_sample_informational_passed": true,
-      "holdout_n": 46,
+      "holdout_n": 45,
       "minimum_holdout": 20,
       "holdout_sample_passed": true,
       "minimum_brier_improvement": 0.005,
@@ -111,7 +111,7 @@
       ],
       "status": "RESEARCH_SCOPE_VALIDATED",
       "development_n": 54,
-      "holdout_n": 45,
+      "holdout_n": 46,
       "development_metrics": {
         "n": 54,
         "accuracy": 0.463,
@@ -120,18 +120,51 @@
         "rps": 0.42859
       },
       "holdout_metrics": {
+        "n": 46,
+        "accuracy": 0.5652,
+        "brier": 0.58263,
+        "log_loss": 0.97538,
+        "rps": 0.42487
+      },
+      "published_holdout_metrics": {
+        "n": 46,
+        "accuracy": 0.5,
+        "brier": 0.61915,
+        "log_loss": 1.02009,
+        "rps": 0.45534
+      },
+      "evidence": "development-selected model passed untouched chronological holdout"
+    },
+    "Ligue 1": {
+      "selected_model": "fitted_blend",
+      "weights": [
+        0.5,
+        0.0,
+        0.5
+      ],
+      "status": "RESEARCH_SCOPE_VALIDATED",
+      "development_n": 54,
+      "holdout_n": 45,
+      "development_metrics": {
+        "n": 54,
+        "accuracy": 0.5926,
+        "brier": 0.55944,
+        "log_loss": 0.95094,
+        "rps": 0.39161
+      },
+      "holdout_metrics": {
         "n": 45,
-        "accuracy": 0.5556,
-        "brier": 0.59011,
-        "log_loss": 0.98551,
-        "rps": 0.42974
+        "accuracy": 0.4889,
+        "brier": 0.63664,
+        "log_loss": 1.04671,
+        "rps": 0.49844
       },
       "published_holdout_metrics": {
         "n": 45,
-        "accuracy": 0.4889,
-        "brier": 0.62459,
-        "log_loss": 1.02742,
-        "rps": 0.45823
+        "accuracy": 0.4,
+        "brier": 0.66657,
+        "log_loss": 1.09272,
+        "rps": 0.52392
       },
       "evidence": "development-selected model passed untouched chronological holdout"
     },
@@ -151,8 +184,8 @@
           0.0,
           0.5
         ],
-        "development_n": 462,
-        "development_brier": 0.60214,
+        "development_n": 463,
+        "development_brier": 0.60218,
         "candidate_count": 66,
         "objective": "minimum multiclass Brier on the chronological development window"
       },
@@ -171,56 +204,19 @@
         "rps": 0.48119
       },
       "evidence": "global development-fitted blend passed global holdout and this competition's predeclared holdout guard"
-    },
-    "Ligue 1": {
-      "status": "RESEARCH_SCOPE_VALIDATED",
-      "selected_model": "fitted_blend",
-      "weights": [
-        0.5,
-        0.0,
-        0.5
-      ],
-      "development_n": 53,
-      "holdout_n": 46,
-      "development_metrics": {
-        "weights": [
-          0.5,
-          0.0,
-          0.5
-        ],
-        "development_n": 462,
-        "development_brier": 0.60214,
-        "candidate_count": 66,
-        "objective": "minimum multiclass Brier on the chronological development window"
-      },
-      "holdout_metrics": {
-        "n": 46,
-        "accuracy": 0.5,
-        "brier": 0.63622,
-        "log_loss": 1.04626,
-        "rps": 0.49881
-      },
-      "published_holdout_metrics": {
-        "n": 46,
-        "accuracy": 0.3913,
-        "brier": 0.66975,
-        "log_loss": 1.09786,
-        "rps": 0.52679
-      },
-      "evidence": "global development-fitted blend passed global holdout and this competition's predeclared holdout guard"
     }
   },
   "validated_scope_prediction_counts": {
-    "Bundesliga": 10,
-    "La Liga": 21,
+    "La Liga": 25,
+    "Bundesliga": 15,
     "Ligue 1": 9
   },
   "fixture_model_readiness_counts": {
-    "VALIDATED_MODEL_READY": 40,
-    "PUBLISHED_BASELINE_ONLY": 11
+    "PUBLISHED_BASELINE_ONLY": 11,
+    "VALIDATED_MODEL_READY": 49
   },
-  "validated_model_prediction_updates": 40,
-  "football_predictions_processed": 48,
+  "validated_model_prediction_updates": 49,
+  "football_predictions_processed": 57,
   "warnings": 3,
   "live_money_approved": false,
   "ticket_release_approved": false,
