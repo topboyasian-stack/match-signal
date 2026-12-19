@@ -4,34 +4,152 @@
   "qualified_best_quote_coverage_status": "INCOMPLETE",
   "qualified_best_candidate_pool_rows": 0,
   "qualified_best_model_qualified_rows": 0,
-  "booking_api_status": "FAIL",
-  "qualified_alternatives_status": "ERROR",
-  "qualified_alternatives_count": 0,
+  "booking_api_status": "NO_FUTURE_BATCH",
+  "qualified_alternatives_status": "READY",
+  "qualified_alternatives_count": 66,
   "qualified_alternatives": {
-    "verified_at": "2026-12-19T14:40:16.230Z",
+    "verified_at": "2026-12-19T15:03:59.048Z",
     "endpoint": "/api/public/market-alternatives",
-    "status": "ERROR",
-    "alternative_count": 0,
-    "unique_fixture_count": 0,
-    "sports": [],
-    "error": "HTTP 503 body=<!DOCTYPE html> <!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]--> <!--[if IE 7]> <html class=\"no-js ie7 oldie\" lang=\"en-US\"> <![endif]--> <!--[if IE 8]> <html class=\"no-js ie8 oldie\" lang=\"en-US\"> <![endif]--> <!--["
+    "api_status": "OK",
+    "status": "READY",
+    "alternative_count": 66,
+    "visible_candidate_count": 68,
+    "unique_fixture_count": 55,
+    "builder_qualified_count": 2,
+    "research_only_count": 66,
+    "sports": [
+      "efootball",
+      "football"
+    ],
+    "sample": [
+      {
+        "sport": "football",
+        "product": null,
+        "event_id": "401882757",
+        "match": "Valencia vs Espanyol",
+        "market": "total",
+        "pick": "under",
+        "line": 5.5,
+        "odds": 1.03,
+        "probability": 0.965116,
+        "start_time": "2026-12-19T15:15Z",
+        "quote_status": "STALE",
+        "qualification_status": "RESEARCH_ONLY_QUOTE_NOT_CURRENT"
+      },
+      {
+        "sport": "football",
+        "product": null,
+        "event_id": "401882757",
+        "match": "Valencia vs Espanyol",
+        "market": "total",
+        "pick": "over",
+        "line": 0.5,
+        "odds": 1.07,
+        "probability": 0.908077,
+        "start_time": "2026-12-19T15:15Z",
+        "quote_status": "FRESH_EXACT",
+        "qualification_status": "RESEARCH_ONLY"
+      },
+      {
+        "sport": "efootball",
+        "product": "efootball_gt",
+        "event_id": "sr:match:BAaKCluZbfI6j8DmFCaZSnQ",
+        "match": "Sao Paulo (Virtual_14) vs Flamengo (Virtual_15)",
+        "market": "total",
+        "pick": "over",
+        "line": 3.5,
+        "odds": 2.6,
+        "probability": 0.731183,
+        "start_time": "2026-12-19T17:14:00+00:00",
+        "quote_status": "STALE",
+        "qualification_status": "RESEARCH_ONLY_QUOTE_NOT_CURRENT"
+      },
+      {
+        "sport": "efootball",
+        "product": "efootball_gt",
+        "event_id": "sr:match:BAaKClrrGdBKmHnYC0xcXYw",
+        "match": "Al Hilal (Virtual_11) vs Ulsan HD FC (Virtual_12)",
+        "market": "total",
+        "pick": "over",
+        "line": 3.5,
+        "odds": 3.35,
+        "probability": 0.731183,
+        "start_time": "2026-12-19T15:28:00+00:00",
+        "quote_status": "STALE",
+        "qualification_status": "RESEARCH_ONLY_QUOTE_NOT_CURRENT"
+      },
+      {
+        "sport": "efootball",
+        "product": "efootball_gt",
+        "event_id": "sr:match:BAaKClhCedGiseSjfmfaxzA",
+        "match": "Man City (Virtual_1) vs Real Madrid (Virtual_2)",
+        "market": "total",
+        "pick": "over",
+        "line": 3.5,
+        "odds": 2.75,
+        "probability": 0.731183,
+        "start_time": "2026-12-19T15:40:00+00:00",
+        "quote_status": "STALE",
+        "qualification_status": "RESEARCH_ONLY_QUOTE_NOT_CURRENT"
+      }
+    ]
   },
-  "shared_ticket_drawer_status": "NOT_VERIFIED",
+  "shared_ticket_drawer_status": "READY",
   "provider": "Cloudflare Pages",
-  "source_commit": "c6ebf1b4971ffbd601ef3ead79ead62a4852640f",
-  "verified_at": "2026-12-19T14:40:36.677490+00:00",
-  "live_virtual_feed": {},
+  "source_commit": "1203ddae8dd52d19d31a6a5fb4c990ba92811860",
+  "verified_at": "2026-12-19T15:04:11.671037+00:00",
+  "live_virtual_feed": {
+    "endpoint": "/api/sportybet-virtual",
+    "verified_at": "2026-12-19T15:04:09.766Z",
+    "status": "LIVE",
+    "events_count": 30,
+    "product_counts": {
+      "efootball_gt": 15,
+      "vfootball": 15
+    },
+    "source_status": {
+      "efootball_live": {
+        "status": "LIVE",
+        "events": 5,
+        "latency_ms": 390,
+        "endpoint": "/api/ng/factsCenter/wapConfigurableIndexLiveEvents"
+      },
+      "vfootball_live": {
+        "status": "LIVE",
+        "events": 5,
+        "latency_ms": 442,
+        "endpoint": "/api/ng/factsCenter/wapConfigurableIndexLiveEvents"
+      },
+      "vfootball": {
+        "status": "LIVE",
+        "events": 10,
+        "latency_ms": 642
+      },
+      "efootball": {
+        "status": "LIVE",
+        "events": 10,
+        "attempts": 2,
+        "retried": true,
+        "latency_ms": 955,
+        "endpoint": "/api/ng/factsCenter/wapConfigurableUpcomingEvents",
+        "primary_endpoint": "/api/ng/factsCenter/pcUpcomingEvents",
+        "fallback_attempted": true,
+        "fallback_used": true,
+        "fallback_endpoint": "/api/ng/factsCenter/wapConfigurableUpcomingEvents"
+      }
+    },
+    "errors": []
+  },
   "booking_api": {
-    "verified_at": "2026-12-19T14:40:27.235Z",
-    "status": "FAIL",
-    "http_status": 503,
+    "verified_at": "2026-12-19T15:04:08.739Z",
+    "status": "NO_FUTURE_BATCH",
+    "http_status": null,
     "ok": false,
-    "batch_id": "DESK-BATCH-03",
-    "selection_count": 2,
+    "batch_id": null,
+    "selection_count": 0,
     "booking_code_available": false,
     "error": null,
-    "message": null,
-    "volatile_market": false
+    "message": null
   },
   "nba_ticket_gate_probe_status": "NOT_RECORDED",
   "nba_ticket_gate_probe": {},
@@ -45,6 +163,6 @@
     "booking_api_post_not_verified",
     "qualified_best_live_quote_diagnostic_incomplete",
     "nba_ticket_gate_probe_not_verified",
-    "qualified_alternatives_not_verified"
+    "qualified_alternatives_live"
   ]
 }
