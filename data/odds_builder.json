@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T05:00:08.216351+00:00",
+  "generated_at": "2026-12-19T05:01:44.302415+00:00",
   "engine_version": "V6.1-RESEARCH-GATED",
   "mode": "PAPER_ONLY",
   "target_legs": "Upcoming Desk is primary only after its own settled-ticket sample (n≥10) and realized flat-stake ROI ≥2% pass; otherwise use a separately qualified fallback or NO_BET. Desk 2–4 legs target 3.00x–4.00x with exact-line walk-forward and fresh-price gates; standard fallback 2.80x minimum / 2.80x preferred; compact eFootball 2.00x+ only when all gates pass",
@@ -73,7 +73,7 @@
       "source": "canonical_predictions_stale_no_fallback",
       "stats": {
         "provider": "SportyBet NG",
-        "fetched_at": "2026-12-19T04:59:46.152230+00:00",
+        "fetched_at": "2026-12-19T05:01:30.848855+00:00",
         "football_events": 0,
         "tennis_events": 0,
         "matched": 0,
@@ -184,8 +184,8 @@
       "rejected_evidence": 0,
       "rejected_ticket_performance": 0,
       "rejected_results_first": 0,
-      "current_feed_events": 0,
-      "model_templates": 0,
+      "current_feed_events": 2,
+      "model_templates": 6,
       "current_market_candidates": 0,
       "evidence_value_candidates": 0,
       "reasons": {},
@@ -210,7 +210,38 @@
         },
         "policy": "Only eFootball GT and eFootball Adriatic can enter active Virtual selection or Odds Builder construction. VFootball/Zoom feeds, settlement collection, Virtual Lab observations and archives are retained for research only."
       },
-      "model_template_keys": [],
+      "model_template_keys": [
+        [
+          "efootball_gt",
+          "7.5",
+          "over"
+        ],
+        [
+          "efootball_gt",
+          "7.5",
+          "under"
+        ],
+        [
+          "efootball_gt",
+          "8.5",
+          "over"
+        ],
+        [
+          "efootball_gt",
+          "8.5",
+          "under"
+        ],
+        [
+          "efootball_gt",
+          "9.5",
+          "over"
+        ],
+        [
+          "efootball_gt",
+          "9.5",
+          "under"
+        ]
+      ],
       "score_derived_evidence": {
         "enabled": true,
         "source": "data/virtual_lab_archive/settlements/*.jsonl final scores",
@@ -226,9 +257,9 @@
       "score_derived_model_template_keys": [],
       "discovery_universe": {
         "scope": "all current SportyBet eFootball events and every observed O/U line inside the Builder horizon",
-        "events_scanned": 0,
-        "product_line_pairs_scanned": 0,
-        "modelable_product_line_side_pairs": 0,
+        "events_scanned": 2,
+        "product_line_pairs_scanned": 3,
+        "modelable_product_line_side_pairs": 6,
         "product_line_side_pairs_without_8_settled_observations": 0,
         "score_derived_modelable_product_line_side_pairs": 0,
         "note": "No-evidence lines remain discovery-only. Thin eFootball half-line keys may use one outcome per unique settled score when fewer than 8 direct exact-line/side rows exist; current exact-line SportyBet price and all existing gates remain mandatory."
@@ -239,10 +270,10 @@
       "live_quote_refresh": {
         "source": null,
         "live_events": 30,
-        "matched_by_id": 0,
+        "matched_by_id": 4,
         "matched_by_match": 0,
         "matched_by_participant_time": 0,
-        "unmatched": 550
+        "unmatched": 546
       },
       "upcoming_desk_research": {
         "enabled": true,
@@ -254,37 +285,39 @@
         "min_combined_odds": 3.0,
         "max_combined_odds": 4.0,
         "max_legs": 4,
-        "rejections": {},
+        "rejections": {
+          "outside_builder_horizon": 4
+        },
         "policy": "paper-only Desk lane; base model and model-qualified competition + active Desk calibration + >=100 exact-line walk-forward rows at >=60%; exact-line research can cross the official raw model-line allowlist without changing official qualification; current SportyBet quote and standard Builder price/edge gates remain mandatory"
       },
       "quote_join": {
         "live_events": 30,
         "live_match_keys": 30,
         "live_pair_keys": 30,
-        "matched_by_id": 0,
+        "matched_by_id": 4,
         "matched_by_match": 0,
         "matched_by_participant_time": 0,
-        "unmatched": 550,
+        "unmatched": 546,
         "samples": [
           {
-            "event_id": "sr:match:BAaKGpdYccY-EXzQGyUHvwQ",
+            "event_id": "sr:match:77946788",
             "match": null,
-            "participant_1": "B Dortmund (w1nkos)",
-            "participant_2": "Sporting CP (Duka)",
+            "participant_1": "AS Monaco (Lost)",
+            "participant_2": "SC Freiburg (Monk)",
             "source": "cloudflare_proxy"
           },
           {
-            "event_id": "sr:match:BAaKGpeH5eJagOU9xyePI7Q",
+            "event_id": "sr:match:77946132",
             "match": null,
-            "participant_1": "Man City (Tesla)",
-            "participant_2": "Arsenal (Taz)",
+            "participant_1": "FC Bayern Munich (Fernando)",
+            "participant_2": "Paris Saint Germain (Eminem)",
             "source": "cloudflare_proxy"
           },
           {
-            "event_id": "sr:match:BAaKGqCF4dM6FJMTpoJj9eA",
+            "event_id": "sr:match:BAaKJpZsNdDG8T4KDI7ERsw",
             "match": null,
-            "participant_1": "Man City (Kavviro)",
-            "participant_2": "Paris (Simaponika)",
+            "participant_1": "Arsenal (believer)",
+            "participant_2": "Man City (Frantsuz)",
             "source": "cloudflare_proxy"
           }
         ]
