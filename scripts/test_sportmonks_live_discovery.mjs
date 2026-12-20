@@ -4,7 +4,7 @@ import vm from "node:vm";
 import { onRequestGet } from "../functions/api/ball-tracking.js";
 
 const liveHTML = await readFile(new URL("../live.html", import.meta.url), "utf8");
-const inlineScript = liveHTML.match(/<script>\\s*([\\s\\S]*?)<\\/script>/);
+const inlineScript = liveHTML.match(/<script>\s*([\s\S]*?)<\/script>/);
 assert.ok(inlineScript, "Live Desk should contain its inline controller");
 new vm.Script(inlineScript[1], { filename: "live.html inline controller" });
 assert.ok(liveHTML.includes("['NBA','nba']"), "NBA coverage must remain enabled");
