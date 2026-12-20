@@ -4,19 +4,19 @@
   "qualified_best_quote_coverage_status": "INCOMPLETE",
   "qualified_best_candidate_pool_rows": 0,
   "qualified_best_model_qualified_rows": 0,
-  "booking_api_status": "VERIFIED",
+  "booking_api_status": "NO_FUTURE_BATCH",
   "qualified_alternatives_status": "READY",
-  "qualified_alternatives_count": 130,
+  "qualified_alternatives_count": 128,
   "qualified_alternatives": {
-    "verified_at": "2026-12-20T16:30:07.734Z",
+    "verified_at": "2026-12-20T16:33:15.698Z",
     "endpoint": "/api/public/market-alternatives",
     "api_status": "OK",
     "status": "READY",
-    "alternative_count": 130,
-    "visible_candidate_count": 132,
-    "unique_fixture_count": 97,
+    "alternative_count": 128,
+    "visible_candidate_count": 130,
+    "unique_fixture_count": 95,
     "builder_qualified_count": 0,
-    "research_only_count": 132,
+    "research_only_count": 130,
     "sports": [
       "efootball",
       "football"
@@ -96,44 +96,63 @@
   },
   "shared_ticket_drawer_status": "READY",
   "provider": "Cloudflare Pages",
-  "source_commit": "5745f8f954353955cef4c442dbdf63090550c2d0",
-  "verified_at": "2026-12-20T16:30:21.120778+00:00",
-  "live_virtual_feed": {},
-  "booking_api": {
-    "verified_at": "2026-12-20T16:30:09.726Z",
-    "status": "VOLATILE_MARKET",
-    "http_status": 409,
-    "ok": true,
-    "batch_id": "DESK-BATCH-03",
-    "selection_count": 2,
-    "booking_code_available": false,
-    "error": "EFOOTBALL_SLIP_REJECTED_PARTIAL",
-    "message": "At least one eFootball leg failed current SportyBet validation. No share code was created. Refresh the whole ticket and add the current qualified selections again.",
-    "volatile_market": true,
-    "validation": [
-      {
-        "event_id": "sr:match:BAaKRB8d9ffCqaYMHpFCUBg",
-        "sport": "virtual",
-        "match": "Argentina (tizzy) vs England (v1zzy)",
-        "market": "virtual_total",
-        "pick": "Argentina (tizzy) vs England (v1zzy) \u2014 O/U under 5.5",
-        "line": 5.5,
-        "ok": false,
-        "excluded": true,
-        "reason": "Event is no longer present in SportyBet current catalogue."
+  "source_commit": "538636ba367b069c4e8bbda5e60f281968a39cec",
+  "verified_at": "2026-12-20T16:33:22.314748+00:00",
+  "live_virtual_feed": {
+    "endpoint": "/api/sportybet-virtual",
+    "verified_at": "2026-12-20T16:33:18.930Z",
+    "status": "LIVE",
+    "events_count": 25,
+    "product_counts": {
+      "efootball_gt": 15,
+      "vfootball": 10
+    },
+    "source_status": {
+      "vfootball_live": {
+        "status": "ERROR",
+        "events": 0,
+        "latency_ms": 227,
+        "error": "/api/ng/factsCenter/wapConfigurableIndexLiveEvents bizCode 19411",
+        "endpoint": "/api/ng/factsCenter/wapConfigurableIndexLiveEvents"
       },
-      {
-        "event_id": "sr:match:BAaKOJGDTfba|z5q5qrk0iw",
-        "sport": "virtual",
-        "match": "Liverpool (Groma) vs Real Madrid (Kostolom89)",
-        "market": "virtual_total",
-        "pick": "Liverpool (Groma) vs Real Madrid (Kostolom89) \u2014 O/U under 5.5",
-        "line": 5.5,
-        "ok": false,
-        "excluded": true,
-        "reason": "Event is no longer present in SportyBet current catalogue."
+      "efootball_live": {
+        "status": "LIVE",
+        "events": 5,
+        "latency_ms": 319,
+        "endpoint": "/api/ng/factsCenter/wapConfigurableIndexLiveEvents"
+      },
+      "vfootball": {
+        "status": "LIVE",
+        "events": 10,
+        "latency_ms": 376
+      },
+      "efootball": {
+        "status": "LIVE",
+        "events": 10,
+        "attempts": 2,
+        "retried": true,
+        "latency_ms": 1113,
+        "endpoint": "/api/ng/factsCenter/wapConfigurableUpcomingEvents",
+        "primary_endpoint": "/api/ng/factsCenter/pcUpcomingEvents",
+        "fallback_attempted": true,
+        "fallback_used": true,
+        "fallback_endpoint": "/api/ng/factsCenter/wapConfigurableUpcomingEvents"
       }
+    },
+    "errors": [
+      "vfootball_live: /api/ng/factsCenter/wapConfigurableIndexLiveEvents bizCode 19411"
     ]
+  },
+  "booking_api": {
+    "verified_at": "2026-12-20T16:33:17.797Z",
+    "status": "NO_FUTURE_BATCH",
+    "http_status": null,
+    "ok": false,
+    "batch_id": null,
+    "selection_count": 0,
+    "booking_code_available": false,
+    "error": null,
+    "message": null
   },
   "nba_ticket_gate_probe_status": "NOT_RECORDED",
   "nba_ticket_gate_probe": {},
@@ -144,7 +163,7 @@
     "live_virtual_proxy",
     "virtual_lab_live_snapshot",
     "live_production_data",
-    "booking_api_post",
+    "booking_api_post_not_verified",
     "qualified_best_live_quote_diagnostic_incomplete",
     "nba_ticket_gate_probe_not_verified",
     "qualified_alternatives_live"
