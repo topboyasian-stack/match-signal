@@ -61,6 +61,51 @@ function coordinatesFrom(fixture) {
     .slice(-120);
 }
 
+
+function isSportmonksInPlay(fixture) {
+  const state = fixture?.state || {};
+  const label = [
+    state.name,
+    state.short_name,
+    state.developer_name,
+    fixture?.state_name
+  ].filter(Boolean).join(' ').toLowerCase();
+  if (!label) return false;
+  if (/(not started|scheduled|full time|finished|cancelled|postponed|abandoned|after penalties|after full time)/i.test(label)) return false;
+  return /(in\s*play|in progress|\blive\b|1st half|first half|2nd half|second half|\bht\b|half[ -]?time|extra time|penalt|break time)/i.test(label);
+}
+
+function currentParticipantScore(fixture, participant) {
+  const scores = (Array.isArray(fixture?.scores) ? fixture.scores : [])
+    .filter(row => String(row?.participant_id ?? '') === String(participant?.id ?? ''));
+  const current = scores.find(row =>
+    /current/i.test(String(row?.description || row?.type?.name || ''))
+  ) || scores.find(row => Number(row?.type_id) === 1525) || scores[scores.length - 1];
+  const value = current?.score?.goals ?? current?.score?.score ?? current?.score?.current;
+  return value == null ? null : String(value);
+}
+
+function normalizeSportmonksLiveFixture(fixture) {
+  const participants = Array.isArray(fixture?.participants) ? fixture.participants : [];
+  const home = participants.find(row => String(row?.meta?.location || '').toLowerCase() === 'home') || participants[0] || null;
+  const away = participants.find(row => String(row?.meta?.location || '').toLowerCase() === 'away') || participants.find(row => row !== home) || null;
+  const league = fixture?.league || {};
+  const state = fixture?.state || {};
+  return {
+    id: String(fixture?.id ?? ''),
+    name: String(fixture?.name || [home?.name, away?.name].filter(Boolean).join(' vs ')),
+    starting_at: fixture?.starting_at || null,
+    state: String(state?.name || state?.short_name || state?.developer_name || 'In play'),
+    state_short: String(state?.short_name || state?.name || 'LIVE'),
+    league_id: String(fixture?.league_id ?? league?.id ?? ''),
+    league_name: String(league?.name || 'Sportmonks covered league'),
+    home: String(home?.name || 'Home'),
+    away: String(away?.name || 'Away'),
+    home_score: home ? currentParticipantScore(fixture, home) : null,
+    away_score: away ? currentParticipantScore(fixture, away) : null
+  };
+}
+
 async function providerGet(url, token) {
   url.searchParams.set('api_token', token);
   const response = await fetch(url.toString(), {
@@ -92,6 +137,55 @@ export async function onRequestGet(context) {
       message: 'Live ball tracking is not connected. Set the SPORTMONKS_API_TOKEN Cloudflare Pages secret.'
     };
     return json(body, diagnosticMode ? 200 : 503);
+  }
+
+  if (url.searchParams.get('mode') === 'live-fixtures') {
+    try {
+      const endpoint = new URL(API_ORIGIN + '/livescores/inplay');
+      endpoint.searchParams.set('include', 'league;participants;scores;state');
+      const payload = await providerGet(endpoint, token);
+      const rows = Array.isArray(payload?.data) ? payload.data : [];
+      const fixtures = rows
+        .filter(isSportmonksInPlay)
+        .map(normalizeSportmonksLiveFixture)
+        .filter(row => row.id && row.home && row.away);
+      const leagues = [...new Map(fixtures.map(row => [row.league_id || row.league_name, {
+        id: row.league_id || null,
+        name: row.league_name
+      }])).values()];
+      return json({
+        ok: true,
+        provider: 'Sportmonks',
+        mode: 'live-fixtures',
+        sampled_at: new Date().toISOString(),
+        count: fixtures.length,
+        leagues,
+        fixtures
+      });
+    } catch (error) {
+      const status = Number(error?.status) || 502;
+      const code = status === 401
+        ? 'BALL_TRACKING_PROVIDER_AUTH_FAILED'
+        : status === 403
+          ? 'BALL_TRACKING_PROVIDER_ACCESS_DENIED'
+          : status === 429
+            ? 'BALL_TRACKING_PROVIDER_RATE_LIMITED'
+            : 'BALL_TRACKING_PROVIDER_UNAVAILABLE';
+      const message = status === 401
+        ? 'Sportmonks rejected the configured API token. Check the token in Cloudflare Pages.'
+        : status === 403
+          ? 'Sportmonks recognized the token but denied this livescore request. Check account plan and league access in MySportmonks.'
+          : status === 429
+            ? 'The Sportmonks request limit was reached. Live league discovery will retry.'
+            : 'Sportmonks live league discovery is temporarily unavailable.';
+      return json({
+        ok: false,
+        provider: 'Sportmonks',
+        code,
+        message,
+        ...(diagnosticMode ? { diagnostic: { upstream_status: Number.isFinite(Number(error?.status)) ? Number(error.status) : null } } : {})
+      }, diagnosticMode ? 200 : (status === 429 ? 429 : 502));
+    }
   }
 
   const fixtureId = String(url.searchParams.get('fixture_id') || '').trim();
