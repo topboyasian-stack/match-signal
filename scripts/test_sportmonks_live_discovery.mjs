@@ -122,8 +122,8 @@ try {
   assert.equal(accountLeaguesBody.ok, true);
   assert.equal(accountLeaguesBody.mode, "account-leagues");
   assert.deepEqual(accountLeaguesBody.leagues, [
-    { id: "271", name: "Superliga" },
     { id: "501", name: "Premiership" },
+    { id: "271", name: "Superliga" },
   ], "The entitlement feed should be deduplicated and sorted from the current account response");
   assert.ok(!JSON.stringify(accountLeaguesBody).includes(token), "The API token must never appear in the account leagues response");
 
