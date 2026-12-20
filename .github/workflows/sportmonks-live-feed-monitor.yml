@@ -1,0 +1,100 @@
+name: Sportmonks Live Desk Feed Monitor
+
+on:
+  pull_request:
+    paths:
+      - 'functions/api/ball-tracking.js'
+      - 'live.html'
+      - 'match-tracker-v2.js'
+      - 'scripts/test_sportmonks_live_discovery.mjs'
+      - '.github/workflows/sportmonks-live-feed-monitor.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'functions/api/ball-tracking.js'
+      - 'live.html'
+      - 'match-tracker-v2.js'
+      - 'scripts/test_sportmonks_live_discovery.mjs'
+      - '.github/workflows/sportmonks-live-feed-monitor.yml'
+  schedule:
+    - cron: '23 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check Sportmonks API and contract-test syntax
+        run: |
+          node --check functions/api/ball-tracking.js
+          node --check scripts/test_sportmonks_live_discovery.mjs
+          node --check match-tracker-v2.js
+      - name: Validate Live Desk controller and preserved basketball feeds
+        run: |
+          node --input-type=module <<'NODE'
+          import { readFile } from "node:fs/promises";
+          import vm from "node:vm";
+          const html = await readFile("live.html", "utf8");
+          const api = await readFile("functions/api/ball-tracking.js", "utf8");
+          const match = html.match(/<script>\s*([\s\S]*?)<\/script>/);
+          if (!match) throw new Error("Live Desk inline controller is missing");
+          new vm.Script(match[1], { filename: "live.html inline controller" });
+          if (!html.includes("['NBA','nba']")) throw new Error("NBA feed was removed");
+          if (!html.includes("NCAAW")) throw new Error("NCAAW basketball coverage must remain enabled");
+          if (api.includes("mode') === 'live-fixtures")) {
+            if (!api.includes("https://api.sportmonks.com/v3/my/leagues")) throw new Error("Live fixtures must be checked against this account's entitled leagues");
+            if (!api.includes("allowedLeagueIds.has(String(row.league_id || ''))")) throw new Error("Live fixtures must exclude leagues outside the account entitlement list");
+            if (!html.includes("mode','live-fixtures")) throw new Error("Sportmonks plan-league feed is not wired into the Live Desk");
+          }
+          NODE
+      - name: Exercise provider fixture contract when feature is present
+        run: |
+          if grep -q "mode.*live-fixtures" functions/api/ball-tracking.js; then
+            node scripts/test_sportmonks_live_discovery.mjs
+          else
+            echo "Sportmonks endpoint is not promoted yet; behavioral test is pending its feature change."
+          fi
+
+  production-monitor:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check the account's entitled leagues and live fixtures
+        run: |
+          node --input-type=module <<'NODE'
+          async function check(mode) {
+            const url = 'https://match-signal.pages.dev/api/ball-tracking?mode=' + mode + '&diagnostic=1&_t=' + Date.now();
+            const response = await fetch(url, { cache: 'no-store' });
+            let data = {};
+            try { data = await response.json(); } catch {}
+            return { response, data };
+          }
+          const entitlement = await check('account-leagues');
+          if (entitlement.data.code === 'MATCH_IDENTITY_REQUIRED') {
+            console.log('Sportmonks account-league endpoint is not promoted yet; monitoring remains pending deployment.');
+            process.exit(0);
+          }
+          if (!entitlement.response.ok || entitlement.data.ok !== true) {
+            throw new Error('Sportmonks account-league check failed: HTTP ' + entitlement.response.status + '; ' + (entitlement.data.code || 'UNKNOWN') + '; ' + (entitlement.data.message || 'no provider message') + '; upstream=' + (entitlement.data.diagnostic?.upstream_status ?? 'n/a'));
+          }
+          const live = await check('live-fixtures');
+          if (!live.response.ok || live.data.ok !== true) {
+            throw new Error('Sportmonks live-fixture check failed: HTTP ' + live.response.status + '; ' + (live.data.code || 'UNKNOWN') + '; ' + (live.data.message || 'no provider message') + '; upstream=' + (live.data.diagnostic?.upstream_status ?? 'n/a'));
+          }
+          const entitled = (entitlement.data.leagues || []).map(row => row.name + ' (' + row.id + ')');
+          const active = [...new Set((live.data.fixtures || []).map(row => row.league_name).filter(Boolean))];
+          console.log('Sportmonks entitlement feed healthy. Account leagues=' + (entitled.join(', ') || 'none returned') + '; live fixtures=' + live.data.count + '; currently live leagues=' + (active.join(', ') || 'none currently in play') + '; sampled_at=' + live.data.sampled_at);
+          NODE
