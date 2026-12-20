@@ -9,12 +9,12 @@ const trackerSource = await readFile(new URL("../match-tracker-v2.js", import.me
 new vm.Script(trackerSource, { filename: "match-tracker-v2.js" });
 assert.ok(trackerSource.includes("startsWith('sportmonks-')"), "Sportmonks fixtures must resolve in the linked live tracker");
 assert.ok(trackerSource.includes("api/ball-tracking?mode=live-fixtures"), "The linked tracker must resolve its native Sportmonks fixture identity");
-assert.ok(!trackerSource.includes("NCAAW"), "Tracker must not include unrequested NCAAW coverage");
+assert.ok(trackerSource.includes("NCAAW:'womens-college-basketball'"), "Tracker must retain NCAAW basketball coverage");
 
 assert.ok(inlineScript, "Live Desk should contain its inline controller");
 new vm.Script(inlineScript[1], { filename: "live.html inline controller" });
 assert.ok(liveHTML.includes("['NBA','nba']"), "NBA coverage must remain enabled");
-assert.ok(!liveHTML.includes("NCAAW"), "NCAAW must not be added without approval");
+assert.ok(liveHTML.includes("['NCAAW','womens-college-basketball']"), "NCAAW basketball coverage must remain enabled");
 assert.ok(liveHTML.includes("mode','live-fixtures"), "Live Desk must request Sportmonks plan-covered football fixtures");
 
 const originalFetch = globalThis.fetch;
