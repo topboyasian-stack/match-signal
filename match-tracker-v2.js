@@ -4,7 +4,7 @@
 const qs=new URLSearchParams(location.search),eventId=qs.get('event_id');
 const API='https://site.api.espn.com/apis/site/v2';
 const FOOTBALL={EPL:'eng.1',Championship:'eng.2','La Liga':'esp.1','Segunda División':'esp.2',Bundesliga:'ger.1','2. Bundesliga':'ger.2','Serie A':'ita.1','Serie B':'ita.2','Ligue 1':'fra.1','Ligue 2':'fra.2','Champions League':'uefa.champions','Europa League':'uefa.europa',MLS:'usa.1','Primeira League':'por.1','Primeira Liga':'por.1',Eredivisie:'ned.1'}
-const BASKETBALL={NBA:'nba',WNBA:'wnba',NCAAM:'mens-college-basketball',Euroleague:'euroleague',ACB:'acb',BBL:'eng.1',BSL:'tur.1'};
+const BASKETBALL={NBA:'nba',WNBA:'wnba',NCAAM:'mens-college-basketball',NCAAW:'womens-college-basketball',Euroleague:'euroleague',ACB:'acb',BBL:'eng.1',BSL:'tur.1'};
 const TENNIS=['atp','wta'];
 const $=id=>document.getElementById(id);let working=false,activeTracking=null,trackingBusy=false,trackingBlocked=false,trackingRetryAt=0,trackingFixtureId='',lastBallFixtureId='',lastBallSampleId='',lastBallPosition=null,lastBallReceivedAt=0,trackingUiState=null,sportmonksTrackerCache=null,sportmonksTrackerFetchedAt=0;
 const esc=v=>{const d=document.createElement('div');d.textContent=String(v??'');return d.innerHTML};
