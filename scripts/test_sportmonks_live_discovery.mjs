@@ -9,6 +9,7 @@ const trackerSource = await readFile(new URL("../match-tracker-v2.js", import.me
 new vm.Script(trackerSource, { filename: "match-tracker-v2.js" });
 assert.ok(trackerSource.includes("startsWith('sportmonks-')"), "Sportmonks fixtures must resolve in the linked live tracker");
 assert.ok(trackerSource.includes("api/ball-tracking?mode=live-fixtures"), "The linked tracker must resolve its native Sportmonks fixture identity");
+assert.ok(!trackerSource.includes("NCAAW"), "Tracker must not include unrequested NCAAW coverage");
 
 assert.ok(inlineScript, "Live Desk should contain its inline controller");
 new vm.Script(inlineScript[1], { filename: "live.html inline controller" });
