@@ -5,6 +5,11 @@ import { onRequestGet } from "../functions/api/ball-tracking.js";
 
 const liveHTML = await readFile(new URL("../live.html", import.meta.url), "utf8");
 const inlineScript = liveHTML.match(/<script>\s*([\s\S]*?)<\/script>/);
+const trackerSource = await readFile(new URL("../match-tracker-v2.js", import.meta.url), "utf8");
+new vm.Script(trackerSource, { filename: "match-tracker-v2.js" });
+assert.ok(trackerSource.includes("startsWith('sportmonks-')"), "Sportmonks fixtures must resolve in the linked live tracker");
+assert.ok(trackerSource.includes("api/ball-tracking?mode=live-fixtures"), "The linked tracker must resolve its native Sportmonks fixture identity");
+
 assert.ok(inlineScript, "Live Desk should contain its inline controller");
 new vm.Script(inlineScript[1], { filename: "live.html inline controller" });
 assert.ok(liveHTML.includes("['NBA','nba']"), "NBA coverage must remain enabled");
