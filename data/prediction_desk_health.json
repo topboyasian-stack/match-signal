@@ -1,26 +1,26 @@
 {
   "status": "GENERATED",
-  "generated_at": "2026-12-20T06:35:05.568207+00:00",
+  "generated_at": "2026-12-20T06:44:51.592819+00:00",
   "horizon_days": 7,
-  "event_count": 608,
+  "event_count": 624,
   "live_count": 0,
   "pending_settlement_count": 0,
   "publication_filters": {
-    "past_kickoff_rows_hidden": 462,
+    "past_kickoff_rows_hidden": 379,
     "stale_live_flags_hidden": 0,
     "expired_settled_rows_hidden": 0,
     "virtual_market_rows_held_for_kickoff_window": 0,
     "virtual_rows_held_for_stale_participant_history": 0,
-    "virtual_rows_held_for_recent_product_drawdown": 72
+    "virtual_rows_held_for_recent_product_drawdown": 89
   },
   "participant_history_freshness": {
     "fresh": true,
-    "max_age_minutes": 18.8,
+    "max_age_minutes": 28.6,
     "max_age_minutes_allowed": 30,
     "input_age_minutes": {
-      "participant_lifecycle": 18.8,
-      "collector_status": 18.8,
-      "model_evaluation": 16.4
+      "participant_lifecycle": 28.6,
+      "collector_status": 28.6,
+      "model_evaluation": 26.2
     },
     "participant_lifecycle_generated_at": "2026-12-20T06:16:15.301383+00:00",
     "collector_status_updated_at": "2026-12-20T06:16:15.990392+00:00",
@@ -32,36 +32,24 @@
       "product": "efootball_gt",
       "line": 6.5,
       "side": "under",
-      "event_rows": 30,
+      "event_rows": 31,
       "walkforward_n": 258,
       "walkforward_hit_rate": 0.5775193798449613,
       "walkforward_brier": 0.23266643420034883,
       "walkforward_model_variant": "poisson",
-      "qualification_status": "RECENT_PRODUCT_DRAWDOWN_PAUSE",
+      "qualification_status": "DIRECTIONAL_LINE_VALIDATION_GATE_PENDING",
       "betting_qualified": false
     },
     {
       "product": "efootball_gt",
       "line": 7.5,
       "side": "under",
-      "event_rows": 20,
+      "event_rows": 18,
       "walkforward_n": 122,
       "walkforward_hit_rate": 0.6065573770491803,
       "walkforward_brier": 0.22307928266921542,
       "walkforward_model_variant": "poisson",
       "qualification_status": "RECENT_PRODUCT_DRAWDOWN_PAUSE",
-      "betting_qualified": false
-    },
-    {
-      "product": "efootball_gt",
-      "line": 8.5,
-      "side": "under",
-      "event_rows": 16,
-      "walkforward_n": 90,
-      "walkforward_hit_rate": 0.6777777777777778,
-      "walkforward_brier": 0.1944213808854418,
-      "walkforward_model_variant": "poisson",
-      "qualification_status": "MODEL_PROBABILITY_BELOW_0_65",
       "betting_qualified": false
     },
     {
@@ -86,6 +74,18 @@
       "walkforward_brier": 0.17779554890525637,
       "walkforward_model_variant": "poisson",
       "qualification_status": "MODEL_LINE_SCOPE_GATE_PENDING",
+      "betting_qualified": false
+    },
+    {
+      "product": "efootball_gt",
+      "line": 8.5,
+      "side": "under",
+      "event_rows": 15,
+      "walkforward_n": 90,
+      "walkforward_hit_rate": 0.6777777777777778,
+      "walkforward_brier": 0.1944213808854418,
+      "walkforward_model_variant": "poisson",
+      "qualification_status": "MODEL_PROBABILITY_BELOW_0_65",
       "betting_qualified": false
     },
     {
@@ -139,21 +139,21 @@
   ],
   "prospective_poisson_shadow_coverage": {
     "efootball_gt": {
-      "efootball_rows": 495,
-      "unique_events": 242,
+      "efootball_rows": 511,
+      "unique_events": 250,
       "rows_with_valid_shadow": 60,
       "unique_events_with_valid_shadow": 20,
       "rejection_reason_counts": {
-        "historical_product_fallback_rejected": 435,
+        "historical_product_fallback_rejected": 451,
         "eligible_leave_one_line_out_fit": 60
       },
       "lambda_fit_source_counts_by_side": {
         "over": {
-          "historical_product_lambda_fallback": 435,
+          "historical_product_lambda_fallback": 451,
           "current_market_ladder_leave_one_line_out": 60
         },
         "under": {
-          "historical_product_lambda_fallback": 435,
+          "historical_product_lambda_fallback": 451,
           "current_market_ladder_leave_one_line_out": 60
         }
       },
