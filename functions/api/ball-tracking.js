@@ -161,16 +161,20 @@ export async function onRequestGet(context) {
     });
   } catch (error) {
     const status = Number(error?.status) || 502;
-    const code = status === 401 || status === 403
+    const code = status === 401
       ? 'BALL_TRACKING_PROVIDER_AUTH_FAILED'
-      : status === 429
-        ? 'BALL_TRACKING_PROVIDER_RATE_LIMITED'
-        : 'BALL_TRACKING_PROVIDER_UNAVAILABLE';
-    const message = status === 401 || status === 403
-      ? 'The ball-tracking provider rejected the configured API token or plan.'
-      : status === 429
-        ? 'The ball-tracking provider rate limit was reached. Tracking will retry.'
-        : 'The live ball-tracking provider is temporarily unavailable.';
+      : status === 403
+        ? 'BALL_TRACKING_PROVIDER_ACCESS_DENIED'
+        : status === 429
+          ? 'BALL_TRACKING_PROVIDER_RATE_LIMITED'
+          : 'BALL_TRACKING_PROVIDER_UNAVAILABLE';
+    const message = status === 401
+      ? 'Sportmonks rejected the configured API token. Check the token in Cloudflare Pages.'
+      : status === 403
+        ? 'Sportmonks recognized the request but denied access to the requested resource. Check selected league coverage and ballCoordinates access in MySportmonks.'
+        : status === 429
+          ? 'The ball-tracking provider rate limit was reached. Tracking will retry.'
+          : 'The live ball-tracking provider is temporarily unavailable.';
     const body = {
       ok: false,
       provider: 'Sportmonks',
