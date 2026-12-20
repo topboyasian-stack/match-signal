@@ -140,6 +140,52 @@ export async function onRequestGet(context) {
     return json(body, diagnosticMode ? 200 : 503);
   }
 
+  if (url.searchParams.get('mode') === 'account-leagues') {
+    try {
+      const endpoint = new URL('https://api.sportmonks.com/v3/my/leagues');
+      const payload = await providerGet(endpoint, token);
+      const leagues = [...new Map((Array.isArray(payload?.data) ? payload.data : [])
+        .map(row => ({
+          id: String(row?.id ?? ''),
+          name: String(row?.name || row?.league?.name || '').trim()
+        }))
+        .filter(row => row.id && row.name)
+        .map(row => [row.id, row])).values()]
+        .sort((a, b) => a.name.localeCompare(b.name));
+      return json({
+        ok: true,
+        provider: 'Sportmonks',
+        mode: 'account-leagues',
+        sampled_at: new Date().toISOString(),
+        count: leagues.length,
+        leagues
+      });
+    } catch (error) {
+      const status = Number(error?.status) || 502;
+      const code = status === 401
+        ? 'BALL_TRACKING_PROVIDER_AUTH_FAILED'
+        : status === 403
+          ? 'BALL_TRACKING_PROVIDER_ACCESS_DENIED'
+          : status === 429
+            ? 'BALL_TRACKING_PROVIDER_RATE_LIMITED'
+            : 'BALL_TRACKING_PROVIDER_UNAVAILABLE';
+      const message = status === 401
+        ? 'Sportmonks rejected the configured API token. Check the token in Cloudflare Pages.'
+        : status === 403
+          ? 'Sportmonks denied the account league lookup. Check that the token belongs to an active Football API plan or trial.'
+          : status === 429
+            ? 'The Sportmonks request limit was reached. Account league monitoring will retry.'
+            : 'Sportmonks account league lookup is temporarily unavailable.';
+      return json({
+        ok: false,
+        provider: 'Sportmonks',
+        code,
+        message,
+        ...(diagnosticMode ? { diagnostic: { upstream_status: Number.isFinite(Number(error?.status)) ? Number(error.status) : null } } : {})
+      }, diagnosticMode ? 200 : (status === 429 ? 429 : 502));
+    }
+  }
+
   if (url.searchParams.get('mode') === 'live-fixtures') {
     try {
       const endpoint = new URL(API_ORIGIN + '/livescores/inplay');
