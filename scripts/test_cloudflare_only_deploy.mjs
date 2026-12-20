@@ -108,6 +108,13 @@ const laneProbe = spawnSync(process.execPath, ["--experimental-default-type=modu
 assert.equal(laneProbe.status, 0, "Research-alternative executable contract failed: " + (laneProbe.stdout || "") + (laneProbe.stderr || ""));
 const cloudflare = fs.readFileSync(path.join(workflowsDir, "cloudflare-pages.yml"), "utf8");
 assert.match(cloudflare, /name:\s*Deploy Match Signal to Cloudflare Pages/);
+assert.ok(
+  cloudflare.includes("      - 'functions/api/ball-tracking.js'") &&
+    cloudflare.includes("|functions/api/ball-tracking.js|") &&
+    cloudflare.includes("test -s functions/api/ball-tracking.js") &&
+    cloudflare.includes("node --check functions/api/ball-tracking.js"),
+  "The live ball-coordinate API must trigger Cloudflare deployment, pass the promotion guard, and be syntax-checked.",
+);
 assert.match(cloudflare, /https:\/\/match-signal\.pages\.dev/);
 assert.ok(
   cloudflare.includes("      - 'data/nba_totals_oos_value_test.json'") &&
