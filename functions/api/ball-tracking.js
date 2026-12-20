@@ -188,6 +188,13 @@ export async function onRequestGet(context) {
 
   if (url.searchParams.get('mode') === 'live-fixtures') {
     try {
+      // Respect this account's actual league entitlements; never infer coverage from a live-score response alone.
+      const leagueAccessEndpoint = new URL('https://api.sportmonks.com/v3/my/leagues');
+      const leagueAccessPayload = await providerGet(leagueAccessEndpoint, token);
+      const allowedLeagueIds = new Set((Array.isArray(leagueAccessPayload?.data) ? leagueAccessPayload.data : [])
+        .map(row => String(row?.id ?? row?.league_id ?? row?.league?.id ?? '').trim())
+        .filter(Boolean));
+
       const endpoint = new URL(API_ORIGIN + '/livescores/inplay');
       endpoint.searchParams.set('include', 'league;participants;scores;state');
       const payload = await providerGet(endpoint, token);
@@ -195,7 +202,7 @@ export async function onRequestGet(context) {
       const fixtures = rows
         .filter(isSportmonksInPlay)
         .map(normalizeSportmonksLiveFixture)
-        .filter(row => row.id && row.home && row.away);
+        .filter(row => row.id && row.home && row.away && allowedLeagueIds.has(String(row.league_id || '')));
       const leagues = [...new Map(fixtures.map(row => [row.league_id || row.league_name, {
         id: row.league_id || null,
         name: row.league_name
