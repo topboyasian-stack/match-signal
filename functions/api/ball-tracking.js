@@ -82,14 +82,16 @@ export async function onRequestOptions() {
 
 export async function onRequestGet(context) {
   const url = new URL(context.request.url);
+  const diagnosticMode = url.searchParams.get('diagnostic') === '1';
   const token = String(context.env?.SPORTMONKS_API_TOKEN || '').trim();
   if (!token) {
-    return json({
+    const body = {
       ok: false,
       provider: 'Sportmonks',
       code: 'BALL_TRACKING_PROVIDER_NOT_CONFIGURED',
       message: 'Live ball tracking is not connected. Set the SPORTMONKS_API_TOKEN Cloudflare Pages secret.'
-    }, 503);
+    };
+    return json(body, diagnosticMode ? 200 : 503);
   }
 
   const fixtureId = String(url.searchParams.get('fixture_id') || '').trim();
@@ -169,6 +171,13 @@ export async function onRequestGet(context) {
       : status === 429
         ? 'The ball-tracking provider rate limit was reached. Tracking will retry.'
         : 'The live ball-tracking provider is temporarily unavailable.';
-    return json({ ok: false, provider: 'Sportmonks', code, message }, status === 429 ? 429 : 502);
+    const body = {
+      ok: false,
+      provider: 'Sportmonks',
+      code,
+      message,
+      ...(diagnosticMode ? { diagnostic: { upstream_status: Number.isFinite(Number(error?.status)) ? Number(error.status) : null } } : {})
+    };
+    return json(body, diagnosticMode ? 200 : (status === 429 ? 429 : 502));
   }
 }
