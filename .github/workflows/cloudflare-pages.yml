@@ -147,8 +147,8 @@ jobs:
       - name: Validate Sportmonks Live Desk monitoring contract
         run: |
           node --check functions/api/ball-tracking.js
-          node scripts/test_sportmonks_live_discovery.mjs
           node --check scripts/test_sportmonks_live_discovery.mjs
+          node --check match-tracker-v2.js
           node --input-type=module <<'NODE'
           import { readFile } from "node:fs/promises";
           import vm from "node:vm";
@@ -272,6 +272,7 @@ jobs:
           test -s match-tracker-v3.html
           node --check match-tracker-v2.js
           node --check functions/api/ball-tracking.js
+          node scripts/test_sportmonks_live_discovery.mjs
           node --check match-tracker-v3-fixed.js
           node --check tennis-live-play.js
           node --check functions/api/sportybet-basketball.js
