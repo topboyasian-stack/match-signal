@@ -63,10 +63,18 @@ function makeFixture({
 try {
   globalThis.fetch = async (input) => {
     lastRequest = new URL(String(input));
-    assert.equal(lastRequest.pathname, "/v3/football/livescores/inplay");
     assert.equal(lastRequest.searchParams.get("api_token"), token);
+    if (lastRequest.pathname === "/v3/my/leagues") {
+      return new Response(JSON.stringify({
+        data: [
+          { id: 501, name: "Premiership" },
+          { id: 271, name: "Superliga" },
+          { id: 501, name: "Premiership" },
+        ],
+      }), { status: 200, headers: { "Content-Type": "application/json" } });
+    }
+    assert.equal(lastRequest.pathname, "/v3/football/livescores/inplay");
     assert.equal(lastRequest.searchParams.get("include"), "league;participants;scores;state");
-
     return new Response(JSON.stringify({
       data: [
         makeFixture({
@@ -106,6 +114,18 @@ try {
   assert.deepEqual(body.leagues, [{ id: "501", name: "Premiership" }]);
   assert.ok(!JSON.stringify(body).includes(token), "The API token must never appear in its response");
   assert.ok(lastRequest, "The provider endpoint should be called");
+
+  const accountLeaguesRequest = new Request("https://match-signal.pages.dev/api/ball-tracking?mode=account-leagues");
+  const accountLeaguesResponse = await onRequestGet({ request: accountLeaguesRequest, env: { SPORTMONKS_API_TOKEN: token } });
+  const accountLeaguesBody = await accountLeaguesResponse.json();
+  assert.equal(accountLeaguesResponse.status, 200);
+  assert.equal(accountLeaguesBody.ok, true);
+  assert.equal(accountLeaguesBody.mode, "account-leagues");
+  assert.deepEqual(accountLeaguesBody.leagues, [
+    { id: "271", name: "Superliga" },
+    { id: "501", name: "Premiership" },
+  ], "The entitlement feed should be deduplicated and sorted from the current account response");
+  assert.ok(!JSON.stringify(accountLeaguesBody).includes(token), "The API token must never appear in the account leagues response");
 
   const missingToken = await onRequestGet({
     request,
