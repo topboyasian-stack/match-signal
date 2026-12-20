@@ -31,7 +31,7 @@ const footballSlugs={'EPL':'eng.1','La Liga':'esp.1','Bundesliga':'ger.1','Serie
 const tennisTours=['atp','wta'];
 function statusIsLive(s){const type=s&&(s.type||s);const state=String(type?.state||"").toLowerCase();const desc=String(type?.description||type?.shortDetail||type?.name||"").toLowerCase();return state==="in"||state==="halftime"||/in progress|first half|second half|half time|halftime|quarter|set \d|live/.test(desc)}
 async function getJson(url){const u=new URL(url,location.href),isStatic=u.pathname.startsWith('/data/');if(!isStatic)u.searchParams.set('_t',Date.now());const r=await fetch(u.href,{cache:isStatic?'default':'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}
-async function espn(url){const upstream=new URL(url);if(upstream.hostname!=='site.api.espn.com')throw new Error('Unsupported ESPN host');const proxy=new URL('./api/espn',location.href);proxy.searchParams.set('path',upstream.pathname+upstream.search);const r=await fetch(proxy.href,{cache:'no-store'}
+async function espn(url){const upstream=new URL(url);if(upstream.hostname!=='site.api.espn.com')throw new Error('Unsupported ESPN host');const proxy=new URL('./api/espn',location.href);proxy.searchParams.set('path',upstream.pathname+upstream.search);const r=await fetch(proxy.href,{cache:'no-store'});if(!r.ok)throw new Error('ESPN proxy '+r.status);return r.json()}
 async function sportmonksLive(){
  const now=Date.now();
  if(now-state.sportmonksCheckedAt<60000){
@@ -47,8 +47,7 @@ async function sportmonksLive(){
   if(!r.ok||data.ok!==true)throw new Error(String(data.message||data.code||('Sportmonks HTTP '+r.status)));
   state.sportmonksResult=data;state.sportmonksError=null;return data;
  }catch(err){state.sportmonksError=String(err?.message||err);throw err}
-});if(!r.ok)throw new Error('ESPN proxy '+r.status);return r.json()}
-function scoreFromEvent(e){const c=e.competitions&&e.competitions[0];if(!c)return null;const out={};(c.competitors||[]).forEach(x=>{const name=x.team&&x.team.displayName||x.athlete&&x.athlete.displayName||x.displayName;out[name||x.id]=x.score??null});return out}
+}function scoreFromEvent(e){const c=e.competitions&&e.competitions[0];if(!c)return null;const out={};(c.competitors||[]).forEach(x=>{const name=x.team&&x.team.displayName||x.athlete&&x.athlete.displayName||x.displayName;out[name||x.id]=x.score??null});return out}
 function fixtureName(x){return String(x?.team?.displayName||x?.athlete?.displayName||x?.displayName||'').trim()}
 function sameName(a,b){return String(a||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim()===String(b||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim()}
 function normalizedTeamName(value){return String(value||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\b(fc|afc|cf|sc|ac|club|the)\b/g,' ').replace(/[^a-z0-9]+/g,' ').trim()}
