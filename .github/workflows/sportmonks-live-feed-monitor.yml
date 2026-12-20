@@ -19,6 +19,10 @@ on:
   schedule:
     - cron: '23 */6 * * *'
   workflow_dispatch:
+  workflow_run:
+    workflows:
+      - Deploy Match Signal to Cloudflare Pages
+    types: [completed]
 
 permissions:
   contents: read
@@ -64,7 +68,7 @@ jobs:
           fi
 
   production-monitor:
-    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (github.event_name == 'workflow_run' && github.event.workflow_run.head_branch == 'main')
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
@@ -73,6 +77,8 @@ jobs:
         with:
           node-version: '22'
       - name: Check the account's entitled leagues and live fixtures
+        env:
+          EVENT_NAME: ${{ github.event_name }}
         run: |
           node --input-type=module <<'NODE'
           async function check(mode) {
@@ -84,6 +90,9 @@ jobs:
           }
           const entitlement = await check('account-leagues');
           if (entitlement.data.code === 'MATCH_IDENTITY_REQUIRED') {
+            if (process.env.EVENT_NAME === 'workflow_run') {
+              throw new Error('Cloudflare deployment completed but the Sportmonks account-league endpoint is still unavailable; verify the production publish.');
+            }
             console.log('Sportmonks account-league endpoint is not promoted yet; monitoring remains pending deployment.');
             process.exit(0);
           }
