@@ -49,7 +49,11 @@ jobs:
           new vm.Script(match[1], { filename: "live.html inline controller" });
           if (!html.includes("['NBA','nba']")) throw new Error("NBA feed was removed");
           if (!html.includes("NCAAW")) throw new Error("NCAAW basketball coverage must remain enabled");
-          if (api.includes("mode') === 'live-fixtures") && !html.includes("mode','live-fixtures")) throw new Error("Sportmonks plan-league feed is not wired into the Live Desk");
+          if (api.includes("mode') === 'live-fixtures")) {
+            if (!api.includes("https://api.sportmonks.com/v3/my/leagues")) throw new Error("Live fixtures must be checked against this account's entitled leagues");
+            if (!api.includes("allowedLeagueIds.has(String(row.league_id || ''))")) throw new Error("Live fixtures must exclude leagues outside the account entitlement list");
+            if (!html.includes("mode','live-fixtures")) throw new Error("Sportmonks plan-league feed is not wired into the Live Desk");
+          }
           NODE
       - name: Exercise provider fixture contract when feature is present
         run: |
