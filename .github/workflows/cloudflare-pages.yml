@@ -113,6 +113,11 @@ on:
       - 'scripts/test_cloudflare_only_deploy.mjs'
       - '.github/workflows/cloudflare-pages.yml'
       - 'wrangler.toml'
+      - 'functions/api/ball-tracking.js'
+      - 'live.html'
+      - 'match-tracker-v2.js'
+      - 'scripts/test_sportmonks_live_discovery.mjs'
+      - '.github/workflows/sportmonks-live-feed-monitor.yml'
   workflow_dispatch:
     inputs:
       source:
@@ -272,6 +277,7 @@ jobs:
           test -s match-tracker-v3.html
           node --check match-tracker-v2.js
           node --check functions/api/ball-tracking.js
+          node --check match-tracker-v2.js
           node scripts/test_sportmonks_live_discovery.mjs
           node --check match-tracker-v3-fixed.js
           node --check tennis-live-play.js
