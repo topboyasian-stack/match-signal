@@ -1,0 +1,174 @@
+const API_ORIGIN = 'https://api.sportmonks.com/v3/football';
+const JSON_HEADERS = {
+  'Content-Type': 'application/json; charset=utf-8',
+  'Cache-Control': 'no-store',
+  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Methods': 'GET, OPTIONS',
+  'Access-Control-Allow-Headers': 'Content-Type'
+};
+
+function json(body, status = 200) {
+  return new Response(JSON.stringify(body), { status, headers: JSON_HEADERS });
+}
+
+function normalizeName(value) {
+  return String(value || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/\b(fc|afc|cf|sc|ac|club)\b/g, ' ')
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim();
+}
+
+function includesTeam(fixture, name) {
+  const needle = normalizeName(name);
+  if (!needle) return false;
+  const participants = Array.isArray(fixture?.participants) ? fixture.participants : [];
+  const pool = [
+    fixture?.name,
+    ...participants.map(p => p?.name),
+    ...participants.map(p => p?.short_code)
+  ].map(normalizeName).filter(Boolean);
+  return pool.some(value => value === needle || value.includes(needle) || needle.includes(value));
+}
+
+function matchingFixture(rows, home, away) {
+  return (Array.isArray(rows) ? rows : []).find(fixture =>
+    includesTeam(fixture, home) && includesTeam(fixture, away)
+  ) || null;
+}
+
+function coordinatesFrom(fixture) {
+  const rows = Array.isArray(fixture?.ballcoordinates) ? fixture.ballcoordinates : [];
+  return rows
+    .map(point => {
+      const x = Number(point?.x);
+      const y = Number(point?.y);
+      if (!Number.isFinite(x) || !Number.isFinite(y) || x < 0.01 || x > 1.01 || y < -0.02 || y > 1.02) return null;
+      return {
+        id: String(point.id ?? ''),
+        timer: String(point.timer ?? ''),
+        x: Math.max(0, Math.min(100, ((x - 0.01) / 1.0) * 100)),
+        y: Math.max(0, Math.min(100, ((y + 0.02) / 1.04) * 100))
+      };
+    })
+    .filter(Boolean)
+    .sort((a, b) => {
+      const na = Number(a.id), nb = Number(b.id);
+      return Number.isFinite(na) && Number.isFinite(nb) ? na - nb : a.id.localeCompare(b.id);
+    })
+    .slice(-120);
+}
+
+async function providerGet(url, token) {
+  url.searchParams.set('api_token', token);
+  const response = await fetch(url.toString(), {
+    method: 'GET',
+    headers: { Accept: 'application/json' },
+    cache: 'no-store'
+  });
+  if (!response.ok) {
+    const status = response.status;
+    // Do not return provider response bodies that may contain operational details.
+    throw Object.assign(new Error('SPORTMONKS_HTTP_' + status), { status });
+  }
+  return response.json();
+}
+
+export async function onRequestOptions() {
+  return new Response(null, { status: 204, headers: JSON_HEADERS });
+}
+
+export async function onRequestGet(context) {
+  const url = new URL(context.request.url);
+  const token = String(context.env?.SPORTMONKS_API_TOKEN || '').trim();
+  if (!token) {
+    return json({
+      ok: false,
+      provider: 'Sportmonks',
+      code: 'BALL_TRACKING_PROVIDER_NOT_CONFIGURED',
+      message: 'Live ball tracking is not connected. Set the SPORTMONKS_API_TOKEN Cloudflare Pages secret.'
+    }, 503);
+  }
+
+  const fixtureId = String(url.searchParams.get('fixture_id') || '').trim();
+  const eventId = String(url.searchParams.get('event_id') || '').trim();
+  const home = String(url.searchParams.get('home') || '').trim();
+  const away = String(url.searchParams.get('away') || '').trim();
+  const dateParam = String(url.searchParams.get('date') || '').trim();
+
+  if (!fixtureId && (!eventId || !home || !away)) {
+    return json({ ok: false, code: 'MATCH_IDENTITY_REQUIRED', message: 'A live match and both team names are required to resolve the tracking feed.' }, 400);
+  }
+  if (fixtureId && !/^\d{1,12}$/.test(fixtureId)) {
+    return json({ ok: false, code: 'INVALID_FIXTURE_ID', message: 'The tracking fixture ID is invalid.' }, 400);
+  }
+  if (!fixtureId && dateParam && !/^\d{4}-\d{2}-\d{2}$/.test(dateParam)) {
+    return json({ ok: false, code: 'INVALID_DATE', message: 'The match date must use YYYY-MM-DD.' }, 400);
+  }
+
+  try {
+    let fixture = null;
+    if (fixtureId) {
+      const endpoint = new URL(API_ORIGIN + '/fixtures/' + fixtureId);
+      endpoint.searchParams.set('include', 'ballCoordinates;participants');
+      const payload = await providerGet(endpoint, token);
+      fixture = payload?.data || null;
+      if (!fixture) return json({ ok: false, code: 'TRACKING_FIXTURE_NOT_FOUND', message: 'The tracking provider no longer returns this fixture.' }, 404);
+    } else {
+      const endpoint = new URL(API_ORIGIN + '/livescores');
+      endpoint.searchParams.set('include', 'participants;ballCoordinates');
+      const payload = await providerGet(endpoint, token);
+      const rows = Array.isArray(payload?.data) ? payload.data : [];
+      fixture = matchingFixture(rows, home, away);
+      if (!fixture) {
+        return json({
+          ok: false,
+          provider: 'Sportmonks',
+          code: 'LIVE_TRACKING_FIXTURE_NOT_FOUND',
+          message: 'The ball-tracking provider did not return this match among its live fixtures.',
+          event_id: eventId
+        }, 404);
+      }
+    }
+
+    const coordinates = coordinatesFrom(fixture);
+    if (!coordinates.length) {
+      return json({
+        ok: false,
+        provider: 'Sportmonks',
+        code: 'BALL_COORDINATES_UNAVAILABLE',
+        fixture_id: String(fixture.id),
+        fixture_name: fixture.name || null,
+        message: 'The provider matched this fixture but has not supplied ball-coordinate samples for it. The pitch marker is intentionally hidden.'
+      }, 200);
+    }
+
+    const latest = coordinates[coordinates.length - 1];
+    return json({
+      ok: true,
+      provider: 'Sportmonks',
+      fixture_id: String(fixture.id),
+      fixture_name: fixture.name || null,
+      sample_count: coordinates.length,
+      coordinates: coordinates.slice(-40),
+      latest,
+      provider_match_time: latest.timer || null,
+      sampled_at: new Date().toISOString()
+    });
+  } catch (error) {
+    const status = Number(error?.status) || 502;
+    const code = status === 401 || status === 403
+      ? 'BALL_TRACKING_PROVIDER_AUTH_FAILED'
+      : status === 429
+        ? 'BALL_TRACKING_PROVIDER_RATE_LIMITED'
+        : 'BALL_TRACKING_PROVIDER_UNAVAILABLE';
+    const message = status === 401 || status === 403
+      ? 'The ball-tracking provider rejected the configured API token or plan.'
+      : status === 429
+        ? 'The ball-tracking provider rate limit was reached. Tracking will retry.'
+        : 'The live ball-tracking provider is temporarily unavailable.';
+    return json({ ok: false, provider: 'Sportmonks', code, message }, status === 429 ? 429 : 502);
+  }
+}
