@@ -153,7 +153,7 @@ jobs:
           import { readFile } from "node:fs/promises";
           import vm from "node:vm";
           const html = await readFile("live.html", "utf8");
-          const match = html.match(/<script>\\s*([\\s\\S]*?)<\\/script>/);
+          const match = html.match(/<script>\s*([\s\S]*?)<\/script>/);
           if (!match) throw new Error("Live Desk inline controller is missing");
           new vm.Script(match[1], { filename: "live.html inline controller" });
           if (!html.includes("['NBA','nba']")) throw new Error("NBA live coverage must remain enabled");
