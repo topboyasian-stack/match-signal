@@ -92,6 +92,11 @@ try {
           stateName: "Not Started", stateShort: "NS", stateDeveloperName: "NS",
           homeScore: 0, awayScore: 0,
         }),
+        makeFixture({
+          id: 14, leagueId: 999, leagueName: "Out-of-plan League",
+          stateName: "1st Half", stateShort: "1H", stateDeveloperName: "INPLAY_1ST_HALF",
+          homeScore: 1, awayScore: 1,
+        }),
       ],
     }), { status: 200, headers: { "Content-Type": "application/json" } });
   };
@@ -144,6 +149,21 @@ try {
   const deniedBody = await denied.json();
   assert.equal(deniedBody.code, "BALL_TRACKING_PROVIDER_ACCESS_DENIED");
   assert.equal(deniedBody.diagnostic.upstream_status, 403);
+
+  const accountDeniedPaths = [];
+  globalThis.fetch = async (input) => {
+    const requestUrl = new URL(String(input));
+    accountDeniedPaths.push(requestUrl.pathname);
+    return new Response("forbidden", { status: 403 });
+  };
+  const failClosedRequest = new Request("https://match-signal.pages.dev/api/ball-tracking?mode=live-fixtures&diagnostic=1");
+  const failClosedResponse = await onRequestGet({
+    request: failClosedRequest,
+    env: { SPORTMONKS_API_TOKEN: token },
+  });
+  const failClosedBody = await failClosedResponse.json();
+  assert.equal(failClosedBody.code, "BALL_TRACKING_PROVIDER_ACCESS_DENIED");
+  assert.deepEqual(accountDeniedPaths, ["/v3/my/leagues"], "A denied account-league lookup must stop before requesting or exposing live fixtures");
 
   console.log("Sportmonks Live Desk discovery contract passed.");
 } finally {
