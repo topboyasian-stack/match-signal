@@ -25,16 +25,42 @@
 <script src="./live-data-worker.js?v=20260918-live-desk"></script>
 <script>
 (function(){'use strict';
-const state={predictions:[],live:[],refreshing:false};
+const state={predictions:[],live:[],refreshing:false,sportmonksCheckedAt:0,sportmonksResult:null,sportmonksError:null};
 const $=id=>document.getElementById(id);const esc=v=>{const d=document.createElement('div');d.textContent=String(v??'');return d.innerHTML};const pct=v=>Math.round((Number(v)||0)*100)+'%';
 const footballSlugs={'EPL':'eng.1','La Liga':'esp.1','Bundesliga':'ger.1','Serie A':'ita.1','Ligue 1':'fra.1','Champions League':'uefa.champions','MLS':'usa.1','Primeira Liga':'por.1'};
 const tennisTours=['atp','wta'];
 function statusIsLive(s){const type=s&&(s.type||s);const state=String(type?.state||"").toLowerCase();const desc=String(type?.description||type?.shortDetail||type?.name||"").toLowerCase();return state==="in"||state==="halftime"||/in progress|first half|second half|half time|halftime|quarter|set \d|live/.test(desc)}
 async function getJson(url){const u=new URL(url,location.href),isStatic=u.pathname.startsWith('/data/');if(!isStatic)u.searchParams.set('_t',Date.now());const r=await fetch(u.href,{cache:isStatic?'default':'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}
 async function espn(url){const upstream=new URL(url);if(upstream.hostname!=='site.api.espn.com')throw new Error('Unsupported ESPN host');const proxy=new URL('./api/espn',location.href);proxy.searchParams.set('path',upstream.pathname+upstream.search);const r=await fetch(proxy.href,{cache:'no-store'});if(!r.ok)throw new Error('ESPN proxy '+r.status);return r.json()}
-function scoreFromEvent(e){const c=e.competitions&&e.competitions[0];if(!c)return null;const out={};(c.competitors||[]).forEach(x=>{const name=x.team&&x.team.displayName||x.athlete&&x.athlete.displayName||x.displayName;out[name||x.id]=x.score??null});return out}
+async function sportmonksLive(){
+ const now=Date.now();
+ if(now-state.sportmonksCheckedAt<60000){
+  if(state.sportmonksError)throw new Error(state.sportmonksError);
+  if(state.sportmonksResult)return state.sportmonksResult;
+ }
+ state.sportmonksCheckedAt=now;
+ try{
+  const url=new URL('./api/ball-tracking',location.href);
+  url.searchParams.set('mode','live-fixtures');url.searchParams.set('_t',now);
+  const r=await fetch(url.href,{cache:'no-store'});
+  let data={};try{data=await r.json()}catch(_){}
+  if(!r.ok||data.ok!==true)throw new Error(String(data.message||data.code||('Sportmonks HTTP '+r.status)));
+  state.sportmonksResult=data;state.sportmonksError=null;return data;
+ }catch(err){state.sportmonksError=String(err?.message||err);throw err}
+}function scoreFromEvent(e){const c=e.competitions&&e.competitions[0];if(!c)return null;const out={};(c.competitors||[]).forEach(x=>{const name=x.team&&x.team.displayName||x.athlete&&x.athlete.displayName||x.displayName;out[name||x.id]=x.score??null});return out}
 function fixtureName(x){return String(x?.team?.displayName||x?.athlete?.displayName||x?.displayName||'').trim()}
 function sameName(a,b){return String(a||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim()===String(b||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim()}
+function normalizedTeamName(value){return String(value||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\b(fc|afc|cf|sc|ac|club|the)\b/g,' ').replace(/[^a-z0-9]+/g,' ').trim()}
+function sameTeamName(a,b){const x=normalizedTeamName(a),y=normalizedTeamName(b);return !!x&&!!y&&(x===y||(Math.min(x.length,y.length)>=6&&(x.includes(y)||y.includes(x))))}
+function sameMatchup(a,b){
+ const ca=a?.e?.competitions?.[0]?.competitors||[],cb=b?.e?.competitions?.[0]?.competitors||[];
+ if(ca.length<2||cb.length<2)return false;
+ const an=ca.map(x=>fixtureName(x)),bn=cb.map(x=>fixtureName(x));
+ const teamsMatch=(sameTeamName(an[0],bn[0])&&sameTeamName(an[1],bn[1]))||(sameTeamName(an[0],bn[1])&&sameTeamName(an[1],bn[0]));
+ if(!teamsMatch)return false;
+ const at=Date.parse(a?.p?.start_time||a?.e?.date||''),bt=Date.parse(b?.p?.start_time||b?.e?.date||'');
+ return Number.isFinite(at)&&Number.isFinite(bt)&&Math.abs(at-bt)<=3*60*60*1000;
+}
 function scoresForFixture(e,p){const cs=e?.competitions?.[0]?.competitors||[];const first=cs.find(x=>sameName(fixtureName(x),p.player_1))||cs.find(x=>x.homeAway==='home')||cs[0];const second=cs.find(x=>x!==first&&sameName(fixtureName(x),p.player_2))||cs.find(x=>x!==first&&x.homeAway==='away')||cs.find(x=>x!==first);return {one:first?.score??'—',two:second?.score??'—'}}
 function discoveredPrediction(sport,league,e){const cs=e?.competitions?.[0]?.competitors||[];const first=cs.find(x=>x.homeAway==='home')||cs[0];const second=cs.find(x=>x!==first&&x.homeAway==='away')||cs.find(x=>x!==first);return {sport,league,event_id:String(e.id),start_time:e.date||e.competitions?.[0]?.date||null,player_1:fixtureName(first)||'Home',player_2:fixtureName(second)||'Away',probabilities:null,discovered_only:true}}
 function flattenBoard(data,sport,league){if(sport!=='tennis')return (data.events||[]).map(e=>({e,sport,league}));const out=[],seen=new Set();const add=(c,parent)=>{if(!c||!c.id)return;const id=String(c.id);if(seen.has(id))return;const hasCompetition=Array.isArray(c.competitions)&&c.competitions.length;const event=hasCompetition?c:{...c,id,status:c.status||parent?.status,date:c.date||c.startDate||parent?.date,competitions:[c]};const comps=event.competitions||[];if(!comps.length||!(comps[0]?.competitors||[]).length)return;seen.add(id);out.push({e:event,sport,league:league+' · '+String(c.name||parent?.name||league)})};(data.events||[]).forEach(group=>{if(Array.isArray(group.competitions)&&group.competitions.some(c=>String(c.id)===String(group.id)&&(c.competitors||[]).length)){add(group,group);return}(group.competitions||[]).forEach(c=>add(c,group));(group.groupings||[]).forEach(g=>{(g.competitions||[]).forEach(c=>add(c,group))})});return out}
@@ -45,6 +71,28 @@ async function buildLive(){
  const jobs=[...footballBoards.map(([label,slug])=>({sport:'football',league:label,url:'https://site.api.espn.com/apis/site/v2/sports/soccer/'+slug+'/scoreboard'})),...basketballBoards.map(([label,slug])=>({sport:'basketball',league:label,url:'https://site.api.espn.com/apis/site/v2/sports/basketball/'+slug+'/scoreboard'})),...tennisTours.map(tour=>({sport:'tennis',league:tour.toUpperCase(),url:'https://site.api.espn.com/apis/site/v2/sports/tennis/'+tour+'/scoreboard'}))];
  let succeeded=0,attempted=jobs.length;const failures=[];
  await Promise.all(jobs.map(async job=>{try{const d=await espn(job.url);succeeded++;flattenBoard(d,job.sport,job.league).forEach(({e,sport,league})=>{if(!statusIsLive(e.status))return;const id=String(e.id||'');if(!id)return;const existing=byId.get(id);const p=existing?{...existing,sport:existing.sport||sport,league:existing.league||league}:discoveredPrediction(sport,league,e);found.set(id,{p,e,sport,league,discoveryOnly:!existing})})}catch(err){failures.push(job.league+': '+String(err?.message||err))}}));
+ attempted++;
+ try{
+  const payload=await sportmonksLive();succeeded++;
+  (payload.fixtures||[]).forEach(f=>{
+   const id='sportmonks-'+String(f.id||'');if(id==='sportmonks-')return;
+   const league='Sportmonks · '+String(f.league_name||'Plan-covered football league');
+   const stateLabel=String(f.state||f.state_short||'In play');
+   const startTime=Number(f.starting_at_timestamp)>0?new Date(Number(f.starting_at_timestamp)*1000).toISOString():(f.starting_at?String(f.starting_at).replace(' ','T')+'Z':null);
+   const event={id,date:startTime,status:{displayClock:stateLabel,type:{state:'in',name:'STATUS_IN_PROGRESS',description:stateLabel,shortDetail:stateLabel}},competitions:[{competitors:[{homeAway:'home',team:{displayName:f.home},score:f.home_score??'—'},{homeAway:'away',team:{displayName:f.away},score:f.away_score??'—'}]}]};
+   let matchedPrediction=state.predictions.find(pred=>{
+    if(String(pred?.sport||'').toLowerCase()!=='football')return false;
+    const pa=String(pred.player_1||pred.home||''),pb=String(pred.player_2||pred.away||'');
+    const namesMatch=(sameTeamName(pa,f.home)&&sameTeamName(pb,f.away))||(sameTeamName(pa,f.away)&&sameTeamName(pb,f.home));
+    const pt=Date.parse(String(pred.start_time||'')),ft=Date.parse(String(startTime||''));
+    return namesMatch&&Number.isFinite(pt)&&Number.isFinite(ft)&&Math.abs(pt-ft)<=3*60*60*1000;
+   });
+   const existing=[...found.entries()].find(([,item])=>sameMatchup(item,{p:{start_time:startTime},e:event}));
+   if(existing){if(!matchedPrediction)matchedPrediction=existing[1].p;found.delete(existing[0]);}
+   const p=matchedPrediction?{...matchedPrediction,sport:'football',league,player_1:matchedPrediction.player_1||f.home,player_2:matchedPrediction.player_2||f.away}:{...discoveredPrediction('football',league,event),event_id:id};
+   found.set(id,{p,e:event,sport:'football',league,discoveryOnly:!matchedPrediction,provider:'Sportmonks'});
+  });
+ }catch(err){failures.push('Sportmonks trial leagues: '+String(err?.message||err))}
  const pdlRows=state.predictions.filter(p=>p.sport==='football'&&p.league==='England Amateur - U21 Professional Development League');if(pdlRows.length){attempted++;try{const d=await getJson('./api/pdl-live');succeeded++;const pdlById=new Map(pdlRows.map(p=>[String(p.event_id),p]));(d.events||[]).forEach(x=>{const id=String(x.id);const pred=pdlById.get(id);const e={id,date:x.date,status:{displayClock:x.displayClock,type:{state:'in',name:'STATUS_IN_PROGRESS',description:'In Progress',shortDetail:x.status?.shortDetail||x.status?.description||'LIVE'}},competitions:[{competitors:[{homeAway:'home',team:{displayName:x.home},score:x.home_score},{homeAway:'away',team:{displayName:x.away},score:x.away_score}]}]};const p=pred||discoveredPrediction('football','England Amateur - U21 Professional Development League',e);if(statusIsLive(e.status))found.set(id,{p,e,sport:'football',league:p.league,discoveryOnly:!pred})})}catch(err){failures.push('PDL live feed: '+String(err?.message||err))}}
  state.feedHealth={attempted,succeeded,failed:failures.length,errors:failures.slice(0,3)};
  if(succeeded===0)throw new Error('All live scoreboard requests failed. The previous verified cards are being retained.');
