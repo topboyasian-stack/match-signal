@@ -1,5 +1,15 @@
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import vm from "node:vm";
 import { onRequestGet } from "../functions/api/ball-tracking.js";
+
+const liveHTML = await readFile(new URL("../live.html", import.meta.url), "utf8");
+const inlineScript = liveHTML.match(/<script>\\s*([\\s\\S]*?)<\\/script>/);
+assert.ok(inlineScript, "Live Desk should contain its inline controller");
+new vm.Script(inlineScript[1], { filename: "live.html inline controller" });
+assert.ok(liveHTML.includes("['NBA','nba']"), "NBA coverage must remain enabled");
+assert.ok(liveHTML.includes("['NCAAW','womens-college-basketball']"), "Basketball discovery should remain enabled");
+assert.ok(liveHTML.includes("mode','live-fixtures"), "Live Desk must request Sportmonks plan-covered football fixtures");
 
 const originalFetch = globalThis.fetch;
 const token = "sportmonks-test-token";
@@ -100,8 +110,9 @@ try {
   assert.equal(missingBody.code, "BALL_TRACKING_PROVIDER_NOT_CONFIGURED");
 
   globalThis.fetch = async () => new Response("forbidden", { status: 403 });
+  const diagnosticRequest = new Request("https://match-signal.pages.dev/api/ball-tracking?mode=live-fixtures&diagnostic=1");
   const denied = await onRequestGet({
-    request,
+    request: diagnosticRequest,
     env: { SPORTMONKS_API_TOKEN: token },
   });
   const deniedBody = await denied.json();
