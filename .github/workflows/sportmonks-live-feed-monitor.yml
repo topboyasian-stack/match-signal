@@ -68,20 +68,29 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Check deployed Sportmonks live-fixture feed
+      - name: Check the account's entitled leagues and live fixtures
         run: |
           node --input-type=module <<'NODE'
-          const url = 'https://match-signal.pages.dev/api/ball-tracking?mode=live-fixtures&diagnostic=1&_t=' + Date.now();
-          const response = await fetch(url, { cache: 'no-store' });
-          let data = {};
-          try { data = await response.json(); } catch {}
-          if (data.code === 'MATCH_IDENTITY_REQUIRED') {
-            console.log('Sportmonks live-discovery endpoint is not promoted yet; monitoring remains pending deployment.');
+          async function check(mode) {
+            const url = 'https://match-signal.pages.dev/api/ball-tracking?mode=' + mode + '&diagnostic=1&_t=' + Date.now();
+            const response = await fetch(url, { cache: 'no-store' });
+            let data = {};
+            try { data = await response.json(); } catch {}
+            return { response, data };
+          }
+          const entitlement = await check('account-leagues');
+          if (entitlement.data.code === 'MATCH_IDENTITY_REQUIRED') {
+            console.log('Sportmonks account-league endpoint is not promoted yet; monitoring remains pending deployment.');
             process.exit(0);
           }
-          if (!response.ok || data.ok !== true) {
-            throw new Error('Sportmonks live feed check failed: HTTP ' + response.status + '; ' + (data.code || 'UNKNOWN') + '; ' + (data.message || 'no provider message') + '; upstream=' + (data.diagnostic?.upstream_status ?? 'n/a'));
+          if (!entitlement.response.ok || entitlement.data.ok !== true) {
+            throw new Error('Sportmonks account-league check failed: HTTP ' + entitlement.response.status + '; ' + (entitlement.data.code || 'UNKNOWN') + '; ' + (entitlement.data.message || 'no provider message') + '; upstream=' + (entitlement.data.diagnostic?.upstream_status ?? 'n/a'));
           }
-          const leagues = [...new Set((data.fixtures || []).map(row => row.league_name).filter(Boolean))];
-          console.log('Sportmonks Live Desk feed is healthy. Live fixtures=' + data.count + '; live leagues=' + (leagues.join(', ') || 'none currently in play') + '; sampled_at=' + data.sampled_at);
+          const live = await check('live-fixtures');
+          if (!live.response.ok || live.data.ok !== true) {
+            throw new Error('Sportmonks live-fixture check failed: HTTP ' + live.response.status + '; ' + (live.data.code || 'UNKNOWN') + '; ' + (live.data.message || 'no provider message') + '; upstream=' + (live.data.diagnostic?.upstream_status ?? 'n/a'));
+          }
+          const entitled = (entitlement.data.leagues || []).map(row => row.name + ' (' + row.id + ')');
+          const active = [...new Set((live.data.fixtures || []).map(row => row.league_name).filter(Boolean))];
+          console.log('Sportmonks entitlement feed healthy. Account leagues=' + (entitled.join(', ') || 'none returned') + '; live fixtures=' + live.data.count + '; currently live leagues=' + (active.join(', ') || 'none currently in play') + '; sampled_at=' + live.data.sampled_at);
           NODE
