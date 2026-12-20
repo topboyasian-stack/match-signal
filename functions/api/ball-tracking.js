@@ -95,6 +95,7 @@ function normalizeSportmonksLiveFixture(fixture) {
     id: String(fixture?.id ?? ''),
     name: String(fixture?.name || [home?.name, away?.name].filter(Boolean).join(' vs ')),
     starting_at: fixture?.starting_at || null,
+    starting_at_timestamp: Number(fixture?.starting_at_timestamp) || null,
     state: String(state?.name || state?.short_name || state?.developer_name || 'In play'),
     state_short: String(state?.short_name || state?.name || 'LIVE'),
     league_id: String(fixture?.league_id ?? league?.id ?? ''),
