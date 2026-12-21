@@ -1,58 +1,58 @@
 {
-  "generated_at": "2026-12-21T15:33:45.028180+00:00",
+  "generated_at": "2026-12-21T16:00:48.916574+00:00",
   "status": "FAIL",
   "critical_issues": 1,
-  "warning_issues": 3,
+  "warning_issues": 4,
   "info_issues": 1,
   "checks": [
     {
       "engine": "core_prediction_pipeline",
       "status": "PASS",
-      "age_hours": 0.36,
+      "age_hours": 0.81,
       "threshold_hours": 4
     },
     {
       "engine": "odds_builder",
       "status": "PASS",
-      "age_hours": 0.06,
+      "age_hours": 0.04,
       "threshold_hours": 8
     },
     {
       "engine": "expansion",
       "status": "STALE",
-      "age_hours": 19.47,
+      "age_hours": 19.92,
       "threshold_hours": 4
     },
     {
       "engine": "unified_upcoming",
       "status": "PASS",
-      "age_hours": 0.01,
+      "age_hours": 0.0,
       "threshold_hours": 2
     },
     {
       "engine": "prediction_desk_health",
       "status": "PASS",
-      "age_hours": 0.02,
+      "age_hours": 0.01,
       "threshold_hours": 2
     },
     {
       "engine": "virtual_participant_history",
-      "status": "PASS",
-      "max_input_age_minutes": 20.2,
-      "virtual_lab_status_age_minutes": 21.6,
+      "status": "STALE",
+      "max_input_age_minutes": 48.1,
+      "virtual_lab_status_age_minutes": 48.6,
       "threshold_minutes": 30.0,
       "stale_inputs": []
     },
     {
       "engine": "tennis_forward_discovery",
-      "status": "STALE",
-      "age_hours": 9.45,
+      "status": "PASS",
+      "age_hours": 0.01,
       "threshold_hours": 8
     },
     {
       "engine": "virtual_live_feed",
-      "status": "PASS",
-      "age_hours": 0.38,
+      "status": "STALE",
+      "age_hours": 0.83,
       "threshold_hours": 0.5,
       "heartbeat_source": "virtual_lab_live.json",
       "events_count": 190
@@ -76,7 +76,7 @@
         },
         "table_tennis_x": {
           "status": "RETIRED",
-          "artifact_at": "2026-12-21T13:19:59.713644+00:00"
+          "artifact_at": "2026-12-21T15:59:24.864893+00:00"
         },
         "basketball_core_moneyline": {
           "status": "RETIRED",
@@ -94,8 +94,8 @@
           "historical_rows_last_success": 95,
           "upcoming_rows_last_success": 3,
           "published_prediction_rows": 3,
-          "last_attempt_at": "2026-12-21T06:23:24.361889+00:00",
-          "last_successful_update_at": "2026-12-21T06:23:24.361889+00:00",
+          "last_attempt_at": "2026-12-21T15:55:45.198321+00:00",
+          "last_successful_update_at": "2026-12-21T15:55:45.198321+00:00",
           "last_error": null
         }
       }
@@ -105,12 +105,17 @@
     {
       "code": "STALE_EXPANSION",
       "severity": "critical",
-      "detail": "updated_at age 19.47h exceeds 4h"
+      "detail": "updated_at age 19.92h exceeds 4h"
     },
     {
-      "code": "TENNIS_FORWARD_DISCOVERY_STALE",
+      "code": "VIRTUAL_PARTICIPANT_HISTORY_STALE",
       "severity": "warning",
-      "detail": "tennis_forward_status age 9.45h exceeds the 8h threshold; the discovery result is too old to confirm current fixture coverage"
+      "detail": "input older than 30 minutes: participant_lifecycle, collector_status, model_evaluation; oldest participant/settlement/model input is 48.1 minutes old; virtual_lab_status.json is 48.6 minutes old; current eFootball/virtual predictions must remain withheld until the source collector publishes fresh data"
+    },
+    {
+      "code": "VIRTUAL_LIVE_FEED_STALE",
+      "severity": "warning",
+      "detail": "virtual_lab_live.json age 0.83h exceeds 0.50h; a downstream Unified Upcoming refresh cannot substitute for a fresh source snapshot"
     },
     {
       "code": "NBA_LIVE_OBSERVATION_STALE",
@@ -131,11 +136,11 @@
   "policy": "Proactive operational guard. Visibility is never reduced to zero just because an evidence gate is unmet.",
   "paper_only": true,
   "prediction_desk_filters": {
-    "past_kickoff_rows_hidden": 323,
+    "past_kickoff_rows_hidden": 154,
     "stale_live_flags_hidden": 0,
     "expired_settled_rows_hidden": 0,
     "virtual_market_rows_held_for_kickoff_window": 0,
-    "virtual_rows_held_for_stale_participant_history": 0,
-    "virtual_rows_held_for_recent_product_drawdown": 114
+    "virtual_rows_held_for_stale_participant_history": 417,
+    "virtual_rows_held_for_recent_product_drawdown": 4
   }
 }
