@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T15:14:27.949135+00:00",
+  "generated_at": "2026-12-21T15:17:37.131185+00:00",
   "version": "1.0.0-shadow",
   "mode": "PAPER_RESEARCH_ONLY",
   "status": "SHADOW_RESEARCH_ONLY",
@@ -10,12 +10,12 @@
   "training_label_policy": "historical_sportybet_settlements_only; user_ticket_evidence_excluded",
   "inputs": {
     "history_rows": 30000,
-    "normalized_observations": 24088,
-    "builder_generated_at": "2026-12-21T15:14:12.928179+00:00",
+    "normalized_observations": 24087,
+    "builder_generated_at": "2026-12-21T15:17:20.218977+00:00",
     "live_updated_at": "2026-12-21T15:11:11.304075+00:00",
     "live_status": "LIVE",
     "live_events": 190,
-    "desk_events": 118
+    "desk_events": 342
   },
   "policy": {
     "anchor_min_probability": 0.8,
@@ -959,55 +959,6 @@
       }
     },
     {
-      "product": "efootball_gt",
-      "competition": "Esoccer H2H GG League",
-      "anchor_line": 2.5,
-      "side": "under",
-      "safe_line": 3.5,
-      "discovery": {
-        "anchor": {
-          "n": 180,
-          "wins": 120,
-          "hit_rate": 0.6666666666666666,
-          "avg_odds": 1.6476111111111111,
-          "roi": 0.08844444444444445
-        },
-        "safe": {
-          "n": 180,
-          "wins": 148,
-          "hit_rate": 0.8222222222222222,
-          "avg_odds": 1.2468333333333335,
-          "roi": 0.022555555555555547
-        }
-      },
-      "holdout": {
-        "anchor": {
-          "n": 78,
-          "wins": 54,
-          "hit_rate": 0.6923076923076923,
-          "avg_odds": 1.6875641025641026,
-          "roi": 0.16153846153846155
-        },
-        "safe": {
-          "n": 78,
-          "wins": 71,
-          "hit_rate": 0.9102564102564102,
-          "avg_odds": 1.2598717948717948,
-          "roi": 0.14602564102564103
-        },
-        "safe_hit_rate_delta": 0.21794871794871795,
-        "safe_roi_delta": -0.015512820512820519
-      },
-      "evidence_gate": {
-        "discovery_n": 180,
-        "holdout_n": 78,
-        "minimum_discovery_n": 50,
-        "minimum_holdout_n": 30,
-        "hit_rate_pass": true,
-        "value_pass": true
-      }
-    },
-    {
       "product": "vfootball",
       "competition": "Virtual",
       "anchor_line": 6.5,
@@ -1046,6 +997,55 @@
         },
         "safe_hit_rate_delta": 0.038961038961038974,
         "safe_roi_delta": 0.030779220779220767
+      },
+      "evidence_gate": {
+        "discovery_n": 179,
+        "holdout_n": 77,
+        "minimum_discovery_n": 50,
+        "minimum_holdout_n": 30,
+        "hit_rate_pass": true,
+        "value_pass": true
+      }
+    },
+    {
+      "product": "efootball_gt",
+      "competition": "Esoccer H2H GG League",
+      "anchor_line": 2.5,
+      "side": "under",
+      "safe_line": 3.5,
+      "discovery": {
+        "anchor": {
+          "n": 179,
+          "wins": 119,
+          "hit_rate": 0.664804469273743,
+          "avg_odds": 1.6462011173184359,
+          "roi": 0.08391061452513968
+        },
+        "safe": {
+          "n": 179,
+          "wins": 147,
+          "hit_rate": 0.8212290502793296,
+          "avg_odds": 1.246145251396648,
+          "roi": 0.020614525139664795
+        }
+      },
+      "holdout": {
+        "anchor": {
+          "n": 77,
+          "wins": 53,
+          "hit_rate": 0.6883116883116883,
+          "avg_odds": 1.6874025974025975,
+          "roi": 0.15454545454545454
+        },
+        "safe": {
+          "n": 77,
+          "wins": 70,
+          "hit_rate": 0.9090909090909091,
+          "avg_odds": 1.26,
+          "roi": 0.14467532467532468
+        },
+        "safe_hit_rate_delta": 0.22077922077922074,
+        "safe_roi_delta": -0.009870129870129862
       },
       "evidence_gate": {
         "discovery_n": 179,
@@ -1694,9 +1694,656 @@
       }
     }
   ],
-  "current_anchor_count": 0,
-  "current_anchor_sources": [],
-  "current_anchors": [],
+  "current_anchor_count": 28,
+  "current_anchor_sources": [
+    "desk_directional_anchors"
+  ],
+  "current_anchors": [
+    {
+      "source": "desk_directional_anchors",
+      "product": "efootball_gt",
+      "competition": "Asian Champions League (Virtual eComp)",
+      "event_id": "sr:match:BAaKMtJvNcKukwOXTfPWxJg",
+      "match": "Al Ahli (Virtual_16) vs Al Hilal (Virtual_11)",
+      "anchor_line": 1.5,
+      "anchor_side": "over",
+      "anchor_model_probability": 0.8436,
+      "anchor_current_odds": 1.33,
+      "start_time": "2026-12-21T15:16:00+00:00",
+      "desk_model_probability": 0.8436,
+      "live_snapshot_at": "2026-12-21T15:11:11.304075+00:00",
+      "anchor_historical_evidence": {
+        "scope": "product_line",
+        "n": 1019,
+        "wins": 743,
+        "hit_rate": 0.729146,
+        "avg_odds": 1.402669,
+        "roi": 0.014024
+      },
+      "safe_rungs": []
+    },
+    {
+      "source": "desk_directional_anchors",
+      "product": "efootball_gt",
+      "competition": "Esoccer H2H GG League",
+      "event_id": "sr:match:D229211226",
+      "match": "Manchester City (BULLFROG) vs Chelsea (TUSK)",
+      "anchor_line": 3.5,
+      "anchor_side": "under",
+      "anchor_model_probability": 0.8679,
+      "anchor_current_odds": 1.18,
+      "start_time": "2026-12-21T15:16:00+00:00",
+      "desk_model_probability": 0.8679,
+      "live_snapshot_at": "2026-12-21T15:11:11.304075+00:00",
+      "anchor_historical_evidence": {
+        "scope": "product_competition_line",
+        "n": 413,
+        "wins": 319,
+        "hit_rate": 0.772397,
+        "avg_odds": 1.329007,
+        "roi": 0.011211
+      },
+      "safe_rungs": []
+    },
+    {
+      "source": "desk_directional_anchors",
+      "product": "efootball_gt",
+      "competition": "Esoccer H2H GG League",
+      "event_id": "sr:match:D230211226",
+      "match": "Barcelona (PHENOM) vs FC Bayern Munchen (PROPHET)",
+      "anchor_line": 3.5,
+      "anchor_side": "under",
+      "anchor_model_probability": 0.8167,
+      "anchor_current_odds": 1.25,
+      "start_time": "2026-12-21T15:20:00+00:00",
+      "desk_model_probability": 0.8167,
+      "live_snapshot_at": "2026-12-21T15:11:11.304075+00:00",
+      "anchor_historical_evidence": {
+        "scope": "product_competition_line",
+        "n": 413,
+        "wins": 319,
+        "hit_rate": 0.772397,
+        "avg_odds": 1.329007,
+        "roi": 0.011211
+      },
+      "safe_rungs": []
+    },
+    {
+      "source": "desk_directional_anchors",
+      "product": "efootball_gt",
+      "competition": "Esoccer H2H GG League",
+      "event_id": "sr:match:D231211226",
+      "match": "France (DEMOLISHOR) vs Germany (DEZZY)",
+      "anchor_line": 0.5,
+      "anchor_side": "over",
+      "anchor_model_probability": 0.8725,
+      "anchor_current_odds": 1.13,
+      "start_time": "2026-12-21T15:23:00+00:00",
+      "desk_model_probability": 0.8725,
+      "live_snapshot_at": "2026-12-21T15:11:11.304075+00:00",
+      "anchor_historical_evidence": {
+        "scope": "product_competition_line",
+        "n": 201,
+        "wins": 167,
+        "hit_rate": 0.830846,
+        "avg_odds": 1.154577,
+        "roi": -0.045572
+      },
+      "safe_rungs": []
+    },
+    {
+      "source": "desk_directional_anchors",
+      "product": "efootball_gt",
+      "competition": "Esoccer H2H GG League",
+      "event_id": "sr:match:D232211226",
+      "match": "Juventus (CRUSADER) vs Borussia Dortmund (MADNESS)",
+      "anchor_line": 3.5,
+      "anchor_side": "under",
+      "anchor_model_probability": 0.8272,
+      "anchor_current_odds": 1.24,
+      "start_time": "2026-12-21T15:27:00+00:00",
+      "desk_model_probability": 0.8272,
+      "live_snapshot_at": "2026-12-21T15:11:11.304075+00:00",
+      "anchor_historical_evidence": {
+        "scope": "product_competition_line",
+        "n": 413,
+        "wins": 319,
+        "hit_rate": 0.772397,
+        "avg_odds": 1.329007,
+        "roi": 0.011211
+      },
+      "safe_rungs": []
+    },
+    {
+      "source": "desk_directional_anchors",
+      "product": "efootball_gt",
+      "competition": "Esoccer H2H GG League",
+      "event_id": "sr:match:D233211226",
+      "match": "Manchester City (BULLFROG) vs Liverpool (VIRUS)",
+      "anchor_line": 0.5,
+      "anchor_side": "over",
+      "anchor_model_probability": 0.8673,
+      "anchor_current_odds": 1.13,
+      "start_time": "2026-12-21T15:31:00+00:00",
+      "desk_model_probability": 0.8673,
+      "live_snapshot_at": "2026-12-21T15:11:11.304075+00:00",
+      "anchor_historical_evidence": {
+        "scope": "product_competition_line",
+        "n": 201,
+        "wins": 167,
+        "hit_rate": 0.830846,
+        "avg_odds": 1.154577,
+        "roi": -0.045572
+      },
+      "safe_rungs": []
+    },
+    {
+      "source": "desk_directional_anchors",
+      "product": "efootball_gt",
+      "competition": "Esoccer H2H GG League",
+      "event_id": "sr:match:D234211226",
+      "match": "FC Bayern Munchen (PROPHET) vs Real Madrid (JAEGER)",
+      "anchor_line": 0.5,
+      "anchor_side": "over",
+      "anchor_model_probability": 0.88,
+      "anchor_current_odds": 1.11,
+      "start_time": "2026-12-21T15:35:00+00:00",
+      "desk_model_probability": 0.88,
+      "live_snapshot_at": "2026-12-21T15:11:11.304075+00:00",
+      "anchor_historical_evidence": {
+        "scope": "product_competition_line",
+        "n": 201,
+        "wins": 167,
+        "hit_rate": 0.830846,
+        "avg_odds": 1.154577,
+        "roi": -0.045572
+      },
+      "safe_rungs": []
+    },
+    {
+      "source": "desk_directional_anchors",
+      "product": "efootball_gt",
+      "competition": "Esoccer H2H GG League",
+      "event_id": "sr:match:D374211226",
+      "match": "France (DEMOLISHOR) vs England (ZT)",
+      "anchor_line": 0.5,
+      "anchor_side": "over",
+      "anchor_model_probability": 0.8549,
+      "anchor_current_odds": 1.14,
+      "start_time": "2026-12-21T15:38:00+00:00",
+      "desk_model_probability": 0.8549,
+      "live_snapshot_at": "2026-12-21T15:11:11.304075+00:00",
+      "anchor_historical_evidence": {
+        "scope": "product_competition_line",
+        "n": 201,
+        "wins": 167,
+        "hit_rate": 0.830846,
+        "avg_odds": 1.154577,
+        "roi": -0.045572
+      },
+      "safe_rungs": []
+    },
+    {
+      "source": "desk_directional_anchors",
+      "product": "efootball_gt",
+      "competition": "Esoccer H2H GG League",
+      "event_id": "sr:match:D237211226",
+      "match": "Chelsea (TUSK) vs Liverpool (VIRUS)",
+      "anchor_line": 3.5,
+      "anchor_side": "under",
+      "anchor_model_probability": 0.8679,
+      "anchor_current_odds": 1.18,
+      "start_time": "2026-12-21T15:46:00+00:00",
+      "desk_model_probability": 0.8679,
+      "live_snapshot_at": "2026-12-21T15:11:11.304075+00:00",
+      "anchor_historical_evidence": {
+        "scope": "product_competition_line",
+        "n": 413,
+        "wins": 319,
+        "hit_rate": 0.772397,
+        "avg_odds": 1.329007,
+        "roi": 0.011211
+      },
+      "safe_rungs": []
+    },
+    {
+      "source": "desk_directional_anchors",
+      "product": "efootball_gt",
+      "competition": "Esoccer H2H GG League",
+      "event_id": "sr:match:D238211226",
+      "match": "Barcelona (PHENOM) vs Real Madrid (JAEGER)",
+      "anchor_line": 3.5,
+      "anchor_side": "under",
+      "anchor_model_probability": 0.8167,
+      "anchor_current_odds": 1.25,
+      "start_time": "2026-12-21T15:50:00+00:00",
+      "desk_model_probability": 0.8167,
+      "live_snapshot_at": "2026-12-21T15:11:11.304075+00:00",
+      "anchor_historical_evidence": {
+        "scope": "product_competition_line",
+        "n": 413,
+        "wins": 319,
+        "hit_rate": 0.772397,
+        "avg_odds": 1.329007,
+        "roi": 0.011211
+      },
+      "safe_rungs": []
+    },
+    {
+      "source": "desk_directional_anchors",
+      "product": "efootball_gt",
+      "competition": "Esoccer H2H GG League",
+      "event_id": "sr:match:D240211226",
+      "match": "Arsenal (GUARDIAN) vs Chelsea (CRUSADER)",
+      "anchor_line": 0.5,
+      "anchor_side": "over",
+      "anchor_model_probability": 0.8725,
+      "anchor_current_odds": 1.13,
+      "start_time": "2026-12-21T15:57:00+00:00",
+      "desk_model_probability": 0.8725,
+      "live_snapshot_at": "2026-12-21T15:11:11.304075+00:00",
+      "anchor_historical_evidence": {
+        "scope": "product_competition_line",
+        "n": 201,
+        "wins": 167,
+        "hit_rate": 0.830846,
+        "avg_odds": 1.154577,
+        "roi": -0.045572
+      },
+      "safe_rungs": []
+    },
+    {
+      "source": "desk_directional_anchors",
+      "product": "efootball_gt",
+      "competition": "Esoccer H2H GG League",
+      "event_id": "sr:match:D241211226",
+      "match": "Paris SG (TUSK) vs Atletico De Madrid (BULLFROG)",
+      "anchor_line": 0.5,
+      "anchor_side": "over",
+      "anchor_model_probability": 0.8725,
+      "anchor_current_odds": 1.13,
+      "start_time": "2026-12-21T16:01:00+00:00",
+      "desk_model_probability": 0.8725,
+      "live_snapshot_at": "2026-12-21T15:11:11.304075+00:00",
+      "anchor_historical_evidence": {
+        "scope": "product_competition_line",
+        "n": 201,
+        "wins": 167,
+        "hit_rate": 0.830846,
+        "avg_odds": 1.154577,
+        "roi": -0.045572
+      },
+      "safe_rungs": []
+    },
+    {
+      "source": "desk_directional_anchors",
+      "product": "efootball_gt",
+      "competition": "Esoccer H2H GG League",
+      "event_id": "sr:match:D242211226",
+      "match": "France (PHENOM) vs Spain (PROPHET)",
+      "anchor_line": 3.5,
+      "anchor_side": "under",
+      "anchor_model_probability": 0.8539,
+      "anchor_current_odds": 1.22,
+      "start_time": "2026-12-21T16:05:00+00:00",
+      "desk_model_probability": 0.8539,
+      "live_snapshot_at": "2026-12-21T15:11:11.304075+00:00",
+      "anchor_historical_evidence": {
+        "scope": "product_competition_line",
+        "n": 413,
+        "wins": 319,
+        "hit_rate": 0.772397,
+        "avg_odds": 1.329007,
+        "roi": 0.011211
+      },
+      "safe_rungs": []
+    },
+    {
+      "source": "desk_directional_anchors",
+      "product": "efootball_gt",
+      "competition": "CONMEBOL Libertadores (Virtual eComp)",
+      "event_id": "sr:match:BAaKMtLEjdLSt-u6b1kPBvw",
+      "match": "River Plate (Virtual_10) vs Colo-Colo (Virtual_11)",
+      "anchor_line": 1.5,
+      "anchor_side": "over",
+      "anchor_model_probability": 0.8436,
+      "anchor_current_odds": 1.28,
+      "start_time": "2026-12-21T16:50:00+00:00",
+      "desk_model_probability": 0.8436,
+      "live_snapshot_at": "2026-12-21T15:11:11.304075+00:00",
+      "anchor_historical_evidence": {
+        "scope": "product_competition_line",
+        "n": 87,
+        "wins": 64,
+        "hit_rate": 0.735632,
+        "avg_odds": 1.354713,
+        "roi": -0.002299
+      },
+      "safe_rungs": []
+    },
+    {
+      "source": "desk_directional_anchors",
+      "product": "efootball_gt",
+      "competition": "CONMEBOL Libertadores (Virtual eComp)",
+      "event_id": "sr:match:BAaKMtLRhcjau8E|qWk4k8Q",
+      "match": "Botafogo (Virtual_12) vs Estudiantes (Virtual_13)",
+      "anchor_line": 1.5,
+      "anchor_side": "over",
+      "anchor_model_probability": 0.8436,
+      "anchor_current_odds": 1.36,
+      "start_time": "2026-12-21T17:02:00+00:00",
+      "desk_model_probability": 0.8436,
+      "live_snapshot_at": "2026-12-21T15:11:11.304075+00:00",
+      "anchor_historical_evidence": {
+        "scope": "product_competition_line",
+        "n": 87,
+        "wins": 64,
+        "hit_rate": 0.735632,
+        "avg_odds": 1.354713,
+        "roi": -0.002299
+      },
+      "safe_rungs": []
+    },
+    {
+      "source": "desk_directional_anchors",
+      "product": "efootball_gt",
+      "competition": "CONMEBOL Libertadores (Virtual eComp)",
+      "event_id": "sr:match:BAaKMtLmgfxK|N-KT8nTRGw",
+      "match": "Estudiantes (Virtual_13) vs Barcelona SC (Virtual_16)",
+      "anchor_line": 1.5,
+      "anchor_side": "over",
+      "anchor_model_probability": 0.8436,
+      "anchor_current_odds": 1.3,
+      "start_time": "2026-12-21T17:26:00+00:00",
+      "desk_model_probability": 0.8436,
+      "live_snapshot_at": "2026-12-21T15:11:11.304075+00:00",
+      "anchor_historical_evidence": {
+        "scope": "product_competition_line",
+        "n": 87,
+        "wins": 64,
+        "hit_rate": 0.735632,
+        "avg_odds": 1.354713,
+        "roi": -0.002299
+      },
+      "safe_rungs": []
+    },
+    {
+      "source": "desk_directional_anchors",
+      "product": "efootball_gt",
+      "competition": "CONMEBOL Libertadores (Virtual eComp)",
+      "event_id": "sr:match:BAaKMtKoEe3eLWcClUTV5yw",
+      "match": "Penarol (Virtual_17) vs Botafogo (Virtual_12)",
+      "anchor_line": 1.5,
+      "anchor_side": "over",
+      "anchor_model_probability": 0.8436,
+      "anchor_current_odds": 1.35,
+      "start_time": "2026-12-21T17:38:00+00:00",
+      "desk_model_probability": 0.8436,
+      "live_snapshot_at": "2026-12-21T15:11:11.304075+00:00",
+      "anchor_historical_evidence": {
+        "scope": "product_competition_line",
+        "n": 87,
+        "wins": 64,
+        "hit_rate": 0.735632,
+        "avg_odds": 1.354713,
+        "roi": -0.002299
+      },
+      "safe_rungs": []
+    },
+    {
+      "source": "desk_directional_anchors",
+      "product": "efootball_gt",
+      "competition": "Champions League (Virtual eComp)",
+      "event_id": "sr:match:BAaKMtBw8eQuYaVbaEFzK-w",
+      "match": "Bayern Munchen (Virtual_7) vs Barcelona (Virtual_3)",
+      "anchor_line": 1.5,
+      "anchor_side": "over",
+      "anchor_model_probability": 0.8436,
+      "anchor_current_odds": 1.3,
+      "start_time": "2026-12-21T17:38:00+00:00",
+      "desk_model_probability": 0.8436,
+      "live_snapshot_at": "2026-12-21T15:11:11.304075+00:00",
+      "anchor_historical_evidence": {
+        "scope": "product_line",
+        "n": 1019,
+        "wins": 743,
+        "hit_rate": 0.729146,
+        "avg_odds": 1.402669,
+        "roi": 0.014024
+      },
+      "safe_rungs": []
+    },
+    {
+      "source": "desk_directional_anchors",
+      "product": "efootball_gt",
+      "competition": "CONMEBOL Libertadores (Virtual eComp)",
+      "event_id": "sr:match:BAaKMtIYre86ze1OIqgyBwA",
+      "match": "Flamengo (Virtual_15) vs Barcelona SC (Virtual_16)",
+      "anchor_line": 1.5,
+      "anchor_side": "over",
+      "anchor_model_probability": 0.8436,
+      "anchor_current_odds": 1.36,
+      "start_time": "2026-12-21T17:50:00+00:00",
+      "desk_model_probability": 0.8436,
+      "live_snapshot_at": "2026-12-21T15:11:11.304075+00:00",
+      "anchor_historical_evidence": {
+        "scope": "product_competition_line",
+        "n": 87,
+        "wins": 64,
+        "hit_rate": 0.735632,
+        "avg_odds": 1.354713,
+        "roi": -0.002299
+      },
+      "safe_rungs": []
+    },
+    {
+      "source": "desk_directional_anchors",
+      "product": "efootball_gt",
+      "competition": "Premier League (Virtual eComp)",
+      "event_id": "sr:match:BAaKMtF2LczOihMJCA9l9Ag",
+      "match": "Chelsea (Virtual_3) vs Man City (Virtual_4)",
+      "anchor_line": 1.5,
+      "anchor_side": "over",
+      "anchor_model_probability": 0.8436,
+      "anchor_current_odds": 1.3,
+      "start_time": "2026-12-21T18:02:00+00:00",
+      "desk_model_probability": 0.8436,
+      "live_snapshot_at": "2026-12-21T15:11:11.304075+00:00",
+      "anchor_historical_evidence": {
+        "scope": "product_line",
+        "n": 1019,
+        "wins": 743,
+        "hit_rate": 0.729146,
+        "avg_odds": 1.402669,
+        "roi": 0.014024
+      },
+      "safe_rungs": []
+    },
+    {
+      "source": "desk_directional_anchors",
+      "product": "efootball_gt",
+      "competition": "CONMEBOL Libertadores (Virtual eComp)",
+      "event_id": "sr:match:BAaKMtKmOdxOGzBIs|hm-rg",
+      "match": "Colo-Colo (Virtual_11) vs Estudiantes (Virtual_13)",
+      "anchor_line": 1.5,
+      "anchor_side": "over",
+      "anchor_model_probability": 0.8436,
+      "anchor_current_odds": 1.32,
+      "start_time": "2026-12-21T18:14:00+00:00",
+      "desk_model_probability": 0.8436,
+      "live_snapshot_at": "2026-12-21T15:11:11.304075+00:00",
+      "anchor_historical_evidence": {
+        "scope": "product_competition_line",
+        "n": 87,
+        "wins": 64,
+        "hit_rate": 0.735632,
+        "avg_odds": 1.354713,
+        "roi": -0.002299
+      },
+      "safe_rungs": []
+    },
+    {
+      "source": "desk_directional_anchors",
+      "product": "efootball_gt",
+      "competition": "CONMEBOL Libertadores (Virtual eComp)",
+      "event_id": "sr:match:BAaKMtHKCdQ26i5wBLbUs4g",
+      "match": "Sao Paulo (Virtual_14) vs Botafogo (Virtual_12)",
+      "anchor_line": 1.5,
+      "anchor_side": "over",
+      "anchor_model_probability": 0.8436,
+      "anchor_current_odds": 1.36,
+      "start_time": "2026-12-21T18:26:00+00:00",
+      "desk_model_probability": 0.8436,
+      "live_snapshot_at": "2026-12-21T15:11:11.304075+00:00",
+      "anchor_historical_evidence": {
+        "scope": "product_competition_line",
+        "n": 87,
+        "wins": 64,
+        "hit_rate": 0.735632,
+        "avg_odds": 1.354713,
+        "roi": -0.002299
+      },
+      "safe_rungs": []
+    },
+    {
+      "source": "desk_directional_anchors",
+      "product": "efootball_gt",
+      "competition": "CONMEBOL Libertadores (Virtual eComp)",
+      "event_id": "sr:match:BAaKMtJewfPivojUQ6Zfpyw",
+      "match": "Botafogo (Virtual_12) vs Barcelona SC (Virtual_16)",
+      "anchor_line": 1.5,
+      "anchor_side": "over",
+      "anchor_model_probability": 0.8436,
+      "anchor_current_odds": 1.36,
+      "start_time": "2026-12-21T19:22:00+00:00",
+      "desk_model_probability": 0.8436,
+      "live_snapshot_at": "2026-12-21T15:11:11.304075+00:00",
+      "anchor_historical_evidence": {
+        "scope": "product_competition_line",
+        "n": 87,
+        "wins": 64,
+        "hit_rate": 0.735632,
+        "avg_odds": 1.354713,
+        "roi": -0.002299
+      },
+      "safe_rungs": []
+    },
+    {
+      "source": "desk_directional_anchors",
+      "product": "efootball_gt",
+      "competition": "CONMEBOL Libertadores (Virtual eComp)",
+      "event_id": "sr:match:BAaKMtLJIdsmivLiOmkEvCA",
+      "match": "Estudiantes (Virtual_13) vs Sao Paulo (Virtual_14)",
+      "anchor_line": 1.5,
+      "anchor_side": "over",
+      "anchor_model_probability": 0.8436,
+      "anchor_current_odds": 1.28,
+      "start_time": "2026-12-21T19:34:00+00:00",
+      "desk_model_probability": 0.8436,
+      "live_snapshot_at": "2026-12-21T15:11:11.304075+00:00",
+      "anchor_historical_evidence": {
+        "scope": "product_competition_line",
+        "n": 87,
+        "wins": 64,
+        "hit_rate": 0.735632,
+        "avg_odds": 1.354713,
+        "roi": -0.002299
+      },
+      "safe_rungs": []
+    },
+    {
+      "source": "desk_directional_anchors",
+      "product": "efootball_gt",
+      "competition": "CONMEBOL Libertadores (Virtual eComp)",
+      "event_id": "sr:match:BAaKMtI-RdLugBfzLyHbmSw",
+      "match": "Barcelona SC (Virtual_16) vs Colo-Colo (Virtual_11)",
+      "anchor_line": 1.5,
+      "anchor_side": "over",
+      "anchor_model_probability": 0.8436,
+      "anchor_current_odds": 1.5,
+      "start_time": "2026-12-21T19:46:00+00:00",
+      "desk_model_probability": 0.8436,
+      "live_snapshot_at": "2026-12-21T15:11:11.304075+00:00",
+      "anchor_historical_evidence": {
+        "scope": "product_competition_line",
+        "n": 87,
+        "wins": 64,
+        "hit_rate": 0.735632,
+        "avg_odds": 1.354713,
+        "roi": -0.002299
+      },
+      "safe_rungs": []
+    },
+    {
+      "source": "desk_directional_anchors",
+      "product": "efootball_gt",
+      "competition": "Seria A (Virtual eComp)",
+      "event_id": "sr:match:BAaKMtDMccq-oYROmXmPErQ",
+      "match": "Juventus (Virtual_1) vs Como (Virtual_2)",
+      "anchor_line": 1.5,
+      "anchor_side": "over",
+      "anchor_model_probability": 0.8436,
+      "anchor_current_odds": 1.36,
+      "start_time": "2026-12-21T20:10:00+00:00",
+      "desk_model_probability": 0.8436,
+      "live_snapshot_at": "2026-12-21T15:11:11.304075+00:00",
+      "anchor_historical_evidence": {
+        "scope": "product_line",
+        "n": 1019,
+        "wins": 743,
+        "hit_rate": 0.729146,
+        "avg_odds": 1.402669,
+        "roi": 0.014024
+      },
+      "safe_rungs": []
+    },
+    {
+      "source": "desk_directional_anchors",
+      "product": "efootball_gt",
+      "competition": "Bundesliga (Virtual eComp)",
+      "event_id": "sr:match:BAaKMtMSadny2mm-3kCfQyA",
+      "match": "B Dortmund (Virtual_12) vs Leipzig (Virtual_13)",
+      "anchor_line": 1.5,
+      "anchor_side": "over",
+      "anchor_model_probability": 0.8436,
+      "anchor_current_odds": 1.35,
+      "start_time": "2026-12-21T20:22:00+00:00",
+      "desk_model_probability": 0.8436,
+      "live_snapshot_at": "2026-12-21T15:11:11.304075+00:00",
+      "anchor_historical_evidence": {
+        "scope": "product_line",
+        "n": 1019,
+        "wins": 743,
+        "hit_rate": 0.729146,
+        "avg_odds": 1.402669,
+        "roi": 0.014024
+      },
+      "safe_rungs": []
+    },
+    {
+      "source": "desk_directional_anchors",
+      "product": "efootball_gt",
+      "competition": "Seria A (Virtual eComp)",
+      "event_id": "sr:match:BAaKMtDSgdX-KUHkXxPD5ug",
+      "match": "Como (Virtual_2) vs Fiorentina (Virtual_3)",
+      "anchor_line": 1.5,
+      "anchor_side": "over",
+      "anchor_model_probability": 0.8436,
+      "anchor_current_odds": 1.33,
+      "start_time": "2026-12-21T20:34:00+00:00",
+      "desk_model_probability": 0.8436,
+      "live_snapshot_at": "2026-12-21T15:11:11.304075+00:00",
+      "anchor_historical_evidence": {
+        "scope": "product_line",
+        "n": 1019,
+        "wins": 743,
+        "hit_rate": 0.729146,
+        "avg_odds": 1.402669,
+        "roi": 0.014024
+      },
+      "safe_rungs": []
+    }
+  ],
   "shadow_value_candidates": [],
   "promotion_gate": {
     "status": "HOLD",
