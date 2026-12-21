@@ -1,6 +1,6 @@
 {
-  "checked_at": "2026-12-21T05:52:12.582149+00:00",
-  "prediction_source_sha256": "bc273a028200985c76725dc30be93ea1fa702a44ebb57d61986b59a193786207",
+  "checked_at": "2026-12-21T05:54:56.100463+00:00",
+  "prediction_source_sha256": "f58d69528ac305d59250c8f646f14cb3906dc4248ec78130b230c579a7e7e161",
   "paper_only": true,
   "model_version": "nba-total-v5.1-pace-efficiency-calibrated",
   "source": "SportyBet Nigeria public NBA feed via Match Signal regional proxy",
@@ -87,48 +87,20 @@
       "timeline_hours": 168,
       "source_origin": "https://match-signal-sportybet-proxy.topboyasian.workers.dev",
       "http_status": 200,
-      "biz_code": 19411,
-      "top_level_keys": [
-        "bizCode",
-        "innerMsg",
-        "message"
-      ],
-      "data_keys": [],
-      "upstream_total_events": null,
-      "tournament_count": 0,
-      "event_count": 0,
-      "response_shape": "TOURNAMENTS_FIELD_MISSING"
-    },
-    {
-      "collector_page_num": 2,
-      "endpoint": "/api/ng/factsCenter/pcUpcomingEvents",
-      "market_id": "225",
-      "page_num": 2,
-      "page_size": 100,
-      "timeline_hours": 168,
-      "source_origin": "https://www.sportybet.com",
-      "request_error": "returned non-JSON data"
-    },
-    {
-      "collector_page_num": 2,
-      "endpoint": "/api/ng/factsCenter/wapConfigurableUpcomingEvents",
-      "market_id": null,
-      "page_num": 2,
-      "page_size": 100,
-      "timeline_hours": 168,
-      "source_origin": "https://match-signal-sportybet-proxy.topboyasian.workers.dev",
-      "http_status": 200,
       "biz_code": 10000,
       "top_level_keys": [
         "bizCode",
         "message",
         "data"
       ],
-      "data_keys": [],
-      "upstream_total_events": null,
-      "tournament_count": 1,
-      "event_count": 10,
-      "response_shape": "FLAT_EVENT_ARRAY_PRESENT"
+      "data_keys": [
+        "totalNum",
+        "tournaments"
+      ],
+      "upstream_total_events": 188,
+      "tournament_count": 33,
+      "event_count": 88,
+      "response_shape": "TOURNAMENTS_PRESENT"
     }
   ],
   "feed_events": 10,
@@ -490,8 +462,8 @@
       "nearby_feed_candidates": []
     }
   ],
-  "immutable_snapshot_count_before": 18452,
-  "immutable_snapshot_count_after": 18462,
+  "immutable_snapshot_count_before": 18472,
+  "immutable_snapshot_count_after": 18482,
   "immutable_snapshots_added": 10,
   "note": "Missing market-225 events are left unpriced. Per-fixture diagnostics distinguish unopened bookmaker markets from identity/time mismatch or an unusable price pair. No substitute bookmaker, old quote, synthetic price, or reconstructed line is inserted."
 }
