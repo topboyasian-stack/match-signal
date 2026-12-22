@@ -20,7 +20,7 @@ RESULTS_URL="https://www.betstudy.com/soccer-stats/c/england/u21-professional-de
 TRUESCORES_URL="https://truescores.ai/fixtures/english-u21-professional-development-league-2-t1008.html"
 YALLASPORT_URL="https://yallasport.com/en/league/professional-development-league-703/fixtures"
 FULL_SCHEDULE_SOURCES={"TrueScores","YallaSport","VerifiedScheduleSnapshot"}
-MIN_FULL_SCHEDULE_FUTURE_FIXTURES=5
+MIN_FULL_SCHEDULE_FUTURE_FIXTURES=12
 LAST_UPCOMING_SOURCE_DIAGNOSTICS=[]
 S=requests.Session()
 S.headers.update({"User-Agent":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36","Accept":"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8","Accept-Language":"en-GB,en-US;q=0.9,en;q=0.8","Cache-Control":"no-cache"})
@@ -634,7 +634,7 @@ def upcoming(now=None):
                 "new_unique_fixtures":0,
                 "error":None,
                 "source_url":"https://yallasport.com/en/league/professional-development-league-703/fixtures",
-                "captured_at":"2026-12-22T00:00:00Z",
+                "captured_at":"2026-12-22",
             }
             added=0
             for event in events:
