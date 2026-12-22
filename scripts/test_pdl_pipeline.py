@@ -243,7 +243,7 @@ class PDLSourceFailureTests(unittest.TestCase):
         self.assertEqual(len(rows),28)
         self.assertIn("VerifiedScheduleSnapshot",source)
         self.assertEqual(len({pdl._fixture_key(row) for row in rows}),28)
-        self.assertTrue(any("Verified Yalla Sport fixture snapshot" in row["source"] for row in rows))
+        self.assertTrue(any("Verified Yalla Sport fixture snapshot" in row.get("source","") for row in rows))
 
     def test_verified_schedule_snapshot_is_rejected_after_expiry(self):
         now=datetime(2027,2,7,0,0,tzinfo=timezone.utc)
@@ -305,8 +305,22 @@ class PDLSourceFailureTests(unittest.TestCase):
                 pdl.upcoming(now)
         self.assertTrue(any(row["status"]=="ERROR" for row in pdl.LAST_UPCOMING_SOURCE_DIAGNOSTICS))
 
+    def test_history_uses_verified_results_snapshot_if_betstudy_is_blocked(self):
+        with patch.object(pdl,"betstudy_history",side_effect=RuntimeError("HTTP 403 BetStudy")):
+            rows,source=pdl.history()
+        self.assertEqual(source,"YallaSport results snapshot as of 2026-12-22")
+        self.assertGreaterEqual(len(rows),80)
+        self.assertTrue(all(row["home_score"] is not None and row["away_score"] is not None for row in rows))
+        self.assertTrue(any("Verified Yalla Sport result snapshot" in row["source"] for row in rows))
+
+    def test_verified_results_snapshot_is_rejected_after_expiry(self):
+        now=datetime(2027,2,7,0,0,tzinfo=timezone.utc)
+        with self.assertRaisesRegex(RuntimeError,"results snapshot expired"):
+            pdl.verified_results_snapshot(now)
+
     def test_blocked_sofascore_fallback_is_not_called_and_primary_error_is_preserved(self):
-        with patch.object(pdl, "betstudy_history", side_effect=RuntimeError("HTTP 403 BetStudy")):
+        with patch.object(pdl, "betstudy_history", side_effect=RuntimeError("HTTP 403 BetStudy")), \
+             patch.object(pdl, "verified_results_snapshot", side_effect=RuntimeError("snapshot unavailable")):
             with self.assertRaisesRegex(RuntimeError, "BetStudy history unavailable: HTTP 403 BetStudy"):
                 pdl.history()
 
