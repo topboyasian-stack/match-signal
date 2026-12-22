@@ -18,7 +18,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: match-signal-data-publish
+  group: match-signal-data-publish-${{ github.event_name == 'pull_request' && 'validation' || 'production' }}
   cancel-in-progress: false
 jobs:
   validate-pr:
