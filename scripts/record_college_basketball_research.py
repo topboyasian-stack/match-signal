@@ -290,9 +290,10 @@ def merge_event_into_history(history, snapshot, detailed_summary=None):
             "home": snapshot.get("home", {}).get("score"),
             "away": snapshot.get("away", {}).get("score"),
         }
-        if not existing.get("result") or existing.get("final_score") != new_score:
-            existing["result"] = final_result(snapshot, snapshot.get("observed_at"))
-            existing["final_score"] = new_score
+        if new_score["home"] is not None and new_score["away"] is not None:
+            if not existing.get("result") or existing.get("final_score") != new_score:
+                existing["result"] = final_result(snapshot, snapshot.get("observed_at"))
+                existing["final_score"] = new_score
     return key
 
 
@@ -590,9 +591,16 @@ def capture_sportybet_markets(now, current_scoreboards, archive):
             event_row["tournament_id"] = event.get("tournament_id") or event_row.get("tournament_id")
             event_row["start_time"] = start_time or event_row.get("start_time")
             source_time = str(event.get("fetched_at") or "")
+            try:
+                starts_at = datetime.fromisoformat(str(start_time or "").replace("Z", "+00:00"))
+                phase = "pregame" if starts_at > now else "in_play_or_started"
+            except ValueError:
+                phase = "unknown_start_time"
             snapshot = {
                 "captured_at": iso(now),
                 "source_quote_observed_at": source_time or None,
+                "phase": phase,
+                "pre_match_only": phase == "pregame",
                 "markets": markets,
                 "source": "SportyBet Nigeria via Match Signal public proxy",
                 "quote_timestamp_semantics": "feed fetched_at; not represented as official bookmaker close",
@@ -643,19 +651,9 @@ def prune_history(history, market_archive, now):
             row for row in sorted(retained, key=lambda row: str(row.get("observed_at") or ""))
             if str(row.get("observed_at") or "") not in seen and not seen.add(str(row.get("observed_at") or ""))
         ]
-    market_cutoff = now - timedelta(days=SNAPSHOT_RETENTION_DAYS)
-    for event_id, event in (archive_market_rows(market_archive) or {}).items():
-        snapshots = []
-        for row in event.get("snapshots") or []:
-            try:
-                stamp = datetime.fromisoformat(str(row.get("captured_at") or "").replace("Z", "+00:00"))
-            except ValueError:
-                continue
-            if stamp >= market_cutoff:
-                snapshots.append(row)
-        event["snapshots"] = snapshots
-        if snapshots:
-            event["latest"] = snapshots[-1]
+    # Keep market quote snapshots permanently: old pre-match lines are required
+    # for later settled-market, closing-line and walk-forward research. Live-game
+    # score/clock snapshots are bounded above, but immutable market evidence is not.
 
 
 def archive_market_rows(history):
