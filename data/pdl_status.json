@@ -1,10 +1,10 @@
 {
-  "status": "CURRENT",
+  "status": "STALE_SOURCE_UNAVAILABLE",
   "updated_at": "2026-12-22T22:41:19.960086+00:00",
-  "last_attempt_at": "2026-12-22T22:41:19.960086+00:00",
+  "last_attempt_at": "2026-12-22T23:47:02.576478+00:00",
   "competition": "England Amateur - U21 Professional Development League",
   "historical_rows": 98,
-  "current_upcoming": 3,
+  "current_upcoming": 0,
   "historical_source": "BetStudy",
   "fixture_source": "BetStudy",
   "model": "PDL-1.2-2026.09.22",
@@ -13,5 +13,43 @@
     "model_live_trading_approved": false,
     "requires_walk_forward_validation": true,
     "requires_market_benchmark": true
-  }
+  },
+  "last_error": "RuntimeError: Full-schedule coverage gate blocked a partial PDL feed: best full-schedule source returned 0 future fixtures; at least 5 required. Source diagnostics=[{\"source\": \"TrueScores\", \"status\": \"ERROR\", \"parsed_fixtures\": 0, \"future_fixtures\": 0, \"new_unique_fixtures\": 0, \"error\": \"RuntimeError: TrueScores PDL2 dated fixture rows were not parsed\"}, {\"source\": \"BetStudy\", \"status\": \"OK\", \"parsed_fixtures\": 3, \"future_fixtures\": 3, \"new_unique_fixtures\": 3, \"error\": null}, {\"source\": \"SportyBet\", \"status\": \"ERROR\", \"parsed_fixtures\": 0, \"future_fixtures\": 0, \"new_unique_fixtures\": 0, \"error\": \"RuntimeError: SportyBet bizCode 19411\"}, {\"source\": \"YallaSport\", \"status\": \"ERROR\", \"parsed_fixtures\": 0, \"future_fixtures\": 0, \"new_unique_fixtures\": 0, \"error\": \"RuntimeError: Yalla Sport PDL fixture cards were not parsed\"}]",
+  "fixture_source_diagnostics": [
+    {
+      "source": "TrueScores",
+      "status": "ERROR",
+      "parsed_fixtures": 0,
+      "future_fixtures": 0,
+      "new_unique_fixtures": 0,
+      "error": "RuntimeError: TrueScores PDL2 dated fixture rows were not parsed"
+    },
+    {
+      "source": "BetStudy",
+      "status": "OK",
+      "parsed_fixtures": 3,
+      "future_fixtures": 3,
+      "new_unique_fixtures": 3,
+      "error": null
+    },
+    {
+      "source": "SportyBet",
+      "status": "ERROR",
+      "parsed_fixtures": 0,
+      "future_fixtures": 0,
+      "new_unique_fixtures": 0,
+      "error": "RuntimeError: SportyBet bizCode 19411"
+    },
+    {
+      "source": "YallaSport",
+      "status": "ERROR",
+      "parsed_fixtures": 0,
+      "future_fixtures": 0,
+      "new_unique_fixtures": 0,
+      "error": "RuntimeError: Yalla Sport PDL fixture cards were not parsed"
+    }
+  ],
+  "fixture_coverage_gate": "BLOCKED_PARTIAL_OR_UNAVAILABLE",
+  "last_successful_update_at": "2026-12-22T22:41:19.960086+00:00",
+  "preserved_last_known_good_predictions": true
 }
