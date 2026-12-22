@@ -423,8 +423,10 @@ def collect_competition_scores(competition, now, history, status):
 
 def normalized_team(value):
     text = re.sub(r"[^a-z0-9 ]", " ", str(value or "").lower())
+    aliases = {"uconn": "connecticut", "unc": "north carolina"}
+    tokens = [aliases.get(token, token) for token in text.split()]
     ignored = {"university", "college", "the", "of", "at", "team"}
-    tokens = [token for token in text.split() if token not in ignored]
+    tokens = [token for token in tokens if token not in ignored]
     return " ".join(tokens)
 
 
