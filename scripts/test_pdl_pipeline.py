@@ -115,7 +115,7 @@ class PDLSourceFailureTests(unittest.TestCase):
         self.assertIn(("Huddersfield Town U21","Bolton Wanderers U21"),by_pair)
         self.assertIn(("Bristol City U21","Cardiff City U21"),by_pair)
         january=by_pair[("Barnsley U21","Millwall U21")]
-        self.assertTrue(january["start_time"].startswith("2027-01-05T16:00"))
+        self.assertTrue(january["start_time"].startswith("2027-01-05T13:00"))
 
     def test_yallasport_parser_handles_fixture_fields_split_across_nested_html_nodes(self):
         cards = [
@@ -215,7 +215,8 @@ class PDLSourceFailureTests(unittest.TestCase):
             {"event_id":"sporty-duplicate","start_time":"2026-10-28T14:00:00+00:00","home":"Wigan Athletic (R)","away":"Sheffield Wed U21"},
             {"event_id":"sporty-extra","start_time":"2026-11-03T13:00:00+00:00","home":"Bolton Wanderers U21","away":"Wigan Athletic U21"},
         ]
-        with patch.object(pdl,"yallasport_upcoming",side_effect=RuntimeError("fixture source test")), \
+        with patch.object(pdl,"MIN_FULL_SCHEDULE_FUTURE_FIXTURES",6), \
+             patch.object(pdl,"yallasport_upcoming",side_effect=RuntimeError("fixture source test")), \
              patch.object(pdl,"truescores_upcoming",return_value=schedule), \
              patch.object(pdl,"betstudy_upcoming",side_effect=RuntimeError("fixture source test")), \
              patch.object(pdl,"sportybet_upcoming",return_value=sporty):
@@ -226,6 +227,28 @@ class PDLSourceFailureTests(unittest.TestCase):
         self.assertIn("schedule-a",{row["event_id"] for row in rows})
         self.assertNotIn("sporty-duplicate",{row["event_id"] for row in rows})
         self.assertIn("sporty-extra",{row["event_id"] for row in rows})
+
+    def test_verified_schedule_snapshot_supplies_all_28_future_fixtures_when_live_sources_fail(self):
+        now=datetime(2026,12,22,23,55,tzinfo=timezone.utc)
+        three=[
+            {"event_id":"betstudy-jan5","start_time":"2027-01-05T13:00:00+00:00","home":"Barnsley U21","away":"Millwall U21"},
+            {"event_id":"betstudy-jan8a","start_time":"2027-01-08T13:00:00+00:00","home":"Bristol City U21","away":"Colchester United U21"},
+            {"event_id":"betstudy-jan8b","start_time":"2027-01-08T13:00:00+00:00","home":"Huddersfield Town U21","away":"Coventry City U21"},
+        ]
+        with patch.object(pdl,"truescores_upcoming",side_effect=RuntimeError("HTML not parsed")), \
+             patch.object(pdl,"betstudy_upcoming",return_value=three), \
+             patch.object(pdl,"sportybet_upcoming",side_effect=RuntimeError("proxy unavailable")), \
+             patch.object(pdl,"yallasport_upcoming",side_effect=RuntimeError("HTML not parsed")):
+            rows,source=pdl.upcoming(now)
+        self.assertEqual(len(rows),28)
+        self.assertIn("VerifiedScheduleSnapshot",source)
+        self.assertEqual(len({pdl._fixture_key(row) for row in rows}),28)
+        self.assertTrue(any("Verified Yalla Sport fixture snapshot" in row["source"] for row in rows))
+
+    def test_verified_schedule_snapshot_is_rejected_after_expiry(self):
+        now=datetime(2027,2,7,0,0,tzinfo=timezone.utc)
+        with self.assertRaisesRegex(RuntimeError,"snapshot expired"):
+            pdl.verified_schedule_snapshot(now)
 
     def test_provider_failure_preserves_last_good_predictions_and_marks_status_stale(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -276,7 +299,8 @@ class PDLSourceFailureTests(unittest.TestCase):
         with patch.object(pdl, "yallasport_upcoming", side_effect=RuntimeError("fixture source test")), \
              patch.object(pdl, "truescores_upcoming", side_effect=RuntimeError("fixture source test")), \
              patch.object(pdl, "sportybet_upcoming", return_value=past), \
-             patch.object(pdl, "betstudy_upcoming", return_value=future):
+             patch.object(pdl, "betstudy_upcoming", return_value=future), \
+             patch.object(pdl, "verified_schedule_snapshot", side_effect=RuntimeError("snapshot deliberately unavailable")):
             with self.assertRaisesRegex(RuntimeError,"Full-schedule coverage gate blocked a partial PDL feed"):
                 pdl.upcoming(now)
         self.assertTrue(any(row["status"]=="ERROR" for row in pdl.LAST_UPCOMING_SOURCE_DIAGNOSTICS))

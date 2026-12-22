@@ -6,7 +6,7 @@ PDL tournament name. Model fitting is independent of bookmaker prices.
 """
 from __future__ import annotations
 import json, math, re
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 import requests
@@ -19,8 +19,8 @@ LEAGUE="England Amateur - U21 Professional Development League"
 RESULTS_URL="https://www.betstudy.com/soccer-stats/c/england/u21-professional-development-league-2/d/results/"
 TRUESCORES_URL="https://truescores.ai/fixtures/english-u21-professional-development-league-2-t1008.html"
 YALLASPORT_URL="https://yallasport.com/en/league/professional-development-league-703/fixtures"
-FULL_SCHEDULE_SOURCES={"TrueScores","YallaSport"}
-MIN_FULL_SCHEDULE_FUTURE_FIXTURES=5
+FULL_SCHEDULE_SOURCES={"TrueScores","YallaSport","VerifiedScheduleSnapshot"}
+MIN_FULL_SCHEDULE_FUTURE_FIXTURES=12
 LAST_UPCOMING_SOURCE_DIAGNOSTICS=[]
 S=requests.Session()
 S.headers.update({"User-Agent":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36","Accept":"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8","Accept-Language":"en-GB,en-US;q=0.9,en;q=0.8","Cache-Control":"no-cache"})
@@ -442,7 +442,7 @@ def yallasport_upcoming():
         hour=int(match.group("hour"))
         minute=int(match.group("minute"))
         try:
-            local_start=datetime(year,month,day,hour,minute,tzinfo=ZoneInfo("Europe/London"))
+            local_start=datetime(year,month,day,hour,minute,tzinfo=timezone(timedelta(hours=3)))
         except ValueError:
             continue
         start=local_start.astimezone(timezone.utc)
@@ -520,12 +520,50 @@ def truescores_upcoming():
     return sorted(deduplicated.values(),key=lambda row:row["start_time"])
 
 
-def upcoming(now=None):
-    """Union independent fixture schedules, and never call a partial list complete.
+def verified_schedule_snapshot(now=None):
+    """Load the dated, source-attributed full schedule if live providers fail."""
+    path=DATA/"pdl_schedule_snapshot.json"
+    if not path.exists():
+        raise RuntimeError("verified PDL schedule snapshot is missing")
+    body=json.loads(path.read_text(encoding="utf-8"))
+    effective_now=now or datetime.now(timezone.utc)
+    expires=parse_date(body.get("expires_at"))
+    if not expires or effective_now > expires:
+        raise RuntimeError(f"verified PDL schedule snapshot expired at {body.get('expires_at')}")
+    if body.get("competition") != LEAGUE or not body.get("source_url") or not body.get("captured_at"):
+        raise RuntimeError("verified PDL schedule snapshot metadata is incomplete")
+    fixtures=body.get("fixtures")
+    if not isinstance(fixtures,list) or len(fixtures) < MIN_FULL_SCHEDULE_FUTURE_FIXTURES:
+        raise RuntimeError("verified PDL schedule snapshot contains too few fixtures")
+    rows=[]
+    for fixture in fixtures:
+        if not isinstance(fixture,dict):
+            continue
+        start=parse_date(fixture.get("start_time"))
+        home=_canonical_pdl_team(fixture.get("home"))
+        away=_canonical_pdl_team(fixture.get("away"))
+        if not start or not home or not away:
+            continue
+        rows.append({
+            "event_id":str(fixture.get("event_id") or f"verified-pdl-snapshot|{start.date()}|{home}|{away}"),
+            "start_time":start.isoformat(),
+            "home":home,
+            "away":away,
+            "home_score":None,
+            "away_score":None,
+            "source":f"Verified {body.get('source_name','external')} fixture snapshot captured {body.get('captured_at')}",
+        })
+    if len({_fixture_key(row) for row in rows}) < MIN_FULL_SCHEDULE_FUTURE_FIXTURES:
+        raise RuntimeError("verified PDL schedule snapshot has too few unique fixtures")
+    return rows
 
-    BetStudy's results page can show only a handful of future fixture cards. The
-    full schedule sources must independently return a reasonable fixture set
-    before this feed is publishable as CURRENT; bookmaker rows only enrich it.
+
+def upcoming(now=None):
+    """Union independent fixture schedules and block partial feeds.
+
+    If live full-schedule pages cannot be parsed, use the dated, source-attributed
+    schedule snapshot as a temporary fallback. The snapshot has an explicit expiry;
+    after that date the feed remains blocked unless a live source works.
     """
     global LAST_UPCOMING_SOURCE_DIAGNOSTICS
     errors=[]
@@ -542,8 +580,8 @@ def upcoming(now=None):
         try:
             raw_events=fetch()
             events=future_only(raw_events,effective_now)
-            # Yalla's displayed kickoff timezone can differ from the exact
-            # provider timestamp. Same-day rows are withheld until corroborated.
+            # Yalla's page displays a timezone-shifted kickoff. Same-day rows
+            # remain withheld until another provider corroborates the date.
             if source=="YallaSport":
                 current_date=effective_now.astimezone(ZoneInfo("Europe/London")).date()
                 events=[row for row in events if (parse_date(row.get("start_time")) or effective_now).astimezone(ZoneInfo("Europe/London")).date()>current_date]
@@ -578,6 +616,48 @@ def upcoming(now=None):
                 "source":source,"status":"ERROR","parsed_fixtures":0,
                 "future_fixtures":0,"new_unique_fixtures":0,"error":message,
             })
+
+    live_full_schedule_rows=max(
+        (item["future_fixtures"] for item in source_diagnostics
+         if item["source"] in {"TrueScores","YallaSport"} and item["status"]=="OK"),
+        default=0,
+    )
+    if live_full_schedule_rows < MIN_FULL_SCHEDULE_FUTURE_FIXTURES:
+        try:
+            raw_events=verified_schedule_snapshot(effective_now)
+            events=future_only(raw_events,effective_now)
+            diagnostic={
+                "source":"VerifiedScheduleSnapshot",
+                "status":"OK" if events else "NO_FUTURE_FIXTURES",
+                "parsed_fixtures":len(raw_events or []),
+                "future_fixtures":len(events),
+                "new_unique_fixtures":0,
+                "error":None,
+                "source_url":"https://yallasport.com/en/league/professional-development-league-703/fixtures",
+                "captured_at":"2026-12-22",
+            }
+            added=0
+            for event in events:
+                key=_fixture_key(event)
+                if not key[1] or not key[2]:
+                    continue
+                if key not in combined:
+                    combined[key]=event
+                    added+=1
+            diagnostic["new_unique_fixtures"]=added
+            source_diagnostics.append(diagnostic)
+            if added:
+                sources_used.append("VerifiedScheduleSnapshot")
+        except Exception as exc:
+            message=f"{type(exc).__name__}: {str(exc)[:300]}"
+            errors.append(f"VerifiedScheduleSnapshot: {message}")
+            source_diagnostics.append({
+                "source":"VerifiedScheduleSnapshot","status":"ERROR",
+                "parsed_fixtures":0,"future_fixtures":0,
+                "new_unique_fixtures":0,"error":message,
+                "source_url":"https://yallasport.com/en/league/professional-development-league-703/fixtures",
+            })
+
     LAST_UPCOMING_SOURCE_DIAGNOSTICS=source_diagnostics
     if combined:
         full_schedule_rows=max(
