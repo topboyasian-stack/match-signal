@@ -21,6 +21,7 @@ TRUESCORES_URL="https://truescores.ai/fixtures/english-u21-professional-developm
 YALLASPORT_URL="https://yallasport.com/en/league/professional-development-league-703/fixtures"
 FULL_SCHEDULE_SOURCES={"TrueScores","YallaSport","VerifiedScheduleSnapshot"}
 MIN_FULL_SCHEDULE_FUTURE_FIXTURES=12
+MIN_SNAPSHOT_HISTORICAL_ROWS=50
 LAST_UPCOMING_SOURCE_DIAGNOSTICS=[]
 S=requests.Session()
 S.headers.update({"User-Agent":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36","Accept":"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8","Accept-Language":"en-GB,en-US;q=0.9,en;q=0.8","Cache-Control":"no-cache"})
@@ -111,15 +112,67 @@ def betstudy_history():
 
 
 
+def verified_results_snapshot(now=None):
+    """Load the dated current-season results snapshot if BetStudy history is blocked."""
+    path=DATA/"pdl_results_snapshot.json"
+    if not path.exists():
+        raise RuntimeError("verified PDL results snapshot is missing")
+    body=json.loads(path.read_text(encoding="utf-8"))
+    effective_now=now or datetime.now(timezone.utc)
+    expires=parse_date(body.get("expires_at"))
+    if not expires or effective_now > expires:
+        raise RuntimeError(f"verified PDL results snapshot expired at {body.get('expires_at')}")
+    if body.get("competition") != LEAGUE or not body.get("source_url") or not body.get("captured_at"):
+        raise RuntimeError("verified PDL results snapshot metadata is incomplete")
+    fixtures=body.get("fixtures")
+    if not isinstance(fixtures,list) or len(fixtures) < MIN_SNAPSHOT_HISTORICAL_ROWS:
+        raise RuntimeError("verified PDL results snapshot contains too few matches")
+    rows=[]
+    for fixture in fixtures:
+        if not isinstance(fixture,dict):
+            continue
+        start=parse_date(fixture.get("start_time"))
+        home=_canonical_pdl_team(fixture.get("home"))
+        away=_canonical_pdl_team(fixture.get("away"))
+        try:
+            home_score=float(fixture.get("home_score"))
+            away_score=float(fixture.get("away_score"))
+        except (TypeError,ValueError):
+            continue
+        if not start or start > effective_now or not home or not away:
+            continue
+        rows.append({
+            "event_id":str(fixture.get("event_id") or f"verified-pdl-result|{start.date()}|{home}|{away}"),
+            "start_time":start.isoformat(),
+            "home":home,
+            "away":away,
+            "home_score":home_score,
+            "away_score":away_score,
+            "source":f"Verified {body.get('source_name','external')} result snapshot captured {body.get('captured_at')}",
+        })
+    unique={row["event_id"]:row for row in rows}
+    if len(unique) < MIN_SNAPSHOT_HISTORICAL_ROWS:
+        raise RuntimeError("verified PDL results snapshot has too few valid past matches")
+    return sorted(unique.values(),key=lambda row:row["start_time"])
+
+
 def history():
     try:
         return betstudy_history(), "BetStudy"
     except Exception as primary_error:
-        # SofaScore now responds with a 403 anti-bot challenge to automated
-        # requests. Do not try to bypass that block; report the actual primary
-        # source failure and keep PDL forecasts withheld until an allowed source
-        # is available.
-        raise RuntimeError(f"BetStudy history unavailable: {primary_error}; SofaScore fallback disabled after upstream 403 challenge") from primary_error
+        # The official-looking public fixture/results page was inspected and
+        # its completed current-season results captured on 2026-12-22. Use that
+        # dated snapshot only when BetStudy history is unavailable; it expires
+        # explicitly and is not presented as a live results feed.
+        try:
+            rows=verified_results_snapshot()
+            return rows, "YallaSport results snapshot as of 2026-12-22"
+        except Exception as fallback_error:
+            raise RuntimeError(
+                f"BetStudy history unavailable: {primary_error}; "
+                f"YallaSport results snapshot unavailable: {fallback_error}; "
+                "SofaScore fallback disabled after upstream 403 challenge"
+            ) from primary_error
 
 
 
