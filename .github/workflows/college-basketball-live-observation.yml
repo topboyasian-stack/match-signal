@@ -5,6 +5,11 @@ on:
     # Keep persistent live coverage and quote snapshots; do not rely on page visits.
     - cron: '*/5 * * * *'
   workflow_dispatch:
+  pull_request:
+    paths:
+      - 'scripts/record_college_basketball_research.py'
+      - 'scripts/test_college_basketball_research.py'
+      - '.github/workflows/college-basketball-live-observation.yml'
   push:
     branches: [main]
     paths:
@@ -21,7 +26,7 @@ concurrency:
 
 jobs:
   validate:
-    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'pull_request' || github.event_name == 'push' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -37,7 +42,8 @@ jobs:
           python scripts/test_college_basketball_research.py
 
   collect:
-    if: github.event_name != 'push'
+    needs: validate
+    if: always() && (needs.validate.result == 'success' || needs.validate.result == 'skipped') && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main'))
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
