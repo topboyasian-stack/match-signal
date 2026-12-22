@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T14:48:21.467159+00:00",
+  "generated_at": "2026-12-22T14:58:06.371021+00:00",
   "engine_version": "V6.1-RESEARCH-GATED",
   "mode": "PAPER_ONLY",
   "target_legs": "Upcoming Desk is primary only after its own settled-ticket sample (n≥10) and realized flat-stake ROI ≥2% pass; otherwise use a separately qualified fallback or NO_BET. Desk 2–4 legs target 3.00x–4.00x with exact-line walk-forward and fresh-price gates; standard fallback 2.80x minimum / 2.80x preferred; compact eFootball 2.00x+ only when all gates pass",
@@ -73,9 +73,9 @@
       "source": "canonical_predictions_stale_no_fallback",
       "stats": {
         "provider": "SportyBet NG",
-        "fetched_at": "2026-12-22T14:48:07.661441+00:00",
+        "fetched_at": "2026-12-22T14:57:53.964233+00:00",
         "football_events": 617,
-        "tennis_events": 114,
+        "tennis_events": 111,
         "matched": 35,
         "unmatched": 10,
         "match_errors": [],
@@ -525,7 +525,7 @@
           },
           "tennis": {
             "predictions_seen": 0,
-            "events_fetched": 114,
+            "events_fetched": 111,
             "matched_events": 0,
             "unmatched_events": 0,
             "winner_market_available": 0,
@@ -555,7 +555,7 @@
   "candidate_diagnostics": {
     "football_candidates": 0,
     "tennis_candidates": 0,
-    "virtual_candidates": 7,
+    "virtual_candidates": 6,
     "virtual_gate_diagnostics": {
       "seen": 15,
       "qualified": 15,
@@ -677,11 +677,11 @@
       },
       "current_market_line_counts": {
         "efootball_gt|4": 2,
+        "efootball_gt|3": 4,
         "efootball_gt|3.5": 4,
-        "efootball_gt|4.5": 4,
-        "efootball_gt|5.5": 2,
-        "efootball_gt|3": 2,
-        "efootball_gt|2.5": 1
+        "efootball_gt|4.5": 3,
+        "efootball_gt|2.5": 1,
+        "efootball_gt|5.5": 1
       },
       "price_snapshot_sources": {
         "fresh_direct_sportybet_match": 13,
@@ -697,7 +697,7 @@
       },
       "upcoming_desk_research": {
         "enabled": true,
-        "candidate_count": 2,
+        "candidate_count": 1,
         "min_desk_probability": 0.6,
         "min_raw_model_probability": 0.65,
         "min_walkforward_n": 100,
@@ -707,8 +707,8 @@
         "max_legs": 4,
         "rejections": {
           "outside_active_efootball_scope": 100,
-          "desk_probability_below_0_60": 7,
-          "raw_model_probability_below_0_65": 4,
+          "desk_probability_below_0_60": 9,
+          "raw_model_probability_below_0_65": 3,
           "desk_calibration_not_active": 2
         },
         "policy": "paper-only Desk lane; base model and model-qualified competition + active Desk calibration + >=100 exact-line walk-forward rows at >=60%; exact-line research can cross the official raw model-line allowlist without changing official qualification; current SportyBet quote and standard Builder price/edge gates remain mandatory"
@@ -749,9 +749,9 @@
       "current_feed_is_price_authority": true,
       "price_authority": "fresh SportyBet snapshot collected in-process immediately before Builder qualification"
     },
-    "evaluated": 7,
+    "evaluated": 6,
     "individual_leg_diagnostics": {
-      "builder_eligible_leg_count": 2,
+      "builder_eligible_leg_count": 1,
       "efootball_exact_evidence_leg_candidates": 0,
       "efootball_exact_evidence_at_65_percent_floor": 0,
       "efootball_exact_evidence_below_65_percent_floor": 0,
@@ -762,7 +762,7 @@
     },
     "rejections": {
       "REJECTED": 5,
-      "LIVE_VALUE": 2
+      "LIVE_VALUE": 1
     },
     "selection_diversity": {
       "participant_correlation_skips": 0,
@@ -805,7 +805,7 @@
       "upcoming_desk_research_diagnostics": {
         "enabled": true,
         "source": "Unified Upcoming selected-side desk-calibrated probability + exact-line walk-forward holdout",
-        "candidate_count": 2,
+        "candidate_count": 1,
         "raw_min_probability": 0.65,
         "desk_min_probability": 0.6,
         "walkforward_min_n": 100,
@@ -816,8 +816,8 @@
         "max_legs": 4,
         "max_batches": 4,
         "open_ticket_event_count": 7,
-        "combinations_checked": 1,
-        "rejected_correlated": 1,
+        "combinations_checked": 0,
+        "rejected_correlated": 0,
         "rejected_kickoff_span": 0,
         "rejected_outside_odds": 0,
         "rejected_conservative_roi": 0,
@@ -1098,22 +1098,10 @@
           "policy": "Promotion requires the lane's full realized ROI and an adequate, profitable sample of settled tickets whose fixtures do not overlap any other settled Builder ticket. Overlapping tickets remain in the realized ROI but do not inflate independent evidence."
         }
       },
-      "secondary_pool_eligible_legs": 2,
+      "secondary_pool_eligible_legs": 1,
       "secondary_efootball_diagnostics": {
-        "pool_size": 2,
+        "pool_size": 1,
         "top_legs": [
-          {
-            "match": "Aston Villa (DEKSON) vs Fenerbahce (pikalicaaa)",
-            "event_id": "sr:match:BAaKbMxEuf2uyjMxNgkuwog",
-            "product": "efootball_gt",
-            "market": "virtual_total",
-            "line": 5.5,
-            "side": "under",
-            "p": 0.7613,
-            "odds": 1.6,
-            "start": "2026-12-22T15:25:00+00:00",
-            "ev": 0.21808
-          },
           {
             "match": "Aston Villa (DEKSON) vs Roma (Sena)",
             "event_id": "sr:match:BAaKbMwZmfvKZu05Ubv|omA",
@@ -1128,7 +1116,7 @@
           }
         ],
         "pair_scan": {
-          "pairs_total": 1,
+          "pairs_total": 0,
           "odds_reach_pairs": 0,
           "correlation_rejections": 0,
           "kickoff_span_rejections": 0,
@@ -2013,133 +2001,11 @@
   "candidates_considered": {
     "football": 0,
     "tennis": 0,
-    "virtual": 7,
-    "all_built": 7
+    "virtual": 6,
+    "all_built": 6
   },
   "qualified_legs": [],
   "best_available_legs": [
-    {
-      "sport": "virtual",
-      "competition": "Europa League",
-      "event_id": "sr:match:BAaKbMxEuf2uyjMxNgkuwog",
-      "start_time": "2026-12-22T15:25:00+00:00",
-      "match": "Aston Villa (DEKSON) vs Fenerbahce (pikalicaaa)",
-      "market": "virtual_total",
-      "pick": "Aston Villa (DEKSON) vs Fenerbahce (pikalicaaa) — O/U under 5.5",
-      "line": 5.5,
-      "builder_pick": "under",
-      "participant_1": "Aston Villa (DEKSON)",
-      "participant_2": "Fenerbahce (pikalicaaa)",
-      "model_probability": 0.7613,
-      "desk_calibrated_probability": 0.7613,
-      "settled_side_probability_cap": {
-        "applied": false,
-        "reason": "desk_probability_uses_exact_line_walkforward",
-        "model_probability": 0.7613,
-        "effective_probability": 0.7613,
-        "settled_sample_n": 2,
-        "settled_wins": 0,
-        "settled_hit_rate": 0.0,
-        "settled_posterior_probability": null,
-        "source": "data/odds_ticket_tracker.json",
-        "method": "Beta(2,2) shrinkage; exact product + line + side",
-        "diagnostic_historical_probability": 0.7613,
-        "diagnostic_historical_reason": "insufficient_settled_exact_line_side_sample"
-      },
-      "raw_model_probability": 0.7693,
-      "walkforward_exact_line_n": 234,
-      "walkforward_exact_line_hit_rate": 0.6623931623931624,
-      "desk_learning_adjustment_source": "EXACT_LINE_DIRECTION",
-      "desk_official_qualification_pass": false,
-      "desk_official_qualification_status": "RECENT_PRODUCT_DRAWDOWN_PAUSE",
-      "upcoming_desk_research_only": true,
-      "model_fair_odds": 1.314,
-      "bookmaker_odds": 1.6,
-      "market_implied_probability": 0.625,
-      "de_vig_probability": 0.578947,
-      "model_edge": 0.182353,
-      "expected_value": 0.21808,
-      "efootball_value_gate": {
-        "applied": true,
-        "minimum_expected_return": 0.02,
-        "expected_return_passed": true,
-        "minimum_margin_adjusted_edge": 0.025,
-        "margin_adjusted_edge_passed": true
-      },
-      "participant_history": {
-        "available": true,
-        "score": 0.4265,
-        "participants": [
-          {
-            "participant": "dekson",
-            "n": 246,
-            "recent_n": 5,
-            "full_score": 0.64,
-            "recent_score": 0.3333,
-            "score": 0.4407,
-            "available": true
-          },
-          {
-            "participant": "pikalicaaa",
-            "n": 268,
-            "recent_n": 5,
-            "full_score": 0.5588,
-            "recent_score": 0.3333,
-            "score": 0.4123,
-            "available": true
-          }
-        ],
-        "line": "5.5",
-        "side": "under"
-      },
-      "participant_history_bonus": -0.035,
-      "evidence_score": null,
-      "selection_score": 0.147353,
-      "product": "efootball_gt",
-      "edge_percent": 18.24,
-      "odds_fresh": true,
-      "market_odds_age_seconds": 110.8,
-      "data_quality": 0.75,
-      "uncertainty": 0.091,
-      "market_complete": true,
-      "builder_eligible": true,
-      "real_money_eligible": false,
-      "paper_only": true,
-      "status": "LIVE_VALUE",
-      "source": "Upcoming Desk desk-calibrated walk-forward estimate · research-only",
-      "market_source": "SportyBet NG",
-      "recent_evidence": {
-        "n": 234,
-        "hit_rate": 0.662393,
-        "source": "unified_upcoming.json",
-        "scope": "selected product + exact O/U line + selected side · walk-forward holdout"
-      },
-      "evidence_source": "upcoming_desk_exact_line_walkforward",
-      "score_derived_evidence": false,
-      "evidence_sample_n": 0,
-      "direct_exact_sample_n": 0,
-      "results_first": null,
-      "qualification_lane": "upcoming_desk_research_only",
-      "phase2_cyclical_loop": {
-        "enabled": true,
-        "flagged": false,
-        "confidence": 0.0,
-        "model_probability": 0.7613,
-        "evidence_posterior": null,
-        "cycle_break_posterior": null,
-        "current_streak_side": null,
-        "current_streak_length": 0,
-        "historical_break_observations": 0,
-        "historical_breaks": 0,
-        "reason": "model_probability_below_78_percent"
-      },
-      "market_odds_timestamp": "2026-12-22T14:46:32.666790+00:00",
-      "sportybet_event_id": "sr:match:BAaKbMxEuf2uyjMxNgkuwog",
-      "sportybet_market_id": null,
-      "sportybet_specifier": null,
-      "sportybet_outcome_id": null,
-      "sportybet_outcome_name": null
-    },
     {
       "sport": "virtual",
       "competition": "Europa League",
@@ -2220,7 +2086,7 @@
       "product": "efootball_gt",
       "edge_percent": 14.59,
       "odds_fresh": true,
-      "market_odds_age_seconds": 1.9,
+      "market_odds_age_seconds": 120.8,
       "data_quality": 0.75,
       "uncertainty": 0.091,
       "market_complete": true,
@@ -2255,12 +2121,12 @@
         "historical_breaks": 0,
         "reason": "model_probability_below_78_percent"
       },
-      "market_odds_timestamp": "2026-12-22T14:48:21.643113+00:00",
+      "market_odds_timestamp": "2026-12-22T14:56:07.535668+00:00",
       "sportybet_event_id": "sr:match:BAaKbMwZmfvKZu05Ubv|omA",
-      "sportybet_market_id": "18",
-      "sportybet_specifier": "total=5.5",
-      "sportybet_outcome_id": "13",
-      "sportybet_outcome_name": "Under 5.5"
+      "sportybet_market_id": null,
+      "sportybet_specifier": null,
+      "sportybet_outcome_id": null,
+      "sportybet_outcome_name": null
     }
   ],
   "combined_odds_selected": null,
@@ -2746,7 +2612,7 @@
         "historical_breaks": 0,
         "reason": "model_probability_below_78_percent"
       },
-      "market_odds_timestamp": "2026-12-22T14:48:21.643113+00:00",
+      "market_odds_timestamp": "2026-12-22T14:58:06.526760+00:00",
       "sportybet_event_id": "sr:match:78079630",
       "sportybet_market_id": "18",
       "sportybet_specifier": "total=3.5",
@@ -2831,7 +2697,7 @@
       "product": "efootball_gt",
       "edge_percent": -30.08,
       "odds_fresh": true,
-      "market_odds_age_seconds": 1.9,
+      "market_odds_age_seconds": 1.8,
       "data_quality": 0.75,
       "uncertainty": 0.091,
       "market_complete": true,
@@ -2942,7 +2808,7 @@
         "historical_breaks": 0,
         "reason": "model_probability_below_78_percent"
       },
-      "market_odds_timestamp": "2026-12-22T14:48:21.643113+00:00",
+      "market_odds_timestamp": "2026-12-22T14:58:06.526760+00:00",
       "sportybet_event_id": "sr:match:78080560",
       "sportybet_market_id": "18",
       "sportybet_specifier": "total=3.5",
@@ -3027,7 +2893,7 @@
       "product": "efootball_gt",
       "edge_percent": -40.44,
       "odds_fresh": true,
-      "market_odds_age_seconds": 1.9,
+      "market_odds_age_seconds": 1.8,
       "data_quality": 0.75,
       "uncertainty": 0.091,
       "market_complete": true,
@@ -3138,7 +3004,7 @@
         "historical_breaks": 0,
         "reason": "model_probability_below_78_percent"
       },
-      "market_odds_timestamp": "2026-12-22T14:48:21.643113+00:00",
+      "market_odds_timestamp": "2026-12-22T14:58:06.526760+00:00",
       "sportybet_event_id": "sr:match:BAaKbMw9reCCEYomtN1UYkg",
       "sportybet_market_id": "18",
       "sportybet_specifier": "total=3.5",
@@ -3223,7 +3089,7 @@
       "product": "efootball_gt",
       "edge_percent": -10.86,
       "odds_fresh": true,
-      "market_odds_age_seconds": 1.9,
+      "market_odds_age_seconds": 1.8,
       "data_quality": 0.75,
       "uncertainty": 0.017,
       "market_complete": true,
@@ -3334,7 +3200,7 @@
         "historical_breaks": 0,
         "reason": "model_probability_below_78_percent"
       },
-      "market_odds_timestamp": "2026-12-22T14:48:21.643113+00:00",
+      "market_odds_timestamp": "2026-12-22T14:58:06.526760+00:00",
       "sportybet_event_id": "sr:match:78079610",
       "sportybet_market_id": "18",
       "sportybet_specifier": "total=2.5",
@@ -3419,7 +3285,7 @@
       "product": "efootball_gt",
       "edge_percent": -28.16,
       "odds_fresh": true,
-      "market_odds_age_seconds": 1.9,
+      "market_odds_age_seconds": 1.8,
       "data_quality": 0.75,
       "uncertainty": 0.091,
       "market_complete": true,
@@ -3530,7 +3396,7 @@
         "historical_breaks": 0,
         "reason": "model_probability_below_78_percent"
       },
-      "market_odds_timestamp": "2026-12-22T14:48:21.643113+00:00",
+      "market_odds_timestamp": "2026-12-22T14:58:06.526760+00:00",
       "sportybet_event_id": "sr:match:78080740",
       "sportybet_market_id": "18",
       "sportybet_specifier": "total=3.5",
@@ -3617,7 +3483,7 @@
       "product": "efootball_gt",
       "edge_percent": 14.59,
       "odds_fresh": true,
-      "market_odds_age_seconds": 1.9,
+      "market_odds_age_seconds": 120.8,
       "data_quality": 0.75,
       "uncertainty": 0.091,
       "market_complete": true,
@@ -3652,130 +3518,8 @@
         "historical_breaks": 0,
         "reason": "model_probability_below_78_percent"
       },
-      "market_odds_timestamp": "2026-12-22T14:48:21.643113+00:00",
+      "market_odds_timestamp": "2026-12-22T14:56:07.535668+00:00",
       "sportybet_event_id": "sr:match:BAaKbMwZmfvKZu05Ubv|omA",
-      "sportybet_market_id": "18",
-      "sportybet_specifier": "total=5.5",
-      "sportybet_outcome_id": "13",
-      "sportybet_outcome_name": "Under 5.5"
-    },
-    {
-      "sport": "virtual",
-      "competition": "Europa League",
-      "event_id": "sr:match:BAaKbMxEuf2uyjMxNgkuwog",
-      "start_time": "2026-12-22T15:25:00+00:00",
-      "match": "Aston Villa (DEKSON) vs Fenerbahce (pikalicaaa)",
-      "market": "virtual_total",
-      "pick": "Aston Villa (DEKSON) vs Fenerbahce (pikalicaaa) — O/U under 5.5",
-      "line": 5.5,
-      "builder_pick": "under",
-      "participant_1": "Aston Villa (DEKSON)",
-      "participant_2": "Fenerbahce (pikalicaaa)",
-      "model_probability": 0.7613,
-      "desk_calibrated_probability": 0.7613,
-      "settled_side_probability_cap": {
-        "applied": false,
-        "reason": "desk_probability_uses_exact_line_walkforward",
-        "model_probability": 0.7613,
-        "effective_probability": 0.7613,
-        "settled_sample_n": 2,
-        "settled_wins": 0,
-        "settled_hit_rate": 0.0,
-        "settled_posterior_probability": null,
-        "source": "data/odds_ticket_tracker.json",
-        "method": "Beta(2,2) shrinkage; exact product + line + side",
-        "diagnostic_historical_probability": 0.7613,
-        "diagnostic_historical_reason": "insufficient_settled_exact_line_side_sample"
-      },
-      "raw_model_probability": 0.7693,
-      "walkforward_exact_line_n": 234,
-      "walkforward_exact_line_hit_rate": 0.6623931623931624,
-      "desk_learning_adjustment_source": "EXACT_LINE_DIRECTION",
-      "desk_official_qualification_pass": false,
-      "desk_official_qualification_status": "RECENT_PRODUCT_DRAWDOWN_PAUSE",
-      "upcoming_desk_research_only": true,
-      "model_fair_odds": 1.314,
-      "bookmaker_odds": 1.6,
-      "market_implied_probability": 0.625,
-      "de_vig_probability": 0.578947,
-      "model_edge": 0.182353,
-      "expected_value": 0.21808,
-      "efootball_value_gate": {
-        "applied": true,
-        "minimum_expected_return": 0.02,
-        "expected_return_passed": true,
-        "minimum_margin_adjusted_edge": 0.025,
-        "margin_adjusted_edge_passed": true
-      },
-      "participant_history": {
-        "available": true,
-        "score": 0.4265,
-        "participants": [
-          {
-            "participant": "dekson",
-            "n": 246,
-            "recent_n": 5,
-            "full_score": 0.64,
-            "recent_score": 0.3333,
-            "score": 0.4407,
-            "available": true
-          },
-          {
-            "participant": "pikalicaaa",
-            "n": 268,
-            "recent_n": 5,
-            "full_score": 0.5588,
-            "recent_score": 0.3333,
-            "score": 0.4123,
-            "available": true
-          }
-        ],
-        "line": "5.5",
-        "side": "under"
-      },
-      "participant_history_bonus": -0.035,
-      "evidence_score": null,
-      "selection_score": 0.147353,
-      "product": "efootball_gt",
-      "edge_percent": 18.24,
-      "odds_fresh": true,
-      "market_odds_age_seconds": 110.8,
-      "data_quality": 0.75,
-      "uncertainty": 0.091,
-      "market_complete": true,
-      "builder_eligible": true,
-      "real_money_eligible": false,
-      "paper_only": true,
-      "status": "LIVE_VALUE",
-      "source": "Upcoming Desk desk-calibrated walk-forward estimate · research-only",
-      "market_source": "SportyBet NG",
-      "recent_evidence": {
-        "n": 234,
-        "hit_rate": 0.662393,
-        "source": "unified_upcoming.json",
-        "scope": "selected product + exact O/U line + selected side · walk-forward holdout"
-      },
-      "evidence_source": "upcoming_desk_exact_line_walkforward",
-      "score_derived_evidence": false,
-      "evidence_sample_n": 0,
-      "direct_exact_sample_n": 0,
-      "results_first": null,
-      "qualification_lane": "upcoming_desk_research_only",
-      "phase2_cyclical_loop": {
-        "enabled": true,
-        "flagged": false,
-        "confidence": 0.0,
-        "model_probability": 0.7613,
-        "evidence_posterior": null,
-        "cycle_break_posterior": null,
-        "current_streak_side": null,
-        "current_streak_length": 0,
-        "historical_break_observations": 0,
-        "historical_breaks": 0,
-        "reason": "model_probability_below_78_percent"
-      },
-      "market_odds_timestamp": "2026-12-22T14:46:32.666790+00:00",
-      "sportybet_event_id": "sr:match:BAaKbMxEuf2uyjMxNgkuwog",
       "sportybet_market_id": null,
       "sportybet_specifier": null,
       "sportybet_outcome_id": null,
