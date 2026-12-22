@@ -117,6 +117,33 @@ class PDLSourceFailureTests(unittest.TestCase):
         january=by_pair[("Barnsley U21","Millwall U21")]
         self.assertTrue(january["start_time"].startswith("2027-01-05T16:00"))
 
+    def test_yallasport_parser_handles_fixture_fields_split_across_nested_html_nodes(self):
+        cards = [
+            ("Tue 5 Jan, 16:00", "Barnsley U21", "#14 · 8p WWLLD×", "Millwall U21", "#16 · 6p WLWWL Match Center"),
+            ("Fri 8 Jan, 16:00", "Huddersfield Town U21", "#7 · 12p WWWWW×", "Coventry City U21", "#4 · 14p WLLLD Match Center"),
+            ("Fri 8 Jan, 16:00", "Bristol City U21", "#8 · 12p DWLLL×", "Colchester United U21", "#12 · 9p LLLWL Match Center"),
+            ("Mon 11 Jan, 17:00", "Swansea City U21", "#3 · 18p WWWWW×", "Coventry City U21", "#4 · 14p WLLLD Match Center"),
+            ("Tue 12 Jan, 16:00", "Wigan Athletic U21", "#11 · 10p LWWWL×", "Barnsley U21", "#14 · 8p WWLLD Match Center"),
+            ("Tue 12 Jan, 16:00", "Bolton Wanderers Res.", "#1 · 21p WLDLW×", "Peterborough United U21", "#9 · 11p WLLWD Match Center"),
+        ]
+        html = "<h1>Professional Development League 2026/27 fixtures</h1>" + "".join(
+            "<a><span>" + date_time + "</span><b>" + home + "</b><span>" + home_meta
+            + "</span><b>" + away + "</b><span>" + away_meta + "</span></a>"
+            for date_time, home, home_meta, away, away_meta in cards
+        )
+
+        class Response:
+            text=html
+            def raise_for_status(self):
+                return None
+
+        with patch.object(pdl.S,"get",return_value=Response()):
+            rows=pdl.yallasport_upcoming()
+
+        self.assertEqual(len(rows),6)
+        self.assertEqual(len({pdl._fixture_key(row) for row in rows}),6)
+        self.assertIn(("Bolton Wanderers U21","Peterborough United U21"),{(row["home"],row["away"]) for row in rows})
+
     def test_truescores_upcoming_parses_full_league_fixture_list(self):
         html="""
         <h1>English U21 Professional Development League 2</h1>
@@ -157,30 +184,45 @@ class PDLSourceFailureTests(unittest.TestCase):
             {"event_id":"yalla-today","start_time":"2026-10-27T16:00:00+00:00","home":"Wigan Athletic U21","away":"Sheffield Wednesday U21"},
             {"event_id":"yalla-tomorrow","start_time":"2026-10-28T13:00:00+00:00","home":"Bristol City U21","away":"Cardiff City U21"},
         ]
-        with patch.object(pdl,"yallasport_upcoming",return_value=rows), \
+        rows.extend([
+            { "event_id":f"yalla-future-{i}", "start_time":f"2026-10-{28+i:02d}T13:00:00+00:00",
+              "home":f"Future Home {i} U21", "away":f"Future Away {i} U21" }
+            for i in range(4)
+        ])
+        with patch.object(pdl,"MIN_FULL_SCHEDULE_FUTURE_FIXTURES",1), \
+             patch.object(pdl,"yallasport_upcoming",return_value=rows), \
              patch.object(pdl,"truescores_upcoming",side_effect=RuntimeError("not available")), \
              patch.object(pdl,"betstudy_upcoming",side_effect=RuntimeError("not available")), \
              patch.object(pdl,"sportybet_upcoming",side_effect=RuntimeError("not available")):
             fixtures,source=pdl.upcoming(now)
 
         self.assertEqual(source,"YallaSport")
-        self.assertEqual([row["event_id"] for row in fixtures],["yalla-tomorrow"])
+        self.assertEqual(len(fixtures),5)
+        self.assertNotIn("yalla-today",{row["event_id"] for row in fixtures})
+        self.assertIn("yalla-tomorrow",{row["event_id"] for row in fixtures})
 
-    def test_upcoming_unions_schedule_fixtures_with_additional_sportybet_fixtures(self):
+    def test_upcoming_unions_full_schedule_with_additional_sportybet_fixtures(self):
         now=datetime(2026,10,27,12,0,tzinfo=timezone.utc)
         schedule=[
             {"event_id":"schedule-a","start_time":"2026-10-28T13:00:00+00:00","home":"Wigan Athletic U21","away":"Sheffield Wednesday U21"},
             {"event_id":"schedule-b","start_time":"2026-10-29T13:00:00+00:00","home":"Bristol City U21","away":"Cardiff City U21"},
+            {"event_id":"schedule-c","start_time":"2026-10-30T13:00:00+00:00","home":"Swansea City U21","away":"Queens Park Rangers U21"},
+            {"event_id":"schedule-d","start_time":"2026-10-31T13:00:00+00:00","home":"Fleetwood Town U21","away":"Hull City U21"},
+            {"event_id":"schedule-e","start_time":"2026-11-01T13:00:00+00:00","home":"Millwall U21","away":"Charlton Athletic U21"},
+            {"event_id":"schedule-f","start_time":"2026-11-02T13:00:00+00:00","home":"Coventry City U21","away":"Peterborough United U21"},
         ]
         sporty=[
             {"event_id":"sporty-duplicate","start_time":"2026-10-28T14:00:00+00:00","home":"Wigan Athletic (R)","away":"Sheffield Wed U21"},
-            {"event_id":"sporty-extra","start_time":"2026-10-30T13:00:00+00:00","home":"Bolton Wanderers U21","away":"Wigan Athletic U21"},
+            {"event_id":"sporty-extra","start_time":"2026-11-03T13:00:00+00:00","home":"Bolton Wanderers U21","away":"Wigan Athletic U21"},
         ]
-        with patch.object(pdl,"yallasport_upcoming",side_effect=RuntimeError("fixture source test")), patch.object(pdl,"truescores_upcoming",side_effect=RuntimeError("fixture source test")), patch.object(pdl,"betstudy_upcoming",return_value=schedule), patch.object(pdl,"sportybet_upcoming",return_value=sporty):
+        with patch.object(pdl,"yallasport_upcoming",side_effect=RuntimeError("fixture source test")), \
+             patch.object(pdl,"truescores_upcoming",return_value=schedule), \
+             patch.object(pdl,"betstudy_upcoming",side_effect=RuntimeError("fixture source test")), \
+             patch.object(pdl,"sportybet_upcoming",return_value=sporty):
             rows,source=pdl.upcoming(now)
 
-        self.assertEqual(source,"BetStudy+SportyBet")
-        self.assertEqual(len(rows),3)
+        self.assertEqual(source,"TrueScores+SportyBet")
+        self.assertEqual(len(rows),7)
         self.assertIn("schedule-a",{row["event_id"] for row in rows})
         self.assertNotIn("sporty-duplicate",{row["event_id"] for row in rows})
         self.assertIn("sporty-extra",{row["event_id"] for row in rows})
@@ -227,14 +269,17 @@ class PDLSourceFailureTests(unittest.TestCase):
         ]
         self.assertEqual([row["event_id"] for row in pdl.future_only(rows, now)], ["future"])
 
-    def test_upcoming_falls_back_only_to_future_fixtures(self):
+    def test_partial_fixture_fallback_is_blocked_when_full_schedules_are_unavailable(self):
         now = datetime(2026, 10, 27, 12, 0, tzinfo=timezone.utc)
         past = [{"event_id":"past", "start_time":"2026-10-26T12:00:00+00:00", "home":"Past Home U21", "away":"Past Away U21"}]
         future = [{"event_id":"future", "start_time":"2026-10-28T12:00:00+00:00", "home":"Future Home U21", "away":"Future Away U21"}]
-        with patch.object(pdl, "yallasport_upcoming", side_effect=RuntimeError("fixture source test")), patch.object(pdl, "truescores_upcoming", side_effect=RuntimeError("fixture source test")), patch.object(pdl, "sportybet_upcoming", return_value=past), patch.object(pdl, "betstudy_upcoming", return_value=future):
-            rows, source = pdl.upcoming(now)
-        self.assertEqual(source, "BetStudy")
-        self.assertEqual([row["event_id"] for row in rows], ["future"])
+        with patch.object(pdl, "yallasport_upcoming", side_effect=RuntimeError("fixture source test")), \
+             patch.object(pdl, "truescores_upcoming", side_effect=RuntimeError("fixture source test")), \
+             patch.object(pdl, "sportybet_upcoming", return_value=past), \
+             patch.object(pdl, "betstudy_upcoming", return_value=future):
+            with self.assertRaisesRegex(RuntimeError,"Full-schedule coverage gate blocked a partial PDL feed"):
+                pdl.upcoming(now)
+        self.assertTrue(any(row["status"]=="ERROR" for row in pdl.LAST_UPCOMING_SOURCE_DIAGNOSTICS))
 
     def test_blocked_sofascore_fallback_is_not_called_and_primary_error_is_preserved(self):
         with patch.object(pdl, "betstudy_history", side_effect=RuntimeError("HTTP 403 BetStudy")):
