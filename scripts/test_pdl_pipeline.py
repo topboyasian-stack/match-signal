@@ -279,7 +279,7 @@ class PDLSourceFailureTests(unittest.TestCase):
              patch.object(pdl, "betstudy_upcoming", return_value=future):
             with self.assertRaisesRegex(RuntimeError,"Full-schedule coverage gate blocked a partial PDL feed"):
                 pdl.upcoming(now)
-        self.assertTrue(any(row["source"]=="ERROR" for row in pdl.LAST_UPCOMING_SOURCE_DIAGNOSTICS))
+        self.assertTrue(any(row["status"]=="ERROR" for row in pdl.LAST_UPCOMING_SOURCE_DIAGNOSTICS))
 
     def test_blocked_sofascore_fallback_is_not_called_and_primary_error_is_preserved(self):
         with patch.object(pdl, "betstudy_history", side_effect=RuntimeError("HTTP 403 BetStudy")):
