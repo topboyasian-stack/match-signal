@@ -1,61 +1,61 @@
 {
-  "generated_at": "2026-12-22T17:38:32.081538+00:00",
+  "generated_at": "2026-12-22T17:59:06.333383+00:00",
   "status": "FAIL",
   "critical_issues": 1,
-  "warning_issues": 2,
+  "warning_issues": 3,
   "info_issues": 1,
   "checks": [
     {
       "engine": "core_prediction_pipeline",
       "status": "PASS",
-      "age_hours": 1.85,
+      "age_hours": 2.19,
       "threshold_hours": 4
     },
     {
       "engine": "odds_builder",
       "status": "PASS",
-      "age_hours": 0.05,
+      "age_hours": 0.11,
       "threshold_hours": 8
     },
     {
       "engine": "expansion",
       "status": "STALE",
-      "age_hours": 45.55,
+      "age_hours": 45.9,
       "threshold_hours": 4
     },
     {
       "engine": "unified_upcoming",
       "status": "PASS",
-      "age_hours": 0.0,
+      "age_hours": 0.01,
       "threshold_hours": 2
     },
     {
       "engine": "prediction_desk_health",
       "status": "PASS",
-      "age_hours": 0.01,
+      "age_hours": 0.02,
       "threshold_hours": 2
     },
     {
       "engine": "virtual_participant_history",
-      "status": "PASS",
-      "max_input_age_minutes": 15.2,
-      "virtual_lab_status_age_minutes": 16.0,
+      "status": "STALE",
+      "max_input_age_minutes": 35.4,
+      "virtual_lab_status_age_minutes": 36.5,
       "threshold_minutes": 30.0,
       "stale_inputs": []
     },
     {
       "engine": "tennis_forward_discovery",
       "status": "PASS",
-      "age_hours": 3.13,
+      "age_hours": 3.47,
       "threshold_hours": 8
     },
     {
       "engine": "virtual_live_feed",
       "status": "PASS",
-      "age_hours": 0.44,
+      "age_hours": 0.2,
       "threshold_hours": 0.5,
       "heartbeat_source": "virtual_lab_live.json",
-      "events_count": 121
+      "events_count": 120
     },
     {
       "engine": "nba_live_observation_recorder",
@@ -72,7 +72,7 @@
       "lanes": {
         "darts_x": {
           "status": "RETIRED",
-          "artifact_at": "2026-12-22T17:17:05.790271+00:00"
+          "artifact_at": "2026-12-22T17:48:13.595459+00:00"
         },
         "table_tennis_x": {
           "status": "RETIRED",
@@ -91,11 +91,11 @@
         "pdl_experimental_prediction_feed": {
           "status": "CURRENT",
           "paper_only": true,
-          "historical_rows_last_success": 95,
+          "historical_rows_last_success": 98,
           "upcoming_rows_last_success": 3,
           "published_prediction_rows": 3,
-          "last_attempt_at": "2026-12-22T10:48:02.529045+00:00",
-          "last_successful_update_at": "2026-12-22T10:48:02.529045+00:00",
+          "last_attempt_at": "2026-12-22T17:49:07.963319+00:00",
+          "last_successful_update_at": "2026-12-22T17:49:07.963319+00:00",
           "last_error": null
         }
       }
@@ -105,7 +105,12 @@
     {
       "code": "STALE_EXPANSION",
       "severity": "critical",
-      "detail": "updated_at age 45.55h exceeds 4h"
+      "detail": "updated_at age 45.90h exceeds 4h"
+    },
+    {
+      "code": "VIRTUAL_PARTICIPANT_HISTORY_STALE",
+      "severity": "warning",
+      "detail": "input older than 30 minutes: participant_lifecycle, collector_status, model_evaluation; oldest participant/settlement/model input is 35.4 minutes old; virtual_lab_status.json is 36.5 minutes old; current eFootball/virtual predictions must remain withheld until the source collector publishes fresh data"
     },
     {
       "code": "NBA_LIVE_OBSERVATION_STALE",
@@ -126,11 +131,11 @@
   "policy": "Proactive operational guard. Visibility is never reduced to zero just because an evidence gate is unmet.",
   "paper_only": true,
   "prediction_desk_filters": {
-    "past_kickoff_rows_hidden": 329,
+    "past_kickoff_rows_hidden": 317,
     "stale_live_flags_hidden": 0,
     "expired_settled_rows_hidden": 0,
     "virtual_market_rows_held_for_kickoff_window": 0,
-    "virtual_rows_held_for_stale_participant_history": 0,
-    "virtual_rows_held_for_recent_product_drawdown": 67
+    "virtual_rows_held_for_stale_participant_history": 1172,
+    "virtual_rows_held_for_recent_product_drawdown": 96
   }
 }
