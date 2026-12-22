@@ -5,6 +5,7 @@ This is a data-capture job, not a betting or prediction-promotion job. NCAAM and
 NCAAW are kept as separate competition labels; source gaps are recorded rather
 than silently treated as zero results.
 """
+import copy
 import gzip
 import hashlib
 import json
@@ -194,11 +195,13 @@ def write_collection(payload, directory, prefix, collection_key):
         filename = prefix + "_" + str(index).zfill(2) + ".json.gz"
         path = directory / filename
         temporary = path.with_name(path.name + ".tmp")
-        with gzip.open(temporary, "wt", encoding="utf-8", compresslevel=6) as target:
-            body = dict(metadata)
-            body[collection_key] = rows
-            json.dump(body, target, ensure_ascii=False, separators=(",", ":"))
-            target.write("\n")
+        body = dict(metadata)
+        body[collection_key] = rows
+        compressed = gzip.compress((json.dumps(body, ensure_ascii=False, separators=(",", ":")) + "\n").encode("utf-8"), compresslevel=6, mtime=0)
+        if path.exists() and path.read_bytes() == compressed:
+            wanted.add(filename)
+            continue
+        temporary.write_bytes(compressed)
         temporary.replace(path)
         wanted.add(filename)
     for old in directory.glob(prefix + "_*.json.gz"):
@@ -213,7 +216,7 @@ def game_key(event):
 def final_result(row, observed_at):
     return {
         "settled": True,
-        "settled_at": iso(observed_at),
+        "first_observed_final_at": iso(observed_at),
         "event_id": row.get("event_id"),
         "competition": row.get("competition"),
         "scheduled_at": row.get("scheduled_at"),
@@ -276,18 +279,20 @@ def merge_event_into_history(history, snapshot, detailed_summary=None):
     row = dict(snapshot)
     if detailed_summary:
         row["summary"] = detailed_summary
-    if snapshot.get("game_state") in ("live", "final") and should_append(previous, row):
+    append_snapshot = snapshot.get("game_state") in ("live", "final") and should_append(previous, row)
+    if append_snapshot:
         existing.setdefault("snapshots", []).append(row)
-    elif snapshot.get("game_state") == "final" and previous and previous.get("game_state") == "final":
-        pass
-    if snapshot.get("game_state") in ("live", "final"):
+        existing["latest"] = row
+    elif previous is None and snapshot.get("game_state") in ("live", "final"):
         existing["latest"] = row
     if snapshot.get("game_state") == "final":
-        existing["result"] = final_result(snapshot, snapshot.get("observed_at"))
-        existing["final_score"] = {
+        new_score = {
             "home": snapshot.get("home", {}).get("score"),
             "away": snapshot.get("away", {}).get("score"),
         }
+        if not existing.get("result") or existing.get("final_score") != new_score:
+            existing["result"] = final_result(snapshot, snapshot.get("observed_at"))
+            existing["final_score"] = new_score
     return key
 
 
@@ -381,7 +386,8 @@ def collect_competition_scores(competition, now, history, status):
             continue
         key = game_key(row)
         existing = history.get("games", {}).get(key) or {}
-        needs_summary = row["game_state"] == "live" or (row["game_state"] == "final" and not existing.get("result"))
+        previous_state = (existing.get("latest") or {}).get("game_state")
+        needs_summary = row["game_state"] == "live" or (row["game_state"] == "final" and previous_state == "live")
         summary = None
         if needs_summary:
             try:
@@ -615,7 +621,7 @@ def capture_sportybet_markets(now, current_scoreboards, archive):
     }
 
 
-def prune_history(history, now):
+def prune_history(history, market_archive, now):
     cutoff = now - timedelta(days=SNAPSHOT_RETENTION_DAYS)
     for key, game in (history.get("games") or {}).items():
         snapshots = game.get("snapshots") or []
@@ -636,7 +642,7 @@ def prune_history(history, now):
             if str(row.get("observed_at") or "") not in seen and not seen.add(str(row.get("observed_at") or ""))
         ]
     market_cutoff = now - timedelta(days=SNAPSHOT_RETENTION_DAYS)
-    for event_id, event in (archive_market_rows(history) or {}).items():
+    for event_id, event in (archive_market_rows(market_archive) or {}).items():
         snapshots = []
         for row in event.get("snapshots") or []:
             try:
@@ -654,15 +660,21 @@ def archive_market_rows(history):
     return history.get("market_events") or {}
 
 
-def write_json_if_changed(path, payload):
+def write_json_if_changed(path, payload, compare_ignoring_checked_at=False):
     path.parent.mkdir(parents=True, exist_ok=True)
-    encoded = json.dumps(payload, indent=2, ensure_ascii=False) + "\n"
     if path.exists():
         try:
-            if path.read_text(encoding="utf-8") == encoded:
+            previous = json.loads(path.read_text(encoding="utf-8"))
+            current_for_compare = dict(payload)
+            previous_for_compare = dict(previous)
+            if compare_ignoring_checked_at:
+                current_for_compare.pop("checked_at", None)
+                previous_for_compare.pop("checked_at", None)
+            if current_for_compare == previous_for_compare:
                 return False
-        except OSError:
+        except (OSError, json.JSONDecodeError):
             pass
+    encoded = json.dumps(payload, indent=2, ensure_ascii=False) + "\n"
     temporary = path.with_name(path.name + ".tmp")
     temporary.write_text(encoded, encoding="utf-8")
     temporary.replace(path)
@@ -672,10 +684,12 @@ def write_json_if_changed(path, payload):
 def main():
     now = utc_now()
     history = read_collection(OBS_DIR, OBS_PREFIX, "games")
+    history_before = copy.deepcopy(history)
     history.setdefault("games", {})
     history.setdefault("backfill_checked_dates", {})
     history.setdefault("backfill_cursor", {})
     market_archive = read_collection(MARKET_DIR, MARKET_PREFIX, "market_events")
+    market_before = copy.deepcopy(market_archive)
     market_archive.setdefault("market_events", {})
     status = {
         "schema_version": "college-basketball-research-capture-v1",
@@ -699,7 +713,7 @@ def main():
         current = collect_competition_scores(competition, now, history, status)
         current_scoreboards[competition] = current["events"]
         path = CURRENT_NCAAM if competition == "NCAAM" else CURRENT_NCAAW
-        write_json_if_changed(path, current)
+        write_json_if_changed(path, current, compare_ignoring_checked_at=True)
     market_status = capture_sportybet_markets(now, current_scoreboards, market_archive)
     status["market_capture"] = market_status
     status["unique_external_settled_results"] = sum(
@@ -730,11 +744,15 @@ def main():
     old_signature = json.dumps({k: v for k, v in old_status.items() if k != "checked_at"}, sort_keys=True)
     if report_signature != old_signature or (now - previous_time).total_seconds() >= 1800:
         write_json_if_changed(STATUS_PATH, status)
-    prune_history(history, now)
-    history["updated_at"] = iso(now)
+    prune_history(history, market_archive, now)
+    history_changed = any(history.get(key) != value for key, value in history_before.items()) or any(key not in history_before for key in history)
+    market_changed = any(market_archive.get(key) != value for key, value in market_before.items()) or any(key not in market_before for key in market_archive)
+    if history_changed or not history.get("updated_at"):
+        history["updated_at"] = iso(now)
     history["source"] = "ESPN public scoreboard/event summary"
     history["mode"] = "PAPER_RESEARCH_ONLY"
-    market_archive["updated_at"] = iso(now)
+    if market_changed or not market_archive.get("updated_at"):
+        market_archive["updated_at"] = iso(now)
     market_archive["source"] = "SportyBet Nigeria via Match Signal public proxy"
     market_archive["mode"] = "PAPER_RESEARCH_ONLY"
     write_collection(history, OBS_DIR, OBS_PREFIX, "games")
