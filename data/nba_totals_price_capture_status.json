@@ -1,6 +1,6 @@
 {
-  "checked_at": "2026-12-22T04:21:29.926541+00:00",
-  "prediction_source_sha256": "aa9641522e38eadd8ecbadf45a188de2b7c5c4fad6baa332312163e584ec0e9e",
+  "checked_at": "2026-12-22T04:29:46.039122+00:00",
+  "prediction_source_sha256": "832cc1aa78791176c175ae94b7adef32f93cf97d85a3caf3c4fcaa395741b5e1",
   "paper_only": true,
   "model_version": "nba-total-v5.1-pace-efficiency-calibrated",
   "source": "SportyBet Nigeria public NBA feed via Match Signal regional proxy",
@@ -25,7 +25,7 @@
         "totalNum",
         "tournaments"
       ],
-      "upstream_total_events": 242,
+      "upstream_total_events": 244,
       "tournament_count": 10,
       "event_count": 100,
       "response_shape": "TOURNAMENTS_PRESENT"
@@ -49,7 +49,7 @@
         "totalNum",
         "tournaments"
       ],
-      "upstream_total_events": 242,
+      "upstream_total_events": 244,
       "tournament_count": 10,
       "event_count": 100,
       "response_shape": "TOURNAMENTS_PRESENT"
@@ -73,7 +73,7 @@
         "totalNum",
         "tournaments"
       ],
-      "upstream_total_events": 242,
+      "upstream_total_events": 244,
       "tournament_count": 19,
       "event_count": 100,
       "response_shape": "TOURNAMENTS_PRESENT"
@@ -97,7 +97,7 @@
         "totalNum",
         "tournaments"
       ],
-      "upstream_total_events": 242,
+      "upstream_total_events": 244,
       "tournament_count": 19,
       "event_count": 100,
       "response_shape": "TOURNAMENTS_PRESENT"
@@ -111,25 +111,63 @@
       "timeline_hours": 168,
       "source_origin": "https://match-signal-sportybet-proxy.topboyasian.workers.dev",
       "http_status": 200,
-      "biz_code": 10000,
+      "biz_code": 19411,
       "top_level_keys": [
         "bizCode",
-        "message",
-        "data"
+        "innerMsg",
+        "message"
       ],
-      "data_keys": [
-        "totalNum",
-        "tournaments"
-      ],
-      "upstream_total_events": 242,
-      "tournament_count": 18,
-      "event_count": 42,
-      "response_shape": "TOURNAMENTS_PRESENT"
+      "data_keys": [],
+      "upstream_total_events": null,
+      "tournament_count": 0,
+      "event_count": 0,
+      "response_shape": "TOURNAMENTS_FIELD_MISSING"
+    },
+    {
+      "collector_page_num": 3,
+      "endpoint": "/api/ng/factsCenter/pcUpcomingEvents",
+      "market_id": "1,18,10,29,11,26,36,14,60100,186,189,202,204,210,219",
+      "page_num": 3,
+      "page_size": 100,
+      "timeline_hours": 168,
+      "source_origin": "https://www.sportybet.com",
+      "request_error": "returned non-JSON data"
     },
     {
       "collector_page_num": 3,
       "endpoint": "/api/ng/factsCenter/pcUpcomingEvents",
       "market_id": "225",
+      "page_num": 3,
+      "page_size": 100,
+      "timeline_hours": 168,
+      "source_origin": "https://match-signal-sportybet-proxy.topboyasian.workers.dev",
+      "http_status": 200,
+      "biz_code": 19411,
+      "top_level_keys": [
+        "bizCode",
+        "innerMsg",
+        "message"
+      ],
+      "data_keys": [],
+      "upstream_total_events": null,
+      "tournament_count": 0,
+      "event_count": 0,
+      "response_shape": "TOURNAMENTS_FIELD_MISSING"
+    },
+    {
+      "collector_page_num": 3,
+      "endpoint": "/api/ng/factsCenter/pcUpcomingEvents",
+      "market_id": "225",
+      "page_num": 3,
+      "page_size": 100,
+      "timeline_hours": 168,
+      "source_origin": "https://www.sportybet.com",
+      "request_error": "returned non-JSON data"
+    },
+    {
+      "collector_page_num": 3,
+      "endpoint": "/api/ng/factsCenter/wapConfigurableUpcomingEvents",
+      "market_id": null,
       "page_num": 3,
       "page_size": 100,
       "timeline_hours": 168,
@@ -141,17 +179,14 @@
         "message",
         "data"
       ],
-      "data_keys": [
-        "totalNum",
-        "tournaments"
-      ],
-      "upstream_total_events": 242,
-      "tournament_count": 18,
-      "event_count": 42,
-      "response_shape": "TOURNAMENTS_PRESENT"
+      "data_keys": [],
+      "upstream_total_events": null,
+      "tournament_count": 1,
+      "event_count": 10,
+      "response_shape": "FLAT_EVENT_ARRAY_PRESENT"
     }
   ],
-  "feed_events": 1,
+  "feed_events": 2,
   "feed_events_with_market_225": 1,
   "model_predictions_checked": 64,
   "upcoming_v5_predictions": 47,
@@ -161,7 +196,8 @@
   "fresh_price_snapshots_considered": 1,
   "price_match_status_counts": {
     "MATCHED": 1,
-    "SPORTYBET_FIXTURE_NOT_LISTED_IN_FEED": 46
+    "MARKET_225_NOT_OFFERED_FOR_MATCHED_FIXTURE": 1,
+    "SPORTYBET_FIXTURE_NOT_LISTED_IN_FEED": 45
   },
   "unmatched_fixtures": [
     {
@@ -169,8 +205,19 @@
       "home": "Oklahoma City Thunder",
       "away": "Detroit Pistons",
       "start_time": "2026-12-23T01:00:00+00:00",
-      "reason": "SPORTYBET_FIXTURE_NOT_LISTED_IN_FEED",
+      "reason": "MARKET_225_NOT_OFFERED_FOR_MATCHED_FIXTURE",
       "nearby_feed_candidates": [
+        {
+          "event_id": "sr:match:73720024",
+          "tournament": "NBA",
+          "tournament_id": "sr:tournament:132",
+          "home": "Oklahoma City Thunder",
+          "away": "Detroit Pistons",
+          "start_time": "2026-12-23T01:00:00+00:00",
+          "minutes_from_fixture": 0.0,
+          "market_225_present": false,
+          "fetched_at": "2026-12-22T04:29:40.699Z"
+        },
         {
           "event_id": "sr:match:73720022",
           "tournament": "NBA",
@@ -180,7 +227,7 @@
           "start_time": "2026-12-23T00:00:00+00:00",
           "minutes_from_fixture": 60.0,
           "market_225_present": true,
-          "fetched_at": "2026-12-22T04:21:24.163Z"
+          "fetched_at": "2026-12-22T04:29:40.699Z"
         }
       ]
     },
@@ -190,7 +237,19 @@
       "away": "Dallas Mavericks",
       "start_time": "2026-12-23T03:30:00+00:00",
       "reason": "SPORTYBET_FIXTURE_NOT_LISTED_IN_FEED",
-      "nearby_feed_candidates": []
+      "nearby_feed_candidates": [
+        {
+          "event_id": "sr:match:73720024",
+          "tournament": "NBA",
+          "tournament_id": "sr:tournament:132",
+          "home": "Oklahoma City Thunder",
+          "away": "Detroit Pistons",
+          "start_time": "2026-12-23T01:00:00+00:00",
+          "minutes_from_fixture": 150.0,
+          "market_225_present": false,
+          "fetched_at": "2026-12-22T04:29:40.699Z"
+        }
+      ]
     },
     {
       "event_id": "401910172",
@@ -545,8 +604,8 @@
       "nearby_feed_candidates": []
     }
   ],
-  "immutable_snapshot_count_before": 19238,
-  "immutable_snapshot_count_after": 19239,
+  "immutable_snapshot_count_before": 19239,
+  "immutable_snapshot_count_after": 19240,
   "immutable_snapshots_added": 1,
   "note": "Missing market-225 events are left unpriced. Per-fixture diagnostics distinguish unopened bookmaker markets from identity/time mismatch or an unusable price pair. No substitute bookmaker, old quote, synthetic price, or reconstructed line is inserted."
 }
