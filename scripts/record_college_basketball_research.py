@@ -214,21 +214,27 @@ def game_key(event):
 
 
 def final_result(row, observed_at):
+    home_score = row.get("home", {}).get("score")
+    away_score = row.get("away", {}).get("score")
+    if row.get("home", {}).get("winner") is True:
+        winner = row.get("home", {}).get("name")
+    elif row.get("away", {}).get("winner") is True:
+        winner = row.get("away", {}).get("name")
+    elif home_score is not None and away_score is not None and home_score != away_score:
+        winner = row.get("home", {}).get("name") if home_score > away_score else row.get("away", {}).get("name")
+    else:
+        winner = None
     return {
-        "settled": True,
+        "settled": home_score is not None and away_score is not None,
         "first_observed_final_at": iso(observed_at),
         "event_id": row.get("event_id"),
         "competition": row.get("competition"),
         "scheduled_at": row.get("scheduled_at"),
         "home": row.get("home", {}).get("name"),
         "away": row.get("away", {}).get("name"),
-        "home_score": row.get("home", {}).get("score"),
-        "away_score": row.get("away", {}).get("score"),
-        "winner": (
-            row.get("home", {}).get("name") if row.get("home", {}).get("winner") is True
-            else row.get("away", {}).get("name") if row.get("away", {}).get("winner") is True
-            else None
-        ),
+        "home_score": home_score,
+        "away_score": away_score,
+        "winner": winner,
         "source": "ESPN public scoreboard",
     }
 
@@ -382,8 +388,11 @@ def collect_competition_scores(competition, now, history, status):
     summaries_added = 0
     for event_id, raw in event_map.items():
         row = normalize_event(raw, competition, now)
+        is_current_window = event_id in current_events
         if row["game_state"] == "scheduled":
-            current_rows.append(row)
+            if is_current_window:
+                row.pop("observed_at", None)
+                current_rows.append(row)
             continue
         key = game_key(row)
         existing = history.get("games", {}).get(key) or {}
@@ -398,9 +407,12 @@ def collect_competition_scores(competition, now, history, status):
             except Exception as exc:
                 row["summary_error"] = str(exc)[:200]
         merge_event_into_history(history, row, summary)
-        if row["game_state"] == "live":
+        if row["game_state"] == "live" and is_current_window:
             live_events.append(row)
-        current_rows.append(row)
+        if is_current_window:
+            if row["game_state"] != "live":
+                row.pop("observed_at", None)
+            current_rows.append(row)
     history["backfill_complete"] = all(
         all(day in set(history.get("backfill_checked_dates", {}).get(code) or []) for day in history_dates)
         for code in COMPETITIONS
@@ -447,8 +459,6 @@ def identify_competition(event, current_scoreboards):
     tournament = str(event.get("tournament") or "").lower()
     if re.search(r"\b(ncaaw|women|womens|women's|female|wbb|ncaa w)\b", tournament):
         return "NCAAW"
-    if re.search(r"\b(ncaam|ncaab|ncaa|college)\b", tournament):
-        return "NCAAM"
     start = safe_number(event.get("start_time_ms"))
     if start is None:
         try:
@@ -486,6 +496,12 @@ def identify_competition(event, current_scoreboards):
         candidates.sort(key=lambda item: item[1], reverse=True)
         if candidates[0][1] - candidates[1][1] >= 0.2:
             return candidates[0][0]
+    if re.search(r"\b(ncaam|ncaab|men|mens|men's|male)\b", tournament):
+        return "NCAAM"
+    if re.search(r"\b(ncaa|college)\b", tournament):
+        # Generic labels are only used as a last-resort men's classification if
+        # no unique scoreboard identity matched. Women-labelled feeds are handled above.
+        return "NCAAM"
     return None
 
 
