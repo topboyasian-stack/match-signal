@@ -215,7 +215,8 @@ class PDLSourceFailureTests(unittest.TestCase):
             {"event_id":"sporty-duplicate","start_time":"2026-10-28T14:00:00+00:00","home":"Wigan Athletic (R)","away":"Sheffield Wed U21"},
             {"event_id":"sporty-extra","start_time":"2026-11-03T13:00:00+00:00","home":"Bolton Wanderers U21","away":"Wigan Athletic U21"},
         ]
-        with patch.object(pdl,"yallasport_upcoming",side_effect=RuntimeError("fixture source test")), \
+        with patch.object(pdl,"MIN_FULL_SCHEDULE_FUTURE_FIXTURES",6), \
+             patch.object(pdl,"yallasport_upcoming",side_effect=RuntimeError("fixture source test")), \
              patch.object(pdl,"truescores_upcoming",return_value=schedule), \
              patch.object(pdl,"betstudy_upcoming",side_effect=RuntimeError("fixture source test")), \
              patch.object(pdl,"sportybet_upcoming",return_value=sporty):
@@ -242,7 +243,7 @@ class PDLSourceFailureTests(unittest.TestCase):
         self.assertEqual(len(rows),28)
         self.assertIn("VerifiedScheduleSnapshot",source)
         self.assertEqual(len({pdl._fixture_key(row) for row in rows}),28)
-        self.assertIn("VerifiedScheduleSnapshot",{row["source"] for row in rows})
+        self.assertTrue(any("Verified Yalla Sport fixture snapshot" in row["source"] for row in rows))
 
     def test_verified_schedule_snapshot_is_rejected_after_expiry(self):
         now=datetime(2027,2,7,0,0,tzinfo=timezone.utc)
