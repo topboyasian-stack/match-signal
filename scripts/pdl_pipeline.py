@@ -19,6 +19,9 @@ LEAGUE="England Amateur - U21 Professional Development League"
 RESULTS_URL="https://www.betstudy.com/soccer-stats/c/england/u21-professional-development-league-2/d/results/"
 TRUESCORES_URL="https://truescores.ai/fixtures/english-u21-professional-development-league-2-t1008.html"
 YALLASPORT_URL="https://yallasport.com/en/league/professional-development-league-703/fixtures"
+FULL_SCHEDULE_SOURCES={"TrueScores","YallaSport"}
+MIN_FULL_SCHEDULE_FUTURE_FIXTURES=5
+LAST_UPCOMING_SOURCE_DIAGNOSTICS=[]
 S=requests.Session()
 S.headers.update({"User-Agent":"MatchSignal/PDL/1.1","Accept":"text/html,application/json"})
 
@@ -417,18 +420,20 @@ def yallasport_upcoming():
     response=S.get(YALLASPORT_URL,timeout=30)
     response.raise_for_status()
     strings=list(BeautifulSoup(response.text,"html.parser").stripped_strings)
+    # The fixture cards are made from nested text nodes on the live page.
+    # Matching each stripped string separately silently drops almost every row.
+    # Rejoin the readable text before scanning each date/team card boundary.
+    page_text=" ".join(str(value).strip() for value in strings if str(value).strip())
     row_re=re.compile(
-        r"^(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)\s+"
+        r"(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)\s+"
         r"(?P<day>\d{1,2})\s+(?P<month>[A-Za-z]{3}),?\s+"
         r"(?P<hour>\d{1,2}):(?P<minute>\d{2})\s+"
-        r"(?P<home>.+?)#\d+\s*·.*?×(?P<away>.+?)#\d+\s*·.*?"
-        r"(?:Match Center)?\s*$",
+        r"(?P<home>[^#×]+?)#\d+\s*·.*?×\s*(?P<away>[^#×]+?)#\d+\s*·.*?Match Center",
         re.I,
     )
     today=datetime.now(ZoneInfo("Europe/London")).date()
     rows=[]
-    for value in strings:
-        match=row_re.match(str(value).strip())
+    for match in row_re.finditer(page_text):
         if not match:
             continue
         day=int(match.group("day"))
@@ -465,17 +470,23 @@ def truescores_upcoming():
     response=S.get(TRUESCORES_URL,timeout=30)
     response.raise_for_status()
     strings=list(BeautifulSoup(response.text,"html.parser").stripped_strings)
+    page_text=" ".join(str(value).strip() for value in strings if str(value).strip())
+    # As with YallaSport, fixtures may be split across nested spans. Scan the
+    # combined document text and stop each away-team capture at the next dated
+    # fixture or a clear page-section boundary.
     row_re=re.compile(
-        r"^(?P<day>\d{1,2})/(?P<month>\d{1,2})(?:/(?P<year>\d{4}))?\s+"
+        r"(?P<day>\d{1,2})/(?P<month>\d{1,2})(?:/(?P<year>\d{4}))?\s+"
         r"(?P<hour>\d{1,2}):(?P<minute>\d{2})\s+"
         r"(?:ENG\s+U21\s+League\s+2|English\s+U21\s+Professional\s+Development\s+League\s+2)\s+"
-        r"(?P<home>.+?)\s+(?:vs\.?|v\.?)\s+(?P<away>.+?)\s*$",
+        r"(?P<home>.+?)\s+(?:vs\.?|v\.?)\s+(?P<away>.+?)"
+        r"(?=\s+\d{1,2}/\d{1,2}(?:/\d{4})?\s+\d{1,2}:\d{2}\s+"
+        r"(?:ENG\s+U21\s+League\s+2|English\s+U21\s+Professional\s+Development\s+League\s+2)"
+        r"|\s+(?:Match Center|Full Table|Open match|Standings|Fixtures|Results)\b|$)",
         re.I,
     )
     today=datetime.now(ZoneInfo("Europe/London")).date()
     rows=[]
-    for value in strings:
-        match=row_re.match(str(value).strip())
+    for match in row_re.finditer(page_text):
         if not match:
             continue
         day=int(match.group("day"))
@@ -510,14 +521,17 @@ def truescores_upcoming():
 
 
 def upcoming(now=None):
-    """Union independent full-fixture schedules and add exact SportyBet fixtures.
+    """Union independent fixture schedules, and never call a partial list complete.
 
-    Fixture coverage is based on competition schedules, not the smaller
-    bookmaker-backed/computer-prediction subset. Past kickoffs remain excluded.
+    BetStudy's results page can show only a handful of future fixture cards. The
+    full schedule sources must independently return a reasonable fixture set
+    before this feed is publishable as CURRENT; bookmaker rows only enrich it.
     """
+    global LAST_UPCOMING_SOURCE_DIAGNOSTICS
     errors=[]
     combined={}
     sources_used=[]
+    source_diagnostics=[]
     effective_now=now or datetime.now(timezone.utc)
     for source,fetch in (
         ("TrueScores",truescores_upcoming),
@@ -526,17 +540,24 @@ def upcoming(now=None):
         ("YallaSport",yallasport_upcoming),
     ):
         try:
-            events=future_only(fetch(),effective_now)
-            # Yalla provides wide fixture coverage but its displayed kick-off
-            # timezone can differ from the exact provider/event timestamp.
-            # Do not let an uncorroborated same-day Yalla row appear future
-            # when its actual kickoff may already have started. Same-day
-            # fixtures must be confirmed by SportyBet, TrueScores, or BetStudy.
+            raw_events=fetch()
+            events=future_only(raw_events,effective_now)
+            # Yalla's displayed kickoff timezone can differ from the exact
+            # provider timestamp. Same-day rows are withheld until corroborated.
             if source=="YallaSport":
                 current_date=effective_now.astimezone(ZoneInfo("Europe/London")).date()
                 events=[row for row in events if (parse_date(row.get("start_time")) or effective_now).astimezone(ZoneInfo("Europe/London")).date()>current_date]
+            diagnostic={
+                "source":source,
+                "status":"OK" if events else "NO_FUTURE_FIXTURES",
+                "parsed_fixtures":len(raw_events or []),
+                "future_fixtures":len(events),
+                "new_unique_fixtures":0,
+                "error":None,
+            }
             if not events:
                 errors.append(f"{source}: no future fixtures")
+                source_diagnostics.append(diagnostic)
                 continue
             added=0
             for event in events:
@@ -546,14 +567,34 @@ def upcoming(now=None):
                 if key not in combined:
                     combined[key]=event
                     added+=1
+            diagnostic["new_unique_fixtures"]=added
+            source_diagnostics.append(diagnostic)
             if added:
                 sources_used.append(source)
         except Exception as exc:
-            errors.append(f"{source}: {exc}")
+            message=f"{type(exc).__name__}: {str(exc)[:300]}"
+            errors.append(f"{source}: {message}")
+            source_diagnostics.append({
+                "source":source,"status":"ERROR","parsed_fixtures":0,
+                "future_fixtures":0,"new_unique_fixtures":0,"error":message,
+            })
+    LAST_UPCOMING_SOURCE_DIAGNOSTICS=source_diagnostics
     if combined:
+        full_schedule_rows=max(
+            (item["future_fixtures"] for item in source_diagnostics
+             if item["source"] in FULL_SCHEDULE_SOURCES and item["status"]=="OK"),
+            default=0,
+        )
+        if full_schedule_rows < MIN_FULL_SCHEDULE_FUTURE_FIXTURES:
+            raise RuntimeError(
+                "Full-schedule coverage gate blocked a partial PDL feed: "
+                f"best full-schedule source returned {full_schedule_rows} future fixtures; "
+                f"at least {MIN_FULL_SCHEDULE_FUTURE_FIXTURES} required. "
+                "Source diagnostics="+json.dumps(source_diagnostics,ensure_ascii=False)
+            )
         rows=sorted(combined.values(),key=lambda row:(row.get("start_time") or "",row.get("home") or "",row.get("away") or ""))
         return rows,"+".join(sources_used)
-    raise RuntimeError("No future PDL fixtures from configured sources: "+"; ".join(errors))
+    raise RuntimeError("No future PDL fixtures from configured sources: "+"; ".join(errors)+"; diagnostics="+json.dumps(source_diagnostics,ensure_ascii=False))
 
 
 def pois(lam,k):return math.exp(-lam)*lam**k/math.factorial(k)
@@ -612,7 +653,10 @@ def main():
             **previous,
             "status":"STALE_SOURCE_UNAVAILABLE",
             "last_attempt_at":now,
-            "last_error":f"{type(exc).__name__}: {str(exc)[:500]}",
+            "last_error":f"{type(exc).__name__}: {str(exc)[:1000]}",
+            "fixture_source_diagnostics":LAST_UPCOMING_SOURCE_DIAGNOSTICS,
+            "fixture_coverage_gate":"BLOCKED_PARTIAL_OR_UNAVAILABLE",
+            "current_upcoming":0,
             "last_successful_update_at":previous.get("updated_at"),
             "preserved_last_known_good_predictions":predictions_path.exists(),
             "competition":LEAGUE,
@@ -623,7 +667,7 @@ def main():
         status_path.write_text(json.dumps(status,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
         print(json.dumps(status,indent=2))
         return
-    status={"status":"CURRENT","updated_at":now,"last_attempt_at":now,"competition":LEAGUE,"historical_rows":len(hist),"current_upcoming":len(pred),"historical_source":history_source,"fixture_source":fixture_source,"model":"PDL-1.2-2026.09.22","paper_only":True,"gates":{"model_live_trading_approved":False,"requires_walk_forward_validation":True,"requires_market_benchmark":True}}
+    status={"status":"CURRENT","updated_at":now,"last_attempt_at":now,"competition":LEAGUE,"historical_rows":len(hist),"current_upcoming":len(pred),"historical_source":history_source,"fixture_source":fixture_source,"fixture_source_diagnostics":LAST_UPCOMING_SOURCE_DIAGNOSTICS,"fixture_coverage_gate":"PASS","model":"PDL-1.2-2026.09.22","paper_only":True,"gates":{"model_live_trading_approved":False,"requires_walk_forward_validation":True,"requires_market_benchmark":True}}
     predictions_path.write_text(json.dumps(pred,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
     status_path.write_text(json.dumps(status,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
     print(json.dumps(status,indent=2))
