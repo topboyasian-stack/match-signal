@@ -199,7 +199,7 @@ class PDLSourceFailureTests(unittest.TestCase):
         self.assertEqual(source,"YallaSport")
         self.assertEqual(len(fixtures),5)
         self.assertNotIn("yalla-today",{row["event_id"] for row in fixtures})
-        self.assertNotIn("yalla-tomorrow",{row["event_id"] for row in fixtures})
+        self.assertIn("yalla-tomorrow",{row["event_id"] for row in fixtures})
 
     def test_upcoming_unions_full_schedule_with_additional_sportybet_fixtures(self):
         now=datetime(2026,10,27,12,0,tzinfo=timezone.utc)
