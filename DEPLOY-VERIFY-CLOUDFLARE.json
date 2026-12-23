@@ -4,11 +4,11 @@
   "qualified_best_quote_coverage_status": "INCOMPLETE",
   "qualified_best_candidate_pool_rows": 0,
   "qualified_best_model_qualified_rows": 0,
-  "booking_api_status": "VERIFIED",
+  "booking_api_status": "FAIL",
   "qualified_alternatives_status": "ERROR",
   "qualified_alternatives_count": 0,
   "qualified_alternatives": {
-    "verified_at": "2026-12-23T12:03:40.302Z",
+    "verified_at": "2026-12-23T13:52:11.360Z",
     "endpoint": "/api/public/market-alternatives",
     "status": "ERROR",
     "alternative_count": 0,
@@ -18,41 +18,41 @@
   },
   "shared_ticket_drawer_status": "NOT_VERIFIED",
   "provider": "Cloudflare Pages",
-  "source_commit": "21977b18e1e8a66f93c15ff5ea10205c14b42ab6",
-  "verified_at": "2026-12-23T12:03:59.736015+00:00",
+  "source_commit": "e826b0284cb53e287d78db8f0033dd2ad9494df2",
+  "verified_at": "2026-12-23T13:52:24.354845+00:00",
   "live_virtual_feed": {
     "endpoint": "/api/sportybet-virtual",
-    "verified_at": "2026-12-23T12:03:54.539Z",
+    "verified_at": "2026-12-23T13:52:22.385Z",
     "status": "LIVE",
     "events_count": 30,
     "product_counts": {
-      "vfootball": 15,
-      "efootball_gt": 15
+      "efootball_gt": 15,
+      "vfootball": 15
     },
     "source_status": {
+      "efootball_live": {
+        "status": "LIVE",
+        "events": 5,
+        "latency_ms": 347,
+        "endpoint": "/api/ng/factsCenter/wapConfigurableIndexLiveEvents"
+      },
       "vfootball_live": {
         "status": "LIVE",
         "events": 5,
-        "latency_ms": 309,
+        "latency_ms": 569,
         "endpoint": "/api/ng/factsCenter/wapConfigurableIndexLiveEvents"
       },
       "vfootball": {
         "status": "LIVE",
         "events": 10,
-        "latency_ms": 514
-      },
-      "efootball_live": {
-        "status": "LIVE",
-        "events": 5,
-        "latency_ms": 652,
-        "endpoint": "/api/ng/factsCenter/wapConfigurableIndexLiveEvents"
+        "latency_ms": 701
       },
       "efootball": {
         "status": "LIVE",
         "events": 10,
         "attempts": 2,
         "retried": true,
-        "latency_ms": 990,
+        "latency_ms": 1029,
         "endpoint": "/api/ng/factsCenter/wapConfigurableUpcomingEvents",
         "primary_endpoint": "/api/ng/factsCenter/pcUpcomingEvents",
         "fallback_attempted": true,
@@ -63,62 +63,16 @@
     "errors": []
   },
   "booking_api": {
-    "verified_at": "2026-12-23T12:03:51.183Z",
-    "status": "VOLATILE_MARKET",
-    "http_status": 409,
-    "ok": true,
+    "verified_at": "2026-12-23T13:52:20.515Z",
+    "status": "FAIL",
+    "http_status": 503,
+    "ok": false,
     "batch_id": "DESK-BATCH-01",
     "selection_count": 4,
     "booking_code_available": false,
-    "error": "EFOOTBALL_SLIP_REJECTED_PARTIAL",
-    "message": "At least one eFootball leg failed current SportyBet validation. No share code was created. Refresh the whole ticket and add the current qualified selections again.",
-    "volatile_market": true,
-    "validation": [
-      {
-        "event_id": "sr:match:D426231226",
-        "sport": "virtual",
-        "match": "Spain (SMHAMILA) vs Germany (DART)",
-        "market": "virtual_total",
-        "pick": "Spain (SMHAMILA) vs Germany (DART) \u2014 O/U under 3.5",
-        "line": 3.5,
-        "ok": false,
-        "excluded": true,
-        "reason": "Event is no longer present in SportyBet current catalogue."
-      },
-      {
-        "event_id": "sr:match:D428231226",
-        "sport": "virtual",
-        "match": "Atletico De Madrid (AMBUSH) vs FC Bayern Munchen (DEZZY)",
-        "market": "virtual_total",
-        "pick": "Atletico De Madrid (AMBUSH) vs FC Bayern Munchen (DEZZY) \u2014 O/U under 3.5",
-        "line": 3.5,
-        "ok": false,
-        "excluded": true,
-        "reason": "Event is no longer present in SportyBet current catalogue."
-      },
-      {
-        "event_id": "sr:match:D429231226",
-        "sport": "virtual",
-        "match": "Portugal (MATRIX) vs France (CHAOS)",
-        "market": "virtual_total",
-        "pick": "Portugal (MATRIX) vs France (CHAOS) \u2014 O/U under 3.5",
-        "line": 3.5,
-        "ok": false,
-        "excluded": true,
-        "reason": "Event is no longer present in SportyBet current catalogue."
-      },
-      {
-        "event_id": "sr:match:D435231226",
-        "sport": "virtual",
-        "match": "Chelsea (BLITZ) vs Arsenal (MADNESS)",
-        "market": "virtual_total",
-        "pick": "Chelsea (BLITZ) vs Arsenal (MADNESS) \u2014 O/U under 3.5",
-        "line": 3.5,
-        "ok": false,
-        "excluded": true,
-        "reason": "Event is no longer present in SportyBet current catalogue."
-      }
-    ]
+    "error": null,
+    "message": null,
+    "volatile_market": false
   },
   "nba_ticket_gate_probe_status": "NOT_RECORDED",
   "nba_ticket_gate_probe": {},
@@ -129,7 +83,7 @@
     "live_virtual_proxy",
     "virtual_lab_live_snapshot",
     "live_production_data",
-    "booking_api_post",
+    "booking_api_post_not_verified",
     "qualified_best_live_quote_diagnostic_incomplete",
     "nba_ticket_gate_probe_not_verified",
     "qualified_alternatives_not_verified"
