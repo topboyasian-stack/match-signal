@@ -1,58 +1,58 @@
 {
-  "generated_at": "2026-12-23T15:36:25.846291+00:00",
+  "generated_at": "2026-12-23T15:47:33.400467+00:00",
   "status": "FAIL",
-  "critical_issues": 3,
+  "critical_issues": 1,
   "warning_issues": 2,
   "info_issues": 1,
   "checks": [
     {
       "engine": "core_prediction_pipeline",
-      "status": "STALE",
-      "age_hours": 4.17,
+      "status": "PASS",
+      "age_hours": 0.26,
       "threshold_hours": 4
     },
     {
       "engine": "odds_builder",
       "status": "PASS",
-      "age_hours": 0.12,
+      "age_hours": 0.16,
       "threshold_hours": 8
     },
     {
       "engine": "expansion",
       "status": "STALE",
-      "age_hours": 67.52,
+      "age_hours": 67.7,
       "threshold_hours": 4
     },
     {
       "engine": "unified_upcoming",
       "status": "PASS",
-      "age_hours": 0.01,
+      "age_hours": 0.0,
       "threshold_hours": 2
     },
     {
       "engine": "prediction_desk_health",
       "status": "PASS",
-      "age_hours": 0.03,
+      "age_hours": 0.01,
       "threshold_hours": 2
     },
     {
       "engine": "virtual_participant_history",
       "status": "PASS",
-      "max_input_age_minutes": 12.6,
-      "virtual_lab_status_age_minutes": 14.1,
+      "max_input_age_minutes": 24.4,
+      "virtual_lab_status_age_minutes": 25.3,
       "threshold_minutes": 30.0,
       "stale_inputs": []
     },
     {
       "engine": "tennis_forward_discovery",
       "status": "PASS",
-      "age_hours": 1.37,
+      "age_hours": 1.55,
       "threshold_hours": 8
     },
     {
       "engine": "virtual_live_feed",
       "status": "PASS",
-      "age_hours": 0.29,
+      "age_hours": 0.47,
       "threshold_hours": 0.5,
       "heartbeat_source": "virtual_lab_live.json",
       "events_count": 120
@@ -103,14 +103,9 @@
   ],
   "issues": [
     {
-      "code": "STALE_CORE_PREDICTION_PIPELINE",
-      "severity": "critical",
-      "detail": "updated_at age 4.17h exceeds 4h"
-    },
-    {
       "code": "STALE_EXPANSION",
       "severity": "critical",
-      "detail": "updated_at age 67.52h exceeds 4h"
+      "detail": "updated_at age 67.70h exceeds 4h"
     },
     {
       "code": "NBA_LIVE_OBSERVATION_STALE",
@@ -126,11 +121,6 @@
       "code": "SELECTION_GATE_EMPTY",
       "severity": "info",
       "detail": "Current prediction feed exists but the selected-candidate layer returned zero qualified selections; no gate was weakened"
-    },
-    {
-      "code": "PIPELINE_STALE",
-      "severity": "critical",
-      "detail": "pipeline_status age 4.17h exceeds 4h"
     }
   ],
   "policy": "Proactive operational guard. Visibility is never reduced to zero just because an evidence gate is unmet.",
@@ -141,6 +131,6 @@
     "expired_settled_rows_hidden": 0,
     "virtual_market_rows_held_for_kickoff_window": 0,
     "virtual_rows_held_for_stale_participant_history": 0,
-    "virtual_rows_held_for_recent_product_drawdown": 101
+    "virtual_rows_held_for_recent_product_drawdown": 93
   }
 }
