@@ -1004,6 +1004,19 @@ async function renderUnifiedBoard(){
       // be mistaken for proof that the canonical board was freshly published.
       payload.generated_at=new Date().toISOString();
     }
+    // The canonical unified board may be refreshed independently of specialist
+    // league feeds. Always merge the published PDL predictions so a non-empty
+    // unified_upcoming.json cannot silently hide the England U21 schedule.
+    let pdlFeedRowsLoaded=0;
+    try{
+      const pdlFeed=await get('./data/pdl_predictions.json');
+      if(Array.isArray(pdlFeed)&&pdlFeed.length){
+        const ids=new Set(pdlFeed.filter(row=>row&&row.event_id).map(row=>String(row.event_id)));
+        all=all.filter(row=>!ids.has(String(row?.event_id||"")));
+        all.push(...pdlFeed.filter(row=>row&&row.event_id));
+        pdlFeedRowsLoaded=pdlFeed.length;
+      }
+    }catch(_){}
     const generatedAt=Date.parse(String(payload?.generated_at||""));
     const generatedEl=Q('#upLast');
     const dataStatusEl=Q('#qualifiedBestDataStatus');
@@ -1440,7 +1453,7 @@ async function renderUnifiedBoard(){
     const sport=Q('#upSport'), date=Q('#upDate'), search=Q('#upSearch');
     const setOptions=(el,vals)=>{if(!el||el.dataset.ready)return;el.innerHTML=vals.map(v=>'<option value="'+E(v.value)+'">'+E(v.label)+'</option>').join('');el.dataset.ready="1";};
     setOptions(sport,[{value:"all",label:"All active sports"},{value:"football",label:"⚽ Football"},{value:"tennis",label:"🎾 Tennis"},{value:"virtual",label:"🧪 Virtual / eFootball"}]);
-    setOptions(date,[{value:"7",label:"Next 7 days"},{value:"today",label:"Today"},{value:"tomorrow",label:"Tomorrow"},{value:"3",label:"Next 3 days"}]);
+    setOptions(date,[{value:"7",label:"Next 7 days"},{value:"today",label:"Today"},{value:"tomorrow",label:"Tomorrow"},{value:"3",label:"Next 3 days"},{value:"all",label:"All upcoming"}]);
     const draw=()=>{
       const now=new Date(), today=now.toISOString().slice(0,10);
       const tomorrow=new Date(now.getTime()+86400000).toISOString().slice(0,10);
