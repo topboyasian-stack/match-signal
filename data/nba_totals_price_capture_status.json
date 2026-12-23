@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-23T03:45:34.177290+00:00",
+  "checked_at": "2026-12-23T05:51:56.154479+00:00",
   "prediction_source_sha256": "dcdc899b36c6935d71568166c64be3e6b62001488162c727b691032966d95796",
   "paper_only": true,
   "model_version": "nba-total-v5.1-pace-efficiency-calibrated",
@@ -25,8 +25,8 @@
         "totalNum",
         "tournaments"
       ],
-      "upstream_total_events": 161,
-      "tournament_count": 19,
+      "upstream_total_events": 172,
+      "tournament_count": 16,
       "event_count": 100,
       "response_shape": "TOURNAMENTS_PRESENT"
     },
@@ -111,43 +111,12 @@
       "page_size": 100,
       "timeline_hours": 168,
       "source_origin": "https://www.sportybet.com",
-      "request_error": "HTTP 403 <!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.01 Transitional//EN\" \"http://www.w3.org/TR/html4/loose.dtd\">\n<HTML><HEAD><META HTTP-EQUIV=\"Content-Type\" CONTENT=\"text"
+      "request_error": "returned non-JSON data"
     },
     {
       "collector_page_num": 2,
       "endpoint": "/api/ng/factsCenter/pcUpcomingEvents",
       "market_id": "225",
-      "page_num": 2,
-      "page_size": 100,
-      "timeline_hours": 168,
-      "source_origin": "https://match-signal-sportybet-proxy.topboyasian.workers.dev",
-      "http_status": 200,
-      "biz_code": 19411,
-      "top_level_keys": [
-        "bizCode",
-        "innerMsg",
-        "message"
-      ],
-      "data_keys": [],
-      "upstream_total_events": null,
-      "tournament_count": 0,
-      "event_count": 0,
-      "response_shape": "TOURNAMENTS_FIELD_MISSING"
-    },
-    {
-      "collector_page_num": 2,
-      "endpoint": "/api/ng/factsCenter/pcUpcomingEvents",
-      "market_id": "225",
-      "page_num": 2,
-      "page_size": 100,
-      "timeline_hours": 168,
-      "source_origin": "https://www.sportybet.com",
-      "request_error": "HTTP 403 <!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.01 Transitional//EN\" \"http://www.w3.org/TR/html4/loose.dtd\">\n<HTML><HEAD><META HTTP-EQUIV=\"Content-Type\" CONTENT=\"text"
-    },
-    {
-      "collector_page_num": 2,
-      "endpoint": "/api/ng/factsCenter/wapConfigurableUpcomingEvents",
-      "market_id": null,
       "page_num": 2,
       "page_size": 100,
       "timeline_hours": 168,
@@ -159,24 +128,27 @@
         "message",
         "data"
       ],
-      "data_keys": [],
-      "upstream_total_events": null,
-      "tournament_count": 1,
-      "event_count": 10,
-      "response_shape": "FLAT_EVENT_ARRAY_PRESENT"
+      "data_keys": [
+        "totalNum",
+        "tournaments"
+      ],
+      "upstream_total_events": 172,
+      "tournament_count": 30,
+      "event_count": 72,
+      "response_shape": "TOURNAMENTS_PRESENT"
     }
   ],
-  "feed_events": 16,
+  "feed_events": 20,
   "feed_events_with_market_225": 0,
   "model_predictions_checked": 66,
   "upcoming_v5_predictions": 53,
   "exact_fresh_market_matches": 0,
   "prediction_price_updates": 0,
   "started_or_finished_skipped": 13,
-  "fresh_price_snapshots_considered": 16,
+  "fresh_price_snapshots_considered": 0,
   "price_match_status_counts": {
-    "SPORTYBET_FIXTURE_NOT_LISTED_IN_FEED": 35,
-    "MARKET_225_NOT_OFFERED_FOR_MATCHED_FIXTURE": 16,
+    "MARKET_225_NOT_OFFERED_FOR_MATCHED_FIXTURE": 20,
+    "SPORTYBET_FIXTURE_NOT_LISTED_IN_FEED": 31,
     "SPORTYBET_START_TIME_MISMATCH_OVER_45_MIN": 2
   },
   "unmatched_fixtures": [
@@ -185,8 +157,19 @@
       "home": "Atlanta Hawks",
       "away": "Detroit Pistons",
       "start_time": "2026-12-24T00:00:00+00:00",
-      "reason": "SPORTYBET_FIXTURE_NOT_LISTED_IN_FEED",
+      "reason": "MARKET_225_NOT_OFFERED_FOR_MATCHED_FIXTURE",
       "nearby_feed_candidates": [
+        {
+          "event_id": "sr:match:73720028",
+          "tournament": "NBA",
+          "tournament_id": "sr:tournament:132",
+          "home": "Atlanta Hawks",
+          "away": "Detroit Pistons",
+          "start_time": "2026-12-24T00:00:00+00:00",
+          "minutes_from_fixture": 0.0,
+          "market_225_present": false,
+          "fetched_at": "2026-12-23T05:51:54.702Z"
+        },
         {
           "event_id": "sr:match:73720030",
           "tournament": "NBA",
@@ -196,7 +179,7 @@
           "start_time": "2026-12-24T00:00:00+00:00",
           "minutes_from_fixture": 0.0,
           "market_225_present": false,
-          "fetched_at": "2026-12-23T03:44:12.949Z"
+          "fetched_at": "2026-12-23T05:51:54.702Z"
         },
         {
           "event_id": "sr:match:73720032",
@@ -207,18 +190,7 @@
           "start_time": "2026-12-24T00:00:00+00:00",
           "minutes_from_fixture": 0.0,
           "market_225_present": false,
-          "fetched_at": "2026-12-23T03:44:12.949Z"
-        },
-        {
-          "event_id": "sr:match:73720034",
-          "tournament": "NBA",
-          "tournament_id": "sr:tournament:132",
-          "home": "Boston Celtics",
-          "away": "Portland Trail Blazers",
-          "start_time": "2026-12-24T00:30:00+00:00",
-          "minutes_from_fixture": 30.0,
-          "market_225_present": false,
-          "fetched_at": "2026-12-23T03:44:12.949Z"
+          "fetched_at": "2026-12-23T05:51:54.702Z"
         }
       ]
     },
@@ -230,6 +202,17 @@
       "reason": "MARKET_225_NOT_OFFERED_FOR_MATCHED_FIXTURE",
       "nearby_feed_candidates": [
         {
+          "event_id": "sr:match:73720028",
+          "tournament": "NBA",
+          "tournament_id": "sr:tournament:132",
+          "home": "Atlanta Hawks",
+          "away": "Detroit Pistons",
+          "start_time": "2026-12-24T00:00:00+00:00",
+          "minutes_from_fixture": 0.0,
+          "market_225_present": false,
+          "fetched_at": "2026-12-23T05:51:54.702Z"
+        },
+        {
           "event_id": "sr:match:73720030",
           "tournament": "NBA",
           "tournament_id": "sr:tournament:132",
@@ -238,7 +221,7 @@
           "start_time": "2026-12-24T00:00:00+00:00",
           "minutes_from_fixture": 0.0,
           "market_225_present": false,
-          "fetched_at": "2026-12-23T03:44:12.949Z"
+          "fetched_at": "2026-12-23T05:51:54.702Z"
         },
         {
           "event_id": "sr:match:73720032",
@@ -249,18 +232,7 @@
           "start_time": "2026-12-24T00:00:00+00:00",
           "minutes_from_fixture": 0.0,
           "market_225_present": false,
-          "fetched_at": "2026-12-23T03:44:12.949Z"
-        },
-        {
-          "event_id": "sr:match:73720034",
-          "tournament": "NBA",
-          "tournament_id": "sr:tournament:132",
-          "home": "Boston Celtics",
-          "away": "Portland Trail Blazers",
-          "start_time": "2026-12-24T00:30:00+00:00",
-          "minutes_from_fixture": 30.0,
-          "market_225_present": false,
-          "fetched_at": "2026-12-23T03:44:12.949Z"
+          "fetched_at": "2026-12-23T05:51:54.702Z"
         }
       ]
     },
@@ -272,6 +244,17 @@
       "reason": "MARKET_225_NOT_OFFERED_FOR_MATCHED_FIXTURE",
       "nearby_feed_candidates": [
         {
+          "event_id": "sr:match:73720028",
+          "tournament": "NBA",
+          "tournament_id": "sr:tournament:132",
+          "home": "Atlanta Hawks",
+          "away": "Detroit Pistons",
+          "start_time": "2026-12-24T00:00:00+00:00",
+          "minutes_from_fixture": 0.0,
+          "market_225_present": false,
+          "fetched_at": "2026-12-23T05:51:54.702Z"
+        },
+        {
           "event_id": "sr:match:73720030",
           "tournament": "NBA",
           "tournament_id": "sr:tournament:132",
@@ -280,7 +263,7 @@
           "start_time": "2026-12-24T00:00:00+00:00",
           "minutes_from_fixture": 0.0,
           "market_225_present": false,
-          "fetched_at": "2026-12-23T03:44:12.949Z"
+          "fetched_at": "2026-12-23T05:51:54.702Z"
         },
         {
           "event_id": "sr:match:73720032",
@@ -291,18 +274,7 @@
           "start_time": "2026-12-24T00:00:00+00:00",
           "minutes_from_fixture": 0.0,
           "market_225_present": false,
-          "fetched_at": "2026-12-23T03:44:12.949Z"
-        },
-        {
-          "event_id": "sr:match:73720034",
-          "tournament": "NBA",
-          "tournament_id": "sr:tournament:132",
-          "home": "Boston Celtics",
-          "away": "Portland Trail Blazers",
-          "start_time": "2026-12-24T00:30:00+00:00",
-          "minutes_from_fixture": 30.0,
-          "market_225_present": false,
-          "fetched_at": "2026-12-23T03:44:12.949Z"
+          "fetched_at": "2026-12-23T05:51:54.702Z"
         }
       ]
     },
@@ -322,7 +294,7 @@
           "start_time": "2026-12-24T00:30:00+00:00",
           "minutes_from_fixture": 0.0,
           "market_225_present": false,
-          "fetched_at": "2026-12-23T03:44:12.949Z"
+          "fetched_at": "2026-12-23T05:51:54.702Z"
         },
         {
           "event_id": "sr:match:73720036",
@@ -333,7 +305,7 @@
           "start_time": "2026-12-24T00:30:00+00:00",
           "minutes_from_fixture": 0.0,
           "market_225_present": false,
-          "fetched_at": "2026-12-23T03:44:12.949Z"
+          "fetched_at": "2026-12-23T05:51:54.702Z"
         },
         {
           "event_id": "sr:match:73720038",
@@ -344,7 +316,7 @@
           "start_time": "2026-12-24T00:30:00+00:00",
           "minutes_from_fixture": 0.0,
           "market_225_present": false,
-          "fetched_at": "2026-12-23T03:44:12.949Z"
+          "fetched_at": "2026-12-23T05:51:54.702Z"
         }
       ]
     },
@@ -364,7 +336,7 @@
           "start_time": "2026-12-24T00:30:00+00:00",
           "minutes_from_fixture": 0.0,
           "market_225_present": false,
-          "fetched_at": "2026-12-23T03:44:12.949Z"
+          "fetched_at": "2026-12-23T05:51:54.702Z"
         },
         {
           "event_id": "sr:match:73720036",
@@ -375,7 +347,7 @@
           "start_time": "2026-12-24T00:30:00+00:00",
           "minutes_from_fixture": 0.0,
           "market_225_present": false,
-          "fetched_at": "2026-12-23T03:44:12.949Z"
+          "fetched_at": "2026-12-23T05:51:54.702Z"
         },
         {
           "event_id": "sr:match:73720038",
@@ -386,7 +358,7 @@
           "start_time": "2026-12-24T00:30:00+00:00",
           "minutes_from_fixture": 0.0,
           "market_225_present": false,
-          "fetched_at": "2026-12-23T03:44:12.949Z"
+          "fetched_at": "2026-12-23T05:51:54.702Z"
         }
       ]
     },
@@ -406,7 +378,7 @@
           "start_time": "2026-12-24T00:30:00+00:00",
           "minutes_from_fixture": 0.0,
           "market_225_present": false,
-          "fetched_at": "2026-12-23T03:44:12.949Z"
+          "fetched_at": "2026-12-23T05:51:54.702Z"
         },
         {
           "event_id": "sr:match:73720036",
@@ -417,7 +389,7 @@
           "start_time": "2026-12-24T00:30:00+00:00",
           "minutes_from_fixture": 0.0,
           "market_225_present": false,
-          "fetched_at": "2026-12-23T03:44:12.949Z"
+          "fetched_at": "2026-12-23T05:51:54.702Z"
         },
         {
           "event_id": "sr:match:73720038",
@@ -428,7 +400,7 @@
           "start_time": "2026-12-24T00:30:00+00:00",
           "minutes_from_fixture": 0.0,
           "market_225_present": false,
-          "fetched_at": "2026-12-23T03:44:12.949Z"
+          "fetched_at": "2026-12-23T05:51:54.702Z"
         }
       ]
     },
@@ -448,7 +420,7 @@
           "start_time": "2026-12-24T00:30:00+00:00",
           "minutes_from_fixture": 0.0,
           "market_225_present": false,
-          "fetched_at": "2026-12-23T03:44:12.949Z"
+          "fetched_at": "2026-12-23T05:51:54.702Z"
         },
         {
           "event_id": "sr:match:73720036",
@@ -459,7 +431,7 @@
           "start_time": "2026-12-24T00:30:00+00:00",
           "minutes_from_fixture": 0.0,
           "market_225_present": false,
-          "fetched_at": "2026-12-23T03:44:12.949Z"
+          "fetched_at": "2026-12-23T05:51:54.702Z"
         },
         {
           "event_id": "sr:match:73720038",
@@ -470,7 +442,7 @@
           "start_time": "2026-12-24T00:30:00+00:00",
           "minutes_from_fixture": 0.0,
           "market_225_present": false,
-          "fetched_at": "2026-12-23T03:44:12.949Z"
+          "fetched_at": "2026-12-23T05:51:54.702Z"
         }
       ]
     },
@@ -490,7 +462,7 @@
           "start_time": "2026-12-24T00:30:00+00:00",
           "minutes_from_fixture": 0.0,
           "market_225_present": false,
-          "fetched_at": "2026-12-23T03:44:12.949Z"
+          "fetched_at": "2026-12-23T05:51:54.702Z"
         },
         {
           "event_id": "sr:match:73720036",
@@ -501,7 +473,7 @@
           "start_time": "2026-12-24T00:30:00+00:00",
           "minutes_from_fixture": 0.0,
           "market_225_present": false,
-          "fetched_at": "2026-12-23T03:44:12.949Z"
+          "fetched_at": "2026-12-23T05:51:54.702Z"
         },
         {
           "event_id": "sr:match:73720038",
@@ -512,7 +484,7 @@
           "start_time": "2026-12-24T00:30:00+00:00",
           "minutes_from_fixture": 0.0,
           "market_225_present": false,
-          "fetched_at": "2026-12-23T03:44:12.949Z"
+          "fetched_at": "2026-12-23T05:51:54.702Z"
         }
       ]
     },
@@ -532,7 +504,7 @@
           "start_time": "2026-12-24T01:00:00+00:00",
           "minutes_from_fixture": 0.0,
           "market_225_present": false,
-          "fetched_at": "2026-12-23T03:44:12.949Z"
+          "fetched_at": "2026-12-23T05:51:54.702Z"
         },
         {
           "event_id": "sr:match:73720046",
@@ -543,18 +515,18 @@
           "start_time": "2026-12-24T01:00:00+00:00",
           "minutes_from_fixture": 0.0,
           "market_225_present": false,
-          "fetched_at": "2026-12-23T03:44:12.949Z"
+          "fetched_at": "2026-12-23T05:51:54.702Z"
         },
         {
-          "event_id": "sr:match:73720034",
+          "event_id": "sr:match:73720048",
           "tournament": "NBA",
           "tournament_id": "sr:tournament:132",
-          "home": "Boston Celtics",
-          "away": "Portland Trail Blazers",
-          "start_time": "2026-12-24T00:30:00+00:00",
-          "minutes_from_fixture": 30.0,
+          "home": "New Orleans Pelicans",
+          "away": "Oklahoma City Thunder",
+          "start_time": "2026-12-24T01:00:00+00:00",
+          "minutes_from_fixture": 0.0,
           "market_225_present": false,
-          "fetched_at": "2026-12-23T03:44:12.949Z"
+          "fetched_at": "2026-12-23T05:51:54.702Z"
         }
       ]
     },
@@ -574,7 +546,7 @@
           "start_time": "2026-12-24T01:00:00+00:00",
           "minutes_from_fixture": 0.0,
           "market_225_present": false,
-          "fetched_at": "2026-12-23T03:44:12.949Z"
+          "fetched_at": "2026-12-23T05:51:54.702Z"
         },
         {
           "event_id": "sr:match:73720046",
@@ -585,18 +557,18 @@
           "start_time": "2026-12-24T01:00:00+00:00",
           "minutes_from_fixture": 0.0,
           "market_225_present": false,
-          "fetched_at": "2026-12-23T03:44:12.949Z"
+          "fetched_at": "2026-12-23T05:51:54.702Z"
         },
         {
-          "event_id": "sr:match:73720034",
+          "event_id": "sr:match:73720048",
           "tournament": "NBA",
           "tournament_id": "sr:tournament:132",
-          "home": "Boston Celtics",
-          "away": "Portland Trail Blazers",
-          "start_time": "2026-12-24T00:30:00+00:00",
-          "minutes_from_fixture": 30.0,
+          "home": "New Orleans Pelicans",
+          "away": "Oklahoma City Thunder",
+          "start_time": "2026-12-24T01:00:00+00:00",
+          "minutes_from_fixture": 0.0,
           "market_225_present": false,
-          "fetched_at": "2026-12-23T03:44:12.949Z"
+          "fetched_at": "2026-12-23T05:51:54.702Z"
         }
       ]
     },
@@ -605,7 +577,7 @@
       "home": "New Orleans Pelicans",
       "away": "Oklahoma City Thunder",
       "start_time": "2026-12-24T01:00:00+00:00",
-      "reason": "SPORTYBET_FIXTURE_NOT_LISTED_IN_FEED",
+      "reason": "MARKET_225_NOT_OFFERED_FOR_MATCHED_FIXTURE",
       "nearby_feed_candidates": [
         {
           "event_id": "sr:match:73720044",
@@ -616,7 +588,7 @@
           "start_time": "2026-12-24T01:00:00+00:00",
           "minutes_from_fixture": 0.0,
           "market_225_present": false,
-          "fetched_at": "2026-12-23T03:44:12.949Z"
+          "fetched_at": "2026-12-23T05:51:54.702Z"
         },
         {
           "event_id": "sr:match:73720046",
@@ -627,18 +599,18 @@
           "start_time": "2026-12-24T01:00:00+00:00",
           "minutes_from_fixture": 0.0,
           "market_225_present": false,
-          "fetched_at": "2026-12-23T03:44:12.949Z"
+          "fetched_at": "2026-12-23T05:51:54.702Z"
         },
         {
-          "event_id": "sr:match:73720034",
+          "event_id": "sr:match:73720048",
           "tournament": "NBA",
           "tournament_id": "sr:tournament:132",
-          "home": "Boston Celtics",
-          "away": "Portland Trail Blazers",
-          "start_time": "2026-12-24T00:30:00+00:00",
-          "minutes_from_fixture": 30.0,
+          "home": "New Orleans Pelicans",
+          "away": "Oklahoma City Thunder",
+          "start_time": "2026-12-24T01:00:00+00:00",
+          "minutes_from_fixture": 0.0,
           "market_225_present": false,
-          "fetched_at": "2026-12-23T03:44:12.949Z"
+          "fetched_at": "2026-12-23T05:51:54.702Z"
         }
       ]
     },
@@ -658,7 +630,7 @@
           "start_time": "2026-12-24T02:00:00+00:00",
           "minutes_from_fixture": 0.0,
           "market_225_present": false,
-          "fetched_at": "2026-12-23T03:44:12.949Z"
+          "fetched_at": "2026-12-23T05:51:54.702Z"
         },
         {
           "event_id": "sr:match:73720044",
@@ -669,7 +641,7 @@
           "start_time": "2026-12-24T01:00:00+00:00",
           "minutes_from_fixture": 60.0,
           "market_225_present": false,
-          "fetched_at": "2026-12-23T03:44:12.949Z"
+          "fetched_at": "2026-12-23T05:51:54.702Z"
         },
         {
           "event_id": "sr:match:73720046",
@@ -680,7 +652,7 @@
           "start_time": "2026-12-24T01:00:00+00:00",
           "minutes_from_fixture": 60.0,
           "market_225_present": false,
-          "fetched_at": "2026-12-23T03:44:12.949Z"
+          "fetched_at": "2026-12-23T05:51:54.702Z"
         }
       ]
     },
@@ -700,29 +672,29 @@
           "start_time": "2026-12-24T03:00:00+00:00",
           "minutes_from_fixture": 0.0,
           "market_225_present": false,
-          "fetched_at": "2026-12-23T03:44:12.949Z"
+          "fetched_at": "2026-12-23T05:51:54.702Z"
         },
         {
-          "event_id": "sr:match:73720050",
+          "event_id": "sr:match:73720054",
           "tournament": "NBA",
           "tournament_id": "sr:tournament:132",
-          "home": "Phoenix Suns",
-          "away": "Indiana Pacers",
-          "start_time": "2026-12-24T02:00:00+00:00",
-          "minutes_from_fixture": 60.0,
+          "home": "Sacramento Kings",
+          "away": "Dallas Mavericks",
+          "start_time": "2026-12-24T03:00:00+00:00",
+          "minutes_from_fixture": 0.0,
           "market_225_present": false,
-          "fetched_at": "2026-12-23T03:44:12.949Z"
+          "fetched_at": "2026-12-23T05:51:54.702Z"
         },
         {
-          "event_id": "sr:match:73720044",
+          "event_id": "sr:match:73720056",
           "tournament": "NBA",
           "tournament_id": "sr:tournament:132",
-          "home": "Memphis Grizzlies",
-          "away": "Toronto Raptors",
-          "start_time": "2026-12-24T01:00:00+00:00",
-          "minutes_from_fixture": 120.0,
+          "home": "LA Clippers",
+          "away": "Golden State Warriors",
+          "start_time": "2026-12-24T03:30:00+00:00",
+          "minutes_from_fixture": 30.0,
           "market_225_present": false,
-          "fetched_at": "2026-12-23T03:44:12.949Z"
+          "fetched_at": "2026-12-23T05:51:54.702Z"
         }
       ]
     },
@@ -731,7 +703,7 @@
       "home": "Sacramento Kings",
       "away": "Dallas Mavericks",
       "start_time": "2026-12-24T03:00:00+00:00",
-      "reason": "SPORTYBET_FIXTURE_NOT_LISTED_IN_FEED",
+      "reason": "MARKET_225_NOT_OFFERED_FOR_MATCHED_FIXTURE",
       "nearby_feed_candidates": [
         {
           "event_id": "sr:match:73720052",
@@ -742,29 +714,29 @@
           "start_time": "2026-12-24T03:00:00+00:00",
           "minutes_from_fixture": 0.0,
           "market_225_present": false,
-          "fetched_at": "2026-12-23T03:44:12.949Z"
+          "fetched_at": "2026-12-23T05:51:54.702Z"
         },
         {
-          "event_id": "sr:match:73720050",
+          "event_id": "sr:match:73720054",
           "tournament": "NBA",
           "tournament_id": "sr:tournament:132",
-          "home": "Phoenix Suns",
-          "away": "Indiana Pacers",
-          "start_time": "2026-12-24T02:00:00+00:00",
-          "minutes_from_fixture": 60.0,
+          "home": "Sacramento Kings",
+          "away": "Dallas Mavericks",
+          "start_time": "2026-12-24T03:00:00+00:00",
+          "minutes_from_fixture": 0.0,
           "market_225_present": false,
-          "fetched_at": "2026-12-23T03:44:12.949Z"
+          "fetched_at": "2026-12-23T05:51:54.702Z"
         },
         {
-          "event_id": "sr:match:73720044",
+          "event_id": "sr:match:73720056",
           "tournament": "NBA",
           "tournament_id": "sr:tournament:132",
-          "home": "Memphis Grizzlies",
-          "away": "Toronto Raptors",
-          "start_time": "2026-12-24T01:00:00+00:00",
-          "minutes_from_fixture": 120.0,
+          "home": "LA Clippers",
+          "away": "Golden State Warriors",
+          "start_time": "2026-12-24T03:30:00+00:00",
+          "minutes_from_fixture": 30.0,
           "market_225_present": false,
-          "fetched_at": "2026-12-23T03:44:12.949Z"
+          "fetched_at": "2026-12-23T05:51:54.702Z"
         }
       ]
     },
@@ -773,8 +745,19 @@
       "home": "LA Clippers",
       "away": "Golden State Warriors",
       "start_time": "2026-12-24T03:30:00+00:00",
-      "reason": "SPORTYBET_FIXTURE_NOT_LISTED_IN_FEED",
+      "reason": "MARKET_225_NOT_OFFERED_FOR_MATCHED_FIXTURE",
       "nearby_feed_candidates": [
+        {
+          "event_id": "sr:match:73720056",
+          "tournament": "NBA",
+          "tournament_id": "sr:tournament:132",
+          "home": "LA Clippers",
+          "away": "Golden State Warriors",
+          "start_time": "2026-12-24T03:30:00+00:00",
+          "minutes_from_fixture": 0.0,
+          "market_225_present": false,
+          "fetched_at": "2026-12-23T05:51:54.702Z"
+        },
         {
           "event_id": "sr:match:73720052",
           "tournament": "NBA",
@@ -784,29 +767,18 @@
           "start_time": "2026-12-24T03:00:00+00:00",
           "minutes_from_fixture": 30.0,
           "market_225_present": false,
-          "fetched_at": "2026-12-23T03:44:12.949Z"
+          "fetched_at": "2026-12-23T05:51:54.702Z"
         },
         {
-          "event_id": "sr:match:73720050",
+          "event_id": "sr:match:73720054",
           "tournament": "NBA",
           "tournament_id": "sr:tournament:132",
-          "home": "Phoenix Suns",
-          "away": "Indiana Pacers",
-          "start_time": "2026-12-24T02:00:00+00:00",
-          "minutes_from_fixture": 90.0,
+          "home": "Sacramento Kings",
+          "away": "Dallas Mavericks",
+          "start_time": "2026-12-24T03:00:00+00:00",
+          "minutes_from_fixture": 30.0,
           "market_225_present": false,
-          "fetched_at": "2026-12-23T03:44:12.949Z"
-        },
-        {
-          "event_id": "sr:match:73720044",
-          "tournament": "NBA",
-          "tournament_id": "sr:tournament:132",
-          "home": "Memphis Grizzlies",
-          "away": "Toronto Raptors",
-          "start_time": "2026-12-24T01:00:00+00:00",
-          "minutes_from_fixture": 150.0,
-          "market_225_present": false,
-          "fetched_at": "2026-12-23T03:44:12.949Z"
+          "fetched_at": "2026-12-23T05:51:54.702Z"
         }
       ]
     },
@@ -826,7 +798,7 @@
           "start_time": "2026-12-25T17:00:00+00:00",
           "minutes_from_fixture": 0.0,
           "market_225_present": false,
-          "fetched_at": "2026-12-23T03:44:12.949Z"
+          "fetched_at": "2026-12-23T05:51:54.702Z"
         },
         {
           "event_id": "sr:match:73682658",
@@ -837,7 +809,7 @@
           "start_time": "2026-12-25T19:30:00+00:00",
           "minutes_from_fixture": 150.0,
           "market_225_present": false,
-          "fetched_at": "2026-12-23T03:44:12.949Z"
+          "fetched_at": "2026-12-23T05:51:54.702Z"
         }
       ]
     },
@@ -857,7 +829,7 @@
           "start_time": "2026-12-25T19:30:00+00:00",
           "minutes_from_fixture": 0.0,
           "market_225_present": false,
-          "fetched_at": "2026-12-23T03:44:12.949Z"
+          "fetched_at": "2026-12-23T05:51:54.702Z"
         },
         {
           "event_id": "sr:match:73682600",
@@ -868,7 +840,7 @@
           "start_time": "2026-12-25T17:00:00+00:00",
           "minutes_from_fixture": 150.0,
           "market_225_present": false,
-          "fetched_at": "2026-12-23T03:44:12.949Z"
+          "fetched_at": "2026-12-23T05:51:54.702Z"
         },
         {
           "event_id": "sr:match:73682660",
@@ -879,7 +851,7 @@
           "start_time": "2026-12-25T22:00:00+00:00",
           "minutes_from_fixture": 150.0,
           "market_225_present": false,
-          "fetched_at": "2026-12-23T03:44:12.949Z"
+          "fetched_at": "2026-12-23T05:51:54.702Z"
         }
       ]
     },
@@ -899,7 +871,7 @@
           "start_time": "2026-12-25T22:00:00+00:00",
           "minutes_from_fixture": 0.0,
           "market_225_present": false,
-          "fetched_at": "2026-12-23T03:44:12.949Z"
+          "fetched_at": "2026-12-23T05:51:54.702Z"
         },
         {
           "event_id": "sr:match:73682658",
@@ -910,7 +882,7 @@
           "start_time": "2026-12-25T19:30:00+00:00",
           "minutes_from_fixture": 150.0,
           "market_225_present": false,
-          "fetched_at": "2026-12-23T03:44:12.949Z"
+          "fetched_at": "2026-12-23T05:51:54.702Z"
         },
         {
           "event_id": "sr:match:73682664",
@@ -921,7 +893,7 @@
           "start_time": "2026-12-26T01:00:00+00:00",
           "minutes_from_fixture": 180.0,
           "market_225_present": false,
-          "fetched_at": "2026-12-23T03:44:12.949Z"
+          "fetched_at": "2026-12-23T05:51:54.702Z"
         }
       ]
     },
@@ -941,7 +913,7 @@
           "start_time": "2026-12-26T01:00:00+00:00",
           "minutes_from_fixture": 0.0,
           "market_225_present": false,
-          "fetched_at": "2026-12-23T03:44:12.949Z"
+          "fetched_at": "2026-12-23T05:51:54.702Z"
         },
         {
           "event_id": "sr:match:73682668",
@@ -952,7 +924,7 @@
           "start_time": "2026-12-26T03:30:00+00:00",
           "minutes_from_fixture": 150.0,
           "market_225_present": false,
-          "fetched_at": "2026-12-23T03:44:12.949Z"
+          "fetched_at": "2026-12-23T05:51:54.702Z"
         },
         {
           "event_id": "sr:match:73682660",
@@ -963,7 +935,7 @@
           "start_time": "2026-12-25T22:00:00+00:00",
           "minutes_from_fixture": 180.0,
           "market_225_present": false,
-          "fetched_at": "2026-12-23T03:44:12.949Z"
+          "fetched_at": "2026-12-23T05:51:54.702Z"
         }
       ]
     },
@@ -983,7 +955,7 @@
           "start_time": "2026-12-26T03:30:00+00:00",
           "minutes_from_fixture": 0.0,
           "market_225_present": false,
-          "fetched_at": "2026-12-23T03:44:12.949Z"
+          "fetched_at": "2026-12-23T05:51:54.702Z"
         },
         {
           "event_id": "sr:match:73682664",
@@ -994,7 +966,7 @@
           "start_time": "2026-12-26T01:00:00+00:00",
           "minutes_from_fixture": 150.0,
           "market_225_present": false,
-          "fetched_at": "2026-12-23T03:44:12.949Z"
+          "fetched_at": "2026-12-23T05:51:54.702Z"
         }
       ]
     },
