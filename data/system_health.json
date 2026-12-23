@@ -1,26 +1,26 @@
 {
-  "generated_at": "2026-12-22T23:53:45.827745+00:00",
+  "generated_at": "2026-12-23T00:06:26.315132+00:00",
   "status": "FAIL",
   "critical_issues": 1,
-  "warning_issues": 3,
-  "info_issues": 2,
+  "warning_issues": 2,
+  "info_issues": 1,
   "checks": [
     {
       "engine": "core_prediction_pipeline",
       "status": "PASS",
-      "age_hours": 0.46,
+      "age_hours": 0.67,
       "threshold_hours": 4
     },
     {
       "engine": "odds_builder",
       "status": "PASS",
-      "age_hours": 0.05,
+      "age_hours": 0.03,
       "threshold_hours": 8
     },
     {
       "engine": "expansion",
       "status": "STALE",
-      "age_hours": 51.81,
+      "age_hours": 52.02,
       "threshold_hours": 4
     },
     {
@@ -32,27 +32,27 @@
     {
       "engine": "prediction_desk_health",
       "status": "PASS",
-      "age_hours": 0.01,
+      "age_hours": 0.02,
       "threshold_hours": 2
     },
     {
       "engine": "virtual_participant_history",
-      "status": "STALE",
-      "max_input_age_minutes": 33.6,
-      "virtual_lab_status_age_minutes": 34.4,
+      "status": "PASS",
+      "max_input_age_minutes": 7.7,
+      "virtual_lab_status_age_minutes": 8.8,
       "threshold_minutes": 30.0,
       "stale_inputs": []
     },
     {
       "engine": "tennis_forward_discovery",
       "status": "PASS",
-      "age_hours": 0.41,
+      "age_hours": 0.62,
       "threshold_hours": 8
     },
     {
       "engine": "virtual_live_feed",
       "status": "PASS",
-      "age_hours": 0.47,
+      "age_hours": 0.12,
       "threshold_hours": 0.5,
       "heartbeat_source": "virtual_lab_live.json",
       "events_count": 30
@@ -89,14 +89,14 @@
           "current_fixtures": 55
         },
         "pdl_experimental_prediction_feed": {
-          "status": "STALE_SOURCE_UNAVAILABLE",
+          "status": "CURRENT",
           "paper_only": true,
-          "historical_rows_last_success": 98,
-          "upcoming_rows_last_success": 0,
-          "published_prediction_rows": 0,
-          "last_attempt_at": "2026-12-22T23:47:02.576478+00:00",
-          "last_successful_update_at": "2026-12-22T22:41:19.960086+00:00",
-          "last_error": "RuntimeError: Full-schedule coverage gate blocked a partial PDL feed: best full-schedule source returned 0 future fixtures; at least 5 required. Source diagnostics=[{\"source\": \"TrueScores\", \"status\": \"ERROR\", \"parsed_fixtures\": 0, \"future_fixtures\": 0, \"new_unique_fixtures\": 0, \"error\": \"RuntimeError: TrueScores PDL2 dated fixture rows were not parsed\"}, {\"source\": \"BetStudy\", \"status\": \"OK\", \"parsed_fixtures\": 3, \"future_fixtures\": 3, \"new_unique_fixtures\": 3, \"error\": null}, {\"source\": \"Sporty"
+          "historical_rows_last_success": 81,
+          "upcoming_rows_last_success": 28,
+          "published_prediction_rows": 28,
+          "last_attempt_at": "2026-12-23T00:02:06.922924+00:00",
+          "last_successful_update_at": "2026-12-23T00:02:06.922924+00:00",
+          "last_error": null
         }
       }
     }
@@ -105,22 +105,12 @@
     {
       "code": "STALE_EXPANSION",
       "severity": "critical",
-      "detail": "updated_at age 51.81h exceeds 4h"
-    },
-    {
-      "code": "VIRTUAL_PARTICIPANT_HISTORY_STALE",
-      "severity": "warning",
-      "detail": "input older than 30 minutes: participant_lifecycle, collector_status, model_evaluation; oldest participant/settlement/model input is 33.6 minutes old; virtual_lab_status.json is 34.4 minutes old; current eFootball/virtual predictions must remain withheld until the source collector publishes fresh data"
+      "detail": "updated_at age 52.02h exceeds 4h"
     },
     {
       "code": "NBA_LIVE_OBSERVATION_STALE",
       "severity": "warning",
       "detail": "nba_live_observations.json.gz age 999.00h exceeds 0.25h; the in-game observation recorder has not published a recent heartbeat"
-    },
-    {
-      "code": "PDL_EXPERIMENTAL_FEED_STALE",
-      "severity": "info",
-      "detail": "PDL experimental source is STALE_SOURCE_UNAVAILABLE; last-success timestamp is 2026-12-22T22:41:19.960086+00:00. The current prediction feed contains no PDL rows, so stale fixtures remain withheld."
     },
     {
       "code": "TENNIS_FEED_EMPTY",
@@ -136,11 +126,11 @@
   "policy": "Proactive operational guard. Visibility is never reduced to zero just because an evidence gate is unmet.",
   "paper_only": true,
   "prediction_desk_filters": {
-    "past_kickoff_rows_hidden": 162,
+    "past_kickoff_rows_hidden": 293,
     "stale_live_flags_hidden": 0,
     "expired_settled_rows_hidden": 0,
     "virtual_market_rows_held_for_kickoff_window": 0,
-    "virtual_rows_held_for_stale_participant_history": 427,
-    "virtual_rows_held_for_recent_product_drawdown": 21
+    "virtual_rows_held_for_stale_participant_history": 0,
+    "virtual_rows_held_for_recent_product_drawdown": 14
   }
 }
