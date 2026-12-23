@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T05:58:50.327943+00:00",
+  "generated_at": "2026-12-23T06:35:37.757515+00:00",
   "paper_only": true,
   "experiment": "NBA_TOTALS_EMPIRICAL_RESIDUAL_VALUE_V3",
   "model_version": "nba-total-v5.1-pace-efficiency-calibrated",
@@ -9947,18 +9947,61 @@
       "calibration_check": "PASS",
       "decision": "OVER VALUE",
       "decision_is_authorized_for_betting": false
+    },
+    {
+      "event_id": "401910171",
+      "matchup": "Golden State Warriors vs Dallas Mavericks",
+      "published_at": "2026-12-22T20:49:51.159290+00:00",
+      "settled_result": "over",
+      "won_by_original_point_edge_pick": true,
+      "research_value_signal_outcome": "WIN",
+      "forecast_total": 226.0504,
+      "sportybet_line": 222.5,
+      "over_odds": 1.88,
+      "under_odds": 1.93,
+      "model_probability": {
+        "over": 0.6289,
+        "under": 0.3711,
+        "push": 0.0
+      },
+      "market_no_vig_probability": {
+        "over": 0.5066,
+        "under": 0.4934
+      },
+      "model_probability_conditional_on_no_push": {
+        "over": 0.6289,
+        "under": 0.3711
+      },
+      "model_probability_edge": {
+        "over": 0.1223,
+        "under": -0.1223
+      },
+      "expected_value_per_unit": {
+        "over": 0.1823,
+        "under": -0.2837
+      },
+      "bootstrap_95_lower_bound": {
+        "over_probability_edge": 0.0673,
+        "under_probability_edge": -0.1773,
+        "over_expected_value": 0.0789,
+        "under_expected_value": -0.3898,
+        "method": "deterministic paired empirical-residual bootstrap; 4,000 resamples"
+      },
+      "calibration_check": "PASS",
+      "decision": "OVER VALUE",
+      "decision_is_authorized_for_betting": false
     }
   ],
-  "settled_v5_market_count": 227,
+  "settled_v5_market_count": 228,
   "settled_v5_clv_diagnostics": {
     "definition": "Opening immutable v5.1 publication quote vs latest captured exact SportyBet market-225 pregame quote; near-close counts only if quote was observed within 45 minutes of tip. This is not an official bookmaker close.",
     "close_window_minutes": 45,
-    "settled_v5_fixtures_audited": 227,
-    "near_close_observations": 143,
+    "settled_v5_fixtures_audited": 228,
+    "near_close_observations": 144,
     "positive_probability_clv_n": 67,
-    "positive_line_clv_n": 48,
-    "mean_probability_clv": -0.000544,
-    "mean_line_clv_points": -0.2867,
+    "positive_line_clv_n": 49,
+    "mean_probability_clv": -0.000585,
+    "mean_line_clv_points": -0.2778,
     "fixtures": [
       {
         "event_id": "401909907",
@@ -16249,17 +16292,45 @@
         "positive_probability_clv": true,
         "positive_line_clv": false,
         "is_official_bookmaker_close": false
+      },
+      {
+        "event_id": "401910171",
+        "matchup": "Golden State Warriors vs Dallas Mavericks",
+        "selected_side": "OVER",
+        "clv_status": "NEAR_CLOSE_CAPTURED",
+        "opening": {
+          "snapshot_id": "nba-total-pub:d21ccc6f2cb28574899dd88b",
+          "quote_timestamp": "2026-12-22T20:49:45.482000+00:00",
+          "line": 222.5,
+          "over_odds": 1.88,
+          "under_odds": 1.93,
+          "selected_side_no_vig_probability": 0.506562
+        },
+        "latest_pregame": {
+          "snapshot_id": "nba-total-pub:3c11c06405ac16be01c04612",
+          "quote_timestamp": "2026-12-23T02:58:27.202000+00:00",
+          "minutes_before_start": 31.547,
+          "line": 221.5,
+          "over_odds": 1.92,
+          "under_odds": 1.92,
+          "selected_side_no_vig_probability": 0.5
+        },
+        "selected_side_no_vig_probability_clv": -0.006562,
+        "selected_side_line_clv_points": 1.0,
+        "positive_probability_clv": false,
+        "positive_line_clv": true,
+        "is_official_bookmaker_close": false
       }
     ],
     "sample_is_sufficient_for_release": false
   },
   "settled_v5_probability_score_summary": {
-    "n": 227,
+    "n": 228,
     "pushes_excluded_from_binary_metrics": 0,
-    "model_brier": 0.257829,
-    "market_no_vig_brier": 0.249877,
-    "model_log_loss": 0.709964,
-    "market_no_vig_log_loss": 0.692901,
+    "model_brier": 0.257302,
+    "market_no_vig_brier": 0.249849,
+    "model_log_loss": 0.708885,
+    "market_no_vig_log_loss": 0.692844,
     "over_probability_buckets": [
       {
         "range": "0.3-0.4",
@@ -16275,9 +16346,9 @@
       },
       {
         "range": "0.6-0.7",
-        "n": 106,
-        "mean_model_over_probability": 0.637,
-        "observed_over_rate": 0.5377
+        "n": 107,
+        "mean_model_over_probability": 0.6369,
+        "observed_over_rate": 0.5421
       },
       {
         "range": "0.7-0.8",
@@ -16293,12 +16364,12 @@
   "prospective_pregame_snapshot_coverage": {
     "cutoff_utc": "2026-11-02T02:00:00+00:00",
     "snapshot_source": "data/nba_totals_publication_snapshots.json",
-    "prospective_v5_snapshot_records": 19684,
+    "prospective_v5_snapshot_records": 19704,
     "prospective_unique_fixtures_with_any_snapshot": 365,
-    "prospective_verified_fresh_market_225_snapshot_records": 19684,
+    "prospective_verified_fresh_market_225_snapshot_records": 19704,
     "prospective_unique_fixtures_with_verified_fresh_market_225_snapshot": 365,
-    "prospective_settled_unique_market_selections": 227,
-    "prospective_settled_selections_with_exact_snapshot_match": 227,
+    "prospective_settled_unique_market_selections": 228,
+    "prospective_settled_selections_with_exact_snapshot_match": 228,
     "prospective_settled_selections_missing_or_mismatched_snapshot": 0,
     "snapshot_linkage_failures": [],
     "target_unique_settled_selections_for_roi": 100,
@@ -16308,11 +16379,11 @@
   "prospective_probability_fixture_coverage": {
     "cutoff_utc": "2026-11-02T02:00:00+00:00",
     "source": "data/nba_totals_probability_settlements.json",
-    "candidate_unique_events": 344,
-    "valid_unique_settled_fixtures": 344,
-    "binary_scored_unique_fixtures": 344,
+    "candidate_unique_events": 345,
+    "valid_unique_settled_fixtures": 345,
+    "binary_scored_unique_fixtures": 345,
     "push_fixtures_excluded_from_binary_scores": 0,
-    "neutral_no_bet_fixtures_included": 199,
+    "neutral_no_bet_fixtures_included": 200,
     "directional_selection_fixtures_also_tracked_in_bet_ledger": 145,
     "snapshot_linkage_failures": [],
     "snapshot_linkage_failure_count": 0,
@@ -22167,15 +22238,32 @@
       "line": 217.5,
       "pick": "over",
       "probability_validation_only": true
+    },
+    {
+      "event_id": "401910171",
+      "settled_result": "over",
+      "model_probability": {
+        "over": 0.5463917525773195,
+        "under": 0.4536082474226804,
+        "push": 0.0
+      },
+      "market_no_vig_probability": {
+        "over": 0.5039370078740157,
+        "under": 0.4960629921259842
+      },
+      "publication_snapshot_id": "nba-total-pub:93c4d7efd936c9c6cb851bd8",
+      "line": 226.5,
+      "pick": null,
+      "probability_validation_only": true
     }
   ],
   "prospective_probability_score_summary": {
-    "n": 344,
+    "n": 345,
     "pushes_excluded_from_binary_metrics": 0,
-    "model_brier": 0.255589,
-    "market_no_vig_brier": 0.250475,
-    "model_log_loss": 0.704937,
-    "market_no_vig_log_loss": 0.694098,
+    "model_brier": 0.255445,
+    "market_no_vig_brier": 0.250463,
+    "model_log_loss": 0.704645,
+    "market_no_vig_log_loss": 0.694072,
     "over_probability_buckets": [
       {
         "range": "0.3-0.4",
@@ -22191,9 +22279,9 @@
       },
       {
         "range": "0.5-0.6",
-        "n": 175,
+        "n": 176,
         "mean_model_over_probability": 0.5526,
-        "observed_over_rate": 0.4743
+        "observed_over_rate": 0.4773
       },
       {
         "range": "0.6-0.7",
@@ -22215,12 +22303,12 @@
   "prospective_clv_diagnostics": {
     "definition": "Opening immutable v5.1 publication quote vs latest captured exact SportyBet market-225 pregame quote; near-close counts only if quote was observed within 45 minutes of tip. This is not an official bookmaker close.",
     "close_window_minutes": 45,
-    "settled_v5_fixtures_audited": 227,
-    "near_close_observations": 143,
+    "settled_v5_fixtures_audited": 228,
+    "near_close_observations": 144,
     "positive_probability_clv_n": 67,
-    "positive_line_clv_n": 48,
-    "mean_probability_clv": -0.000544,
-    "mean_line_clv_points": -0.2867,
+    "positive_line_clv_n": 49,
+    "mean_probability_clv": -0.000585,
+    "mean_line_clv_points": -0.2778,
     "fixtures": [
       {
         "event_id": "401909907",
@@ -28511,6 +28599,34 @@
         "positive_probability_clv": true,
         "positive_line_clv": false,
         "is_official_bookmaker_close": false
+      },
+      {
+        "event_id": "401910171",
+        "matchup": "Golden State Warriors vs Dallas Mavericks",
+        "selected_side": "OVER",
+        "clv_status": "NEAR_CLOSE_CAPTURED",
+        "opening": {
+          "snapshot_id": "nba-total-pub:d21ccc6f2cb28574899dd88b",
+          "quote_timestamp": "2026-12-22T20:49:45.482000+00:00",
+          "line": 222.5,
+          "over_odds": 1.88,
+          "under_odds": 1.93,
+          "selected_side_no_vig_probability": 0.506562
+        },
+        "latest_pregame": {
+          "snapshot_id": "nba-total-pub:3c11c06405ac16be01c04612",
+          "quote_timestamp": "2026-12-23T02:58:27.202000+00:00",
+          "minutes_before_start": 31.547,
+          "line": 221.5,
+          "over_odds": 1.92,
+          "under_odds": 1.92,
+          "selected_side_no_vig_probability": 0.5
+        },
+        "selected_side_no_vig_probability_clv": -0.006562,
+        "selected_side_line_clv_points": 1.0,
+        "positive_probability_clv": false,
+        "positive_line_clv": true,
+        "is_official_bookmaker_close": false
       }
     ],
     "sample_is_sufficient_for_release": false,
@@ -28519,8 +28635,8 @@
   },
   "prospective_clv_release_check_passed": false,
   "historical_value_signal_summary": {
-    "n": 130,
-    "wins": 70,
+    "n": 131,
+    "wins": 71,
     "losses": 60,
     "insufficient_sample": false
   },
@@ -28531,50 +28647,50 @@
       "event_id": "401910172",
       "matchup": "Atlanta Hawks vs Detroit Pistons",
       "start_time": "2026-12-24T00:00:00+00:00",
-      "quote_timestamp": "2026-12-23T05:56:46.827000+00:00",
-      "quote_age_minutes": 2.0583,
+      "quote_timestamp": "2026-12-23T06:34:46.370000+00:00",
+      "quote_age_minutes": 0.8565,
       "forecast_total": 220.0498,
-      "sportybet_line": 217.5,
-      "over_odds": 1.88,
-      "under_odds": 1.93,
+      "sportybet_line": 219.5,
+      "over_odds": 1.94,
+      "under_odds": 1.87,
       "model_probability": {
-        "over": 0.6082,
-        "under": 0.3918,
+        "over": 0.5567,
+        "under": 0.4433,
         "push": 0.0
       },
       "market_no_vig_probability": {
-        "over": 0.5066,
-        "under": 0.4934
+        "over": 0.4908,
+        "under": 0.5092
       },
       "model_probability_conditional_on_no_push": {
-        "over": 0.6082,
-        "under": 0.3918
+        "over": 0.5567,
+        "under": 0.4433
       },
       "model_probability_edge": {
-        "over": 0.1017,
-        "under": -0.1017
+        "over": 0.0659,
+        "under": -0.0659
       },
       "expected_value_per_unit": {
-        "over": 0.1435,
-        "under": -0.2439
+        "over": 0.08,
+        "under": -0.171
       },
       "bootstrap_95_lower_bound": {
-        "over_probability_edge": 0.0467,
-        "under_probability_edge": -0.1601,
-        "over_expected_value": 0.0401,
-        "under_expected_value": -0.3567,
+        "over_probability_edge": 0.0109,
+        "under_probability_edge": -0.1243,
+        "over_expected_value": -0.0267,
+        "under_expected_value": -0.2803,
         "method": "deterministic paired empirical-residual bootstrap; 4,000 resamples"
       },
       "calibration_check": "PASS",
-      "decision": "OVER VALUE",
+      "decision": "NO BET",
       "decision_is_authorized_for_betting": false
     },
     {
       "event_id": "401910173",
       "matchup": "Orlando Magic vs Charlotte Hornets",
       "start_time": "2026-12-24T00:00:00+00:00",
-      "quote_timestamp": "2026-12-23T05:56:46.827000+00:00",
-      "quote_age_minutes": 2.0583,
+      "quote_timestamp": "2026-12-23T06:34:46.370000+00:00",
+      "quote_age_minutes": 0.8565,
       "forecast_total": 213.6135,
       "sportybet_line": 207.5,
       "over_odds": 1.92,
@@ -28615,8 +28731,8 @@
       "event_id": "401910174",
       "matchup": "Washington Wizards vs Cleveland Cavaliers",
       "start_time": "2026-12-24T00:00:00+00:00",
-      "quote_timestamp": "2026-12-23T05:56:46.827000+00:00",
-      "quote_age_minutes": 2.0583,
+      "quote_timestamp": "2026-12-23T06:34:46.370000+00:00",
+      "quote_age_minutes": 0.8565,
       "forecast_total": 225.0096,
       "sportybet_line": 227.5,
       "over_odds": 1.91,
@@ -28657,38 +28773,38 @@
       "event_id": "401910175",
       "matchup": "Boston Celtics vs Portland Trail Blazers",
       "start_time": "2026-12-24T00:30:00+00:00",
-      "quote_timestamp": "2026-12-23T05:56:46.827000+00:00",
-      "quote_age_minutes": 2.0583,
+      "quote_timestamp": "2026-12-23T06:34:46.370000+00:00",
+      "quote_age_minutes": 0.8565,
       "forecast_total": 220.122,
       "sportybet_line": 216.5,
       "over_odds": 1.87,
-      "under_odds": 1.95,
+      "under_odds": 1.94,
       "model_probability": {
         "over": 0.6289,
         "under": 0.3711,
         "push": 0.0
       },
       "market_no_vig_probability": {
-        "over": 0.5105,
-        "under": 0.4895
+        "over": 0.5092,
+        "under": 0.4908
       },
       "model_probability_conditional_on_no_push": {
         "over": 0.6289,
         "under": 0.3711
       },
       "model_probability_edge": {
-        "over": 0.1184,
-        "under": -0.1184
+        "over": 0.1197,
+        "under": -0.1197
       },
       "expected_value_per_unit": {
         "over": 0.176,
-        "under": -0.2763
+        "under": -0.28
       },
       "bootstrap_95_lower_bound": {
-        "over_probability_edge": 0.0634,
-        "under_probability_edge": -0.1734,
+        "over_probability_edge": 0.0647,
+        "under_probability_edge": -0.1747,
         "over_expected_value": 0.0732,
-        "under_expected_value": -0.3835,
+        "under_expected_value": -0.3867,
         "method": "deterministic paired empirical-residual bootstrap; 4,000 resamples"
       },
       "calibration_check": "PASS",
@@ -28699,8 +28815,8 @@
       "event_id": "401910176",
       "matchup": "Brooklyn Nets vs San Antonio Spurs",
       "start_time": "2026-12-24T00:30:00+00:00",
-      "quote_timestamp": "2026-12-23T05:56:46.827000+00:00",
-      "quote_age_minutes": 2.0583,
+      "quote_timestamp": "2026-12-23T06:34:46.370000+00:00",
+      "quote_age_minutes": 0.8565,
       "forecast_total": 220.5419,
       "sportybet_line": 216.5,
       "over_odds": 1.92,
@@ -28741,8 +28857,8 @@
       "event_id": "401910177",
       "matchup": "Miami Heat vs Chicago Bulls",
       "start_time": "2026-12-24T00:30:00+00:00",
-      "quote_timestamp": "2026-12-23T05:56:46.827000+00:00",
-      "quote_age_minutes": 2.0583,
+      "quote_timestamp": "2026-12-23T06:34:46.370000+00:00",
+      "quote_age_minutes": 0.8565,
       "forecast_total": 230.8323,
       "sportybet_line": 237.5,
       "over_odds": 1.91,
@@ -28783,8 +28899,8 @@
       "event_id": "401910178",
       "matchup": "New York Knicks vs Utah Jazz",
       "start_time": "2026-12-24T00:30:00+00:00",
-      "quote_timestamp": "2026-12-23T05:56:46.827000+00:00",
-      "quote_age_minutes": 2.0583,
+      "quote_timestamp": "2026-12-23T06:34:46.370000+00:00",
+      "quote_age_minutes": 0.8565,
       "forecast_total": 223.1384,
       "sportybet_line": 222.5,
       "over_odds": 1.87,
@@ -28825,8 +28941,8 @@
       "event_id": "401910179",
       "matchup": "Philadelphia 76ers vs Houston Rockets",
       "start_time": "2026-12-24T00:30:00+00:00",
-      "quote_timestamp": "2026-12-23T05:56:46.827000+00:00",
-      "quote_age_minutes": 2.0583,
+      "quote_timestamp": "2026-12-23T06:34:46.370000+00:00",
+      "quote_age_minutes": 0.8565,
       "forecast_total": 223.7941,
       "sportybet_line": 225.5,
       "over_odds": 1.94,
@@ -28867,8 +28983,8 @@
       "event_id": "401910180",
       "matchup": "Memphis Grizzlies vs Toronto Raptors",
       "start_time": "2026-12-24T01:00:00+00:00",
-      "quote_timestamp": "2026-12-23T05:56:46.827000+00:00",
-      "quote_age_minutes": 2.0583,
+      "quote_timestamp": "2026-12-23T06:34:46.370000+00:00",
+      "quote_age_minutes": 0.8565,
       "forecast_total": 220.3119,
       "sportybet_line": 216.5,
       "over_odds": 1.88,
@@ -28909,8 +29025,8 @@
       "event_id": "401910181",
       "matchup": "Milwaukee Bucks vs Minnesota Timberwolves",
       "start_time": "2026-12-24T01:00:00+00:00",
-      "quote_timestamp": "2026-12-23T05:56:46.827000+00:00",
-      "quote_age_minutes": 2.0583,
+      "quote_timestamp": "2026-12-23T06:34:46.370000+00:00",
+      "quote_age_minutes": 0.8565,
       "forecast_total": 227.8808,
       "sportybet_line": 228.5,
       "over_odds": 1.91,
@@ -28951,38 +29067,38 @@
       "event_id": "401910182",
       "matchup": "New Orleans Pelicans vs Oklahoma City Thunder",
       "start_time": "2026-12-24T01:00:00+00:00",
-      "quote_timestamp": "2026-12-23T05:56:46.827000+00:00",
-      "quote_age_minutes": 2.0583,
+      "quote_timestamp": "2026-12-23T06:34:46.370000+00:00",
+      "quote_age_minutes": 0.8565,
       "forecast_total": 225.9032,
-      "sportybet_line": 225.5,
-      "over_odds": 1.87,
-      "under_odds": 1.94,
+      "sportybet_line": 226.5,
+      "over_odds": 1.91,
+      "under_odds": 1.9,
       "model_probability": {
-        "over": 0.5567,
-        "under": 0.4433,
+        "over": 0.5464,
+        "under": 0.4536,
         "push": 0.0
       },
       "market_no_vig_probability": {
-        "over": 0.5092,
-        "under": 0.4908
+        "over": 0.4987,
+        "under": 0.5013
       },
       "model_probability_conditional_on_no_push": {
-        "over": 0.5567,
-        "under": 0.4433
+        "over": 0.5464,
+        "under": 0.4536
       },
       "model_probability_edge": {
-        "over": 0.0475,
-        "under": -0.0475
+        "over": 0.0477,
+        "under": -0.0477
       },
       "expected_value_per_unit": {
-        "over": 0.041,
-        "under": -0.14
+        "over": 0.0436,
+        "under": -0.1381
       },
       "bootstrap_95_lower_bound": {
-        "over_probability_edge": -0.0075,
-        "under_probability_edge": -0.1025,
-        "over_expected_value": -0.0618,
-        "under_expected_value": -0.2467,
+        "over_probability_edge": -0.0073,
+        "under_probability_edge": -0.1061,
+        "over_expected_value": -0.0614,
+        "under_expected_value": -0.2491,
         "method": "deterministic paired empirical-residual bootstrap; 4,000 resamples"
       },
       "calibration_check": "PASS",
@@ -28993,8 +29109,8 @@
       "event_id": "401910183",
       "matchup": "Phoenix Suns vs Indiana Pacers",
       "start_time": "2026-12-24T02:00:00+00:00",
-      "quote_timestamp": "2026-12-23T05:56:46.827000+00:00",
-      "quote_age_minutes": 2.0583,
+      "quote_timestamp": "2026-12-23T06:34:46.370000+00:00",
+      "quote_age_minutes": 0.8565,
       "forecast_total": 226.394,
       "sportybet_line": 224.5,
       "over_odds": 1.88,
@@ -29035,8 +29151,8 @@
       "event_id": "401910184",
       "matchup": "Los Angeles Lakers vs Denver Nuggets",
       "start_time": "2026-12-24T03:00:00+00:00",
-      "quote_timestamp": "2026-12-23T05:56:46.827000+00:00",
-      "quote_age_minutes": 2.0583,
+      "quote_timestamp": "2026-12-23T06:34:46.370000+00:00",
+      "quote_age_minutes": 0.8565,
       "forecast_total": 227.8657,
       "sportybet_line": 233.5,
       "over_odds": 1.87,
@@ -29077,8 +29193,8 @@
       "event_id": "401910185",
       "matchup": "Sacramento Kings vs Dallas Mavericks",
       "start_time": "2026-12-24T03:00:00+00:00",
-      "quote_timestamp": "2026-12-23T05:56:46.827000+00:00",
-      "quote_age_minutes": 2.0583,
+      "quote_timestamp": "2026-12-23T06:34:46.370000+00:00",
+      "quote_age_minutes": 0.8565,
       "forecast_total": 225.103,
       "sportybet_line": 226.5,
       "over_odds": 1.94,
@@ -29119,8 +29235,8 @@
       "event_id": "401910186",
       "matchup": "LA Clippers vs Golden State Warriors",
       "start_time": "2026-12-24T03:30:00+00:00",
-      "quote_timestamp": "2026-12-23T05:56:46.827000+00:00",
-      "quote_age_minutes": 2.0583,
+      "quote_timestamp": "2026-12-23T06:34:46.370000+00:00",
+      "quote_age_minutes": 0.8565,
       "forecast_total": 223.8211,
       "sportybet_line": 225.5,
       "over_odds": 1.91,
@@ -29161,8 +29277,8 @@
       "event_id": "401909097",
       "matchup": "New York Knicks vs San Antonio Spurs",
       "start_time": "2026-12-25T17:00:00+00:00",
-      "quote_timestamp": "2026-12-23T05:56:46.827000+00:00",
-      "quote_age_minutes": 2.0583,
+      "quote_timestamp": "2026-12-23T06:34:46.370000+00:00",
+      "quote_age_minutes": 0.8565,
       "forecast_total": 217.8195,
       "sportybet_line": 214.5,
       "over_odds": 1.86,
@@ -29203,38 +29319,38 @@
       "event_id": "401909098",
       "matchup": "Boston Celtics vs Miami Heat",
       "start_time": "2026-12-25T19:30:00+00:00",
-      "quote_timestamp": "2026-12-23T05:56:46.827000+00:00",
-      "quote_age_minutes": 2.0583,
+      "quote_timestamp": "2026-12-23T06:34:46.370000+00:00",
+      "quote_age_minutes": 0.8565,
       "forecast_total": 226.0446,
       "sportybet_line": 226.5,
-      "over_odds": 1.83,
-      "under_odds": 1.95,
+      "over_odds": 1.81,
+      "under_odds": 1.98,
       "model_probability": {
         "over": 0.5464,
         "under": 0.4536,
         "push": 0.0
       },
       "market_no_vig_probability": {
-        "over": 0.5159,
-        "under": 0.4841
+        "over": 0.5224,
+        "under": 0.4776
       },
       "model_probability_conditional_on_no_push": {
         "over": 0.5464,
         "under": 0.4536
       },
       "model_probability_edge": {
-        "over": 0.0305,
-        "under": -0.0305
+        "over": 0.024,
+        "under": -0.024
       },
       "expected_value_per_unit": {
-        "over": -0.0001,
-        "under": -0.1155
+        "over": -0.011,
+        "under": -0.1019
       },
       "bootstrap_95_lower_bound": {
-        "over_probability_edge": -0.0245,
-        "under_probability_edge": -0.0855,
-        "over_expected_value": -0.1007,
-        "under_expected_value": -0.2227,
+        "over_probability_edge": -0.031,
+        "under_probability_edge": -0.0789,
+        "over_expected_value": -0.1105,
+        "under_expected_value": -0.2107,
         "method": "deterministic paired empirical-residual bootstrap; 4,000 resamples"
       },
       "calibration_check": "PASS",
@@ -29245,8 +29361,8 @@
       "event_id": "401909099",
       "matchup": "Los Angeles Lakers vs Philadelphia 76ers",
       "start_time": "2026-12-25T22:00:00+00:00",
-      "quote_timestamp": "2026-12-23T05:56:46.827000+00:00",
-      "quote_age_minutes": 2.0583,
+      "quote_timestamp": "2026-12-23T06:34:46.370000+00:00",
+      "quote_age_minutes": 0.8565,
       "forecast_total": 223.3128,
       "sportybet_line": 226.5,
       "over_odds": 1.84,
@@ -29287,8 +29403,8 @@
       "event_id": "401909100",
       "matchup": "Minnesota Timberwolves vs Oklahoma City Thunder",
       "start_time": "2026-12-26T01:00:00+00:00",
-      "quote_timestamp": "2026-12-23T05:56:46.827000+00:00",
-      "quote_age_minutes": 2.0583,
+      "quote_timestamp": "2026-12-23T06:34:46.370000+00:00",
+      "quote_age_minutes": 0.8565,
       "forecast_total": 226.4616,
       "sportybet_line": 226.5,
       "over_odds": 1.91,
@@ -29329,8 +29445,8 @@
       "event_id": "401909101",
       "matchup": "Golden State Warriors vs Denver Nuggets",
       "start_time": "2026-12-26T03:30:00+00:00",
-      "quote_timestamp": "2026-12-23T05:56:46.827000+00:00",
-      "quote_age_minutes": 2.0583,
+      "quote_timestamp": "2026-12-23T06:34:46.370000+00:00",
+      "quote_age_minutes": 0.8565,
       "forecast_total": 228.0561,
       "sportybet_line": 235.5,
       "over_odds": 1.91,
@@ -29370,10 +29486,10 @@
   ],
   "upcoming_value_diagnostics_count": 20,
   "upcoming_predictions_without_exact_fresh_pair": 33,
-  "prospective_settled_market_bets_after_cutoff": 227,
+  "prospective_settled_market_bets_after_cutoff": 228,
   "prospective_minimum_sample_reached": true,
-  "prospective_probability_scored_unique_fixtures": 344,
-  "prospective_probability_settled_unique_fixtures": 344,
+  "prospective_probability_scored_unique_fixtures": 345,
+  "prospective_probability_settled_unique_fixtures": 345,
   "prospective_probability_validation_sample_met": true,
   "live_value_decisions_authorized": false,
   "release_decision": "RESEARCH_ONLY",
@@ -29381,12 +29497,12 @@
   "market_prices_used_as_model_inputs": false,
   "source_data_fingerprint": {
     "data/nba_history.json": "82330a2d86d2923bee149ba666f26a68bfab6a0b48d45bea3fac2697a2c09cb2",
-    "data/nba_predictions.json": "b2faf6d804696f2bc29972bbe736a11cdff4eec7c102afe3644470a352c989c1",
-    "data/nba_totals_ledger.json": "8494f60f412cf8a00bc2c18eb3b9912f27b685fdc4204b9bd05deeaa984171be",
-    "data/nba_totals_publication_snapshots.json": "06cdde5bf25ed47830871dd48e27fbf11970e3f6379d7b288ece4c97dda1d19a",
-    "data/nba_totals_probability_settlements.json": "c1bde8fd5ba86afdcdc04fa6f0f9ac4ac4b3e14edec4d737b5653a482d7c733d",
-    "data/nba_totals_price_capture_status.json": "7b183d3642399152d1359c6c450050828f17d7ac6dc45917fa1aec5ab690c764",
-    "data/nba_totals_oos_value_test.json": "fa42c5ae46878777bdb451058baac236b456c349543bb22a45e8f567ae1daf8b",
+    "data/nba_predictions.json": "81bbced41b9940a8cb18215ae213c1bbc8c3e586c0ff6f6514b2cde79665862b",
+    "data/nba_totals_ledger.json": "c2be52717ffc0830dde2d8dc04a8c4cf810abcf5829c3605964c42ab8a3a1f37",
+    "data/nba_totals_publication_snapshots.json": "e523ccf9d7f3b3d106d33881fc3d158f584bc59400897de6fd80b99bb628cec3",
+    "data/nba_totals_probability_settlements.json": "0b44128719490e7d78f07d01140af8c454d003dd542c25510bb7eae4ebffe128",
+    "data/nba_totals_price_capture_status.json": "534f69bf8e7a43b445d6ff78a4ff47ea45855dfa78b9b2768bf824b98aea055d",
+    "data/nba_totals_oos_value_test.json": "8b0751b49936e26ae1e63191d0bd7357707bb066fb3eda65473a371ee6d3febc",
     "scripts/expansion_pipeline.py": "b31be5dd45d79b4937f08fbe80b550e80c9add4c4c976b588197f1aa8b1fdbf3",
     "scripts/nba_totals_walk_forward.py": "3decae0437d5e19de07c5866097c2c996d15f0d701b94cee98d283e194d6172f",
     "scripts/refresh_nba_totals_oos_report.py": "5a0062724f2473bf390e8b8898b93dd98ed4db2759645ff62a46a6dfb8ad1ed0",
