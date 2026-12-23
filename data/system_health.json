@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T01:54:38.577102+00:00",
+  "generated_at": "2026-12-23T01:57:17.917587+00:00",
   "status": "FAIL",
   "critical_issues": 1,
   "warning_issues": 3,
@@ -8,7 +8,7 @@
     {
       "engine": "core_prediction_pipeline",
       "status": "PASS",
-      "age_hours": 1.44,
+      "age_hours": 1.49,
       "threshold_hours": 4
     },
     {
@@ -20,7 +20,7 @@
     {
       "engine": "expansion",
       "status": "STALE",
-      "age_hours": 53.82,
+      "age_hours": 53.87,
       "threshold_hours": 4
     },
     {
@@ -38,21 +38,21 @@
     {
       "engine": "virtual_participant_history",
       "status": "STALE",
-      "max_input_age_minutes": 38.9,
-      "virtual_lab_status_age_minutes": 40.2,
+      "max_input_age_minutes": 41.8,
+      "virtual_lab_status_age_minutes": 42.8,
       "threshold_minutes": 30.0,
       "stale_inputs": []
     },
     {
       "engine": "tennis_forward_discovery",
       "status": "PASS",
-      "age_hours": 1.36,
+      "age_hours": 1.4,
       "threshold_hours": 8
     },
     {
       "engine": "virtual_live_feed",
       "status": "PASS",
-      "age_hours": 0.05,
+      "age_hours": 0.09,
       "threshold_hours": 0.5,
       "heartbeat_source": "virtual_lab_live.json",
       "events_count": 303
@@ -105,12 +105,12 @@
     {
       "code": "STALE_EXPANSION",
       "severity": "critical",
-      "detail": "updated_at age 53.82h exceeds 4h"
+      "detail": "updated_at age 53.87h exceeds 4h"
     },
     {
       "code": "VIRTUAL_PARTICIPANT_HISTORY_STALE",
       "severity": "warning",
-      "detail": "input older than 30 minutes: participant_lifecycle, collector_status, model_evaluation; oldest participant/settlement/model input is 38.9 minutes old; virtual_lab_status.json is 40.2 minutes old; current eFootball/virtual predictions must remain withheld until the source collector publishes fresh data"
+      "detail": "input older than 30 minutes: participant_lifecycle, collector_status, model_evaluation; oldest participant/settlement/model input is 41.8 minutes old; virtual_lab_status.json is 42.8 minutes old; current eFootball/virtual predictions must remain withheld until the source collector publishes fresh data"
     },
     {
       "code": "NBA_LIVE_OBSERVATION_STALE",
@@ -131,11 +131,11 @@
   "policy": "Proactive operational guard. Visibility is never reduced to zero just because an evidence gate is unmet.",
   "paper_only": true,
   "prediction_desk_filters": {
-    "past_kickoff_rows_hidden": 166,
+    "past_kickoff_rows_hidden": 291,
     "stale_live_flags_hidden": 0,
     "expired_settled_rows_hidden": 0,
     "virtual_market_rows_held_for_kickoff_window": 0,
-    "virtual_rows_held_for_stale_participant_history": 1013,
+    "virtual_rows_held_for_stale_participant_history": 888,
     "virtual_rows_held_for_recent_product_drawdown": 112
   }
 }
