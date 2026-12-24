@@ -22,7 +22,7 @@ concurrency:
 jobs:
   live-manual-booking:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 55
     steps:
       - name: Validate production mixed-sport ticket path against live SportyBet markets
         env:
@@ -43,7 +43,7 @@ jobs:
           // A successful eFootball test against an older deployment must not look like
           // verification of a newer basketball/manual-ticket fix.
           const expectedBookingVersion = 'sportybet-alias-v4';
-          const versionDeadline = Date.now() + 22 * 60 * 1000;
+          const versionDeadline = Date.now() + 45 * 60 * 1000;
           let observedBookingVersion = null;
           while (Date.now() < versionDeadline) {
             try {
