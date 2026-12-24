@@ -457,6 +457,17 @@ try {
   assert.equal(extractSportyBetShareCode({ok:true,data:{bizCode:10000,data:{shareCode:'WRAPPED-CODE'}}}),'WRAPPED-CODE',
     'wrapped proxy/provider response envelopes must still expose the real returned code');
 
+  // If both endpoints return successful JSON without a real code, fail honestly and never fabricate one.
+  const noCodeOrigins=[];
+  globalThis.fetch=async(input,options={})=>{
+    const url=new URL(typeof input==='string'?input:input.url);noCodeOrigins.push(url.origin);
+    return jsonResponse({bizCode:10000,data:{outcomes:[]}});
+  };
+  const noCodeShare=await requestSportyBetShare(shareSelections);
+  assert.equal(noCodeShare.error,'SPORTYBET_SHARE_CODE_MISSING');
+  assert.match(noCodeShare.message,/no booking\/share code/i);
+  assert.deepEqual(noCodeOrigins,[PROXY,SPORTYBET],'the direct source must be tried before concluding that SportyBet returned no code');
+
   const failedShareRequests=[];
   globalThis.fetch=async(input,options={})=>{
     const url=new URL(typeof input==='string'?input:input.url);failedShareRequests.push(url);
