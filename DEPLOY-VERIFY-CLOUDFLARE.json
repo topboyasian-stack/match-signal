@@ -4,19 +4,19 @@
   "qualified_best_quote_coverage_status": "INCOMPLETE",
   "qualified_best_candidate_pool_rows": 0,
   "qualified_best_model_qualified_rows": 0,
-  "booking_api_status": "FAIL",
+  "booking_api_status": "VERIFIED",
   "qualified_alternatives_status": "READY",
   "qualified_alternatives_count": 181,
   "qualified_alternatives": {
-    "verified_at": "2026-12-24T03:04:28.439Z",
+    "verified_at": "2026-12-24T03:21:53.440Z",
     "endpoint": "/api/public/market-alternatives",
     "api_status": "OK",
     "status": "READY",
     "alternative_count": 181,
     "visible_candidate_count": 183,
-    "unique_fixture_count": 131,
-    "builder_qualified_count": 0,
-    "research_only_count": 183,
+    "unique_fixture_count": 132,
+    "builder_qualified_count": 15,
+    "research_only_count": 168,
     "sports": [
       "efootball"
     ],
@@ -95,11 +95,11 @@
   },
   "shared_ticket_drawer_status": "READY",
   "provider": "Cloudflare Pages",
-  "source_commit": "c1a1abda50df78aed469d76e95dd3cb63635803c",
-  "verified_at": "2026-12-24T03:04:53.703299+00:00",
+  "source_commit": "449bb932bc24135f8bfc357d229da11aa36048b1",
+  "verified_at": "2026-12-24T03:22:30.300753+00:00",
   "live_virtual_feed": {
     "endpoint": "/api/sportybet-virtual",
-    "verified_at": "2026-12-24T03:04:43.479Z",
+    "verified_at": "2026-12-24T03:22:23.946Z",
     "status": "LIVE",
     "events_count": 30,
     "product_counts": {
@@ -110,26 +110,26 @@
       "efootball_live": {
         "status": "LIVE",
         "events": 5,
-        "latency_ms": 370,
+        "latency_ms": 416,
+        "endpoint": "/api/ng/factsCenter/wapConfigurableIndexLiveEvents"
+      },
+      "vfootball_live": {
+        "status": "LIVE",
+        "events": 5,
+        "latency_ms": 587,
         "endpoint": "/api/ng/factsCenter/wapConfigurableIndexLiveEvents"
       },
       "vfootball": {
         "status": "LIVE",
         "events": 10,
-        "latency_ms": 561
-      },
-      "vfootball_live": {
-        "status": "LIVE",
-        "events": 5,
-        "latency_ms": 562,
-        "endpoint": "/api/ng/factsCenter/wapConfigurableIndexLiveEvents"
+        "latency_ms": 1029
       },
       "efootball": {
         "status": "LIVE",
         "events": 10,
         "attempts": 2,
         "retried": true,
-        "latency_ms": 987,
+        "latency_ms": 1283,
         "endpoint": "/api/ng/factsCenter/wapConfigurableUpcomingEvents",
         "primary_endpoint": "/api/ng/factsCenter/pcUpcomingEvents",
         "fallback_attempted": true,
@@ -140,16 +140,40 @@
     "errors": []
   },
   "booking_api": {
-    "verified_at": "2026-12-24T03:04:38.926Z",
-    "status": "FAIL",
-    "http_status": 503,
-    "ok": false,
-    "batch_id": "DESK-BATCH-01",
+    "verified_at": "2026-12-24T03:22:10.667Z",
+    "status": "VOLATILE_MARKET",
+    "http_status": 409,
+    "ok": true,
+    "batch_id": "DESK-BATCH-03",
     "selection_count": 2,
     "booking_code_available": false,
-    "error": null,
-    "message": null,
-    "volatile_market": false
+    "error": "EFOOTBALL_SLIP_REJECTED_PARTIAL",
+    "message": "At least one eFootball leg failed current SportyBet validation. No share code was created. Refresh the whole ticket and add the current qualified selections again.",
+    "volatile_market": true,
+    "validation": [
+      {
+        "event_id": "sr:match:BAaKcW1VwfdyYVZxcDAkTMA",
+        "sport": "virtual",
+        "match": "B Dortmund (Virtual_12) vs Leipzig (Virtual_13)",
+        "market": "virtual_total",
+        "pick": "B Dortmund (Virtual_12) vs Leipzig (Virtual_13) \u2014 O/U over 1.5",
+        "line": 1.5,
+        "ok": false,
+        "excluded": true,
+        "reason": "Event is no longer present in SportyBet current catalogue."
+      },
+      {
+        "event_id": "sr:match:BAaKjOgg8dx6yRVLW51|2EA",
+        "sport": "virtual",
+        "match": "Real Madrid (Nemo) vs Liverpool (Kostolom89)",
+        "market": "virtual_total",
+        "pick": "Real Madrid (Nemo) vs Liverpool (Kostolom89) \u2014 O/U under 5.5",
+        "line": 5.5,
+        "ok": false,
+        "excluded": true,
+        "reason": "Event is no longer present in SportyBet current catalogue."
+      }
+    ]
   },
   "nba_ticket_gate_probe_status": "NOT_RECORDED",
   "nba_ticket_gate_probe": {},
@@ -160,7 +184,7 @@
     "live_virtual_proxy",
     "virtual_lab_live_snapshot",
     "live_production_data",
-    "booking_api_post_not_verified",
+    "booking_api_post",
     "qualified_best_live_quote_diagnostic_incomplete",
     "nba_ticket_gate_probe_not_verified",
     "qualified_alternatives_live"
