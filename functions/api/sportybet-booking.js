@@ -10,7 +10,7 @@ const JSON_HEADERS = {
 
 // Returned with every JSON response so production probes can identify the
 // exact fixture resolver version that is serving manual booking validation.
-const BOOKING_FIXTURE_MATCHER_VERSION = 'sportybet-alias-v1';
+const BOOKING_FIXTURE_MATCHER_VERSION = 'sportybet-alias-v2';
 
 const ORIGIN = 'https://www.sportybet.com';
 const SPORTYBET_PROXY_ORIGIN = 'https://match-signal-sportybet-proxy.topboyasian.workers.dev';
@@ -1318,11 +1318,6 @@ async function handlePost(context) {
     // If an NBA totals leg is present, the shared slip must remain all-or-nothing.
     // Never surface a share code for a mixed or partially accepted NBA ticket.
     const hasBasketballLeg = legs.some(leg => String(leg?.sport || '').toLowerCase() === 'basketball');
-    const hasBasketballTotalsLeg = legs.some(leg =>
-      String(leg?.sport || '').toLowerCase() === 'basketball' &&
-      String(leg?.market || '').toLowerCase() === 'total' &&
-      String(leg?.market_id || '') === '225'
-    );
     const hasEfootballLeg = legs.some(leg => productForLeg(leg) === 'efootball');
     // Manual selections can be scheduled beyond the feed's seven-day default.
     // Keep the lookup bounded by SportyBet's supported 30-day catalogue window.
@@ -1343,10 +1338,9 @@ async function handlePost(context) {
         return { response: json({ ok: false, error: 'NBA_RELEASE_EVIDENCE_UNAVAILABLE', booking_code_withheld: true, message: 'NBA release evidence could not be verified. No NBA share code was requested.' }, 503) };
       }
     }
-    // Automated Builder basketball tickets remain NBA-only and must pass the gate
-    // before provider lookups. For manual market-225 totals, first resolve the
-    // actual SportyBet tournament so youth/international basketball is never
-    // incorrectly treated as NBA, while NBA totals remain fail-closed.
+    // Automated Builder basketball picks remain behind the independent NBA release gate.
+    // User-created manual tickets are not model-release decisions: validate every leg
+    // against SportyBet's current event, market, exact line, and live prices below.
     if (!manualMode && hasBasketballLeg) {
       const gate = await requireNbaReleaseGate();
       if (gate.response) return gate.response;
@@ -1490,47 +1484,9 @@ async function handlePost(context) {
     for (const [id, event] of tennisEvents) found.set(id, event);
     for (const [id, event] of basketballEvents) found.set(id, event);
 
-    function isNbaTournamentEvent(event) {
-      const id = String(event?.tournament_id || event?.tournamentId || '').trim().toLowerCase();
-      if (id === 'sr:tournament:132') return true;
-      const name = String(event?.tournament || event?.competition || '').trim();
-      return /^nba(?:\b|\s|[-(])/i.test(name) || /national basketball association/i.test(name);
-    }
-    function eventForManualLeg(leg) {
-      const ids = [leg?.sportybet_event_id, leg?.event_id].map(v => String(v || '').trim()).filter(Boolean);
-      for (const id of ids) {
-        if (found.has(id)) return found.get(id);
-      }
-      return [...found.values()].find(event => targetFixtureMatches(leg, event)) || null;
-    }
-    const manualBasketballTotalsLegs = legs.filter(leg =>
-      String(leg?.sport || '').toLowerCase() === 'basketball' &&
-      String(leg?.market || '').toLowerCase() === 'total' &&
-      String(leg?.market_id || '') === '225'
-    );
-    const unresolvedCompetitionLeg = manualMode && manualBasketballTotalsLegs.some(leg => {
-      const event = eventForManualLeg(leg);
-      if (!event) return false; // Final exact-event validation rejects a missing fixture below.
-      return !String(event?.tournament_id || event?.tournamentId || '').trim() &&
-        !String(event?.tournament || event?.competition || '').trim();
-    });
-    if (unresolvedCompetitionLeg) {
-      return json({
-        ok: false,
-        error: 'BASKETBALL_TOURNAMENT_UNVERIFIED',
-        booking_code_withheld: true,
-        message: 'SportyBet did not identify the competition for this full-game total. Refresh the fixture; no share code was requested.'
-      }, 409);
-    }
-    const manualNbaTotalsPresent = manualMode && hasBasketballTotalsLeg && manualBasketballTotalsLegs.some(leg => {
-      const event = eventForManualLeg(leg);
-      return Boolean(event && isNbaTournamentEvent(event));
-    });
-    if (manualNbaTotalsPresent && !nbaReleaseContext) {
-      const gate = await requireNbaReleaseGate();
-      if (gate.response) return gate.response;
-      nbaReleaseContext = gate.context;
-    }
+    // Manual Basketball selections, including NBA market 225 totals, are resolved
+    // by the same exact current-market/live-price validation as other manual sports.
+    // The model-release gate above remains mandatory for automated Builder tickets.
 
     const selections = [];
     const validation = [];
