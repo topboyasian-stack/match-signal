@@ -261,6 +261,28 @@ jobs:
                     model_qualified:false,_odds:Number(over.odds),_quote_age_seconds:Math.round((now-fetchedAt)/1000),_candidate_source:'sportybet-basketball-feed'
                   };
                 }
+                // If the full-game total is not open on this event, try the exact
+                // two-way Basketball winner market before declaring the sport unavailable.
+                for (const market of (Array.isArray(event?.markets) ? event.markets : [])) {
+                  if (String(market?.id || '') !== '219' || !marketOpen(market)) continue;
+                  const outcomes = outcomesOf(market);
+                  const norm = value => String(value || '').trim().toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+                  const homeName = norm(event.home), awayName = norm(event.away);
+                  const activePrice = o => outcomeActive(o) && String(o?.id || '') && Number(o?.odds) > 1;
+                  const home = outcomes.find(o => activePrice(o) &&
+                    (norm(o?.name || o?.desc || o?.title) === homeName ||
+                     /^(home|1|p1|player 1)$/.test(norm(o?.name || o?.desc || o?.title))));
+                  const away = outcomes.find(o => activePrice(o) &&
+                    (norm(o?.name || o?.desc || o?.title) === awayName ||
+                     /^(away|2|p2|player 2)$/.test(norm(o?.name || o?.desc || o?.title))));
+                  if (!home || !away) continue;
+                  return {
+                    event_id:id,sportybet_event_id:id,sport:'basketball',market:'winner',pick:'p1',
+                    market_id:'219',start_time:new Date(startMs).toISOString(),
+                    player_1:String(event.home),player_2:String(event.away),match:String(event.home)+' vs '+String(event.away),
+                    model_qualified:false,_odds:Number(home.odds),_quote_age_seconds:Math.round((now-fetchedAt)/1000),_candidate_source:'sportybet-basketball-winner-feed'
+                  };
+                }
               }
               if (payload?.catalogue_page_has_more !== true) break;
             }
