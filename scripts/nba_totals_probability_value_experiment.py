@@ -4,6 +4,10 @@
 The score model is market-blind. Exact fresh market-225 prices are joined only
 after the predictive residual distribution has been calibrated. No betting or
 ticket release is authorized by this report.
+
+The published report fingerprints every source artifact. Its workflow must be
+triggered when any of those source artifacts changes; deployment must keep the
+fingerprint gate strict rather than publishing a stale report.
 """
 from __future__ import annotations
 
