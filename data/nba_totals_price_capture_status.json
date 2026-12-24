@@ -1,10 +1,10 @@
 {
-  "checked_at": "2026-12-24T11:37:30.079992+00:00",
+  "checked_at": "2026-12-24T11:51:58.489247+00:00",
   "prediction_source_sha256": "ca8d5ec439be0e888672f9f275186e61decd3f0c0d8ef5e7be9a308e08f3ef2d",
   "paper_only": true,
   "model_version": "nba-total-v5.1-pace-efficiency-calibrated",
   "source": "SportyBet Nigeria public NBA feed via Match Signal regional proxy",
-  "feed_error": null,
+  "feed_error": "page 2: SportyBet basketball feed returned no usable event-list response. /api/ng/factsCenter/pcUpcomingEvents marketId=1,18,10,29,11,26,36,14,60100,186,189,202,204,210,219: https://match-signal-sportybet-proxy.topboyasian.workers.dev: bizCode 19411 || https://www.sportybet.com: returned non-JSON data; /api/ng/factsCenter/pcUpcomingEvents marketId=225: https://match-signal-sportybet-proxy.topboyasian.workers.dev: bizCode 19411 || https://www.sportybet.com: returned non-JSON data; /api/ng/factsCenter/wapConfigurableUpcomingEvents marketId=default: https://match-signal-sportybet-proxy.topboyasian.workers.dev: bizCode 19411 || https://www.sportybet.com: returned non-JSON data; /api/ng/factsCenter/wapConfigurableUpcomingEvents marketId=225: https://match-signal-sportybet-proxy.topboyasian.workers.dev: bizCode 19411 || https://www.sportybet.com: returned non-JSON data",
   "feed_diagnostics": [
     {
       "collector_page_num": 1,
@@ -25,8 +25,8 @@
         "totalNum",
         "tournaments"
       ],
-      "upstream_total_events": 129,
-      "tournament_count": 23,
+      "upstream_total_events": 136,
+      "tournament_count": 21,
       "event_count": 100,
       "response_shape": "TOURNAMENTS_PRESENT"
     },
@@ -153,17 +153,58 @@
       "timeline_hours": 168,
       "source_origin": "https://match-signal-sportybet-proxy.topboyasian.workers.dev",
       "http_status": 200,
-      "biz_code": 10000,
+      "biz_code": 19411,
       "top_level_keys": [
         "bizCode",
-        "message",
-        "data"
+        "innerMsg",
+        "message"
       ],
       "data_keys": [],
       "upstream_total_events": null,
-      "tournament_count": 1,
-      "event_count": 10,
-      "response_shape": "FLAT_EVENT_ARRAY_PRESENT"
+      "tournament_count": 0,
+      "event_count": 0,
+      "response_shape": "TOURNAMENTS_FIELD_MISSING"
+    },
+    {
+      "collector_page_num": 2,
+      "endpoint": "/api/ng/factsCenter/wapConfigurableUpcomingEvents",
+      "market_id": null,
+      "page_num": 2,
+      "page_size": 100,
+      "timeline_hours": 168,
+      "source_origin": "https://www.sportybet.com",
+      "request_error": "returned non-JSON data"
+    },
+    {
+      "collector_page_num": 2,
+      "endpoint": "/api/ng/factsCenter/wapConfigurableUpcomingEvents",
+      "market_id": "225",
+      "page_num": 2,
+      "page_size": 100,
+      "timeline_hours": 168,
+      "source_origin": "https://match-signal-sportybet-proxy.topboyasian.workers.dev",
+      "http_status": 200,
+      "biz_code": 19411,
+      "top_level_keys": [
+        "bizCode",
+        "innerMsg",
+        "message"
+      ],
+      "data_keys": [],
+      "upstream_total_events": null,
+      "tournament_count": 0,
+      "event_count": 0,
+      "response_shape": "TOURNAMENTS_FIELD_MISSING"
+    },
+    {
+      "collector_page_num": 2,
+      "endpoint": "/api/ng/factsCenter/wapConfigurableUpcomingEvents",
+      "market_id": "225",
+      "page_num": 2,
+      "page_size": 100,
+      "timeline_hours": 168,
+      "source_origin": "https://www.sportybet.com",
+      "request_error": "returned non-JSON data"
     }
   ],
   "feed_events": 5,
@@ -195,7 +236,7 @@
           "start_time": "2026-12-25T17:00:00+00:00",
           "minutes_from_fixture": 0.0,
           "market_225_present": false,
-          "fetched_at": "2026-12-24T11:37:29.299Z"
+          "fetched_at": "2026-12-24T11:51:57.640Z"
         },
         {
           "event_id": "sr:match:73682658",
@@ -206,7 +247,7 @@
           "start_time": "2026-12-25T19:30:00+00:00",
           "minutes_from_fixture": 150.0,
           "market_225_present": false,
-          "fetched_at": "2026-12-24T11:37:29.299Z"
+          "fetched_at": "2026-12-24T11:51:57.640Z"
         }
       ]
     },
@@ -226,7 +267,7 @@
           "start_time": "2026-12-25T19:30:00+00:00",
           "minutes_from_fixture": 0.0,
           "market_225_present": false,
-          "fetched_at": "2026-12-24T11:37:29.299Z"
+          "fetched_at": "2026-12-24T11:51:57.640Z"
         },
         {
           "event_id": "sr:match:73682600",
@@ -237,7 +278,7 @@
           "start_time": "2026-12-25T17:00:00+00:00",
           "minutes_from_fixture": 150.0,
           "market_225_present": false,
-          "fetched_at": "2026-12-24T11:37:29.299Z"
+          "fetched_at": "2026-12-24T11:51:57.640Z"
         },
         {
           "event_id": "sr:match:73682660",
@@ -248,7 +289,7 @@
           "start_time": "2026-12-25T22:00:00+00:00",
           "minutes_from_fixture": 150.0,
           "market_225_present": false,
-          "fetched_at": "2026-12-24T11:37:29.299Z"
+          "fetched_at": "2026-12-24T11:51:57.640Z"
         }
       ]
     },
@@ -268,7 +309,7 @@
           "start_time": "2026-12-25T22:00:00+00:00",
           "minutes_from_fixture": 0.0,
           "market_225_present": false,
-          "fetched_at": "2026-12-24T11:37:29.299Z"
+          "fetched_at": "2026-12-24T11:51:57.640Z"
         },
         {
           "event_id": "sr:match:73682658",
@@ -279,7 +320,7 @@
           "start_time": "2026-12-25T19:30:00+00:00",
           "minutes_from_fixture": 150.0,
           "market_225_present": false,
-          "fetched_at": "2026-12-24T11:37:29.299Z"
+          "fetched_at": "2026-12-24T11:51:57.640Z"
         },
         {
           "event_id": "sr:match:73682664",
@@ -290,7 +331,7 @@
           "start_time": "2026-12-26T01:00:00+00:00",
           "minutes_from_fixture": 180.0,
           "market_225_present": false,
-          "fetched_at": "2026-12-24T11:37:29.299Z"
+          "fetched_at": "2026-12-24T11:51:57.640Z"
         }
       ]
     },
@@ -310,7 +351,7 @@
           "start_time": "2026-12-26T01:00:00+00:00",
           "minutes_from_fixture": 0.0,
           "market_225_present": false,
-          "fetched_at": "2026-12-24T11:37:29.299Z"
+          "fetched_at": "2026-12-24T11:51:57.640Z"
         },
         {
           "event_id": "sr:match:73682668",
@@ -321,7 +362,7 @@
           "start_time": "2026-12-26T03:30:00+00:00",
           "minutes_from_fixture": 150.0,
           "market_225_present": false,
-          "fetched_at": "2026-12-24T11:37:29.299Z"
+          "fetched_at": "2026-12-24T11:51:57.640Z"
         },
         {
           "event_id": "sr:match:73682660",
@@ -332,7 +373,7 @@
           "start_time": "2026-12-25T22:00:00+00:00",
           "minutes_from_fixture": 180.0,
           "market_225_present": false,
-          "fetched_at": "2026-12-24T11:37:29.299Z"
+          "fetched_at": "2026-12-24T11:51:57.640Z"
         }
       ]
     },
@@ -352,7 +393,7 @@
           "start_time": "2026-12-26T03:30:00+00:00",
           "minutes_from_fixture": 0.0,
           "market_225_present": false,
-          "fetched_at": "2026-12-24T11:37:29.299Z"
+          "fetched_at": "2026-12-24T11:51:57.640Z"
         },
         {
           "event_id": "sr:match:73682664",
@@ -363,7 +404,7 @@
           "start_time": "2026-12-26T01:00:00+00:00",
           "minutes_from_fixture": 150.0,
           "market_225_present": false,
-          "fetched_at": "2026-12-24T11:37:29.299Z"
+          "fetched_at": "2026-12-24T11:51:57.640Z"
         }
       ]
     },
