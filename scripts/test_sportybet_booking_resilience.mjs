@@ -33,6 +33,41 @@ try {
   await assert.rejects(()=>upstream('/api/ng/factsCenter/pcUpcomingEvents',{marketId:'225'}),
     error=>/returned HTML instead of JSON/.test(error.message)&&!/Unexpected token/.test(error.message));
 
+  // The current WAP catalogue can emit eventID, start_time_ms, object-valued
+  // homeTeam/awayTeam and marketList rather than the PC feed's normalized names.
+  // The booking validator must retain those records and resolve an exact total.
+  const aliasKickoff = Date.now() + 6 * 60 * 60 * 1000;
+  const aliasProviderId = 'sr:match:booking-alias-football';
+  const aliasPayload = {bizCode:10000,data:[{name:'Alias Football League',events:[{
+    eventID:aliasProviderId,
+    start_time_ms:aliasKickoff,
+    homeTeam:{name:'Alias Home FC'},
+    awayTeam:{name:'Alias Away FC'},
+    status:'Not start',
+    marketList:[{id:'18',desc:'Total Goals',specifier:'total=1.5',status:'0',outcomes:[
+      {id:'over-alias',desc:'Over 1.5',odds:1.8,isActive:1},
+      {id:'under-alias',desc:'Under 1.5',odds:2.0,isActive:1}
+    ]}]
+  }]}]};
+  globalThis.fetch=async()=>jsonResponse(aliasPayload);
+  const aliasLeg={
+    event_id:'espn:alias-football',sportybet_event_id:aliasProviderId,sport:'football',
+    market:'total',pick:'over',line:1.5,market_id:'18',
+    start_time:new Date(aliasKickoff).toISOString(),
+    player_1:'Alias Home FC',player_2:'Alias Away FC',match:'Alias Home FC vs Alias Away FC'
+  };
+  const aliasFound=await collectEvents({
+    sportId:'sr:sport:1',marketId:'1,18',timeline:168,pageSize:100,maxPages:1,
+    primaryPath:'/api/ng/factsCenter/wapConfigurableUpcomingEvents',
+    requestTimeoutMs:500,pageBatchSize:1
+  },new Set([aliasLeg.event_id,aliasLeg.sportybet_event_id]),[aliasLeg]);
+  assert.ok(aliasFound.has(aliasProviderId),'alternate WAP provider IDs must survive catalogue normalization');
+  assert.equal(aliasFound.get(aliasProviderId).homeTeamName,'Alias Home FC');
+  assert.equal(aliasFound.get(aliasProviderId).awayTeamName,'Alias Away FC');
+  assert.equal(aliasFound.get(aliasProviderId).estimateStartTime,aliasKickoff);
+  assert.ok(aliasFound.get(aliasProviderId).markets.some(m=>String(m.id)==='18'),
+    'marketList must normalize to the exact current market array');
+
   const basketballKickoff = Date.now() + 3600000;
   const sportPayload={bizCode:10000,data:[{
     eventId:'sr:match:booking-feed-test',tournamentId:'sr:tournament:132',homeTeamName:'Fixture Home',awayTeamName:'Fixture Away',estimateStartTime:basketballKickoff,matchStatus:'Not start',
@@ -840,7 +875,7 @@ try {
   const directPayload = await directResponse.json();
   assert.equal(directResponse.status,200,JSON.stringify(directPayload));
   assert.equal(directPayload.booking_code,'DIRECT-EVENT-ALIAS-LOOKUP-OK');
-  assert.equal(directPayload.fixture_matcher_version,'sportybet-alias-v4');
+  assert.equal(directPayload.fixture_matcher_version,'sportybet-alias-v5');
   assert.equal(directPayload.selection_count,2);
   assert.deepEqual(directLookups.sort(),[
     'sr:match:direct-man-utd-psg','sr:match:direct-west-ham-wolves'
@@ -926,7 +961,7 @@ try {
   const directVirtualPayload = await directVirtualResponse.json();
   assert.equal(directVirtualResponse.status,200,JSON.stringify(directVirtualPayload));
   assert.equal(directVirtualPayload.booking_code,'EFOOTBALL-VIRTUAL-TOTAL-DIRECT-LOOKUP-OK');
-  assert.equal(directVirtualPayload.fixture_matcher_version,'sportybet-alias-v4');
+  assert.equal(directVirtualPayload.fixture_matcher_version,'sportybet-alias-v5');
   assert.equal(directVirtualPayload.selection_count,2);
   assert.deepEqual(directVirtualCalls.map(item=>item.eventId).sort(),[
     'sr:match:direct-gt-bayern-inter','sr:match:direct-gt-psg-real'
@@ -1002,7 +1037,7 @@ try {
   assert.equal(aliasResponse.status,200,JSON.stringify(aliasPayload));
   assert.equal(aliasPayload.booking_code,'FOOTBALL-DISPLAY-ALIAS-RECOVERY-OK');
   assert.equal(aliasPayload.selection_count,2);
-  assert.equal(aliasPayload.fixture_matcher_version,'sportybet-alias-v4');
+  assert.equal(aliasPayload.fixture_matcher_version,'sportybet-alias-v5');
   assert.deepEqual(aliasPayload.selections.map(row=>row.resolved_event_id),[
     'sr:match:current-man-utd-psg','sr:match:current-west-ham-wolves'
   ]);
@@ -1065,7 +1100,7 @@ try {
   assert.equal(tennisAliasResponse.status,200,JSON.stringify(tennisAliasPayload));
   assert.equal(tennisAliasPayload.booking_code,'TENNIS-SURNAME-FIRST-ALIAS-OK');
   assert.equal(tennisAliasPayload.selection_count,2);
-  assert.equal(tennisAliasPayload.fixture_matcher_version,'sportybet-alias-v4');
+  assert.equal(tennisAliasPayload.fixture_matcher_version,'sportybet-alias-v5');
   assert.deepEqual(tennisAliasPayload.selections.map(row=>row.resolved_event_id),[
     'sr:match:current-djokovic-sinner','sr:match:current-sabalenka-gauff'
   ]);
@@ -1133,7 +1168,7 @@ try {
   assert.equal(virtualAliasResponse.status,200,JSON.stringify(virtualAliasPayload));
   assert.equal(virtualAliasPayload.booking_code,'EFOOTBALL-ALIAS-AND-NEW-ID-OK');
   assert.equal(virtualAliasPayload.selection_count,2);
-  assert.equal(virtualAliasPayload.fixture_matcher_version,'sportybet-alias-v4');
+  assert.equal(virtualAliasPayload.fixture_matcher_version,'sportybet-alias-v5');
   const virtualAliasValidation = virtualAliasPayload.selections.find(
     row=>row.event_id===virtualAliasLeg.event_id
   );
