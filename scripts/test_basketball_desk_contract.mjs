@@ -103,13 +103,14 @@ assert.ok(liveBasketballFeed.includes("allTournaments=String(u.searchParams.get(
   liveBasketballFeed.includes("attempts.push(await fetchCatalogue(requests[1]))") &&
   !liveBasketballFeed.includes("attempts=await Promise.all(requests.map"),
   "Basketball feed must expose all-tournament mode and request exact market 225 without the previous parallel upstream burst.");
-assert.ok(sharedBooking.includes("&all=true") &&
+assert.ok(sharedBooking.includes("const url = new URL('/api/sportybet-basketball?all=true&pageSize=100&pageNum='") &&
+  sharedBooking.includes("payload?.stale === true") &&
+  sharedBooking.includes("quote_freshness === 'STALE_FALLBACK'") &&
   !sharedBooking.includes("function isNbaTournamentEvent") &&
   !sharedBooking.includes("manualNbaTotalsPresent && !nbaReleaseContext") &&
   sharedBooking.includes("if (!manualMode && hasBasketballLeg)") &&
-  sharedBooking.includes("15 * 60 * 1000") &&
   sharedBooking.includes("findBasketballSelection"),
-  "Manual Basketball tickets must use exact current SportyBet markets and fresh prices; automated Builder Basketball stays behind the strict NBA release gate.");
+  "Manual Basketball tickets must reuse the freshly observed provider-feed cache key and reject stale snapshots; automated Builder Basketball stays behind the strict NBA release gate.");
 assert.ok(sharedTicketDrawer.includes("if(item.sport==='basketball')return item.market==='winner'") &&
   sharedTicketDrawer.includes("String(item.market_id||'')==='219'"),
   "The shared ticket drawer must retain manual NBA market-219 winner legs on reload.");
