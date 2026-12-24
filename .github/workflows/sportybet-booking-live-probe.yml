@@ -16,7 +16,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: sportybet-manual-booking-live-probe-v3
+  group: sportybet-manual-booking-live-probe-v4
   cancel-in-progress: false
 
 jobs:
@@ -24,7 +24,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - name: Validate production manual ticket path against two fresh upcoming eFootball fixtures
+      - name: Validate production mixed-sport ticket path against live SportyBet markets
         env:
           MATCH_SIGNAL_ORIGIN: https://match-signal.pages.dev
         run: |
@@ -142,14 +142,33 @@ jobs:
             }
             return null;
           };
+          const rawSportDiagnostics = [];
           const rawSportLeg = async (sportId, sport, marketIds, plans) => {
-            for (let pageNum=1; pageNum<=4; pageNum++) {
-              const payload = await getJson(origin+'/api/sportybet?sportId='+encodeURIComponent(sportId)+'&marketId='+encodeURIComponent(marketIds)+'&pageSize=100&pageNum='+pageNum+'&timeline=168&_t='+Date.now());
+            const proxy = 'https://match-signal-sportybet-proxy.topboyasian.workers.dev';
+            for (let pageNum=1; pageNum<=8; pageNum++) {
+              const params = new URLSearchParams({
+                sportId, marketId:marketIds, pageSize:'100', pageNum:String(pageNum),
+                todayGames:'false', timeline:'720', _t:String(Date.now())
+              });
+              const payload = await getJson(proxy+'/api/ng/factsCenter/pcUpcomingEvents?'+params.toString());
+              const rows = rawEvents(payload);
+              rawSportDiagnostics.push({
+                sport, sport_id:sportId, page:pageNum,
+                bizCode:payload?.bizCode ?? null,
+                tournament_count:rawTournaments(payload).length,
+                event_count:rows.length,
+                sample:rows.slice(0,2).map(({t,event})=>({
+                  id:rawEventId(event),start:event?.estimateStartTime??event?.startTime??null,
+                  home:participants(event).home,away:participants(event).away,
+                  markets:(Array.isArray(event?.markets)?event.markets:Array.isArray(event?.marketList)?event.marketList:[]).map(m=>String(m?.id??m?.marketId??'')).slice(0,12),
+                  tournament:String(t?.name||'')
+                }))
+              });
               for (const plan of plans) {
-                const candidate = rawLegForMarket(rawEvents(payload),sport,plan.marketId,plan.kind);
+                const candidate = rawLegForMarket(rows,sport,plan.marketId,plan.kind);
                 if (candidate) return candidate;
               }
-              if (rawTournaments(payload).length === 0) break;
+              if (rows.length === 0 || rawTournaments(payload).length === 0) break;
             }
             return null;
           };
@@ -208,14 +227,14 @@ jobs:
             if (efootballLeg) break;
           }
           const [footballLeg, tennisLeg, bballLeg] = await Promise.all([
-            rawSportLeg('sr:sport:1','football','1,18', [{marketId:'18',kind:'total'},{marketId:'1',kind:'winner'}]),
-            rawSportLeg('sr:sport:5','tennis','18,189,186,202,210', [{marketId:'189',kind:'total'},{marketId:'186',kind:'winner'},{marketId:'210',kind:'winner'}]),
+            rawSportLeg('sr:sport:1','football','1,18,10,29,11,26,36,14,60100,186,189,202,204,210,219', [{marketId:'18',kind:'total'},{marketId:'1',kind:'winner'}]),
+            rawSportLeg('sr:sport:5','tennis','1,18,10,29,11,26,36,14,60100,186,189,202,204,210,219', [{marketId:'189',kind:'total'},{marketId:'186',kind:'winner'},{marketId:'210',kind:'winner'}]),
             basketballLeg()
           ]);
           const selected = [footballLeg,tennisLeg,bballLeg,efootballLeg].filter(Boolean);
           const missingSports = ['football','tennis','basketball','efootball'].filter(sport=>!selected.some(leg=>leg.sport===sport));
           if (missingSports.length) {
-            throw new Error('No safe live ticket was sent: the current SportyBet feeds did not supply open exact-market fixtures for '+missingSports.join(', ')+'. Present supported sports: '+selected.map(x=>x.sport+' '+x.match).join('; '));
+            throw new Error('No safe live ticket was sent: the current SportyBet feeds did not supply open exact-market fixtures for '+missingSports.join(', ')+'. Present supported sports: '+selected.map(x=>x.sport+' '+x.match).join('; ')+'. Raw regional feed diagnostics: '+JSON.stringify(rawSportDiagnostics).slice(0,5000));
           }
           const eventIds = selected.map(x=>x.sportybet_event_id);
           if (new Set(eventIds).size !== 4 || eventIds.some(x=>!x)) throw new Error('Unable to build a four-sport ticket with four distinct provider event IDs. No booking request was sent.');
