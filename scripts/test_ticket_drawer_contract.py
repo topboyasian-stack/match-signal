@@ -83,8 +83,10 @@ def main():
             "Every manual sport must use the same all-or-nothing pre-validation and provider-acceptance contract")
     require("MANUAL PICK — model qualification not claimed; live recheck required" in drawer,
             "Manual selections must remain clearly labelled and live-rechecked")
-    require("hasBasketballTotalsLeg" in api and "NBA_RELEASE_GATE_LOCKED" in api,
-            "Manual NBA market-225 totals must be blocked by the independent release gate until evidence qualifies")
+    require("NBA_RELEASE_GATE_LOCKED" in api and "if (!manualMode && hasBasketballLeg)" in api and
+            "if (manualNbaTotalsPresent && !nbaReleaseContext)" not in api and
+            "function isNbaTournamentEvent(event)" not in api,
+            "Only automated Basketball Builder tickets use the NBA release gate; manual Basketball tickets must validate exact live SportyBet markets")
     require("manual_selections" in drawer and "/api/sportybet-booking" in drawer,
             "The shared ticket must submit all selections through the root-relative common revalidation API")
     require("AbortSignal.timeout(26000)" in drawer and "Your ticket is still saved; no code is assumed to exist." in drawer,
@@ -183,13 +185,12 @@ def main():
             "!leg.sportybet_event_id" in api and "NBA_RELEASE_GATE_LOCKED" in api and
             "nbaTotalTicketLegQualified" in api and
             "if (!manualMode && hasBasketballLeg)" in api and
-            "if (manualNbaTotalsPresent && !nbaReleaseContext)" in api and
-            "function isNbaTournamentEvent(event)" in api and
-            "BASKETBALL_TOURNAMENT_UNVERIFIED" in api and
+            "if (manualNbaTotalsPresent && !nbaReleaseContext)" not in api and
+            "function isNbaTournamentEvent(event)" not in api and
             "nbaTotalsReleaseQualified(context.evidence, context.probability, context.sourceEvidenceFresh === true)" in api and
             "const expectedMarket = isWinner ? '219' : '225'" in api and
             "15 * 60 * 1000" in api,
-            "Automated basketball tickets and provider-verified NBA market-225 totals require the full release gate; non-NBA totals require identified tournament metadata and exact current market validation, while manual market-219 winners remain separate")
+            "Automated Basketball Builder picks keep the NBA release gate; manual tickets across all sports rely on exact current event, market, line, participant, and live-price validation")
     require("payload?.stale === true" in api and
             "quote_freshness === 'STALE_FALLBACK'" in api and
             "cached market data is research-only" in api,
