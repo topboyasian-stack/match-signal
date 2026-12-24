@@ -67,60 +67,161 @@ jobs:
           }
           console.log('Confirmed deployed booking API version: ' + observedBookingVersion);
           const now = Date.now();
-          const feed = await getJson(origin+'/api/sportybet-virtual?pageSize=100&pageNum=1&timeline=168&sources=efootball&_t='+now);
-          if (feed?.ok !== true || !Array.isArray(feed.events)) throw new Error('Live eFootball feed is not healthy: '+JSON.stringify({ok:feed?.ok,status:feed?.status,errors:feed?.errors}));
-          const rows = [];
-          for (const event of feed.events) {
+          const futureKickoff = value => {
+            const raw = value ?? '';
+            const n = typeof raw === 'number' ? raw : Number(String(raw).trim());
+            const ms = Number.isFinite(n) && n > 0 ? (n < 100000000000 ? n * 1000 : n) : Date.parse(String(raw));
+            return Number.isFinite(ms) && ms > now + 120000 && ms < now + 30 * 24 * 60 * 60 * 1000 ? ms : null;
+          };
+          const fieldName = value => {
+            if (typeof value === 'string') return value.trim();
+            if (value && typeof value === 'object') return String(value.name || value.teamName || value.displayName || value.shortName || value.desc || value.title || '').trim();
+            return '';
+          };
+          const rawTournaments = payload => {
+            const data = payload?.data;
+            if (Array.isArray(data?.tournaments)) return data.tournaments;
+            if (Array.isArray(data)) return data.some(x => Array.isArray(x?.events)) ? data : [{events:data}];
+            if (Array.isArray(data?.events)) return [{name:String(data?.name || ''),events:data.events}];
+            return [];
+          };
+          const rawEvents = payload => rawTournaments(payload).flatMap(t => (Array.isArray(t?.events) ? t.events : []).map(event => ({t,event})));
+          const rawEventId = e => String(e?.eventId || e?.eventID || e?.event_id || e?.id || e?.matchId || '').trim();
+          const rawStart = e => futureKickoff(e?.estimateStartTime ?? e?.startTime ?? e?.start_time_ms ?? e?.start_time ?? e?.kickoffTime ?? e?.beginTime ?? e?.eventDate ?? e?.date);
+          const participants = e => ({
+            home: fieldName(e?.homeTeamName) || fieldName(e?.homePlayerName) || fieldName(e?.homeParticipant) || fieldName(e?.homePlayer) || fieldName(e?.homeTeam) || fieldName(e?.home) || fieldName(e?.homeName) || fieldName(e?.competitors?.find?.(x=>x?.homeAway==='home')?.team) || fieldName(e?.competitors?.find?.(x=>x?.homeAway==='home')),
+            away: fieldName(e?.awayTeamName) || fieldName(e?.awayPlayerName) || fieldName(e?.awayParticipant) || fieldName(e?.awayPlayer) || fieldName(e?.awayTeam) || fieldName(e?.away) || fieldName(e?.awayName) || fieldName(e?.competitors?.find?.(x=>x?.homeAway==='away')?.team) || fieldName(e?.competitors?.find?.(x=>x?.homeAway==='away'))
+          });
+          const marketOpen = m => {
+            const status = String(m?.status ?? '').trim().toLowerCase();
+            return !/suspend|closed|inactive|settled|unavailable|stop|locked/i.test(status) && (!/^\d+$/.test(status) || status === '0');
+          };
+          const outcomesOf = m => Array.isArray(m?.outcomes) ? m.outcomes : [];
+          const outcomeActive = o => o?.isActive == null ? o?.active !== false : (o.isActive === true || Number(o.isActive) === 1);
+          const getLine = m => {
+            const text = [m?.specifier,m?.specifiers,m?.marketSpecifier,m?.desc,m?.name,m?.title,m?.line].map(x=>String(x ?? '')).join(' ');
+            const match = text.match(/(?:^|[|,;\s&])(?:total|line)\s*=\s*(-?\d+(?:\.\d+)?)(?=$|[|,;\s&])/i)
+              || text.match(/(?:total|over\s*\/?\s*under|over|under)[^0-9]{0,10}(\d+(?:\.\d+)?)/i)
+              || (m?.line != null && Number.isFinite(Number(m.line)) ? [String(m.line),String(m.line)] : null);
+            return match ? Number(match[1]) : null;
+          };
+          const rawLegForMarket = (rows, sport, marketId, kind) => {
+            for (const {event:e} of rows) {
+              const id = rawEventId(e), startMs = rawStart(e), pair = participants(e);
+              if (!id || !startMs || !pair.home || !pair.away || pair.home === pair.away) continue;
+              const markets = Array.isArray(e?.markets) ? e.markets : Array.isArray(e?.marketList) ? e.marketList : Array.isArray(e?.eventMarkets) ? e.eventMarkets : [];
+              for (const market of markets) {
+                if (String(market?.id ?? market?.marketId ?? '') !== String(marketId) || !marketOpen(market)) continue;
+                const outcomes = outcomesOf(market);
+                let pick = 'over', line = null, outcome = null, marketType = kind;
+                if (kind === 'total') {
+                  line = getLine(market);
+                  if (!Number.isFinite(line) || line <= 0) continue;
+                  outcome = outcomes.find(o => outcomeActive(o) && /\bover\b/i.test(String(o?.desc || o?.name || o?.title || '')) && String(o?.id || o?.outcomeId || '') && Number(o?.odds) > 1);
+                  if (!outcome) continue;
+                } else {
+                  const label = o => String(o?.desc || o?.name || o?.title || '').trim().toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+                  outcome = outcomes.find(o => {
+                    const n = label(o);
+                    return outcomeActive(o) && String(o?.id || o?.outcomeId || '') && Number(o?.odds) > 1 &&
+                      (n === label(pair.home) || /^(home|1|p1|player 1)$/.test(n));
+                  });
+                  if (!outcome) continue;
+                  pick = 'p1';
+                }
+                const marketSpecifier = [market?.specifier,market?.specifiers,market?.marketSpecifier].find(x => typeof x === 'string' && x.trim()) || '';
+                return {
+                  event_id:id,sportybet_event_id:id,sport,market:marketType,pick,
+                  ...(kind === 'total' ? {line} : {}),
+                  market_id:String(marketId),start_time:new Date(startMs).toISOString(),
+                  player_1:pair.home,player_2:pair.away,match:pair.home+' vs '+pair.away,
+                  model_qualified:false,_odds:Number(outcome.odds),_last_change:now,
+                  _market_specifier:marketSpecifier
+                };
+              }
+            }
+            return null;
+          };
+          const rawSportLeg = async (sportId, sport, marketIds, plans) => {
+            for (let pageNum=1; pageNum<=4; pageNum++) {
+              const payload = await getJson(origin+'/api/sportybet?sportId='+encodeURIComponent(sportId)+'&marketId='+encodeURIComponent(marketIds)+'&pageSize=100&pageNum='+pageNum+'&timeline=168&_t='+Date.now());
+              for (const plan of plans) {
+                const candidate = rawLegForMarket(rawEvents(payload),sport,plan.marketId,plan.kind);
+                if (candidate) return candidate;
+              }
+              if (rawTournaments(payload).length === 0) break;
+            }
+            return null;
+          };
+          const basketballLeg = async () => {
+            for (let pageNum=1; pageNum<=4; pageNum++) {
+              const payload = await getJson(origin+'/api/sportybet-basketball?all=true&pageSize=100&pageNum='+pageNum+'&timeline=168&_t='+Date.now());
+              if (payload?.stale === true || payload?.quote_freshness === 'STALE_FALLBACK') continue;
+              for (const event of (Array.isArray(payload?.events) ? payload.events : [])) {
+                const startMs = futureKickoff(event?.start_time), id = String(event?.event_id || '').trim();
+                if (!startMs || !id || !event?.home || !event?.away) continue;
+                const fetchedAt = Date.parse(String(event?.fetched_at || payload?.fetched_at || ''));
+                if (!Number.isFinite(fetchedAt) || fetchedAt > now + 120000 || now - fetchedAt > 15 * 60 * 1000 || fetchedAt >= startMs) continue;
+                for (const market of (Array.isArray(event?.markets) ? event.markets : [])) {
+                  if (String(market?.id || '') !== '225' || !marketOpen(market)) continue;
+                  const line = getLine(market);
+                  if (!Number.isFinite(line) || line < 100 || line > 300) continue;
+                  const outcomes = outcomesOf(market);
+                  const over = outcomes.find(o => outcomeActive(o) && /\bover\b/i.test(String(o?.name || o?.desc || '')) && String(o?.id || '') && Number(o?.odds) > 1);
+                  const under = outcomes.find(o => outcomeActive(o) && /\bunder\b/i.test(String(o?.name || o?.desc || '')) && String(o?.id || '') && Number(o?.odds) > 1);
+                  if (!over || !under) continue;
+                  return {
+                    event_id:id,sportybet_event_id:id,sport:'basketball',market:'total',pick:'over',line,
+                    market_id:'225',start_time:new Date(startMs).toISOString(),
+                    player_1:String(event.home),player_2:String(event.away),match:String(event.home)+' vs '+String(event.away),
+                    model_qualified:false,_odds:Number(over.odds),_last_change:fetchedAt
+                  };
+                }
+              }
+              if (payload?.catalogue_page_has_more !== true) break;
+            }
+            return null;
+          };
+          const eFootballFeed = await getJson(origin+'/api/sportybet-virtual?pageSize=100&pageNum=1&timeline=168&sources=efootball&_t='+Date.now());
+          if (eFootballFeed?.ok !== true || !Array.isArray(eFootballFeed.events)) throw new Error('Live eFootball feed is not healthy: '+JSON.stringify({ok:eFootballFeed?.ok,status:eFootballFeed?.status,errors:eFootballFeed?.errors}));
+          let efootballLeg = null;
+          for (const event of eFootballFeed.events) {
             if (String(event?.source||'').toLowerCase() !== 'efootball') continue;
-            const start = Number(event?.start_time_ms || 0);
-            if (!Number.isFinite(start) || start <= now + 120000) continue;
-            const markets = Array.isArray(event?.markets) ? event.markets : [];
-            for (const market of markets) {
-              const marketId = String(market?.id || '');
-              if (!['18','189'].includes(marketId)) continue;
-              const spec = String(market?.specifier || '');
-              const m = spec.match(/(?:^|[|,;\s&])(?:total|line)\s*=\s*(-?\d+(?:\.\d+)?)(?=$|[|,;\s&])/i);
-              const line = m ? Number(m[1]) : Number(market?.line);
-              if (!Number.isFinite(line) || line <= 0) continue;
-              const changed = Number(market?.lastOddsChangeTime || 0);
-              if (!Number.isFinite(changed) || changed <= 0 || changed > now + 120000 || now - changed > 15*60*1000) continue;
-              if (market?.status != null && String(market.status) !== '0') continue;
-              const outcomes = Array.isArray(market?.outcomes) ? market.outcomes : [];
-              const outcome = outcomes.find(o => /\bover\b/i.test(String(o?.name||o?.desc||'')) && o?.active !== false && Number(o?.odds) > 1 && Number.isFinite(Number(o?.odds)));
+            const start = futureKickoff(event?.start_time_ms || event?.start_time);
+            if (!start) continue;
+            for (const market of (Array.isArray(event?.markets) ? event.markets : [])) {
+              const marketId=String(market?.id||'');
+              if (!['18','189'].includes(marketId) || !marketOpen(market)) continue;
+              const line=getLine(market),changed=Number(market?.lastOddsChangeTime||0);
+              if (!Number.isFinite(line) || line<=0 || !Number.isFinite(changed) || changed<=0 || changed>now+120000 || now-changed>15*60*1000) continue;
+              const outcome=outcomesOf(market).find(o=>outcomeActive(o)&&/\bover\b/i.test(String(o?.name||o?.desc||''))&&Number(o?.odds)>1&&String(o?.id||''));
               if (!outcome) continue;
-              rows.push({
-                event_id:String(event.event_id||''),
-                sportybet_event_id:String(event.event_id||''),
-                sport:'efootball',
-                product:String(event.product||'efootball_gt'),
-                market:'total',
-                pick:'over',
-                line,
-                market_id:marketId,
-                start_time:new Date(start).toISOString(),
-                player_1:String(event.team_1||''),
-                player_2:String(event.team_2||''),
-                match:String(event.team_1||'')+' vs '+String(event.team_2||''),
-                model_qualified:false,
-                _odds:Number(outcome.odds),
-                _last_change:changed
-              });
+              efootballLeg={
+                event_id:String(event.event_id||''),sportybet_event_id:String(event.event_id||''),sport:'efootball',
+                product:String(event.product||'efootball_gt'),market:'total',pick:'over',line,market_id:marketId,
+                start_time:new Date(start).toISOString(),player_1:String(event.team_1||''),player_2:String(event.team_2||''),
+                match:String(event.team_1||'')+' vs '+String(event.team_2||''),model_qualified:false,
+                _odds:Number(outcome.odds),_last_change:changed
+              };
               break;
             }
-            if (rows.length >= 8) break;
+            if (efootballLeg) break;
           }
-          const selected = [];
-          const ids = new Set();
-          for (const row of rows.sort((a,b)=>Date.parse(a.start_time)-Date.parse(b.start_time))) {
-            if (!row.event_id || ids.has(row.event_id) || !row.player_1 || !row.player_2) continue;
-            ids.add(row.event_id);
-            selected.push(row);
-            if (selected.length === 2) break;
+          const [footballLeg, tennisLeg, bballLeg] = await Promise.all([
+            rawSportLeg('sr:sport:1','football','1,18', [{marketId:'18',kind:'total'},{marketId:'1',kind:'winner'}]),
+            rawSportLeg('sr:sport:5','tennis','18,189,186,202,210', [{marketId:'189',kind:'total'},{marketId:'186',kind:'winner'},{marketId:'210',kind:'winner'}]),
+            basketballLeg()
+          ]);
+          const selected = [footballLeg,tennisLeg,bballLeg,efootballLeg].filter(Boolean);
+          const missingSports = ['football','tennis','basketball','efootball'].filter(sport=>!selected.some(leg=>leg.sport===sport));
+          if (missingSports.length) {
+            throw new Error('No safe live ticket was sent: the current SportyBet feeds did not supply open exact-market fixtures for '+missingSports.join(', ')+'. Present supported sports: '+selected.map(x=>x.sport+' '+x.match).join('; '));
           }
-          if (selected.length !== 2) {
-            throw new Error('Cannot safely test manual booking: live feed supplied only '+selected.length+' distinct future eFootball fixtures with an active exact O/U market and quote observed within 15 minutes. No booking request was sent.');
-          }
-          const legs = selected.map(({_odds,_last_change,...leg})=>leg);
+          const eventIds = selected.map(x=>x.sportybet_event_id);
+          if (new Set(eventIds).size !== 4 || eventIds.some(x=>!x)) throw new Error('Unable to build a four-sport ticket with four distinct provider event IDs. No booking request was sent.');
+          console.log('Selected four current upcoming fixtures for one mixed-sport live booking-code test: '+JSON.stringify(selected.map(x=>({sport:x.sport,match:x.match,market_id:x.market_id,line:x.line??null,pick:x.pick,observed_odds:x._odds,quote_age_seconds:Math.round((now-x._last_change)/1000)}))));
+          const legs = selected.map(({_odds,_last_change,_market_specifier,...leg})=>leg);
+
           console.log('Selected two distinct future fixtures with exact active SportyBet totals and fresh feed timestamps: '+JSON.stringify(selected.map(x=>({match:x.match,market_id:x.market_id,line:x.line,side:x.pick,observed_odds:x._odds,quote_age_seconds:Math.round((now-x._last_change)/1000)}))));
           const response = await fetch(origin+'/api/sportybet-booking', {
             method:'POST',
@@ -151,8 +252,8 @@ jobs:
           if (!response.ok || payload?.ok !== true || !code) {
             throw new Error('PRODUCTION MANUAL BOOKING CODE NOT CONFIRMED. See the redacted response and per-leg validation above; no code was fabricated.');
           }
-          if (Number(payload.selection_count) !== 2) {
-            throw new Error('SportyBet returned a code but did not accept both requested legs; treating the integration test as failed.');
+          if (Number(payload.selection_count) !== 4) {
+            throw new Error('SportyBet returned a code but did not accept all four requested sports; treating the integration test as failed.');
           }
-          console.log('PASS: production manual-ticket endpoint returned a real SportyBet share code for both validated legs. The code itself is redacted from public Actions logs. No wager or stake was placed.');
+          console.log('PASS: production manual-ticket endpoint returned a real SportyBet share code for all four validated sports. The code itself is redacted from public Actions logs. No wager or stake was placed.');
           NODE
