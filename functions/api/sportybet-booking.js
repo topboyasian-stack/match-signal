@@ -189,20 +189,69 @@ function catalogueTournaments(payload) {
   return [];
 }
 
+function normalizeEventText(value) {
+  if (typeof value === 'string' || typeof value === 'number') return String(value).trim();
+  if (!value || typeof value !== 'object') return '';
+  return String(value.name || value.teamName || value.playerName || value.participantName ||
+    value.displayName || value.shortName || value.desc || value.title || '').trim();
+}
+
+function normalizeEventStart(event) {
+  const nested = event?.event && typeof event.event === 'object' ? event.event : null;
+  const candidates = [
+    event?.estimateStartTime, event?.startTime, event?.start_time_ms, event?.start_time,
+    event?.kickoffTime, event?.beginTime, event?.eventDate, event?.date,
+    nested?.estimateStartTime, nested?.startTime, nested?.start_time_ms, nested?.start_time,
+    nested?.kickoffTime, nested?.beginTime, nested?.eventDate, nested?.date
+  ];
+  for (const value of candidates) {
+    if (value === null || value === undefined || value === '') continue;
+    const numeric = typeof value === 'number' ? value : Number(String(value).trim());
+    if (Number.isFinite(numeric) && numeric > 0) return numeric < 100000000000 ? numeric * 1000 : numeric;
+    const parsed = Date.parse(String(value));
+    if (Number.isFinite(parsed)) return parsed;
+  }
+  return 0;
+}
+
+function normalizeEventParticipant(event, side) {
+  const nested = event?.event && typeof event.event === 'object' ? event.event : null;
+  const sources = [event, nested].filter(Boolean);
+  for (const source of sources) {
+    const candidates = [
+      source?.[side + 'TeamName'], source?.[side + 'PlayerName'], source?.[side + 'Participant'],
+      source?.[side + 'Player'], source?.[side + 'Team'], source?.[side], source?.[side + 'Name'],
+      source?.competitors?.find?.(item => String(item?.homeAway || '').toLowerCase() === side)?.team,
+      source?.competitors?.find?.(item => String(item?.homeAway || '').toLowerCase() === side),
+      source?.participants?.find?.(item => String(item?.homeAway || item?.side || '').toLowerCase() === side)?.team,
+      source?.participants?.find?.(item => String(item?.homeAway || item?.side || '').toLowerCase() === side)
+    ];
+    const found = candidates.map(normalizeEventText).find(Boolean);
+    if (found) return found;
+  }
+  return '';
+}
+
 function normalizeEvent(event, tournament) {
-  const rawStart = Number(event?.estimateStartTime ?? event?.startTime ?? event?.start_time_ms ?? 0);
-  const estimateStartTime = Number.isFinite(rawStart) && rawStart > 0
-    ? (rawStart < 100000000000 ? rawStart * 1000 : rawStart)
-    : 0;
+  const nested = event?.event && typeof event.event === 'object' ? event.event : null;
+  const providerId = event?.eventId || event?.eventID || event?.event_id || event?.id ||
+    event?.matchId || nested?.eventId || nested?.eventID || nested?.event_id || nested?.id || nested?.matchId || '';
+  const nestedTournament = event?.sport?.category?.tournament || nested?.sport?.category?.tournament || {};
+  const markets = Array.isArray(event?.markets) ? event.markets :
+    Array.isArray(event?.marketList) ? event.marketList :
+    Array.isArray(event?.eventMarkets) ? event.eventMarkets :
+    Array.isArray(nested?.markets) ? nested.markets :
+    Array.isArray(nested?.marketList) ? nested.marketList :
+    Array.isArray(nested?.eventMarkets) ? nested.eventMarkets : [];
   return {
-    eventId: String(event?.eventId || event?.id || ''),
-    homeTeamName: String(event?.homeTeamName || event?.homeTeam?.name || event?.home || ''),
-    awayTeamName: String(event?.awayTeamName || event?.awayTeam?.name || event?.away || ''),
-    estimateStartTime,
-    matchStatus: String(event?.matchStatus || event?.status || 'Not start'),
-    tournament: String(tournament?.name || event?.sport?.category?.tournament?.name || event?.tournament || event?.competition || event?.tournamentName || ''),
-    tournament_id: String(tournament?.id || event?.sport?.category?.tournament?.id || event?.tournament_id || event?.tournamentId || ''),
-    markets: Array.isArray(event?.markets) ? event.markets : []
+    eventId: String(providerId).trim(),
+    homeTeamName: normalizeEventParticipant(event, 'home'),
+    awayTeamName: normalizeEventParticipant(event, 'away'),
+    estimateStartTime: normalizeEventStart(event),
+    matchStatus: String(event?.matchStatus || event?.status || nested?.matchStatus || nested?.status || 'Not start'),
+    tournament: String(tournament?.name || nestedTournament?.name || event?.tournament || event?.competition || event?.tournamentName || nested?.tournament || nested?.competition || nested?.tournamentName || ''),
+    tournament_id: String(tournament?.id || nestedTournament?.id || event?.tournament_id || event?.tournamentId || nested?.tournament_id || nested?.tournamentId || ''),
+    markets
   };
 }
 
