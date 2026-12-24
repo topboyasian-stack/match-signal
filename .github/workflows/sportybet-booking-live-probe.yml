@@ -142,45 +142,102 @@ jobs:
             }
             return null;
           };
+          // Prefer current alternatives whose publisher already marked the exact SportyBet price fresh.
+          // The booking endpoint still independently rechecks each provider event and market before POST.
+          let alternatives = [];
+          try {
+            const alt = await getJson(origin + '/api/public/market-alternatives?_t=' + Date.now());
+            alternatives = Array.isArray(alt?.alternatives) ? alt.alternatives : [];
+            console.log('Public alternative feed summary: ' + JSON.stringify({
+              status:alt?.status,
+              count:alternatives.length,
+              eligible:alternatives.filter(x=>x?.ticket_selectable===true&&x?.quote_status==='FRESH_EXACT').length,
+              sports:[...new Set(alternatives.map(x=>x?.sport).filter(Boolean))]
+            }));
+          } catch(error) {
+            console.log('Current alternatives feed unavailable; falling back to raw current SportyBet catalogue: ' + String(error?.message||error));
+          }
+          const alternativeLeg = (sport) => {
+            const nowMs = Date.now();
+            const marketAllowed = row => {
+              const id=String(row?.market_id||''), market=String(row?.market||'');
+              if(sport==='football') return (market==='total'&&id==='18'&&['over','under'].includes(row?.pick)) ||
+                (market==='winner'&&['1','186'].includes(id)&&['p1','p2','draw'].includes(row?.pick));
+              if(sport==='tennis') return (market==='total'&&id==='189'&&['over','under'].includes(row?.pick)) ||
+                (market==='winner'&&['186','210'].includes(id)&&['p1','p2'].includes(row?.pick));
+              if(sport==='basketball') return market==='total'&&id==='225'&&['over','under'].includes(row?.pick)&&Number(row?.line)>=100&&Number(row?.line)<=300;
+              return false;
+            };
+            const matches=alternatives.filter(row=>{
+              const kickoff=futureKickoff(row?.start_time);
+              const price=Number(row?.odds);
+              return row?.sport===sport&&row?.ticket_selectable===true&&row?.quote_status==='FRESH_EXACT'&&
+                marketAllowed(row)&&kickoff&&row?.event_id&&row?.sportybet_event_id&&
+                fieldName(row?.player_1)&&fieldName(row?.player_2)&&
+                fieldName(row?.player_1).toLowerCase()!==fieldName(row?.player_2).toLowerCase()&&
+                Number.isFinite(price)&&price>1;
+            }).sort((a,b)=>(Date.parse(a.start_time)||0)-(Date.parse(b.start_time)||0));
+            const row=matches[0];
+            if(!row)return null;
+            return {
+              event_id:String(row.event_id),sportybet_event_id:String(row.sportybet_event_id),sport,
+              market:String(row.market),pick:String(row.pick),
+              ...(row.line!=null?{line:Number(row.line)}:{}),
+              market_id:String(row.market_id),start_time:new Date(futureKickoff(row.start_time)).toISOString(),
+              player_1:String(row.player_1),player_2:String(row.player_2),
+              match:String(row.match||String(row.player_1)+' vs '+String(row.player_2)),
+              model_qualified:false,_odds:Number(row.odds),_quote_age_seconds:null,_candidate_source:'fresh_exact_alternative'
+            };
+          };
           const rawSportDiagnostics = [];
-          const rawSportLeg = async (sportId, sport, marketIds, plans) => {
-            const proxy = 'https://match-signal-sportybet-proxy.topboyasian.workers.dev';
-            const endpoints = [
-              {path:'/api/ng/factsCenter/pcUpcomingEvents', useMarkets:true},
-              {path:'/api/ng/factsCenter/wapConfigurableUpcomingEvents', useMarkets:false}
-            ];
-            for (const endpoint of endpoints) {
-              for (let pageNum=1; pageNum<=8; pageNum++) {
-                const params = new URLSearchParams({
-                  sportId, pageSize:'100', pageNum:String(pageNum),
-                  todayGames:'false', timeline:'720', _t:String(Date.now())
-                });
-                if (endpoint.useMarkets) params.set('marketId',marketIds);
-                const payload = await getJson(proxy+endpoint.path+'?'+params.toString());
-                const rows = rawEvents(payload);
-                rawSportDiagnostics.push({
-                  sport,sport_id:sportId,endpoint:endpoint.path,page:pageNum,
-                  bizCode:payload?.bizCode ?? null,
-                  tournament_count:rawTournaments(payload).length,
-                  event_count:rows.length,
-                  sample:rows.slice(0,2).map(({t,event})=>({
-                    id:rawEventId(event),start:event?.estimateStartTime??event?.startTime??null,
-                    home:participants(event).home,away:participants(event).away,
-                    markets:(Array.isArray(event?.markets)?event.markets:Array.isArray(event?.marketList)?event.marketList:[]).map(m=>String(m?.id??m?.marketId??'')).slice(0,12),
-                    tournament:String(t?.name||'')
-                  }))
-                });
-                if (payload?.bizCode != null && Number(payload.bizCode) !== 10000) break;
-                for (const plan of plans) {
-                  const candidate = rawLegForMarket(rows,sport,plan.marketId,plan.kind);
-                  if (candidate) return candidate;
-                }
-                if (rows.length === 0 || rawTournaments(payload).length === 0) break;
+          const readRawEventsForQuery = async (sportId,sport,query) => {
+            const proxy='https://match-signal-sportybet-proxy.topboyasian.workers.dev';
+            for(let pageNum=1;pageNum<=4;pageNum++){
+              const params=new URLSearchParams({sportId,pageSize:'100',pageNum:String(pageNum),todayGames:'false',timeline:'168',_t:String(Date.now())});
+              if(query.marketId)params.set('marketId',query.marketId);
+              const payload=await getJson(proxy+query.path+'?'+params.toString());
+              const rows=rawEvents(payload);
+              rawSportDiagnostics.push({
+                sport,sport_id:sportId,endpoint:query.path,market_id:query.marketId||null,page:pageNum,
+                bizCode:payload?.bizCode??null,tournament_count:rawTournaments(payload).length,event_count:rows.length,
+                sample:rows.slice(0,2).map(({t,event})=>({
+                  id:rawEventId(event),start:event?.estimateStartTime??event?.startTime??null,
+                  home:participants(event).home,away:participants(event).away,
+                  markets:(Array.isArray(event?.markets)?event.markets:Array.isArray(event?.marketList)?event.marketList:Array.isArray(event?.eventMarkets)?event.eventMarkets:[]).map(m=>String(m?.id??m?.marketId??'')).slice(0,12),
+                  tournament:String(t?.name||'')
+                }))
+              });
+              if(payload?.bizCode!=null&&Number(payload.bizCode)!==10000)break;
+              for(const plan of query.plans||[]){
+                const leg=rawLegForMarket(rows,sport,plan.marketId,plan.kind);
+                if(leg){leg._quote_age_seconds=0;leg._candidate_source='regional_sportybet_feed';return leg;}
               }
+              for(const plan of (query.plan?[query.plan]:[])){
+                const leg=rawLegForMarket(rows,sport,plan.marketId,plan.kind);
+                if(leg){leg._quote_age_seconds=0;leg._candidate_source='regional_sportybet_feed';return leg;}
+              }
+              if(rows.length===0||rawTournaments(payload).length===0)break;
             }
             return null;
           };
+          const rawSportLeg=async(sportId,sport,marketPlans)=>{
+            // First ask the upstream for each exact supported market ID separately.
+            // SportyBet rejects some comma-combined IDs with bizCode 19411.
+            for(const plan of marketPlans){
+              const leg=await readRawEventsForQuery(sportId,sport,{
+                path:'/api/ng/factsCenter/pcUpcomingEvents',marketId:plan.marketId,plan
+              });
+              if(leg)return leg;
+            }
+            // WAP upcoming has no marketId parameter and often supplies markets missed by PC.
+            const plans=marketPlans;
+            return await readRawEventsForQuery(sportId,sport,{
+              path:'/api/ng/factsCenter/wapConfigurableUpcomingEvents',marketId:null,plans
+            });
+          };
           const basketballLeg = async () => {
+            const alt = alternativeLeg('basketball');
+            if (alt) return alt;
             for (let pageNum=1; pageNum<=4; pageNum++) {
               const payload = await getJson(origin+'/api/sportybet-basketball?all=true&pageSize=100&pageNum='+pageNum+'&timeline=168&_t='+Date.now());
               if (payload?.stale === true || payload?.quote_freshness === 'STALE_FALLBACK') continue;
@@ -194,14 +251,14 @@ jobs:
                   const line = getLine(market);
                   if (!Number.isFinite(line) || line < 100 || line > 300) continue;
                   const outcomes = outcomesOf(market);
-                  const over = outcomes.find(o => outcomeActive(o) && /\bover\b/i.test(String(o?.name || o?.desc || '')) && String(o?.id || '') && Number(o?.odds) > 1);
-                  const under = outcomes.find(o => outcomeActive(o) && /\bunder\b/i.test(String(o?.name || o?.desc || '')) && String(o?.id || '') && Number(o?.odds) > 1);
+                  const over = outcomes.find(o => outcomeActive(o) && /\\bover\\b/i.test(String(o?.name || o?.desc || '')) && String(o?.id || '') && Number(o?.odds) > 1);
+                  const under = outcomes.find(o => outcomeActive(o) && /\\bunder\\b/i.test(String(o?.name || o?.desc || '')) && String(o?.id || '') && Number(o?.odds) > 1);
                   if (!over || !under) continue;
                   return {
                     event_id:id,sportybet_event_id:id,sport:'basketball',market:'total',pick:'over',line,
                     market_id:'225',start_time:new Date(startMs).toISOString(),
                     player_1:String(event.home),player_2:String(event.away),match:String(event.home)+' vs '+String(event.away),
-                    model_qualified:false,_odds:Number(over.odds),_last_change:fetchedAt
+                    model_qualified:false,_odds:Number(over.odds),_quote_age_seconds:Math.round((now-fetchedAt)/1000),_candidate_source:'sportybet-basketball-feed'
                   };
                 }
               }
@@ -234,11 +291,15 @@ jobs:
             }
             if (efootballLeg) break;
           }
-          const [footballLeg, tennisLeg, bballLeg] = await Promise.all([
-            rawSportLeg('sr:sport:1','football','1,18,10,14,16,29,45,47', [{marketId:'18',kind:'total'},{marketId:'1',kind:'winner'}]),
-            rawSportLeg('sr:sport:5','tennis','186,210,202,204,189,203,188,187', [{marketId:'189',kind:'total'},{marketId:'186',kind:'winner'},{marketId:'210',kind:'winner'}]),
+          const footballCandidate = alternativeLeg('football');
+          const tennisCandidate = alternativeLeg('tennis');
+          const [footballRaw, tennisRaw, bballLeg] = await Promise.all([
+            footballCandidate ? Promise.resolve(footballCandidate) : rawSportLeg('sr:sport:1','football',[{marketId:'18',kind:'total'},{marketId:'1',kind:'winner'},{marketId:'186',kind:'winner'}]),
+            tennisCandidate ? Promise.resolve(tennisCandidate) : rawSportLeg('sr:sport:5','tennis',[{marketId:'189',kind:'total'},{marketId:'186',kind:'winner'},{marketId:'210',kind:'winner'}]),
             basketballLeg()
           ]);
+          const footballLeg=footballRaw;
+          const tennisLeg=tennisRaw;
           const selected = [footballLeg,tennisLeg,bballLeg,efootballLeg].filter(Boolean);
           const missingSports = ['football','tennis','basketball','efootball'].filter(sport=>!selected.some(leg=>leg.sport===sport));
           if (missingSports.length) {
@@ -246,8 +307,8 @@ jobs:
           }
           const eventIds = selected.map(x=>x.sportybet_event_id);
           if (new Set(eventIds).size !== 4 || eventIds.some(x=>!x)) throw new Error('Unable to build a four-sport ticket with four distinct provider event IDs. No booking request was sent.');
-          console.log('Selected four current upcoming fixtures for one mixed-sport live booking-code test: '+JSON.stringify(selected.map(x=>({sport:x.sport,match:x.match,market_id:x.market_id,line:x.line??null,pick:x.pick,observed_odds:x._odds,quote_age_seconds:Math.round((now-x._last_change)/1000)}))));
-          const legs = selected.map(({_odds,_last_change,_market_specifier,...leg})=>leg);
+          console.log('Selected four current upcoming fixtures for one mixed-sport live booking-code test: '+JSON.stringify(selected.map(x=>({sport:x.sport,match:x.match,market_id:x.market_id,line:x.line??null,pick:x.pick,source:x._candidate_source||'feed',observed_odds:x._odds,quote_age_seconds:x._quote_age_seconds??null}))));
+          const legs = selected.map(({_odds,_last_change,_market_specifier,_quote_age_seconds,_candidate_source,...leg})=>leg);
 
           console.log('Selected two distinct future fixtures with exact active SportyBet totals and fresh feed timestamps: '+JSON.stringify(selected.map(x=>({match:x.match,market_id:x.market_id,line:x.line,side:x.pick,observed_odds:x._odds,quote_age_seconds:Math.round((now-x._last_change)/1000)}))));
           const response = await fetch(origin+'/api/sportybet-booking', {
