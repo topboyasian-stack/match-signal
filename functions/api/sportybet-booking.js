@@ -346,7 +346,13 @@ export async function upstream(path, params, { timeoutMs = 6000, deadlineAt = nu
       if (payload?.bizCode != null && Number(payload.bizCode) !== 10000) throw new Error('bizCode ' + payload.bizCode);
       return payload;
     } catch (error) {
-      failures.push(origin + ': ' + String(error?.message || error));
+      const message = String(error?.message || error);
+      failures.push(origin + ': ' + message);
+      // A provider bizCode is an application-level rejection of this exact
+      // endpoint/query, not a transport failure. Retrying the same rejected
+      // query against the direct host burns another subrequest without changing
+      // its meaning. The caller may still use the supported WAP fallback path.
+      if (/\\bbizCode\\s+\\d+/i.test(message)) break;
     }
   }
   throw new Error('SportyBet catalogue unavailable for ' + path + ': ' + failures.join(' || ').slice(0, 700));
