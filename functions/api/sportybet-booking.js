@@ -10,7 +10,7 @@ const JSON_HEADERS = {
 
 // Returned with every JSON response so production probes can identify the
 // exact fixture resolver version that is serving manual booking validation.
-const BOOKING_FIXTURE_MATCHER_VERSION = 'sportybet-alias-v3';
+const BOOKING_FIXTURE_MATCHER_VERSION = 'sportybet-alias-v4';
 
 const ORIGIN = 'https://www.sportybet.com';
 const SPORTYBET_PROXY_ORIGIN = 'https://match-signal-sportybet-proxy.topboyasian.workers.dev';
@@ -618,7 +618,9 @@ export async function collectBasketballEvents(context, targetIds, timeline = 168
   for (let page = 1; page <= 5 && !targetsComplete(); page++) {
     const remainingMs = deadlineAt == null ? 10000 : deadlineAt - Date.now();
     if (remainingMs < 250) break;
-    const url = new URL('/api/sportybet-basketball?pageSize=100&timeline=' + encodeURIComponent(String(timeline)) + '&pageNum=' + page + '&all=true&_t=' + Date.now(), context.request.url);
+    // Match the public basketball-feed query order so the exact fresh page just read by the UI
+    // shares the same Cache API key with manual ticket validation. Query ordering is significant in Cache API keys.
+    const url = new URL('/api/sportybet-basketball?all=true&pageSize=100&pageNum=' + page + '&timeline=' + encodeURIComponent(String(timeline)) + '&_t=' + Date.now(), context.request.url);
     // Call the sibling Pages Function directly; do not HTTP self-fetch the public hostname.
     const feedRequest = new Request(url.toString(), {
       headers: { 'Accept': 'application/json', 'Cache-Control': 'no-cache' },
