@@ -251,8 +251,8 @@ jobs:
                   const line = getLine(market);
                   if (!Number.isFinite(line) || line < 100 || line > 300) continue;
                   const outcomes = outcomesOf(market);
-                  const over = outcomes.find(o => outcomeActive(o) && /\\bover\\b/i.test(String(o?.name || o?.desc || '')) && String(o?.id || '') && Number(o?.odds) > 1);
-                  const under = outcomes.find(o => outcomeActive(o) && /\\bunder\\b/i.test(String(o?.name || o?.desc || '')) && String(o?.id || '') && Number(o?.odds) > 1);
+                  const over = outcomes.find(o => outcomeActive(o) && /\bover\b/i.test(String(o?.name || o?.desc || '')) && String(o?.id || '') && Number(o?.odds) > 1);
+                  const under = outcomes.find(o => outcomeActive(o) && /\bunder\b/i.test(String(o?.name || o?.desc || '')) && String(o?.id || '') && Number(o?.odds) > 1);
                   if (!over || !under) continue;
                   return {
                     event_id:id,sportybet_event_id:id,sport:'basketball',market:'total',pick:'over',line,
