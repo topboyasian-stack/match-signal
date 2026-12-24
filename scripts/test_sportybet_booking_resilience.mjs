@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { upstream, collectEvents, collectBasketballEvents, requestSportyBetShare, nbaTotalsReleaseQualified, onRequest } from '../functions/api/sportybet-booking.js';
+import { upstream, collectEvents, collectBasketballEvents, requestSportyBetShare, extractSportyBetShareCode, nbaTotalsReleaseQualified, onRequest } from '../functions/api/sportybet-booking.js';
 const originalFetch=globalThis.fetch;
 const SPORTYBET='https://www.sportybet.com';
 const PROXY='https://match-signal-sportybet-proxy.topboyasian.workers.dev';
@@ -440,6 +440,22 @@ try {
   assert.ok(shareRequests.every(x=>x.options.method==='POST'));
   assert.deepEqual(JSON.parse(shareRequests[0].options.body),{selections:shareSelections});
   assert.deepEqual(JSON.parse(shareRequests[1].options.body),{selections:shareSelections});
+
+  // A 200/JSON proxy response without shareCode is not usable and must fall through to SportyBet.
+  const incompleteProxyCalls=[];
+  globalThis.fetch=async(input,options={})=>{
+    const url=new URL(typeof input==='string'?input:input.url);incompleteProxyCalls.push({url,options});
+    if(url.origin===PROXY) return jsonResponse({bizCode:10000,data:{outcomes:[]}});
+    return jsonResponse({bizCode:10000,data:{shareCode:'DIRECT-RECOVERY-CODE',outcomes:[{odds:1.8},{odds:1.9}]}});
+  };
+  const recoveredShare=await requestSportyBetShare(shareSelections);
+  assert.equal(recoveredShare.origin,SPORTYBET,'an incomplete successful proxy envelope must not block the direct SportyBet retry');
+  assert.equal(extractSportyBetShareCode(recoveredShare.payload),'DIRECT-RECOVERY-CODE');
+  assert.deepEqual(incompleteProxyCalls.map(x=>x.url.origin),[PROXY,SPORTYBET]);
+  assert.deepEqual(JSON.parse(incompleteProxyCalls[0].options.body),shareSelections);
+  assert.deepEqual(JSON.parse(incompleteProxyCalls[1].options.body),shareSelections,'the exact requested ticket must be retried unchanged');
+  assert.equal(extractSportyBetShareCode({ok:true,data:{bizCode:10000,data:{shareCode:'WRAPPED-CODE'}}}),'WRAPPED-CODE',
+    'wrapped proxy/provider response envelopes must still expose the real returned code');
 
   const failedShareRequests=[];
   globalThis.fetch=async(input,options={})=>{
