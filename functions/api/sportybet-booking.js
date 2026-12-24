@@ -352,7 +352,7 @@ export async function upstream(path, params, { timeoutMs = 6000, deadlineAt = nu
       // endpoint/query, not a transport failure. Retrying the same rejected
       // query against the direct host burns another subrequest without changing
       // its meaning. The caller may still use the supported WAP fallback path.
-      if (/\\bbizCode\\s+\\d+/i.test(message)) break;
+      if (/\bbizCode\s+\d+/i.test(message)) break;
     }
   }
   throw new Error('SportyBet catalogue unavailable for ' + path + ': ' + failures.join(' || ').slice(0, 700));
