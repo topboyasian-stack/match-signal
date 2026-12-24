@@ -1,6 +1,6 @@
 {
-  "checked_at": "2026-12-24T18:53:35.704638+00:00",
-  "prediction_source_sha256": "685b2abef5432c91aa01fa90cfd35bc461a3db4cf7ee3d23cab09620bc82cb02",
+  "checked_at": "2026-12-24T18:56:49.693924+00:00",
+  "prediction_source_sha256": "d6d843cdcf97f73d9860ad718fde4d1208a9f4de98f26ebd973b2db0f17b0be8",
   "paper_only": true,
   "model_version": "nba-total-v5.1-pace-efficiency-calibrated",
   "source": "SportyBet Nigeria public NBA feed via Match Signal regional proxy",
@@ -63,27 +63,20 @@
       "timeline_hours": 168,
       "source_origin": "https://match-signal-sportybet-proxy.topboyasian.workers.dev",
       "http_status": 200,
-      "biz_code": 19411,
+      "biz_code": 10000,
       "top_level_keys": [
         "bizCode",
-        "innerMsg",
-        "message"
+        "message",
+        "data"
       ],
-      "data_keys": [],
-      "upstream_total_events": null,
-      "tournament_count": 0,
-      "event_count": 0,
-      "response_shape": "TOURNAMENTS_FIELD_MISSING"
-    },
-    {
-      "collector_page_num": 2,
-      "endpoint": "/api/ng/factsCenter/pcUpcomingEvents",
-      "market_id": "1,18,10,29,11,26,36,14,60100,186,189,202,204,210,219",
-      "page_num": 2,
-      "page_size": 100,
-      "timeline_hours": 168,
-      "source_origin": "https://www.sportybet.com",
-      "request_error": "returned non-JSON data"
+      "data_keys": [
+        "totalNum",
+        "tournaments"
+      ],
+      "upstream_total_events": 155,
+      "tournament_count": 25,
+      "event_count": 55,
+      "response_shape": "TOURNAMENTS_PRESENT"
     },
     {
       "collector_page_num": 2,
@@ -464,8 +457,8 @@
       "nearby_feed_candidates": []
     }
   ],
-  "immutable_snapshot_count_before": 21529,
-  "immutable_snapshot_count_after": 21534,
+  "immutable_snapshot_count_before": 21534,
+  "immutable_snapshot_count_after": 21539,
   "immutable_snapshots_added": 5,
   "note": "Missing market-225 events are left unpriced. Per-fixture diagnostics distinguish unopened bookmaker markets from identity/time mismatch or an unusable price pair. No substitute bookmaker, old quote, synthetic price, or reconstructed line is inserted."
 }
