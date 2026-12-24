@@ -452,8 +452,8 @@ try {
   assert.equal(recoveredShare.origin,SPORTYBET,'an incomplete successful proxy envelope must not block the direct SportyBet retry');
   assert.equal(extractSportyBetShareCode(recoveredShare.payload),'DIRECT-RECOVERY-CODE');
   assert.deepEqual(incompleteProxyCalls.map(x=>x.url.origin),[PROXY,SPORTYBET]);
-  assert.deepEqual(JSON.parse(incompleteProxyCalls[0].options.body),shareSelections);
-  assert.deepEqual(JSON.parse(incompleteProxyCalls[1].options.body),shareSelections,'the exact requested ticket must be retried unchanged');
+  assert.deepEqual(JSON.parse(incompleteProxyCalls[0].options.body),{selections:shareSelections});
+  assert.deepEqual(JSON.parse(incompleteProxyCalls[1].options.body),{selections:shareSelections},'the exact requested ticket must be retried unchanged');
   assert.equal(extractSportyBetShareCode({ok:true,data:{bizCode:10000,data:{shareCode:'WRAPPED-CODE'}}}),'WRAPPED-CODE',
     'wrapped proxy/provider response envelopes must still expose the real returned code');
 
@@ -829,7 +829,7 @@ try {
   const directPayload = await directResponse.json();
   assert.equal(directResponse.status,200,JSON.stringify(directPayload));
   assert.equal(directPayload.booking_code,'DIRECT-EVENT-ALIAS-LOOKUP-OK');
-  assert.equal(directPayload.fixture_matcher_version,'sportybet-alias-v2');
+  assert.equal(directPayload.fixture_matcher_version,'sportybet-alias-v3');
   assert.equal(directPayload.selection_count,2);
   assert.deepEqual(directLookups.sort(),[
     'sr:match:direct-man-utd-psg','sr:match:direct-west-ham-wolves'
@@ -915,7 +915,7 @@ try {
   const directVirtualPayload = await directVirtualResponse.json();
   assert.equal(directVirtualResponse.status,200,JSON.stringify(directVirtualPayload));
   assert.equal(directVirtualPayload.booking_code,'EFOOTBALL-VIRTUAL-TOTAL-DIRECT-LOOKUP-OK');
-  assert.equal(directVirtualPayload.fixture_matcher_version,'sportybet-alias-v2');
+  assert.equal(directVirtualPayload.fixture_matcher_version,'sportybet-alias-v3');
   assert.equal(directVirtualPayload.selection_count,2);
   assert.deepEqual(directVirtualCalls.map(item=>item.eventId).sort(),[
     'sr:match:direct-gt-bayern-inter','sr:match:direct-gt-psg-real'
@@ -991,7 +991,7 @@ try {
   assert.equal(aliasResponse.status,200,JSON.stringify(aliasPayload));
   assert.equal(aliasPayload.booking_code,'FOOTBALL-DISPLAY-ALIAS-RECOVERY-OK');
   assert.equal(aliasPayload.selection_count,2);
-  assert.equal(aliasPayload.fixture_matcher_version,'sportybet-alias-v2');
+  assert.equal(aliasPayload.fixture_matcher_version,'sportybet-alias-v3');
   assert.deepEqual(aliasPayload.selections.map(row=>row.resolved_event_id),[
     'sr:match:current-man-utd-psg','sr:match:current-west-ham-wolves'
   ]);
@@ -1054,7 +1054,7 @@ try {
   assert.equal(tennisAliasResponse.status,200,JSON.stringify(tennisAliasPayload));
   assert.equal(tennisAliasPayload.booking_code,'TENNIS-SURNAME-FIRST-ALIAS-OK');
   assert.equal(tennisAliasPayload.selection_count,2);
-  assert.equal(tennisAliasPayload.fixture_matcher_version,'sportybet-alias-v2');
+  assert.equal(tennisAliasPayload.fixture_matcher_version,'sportybet-alias-v3');
   assert.deepEqual(tennisAliasPayload.selections.map(row=>row.resolved_event_id),[
     'sr:match:current-djokovic-sinner','sr:match:current-sabalenka-gauff'
   ]);
@@ -1122,7 +1122,7 @@ try {
   assert.equal(virtualAliasResponse.status,200,JSON.stringify(virtualAliasPayload));
   assert.equal(virtualAliasPayload.booking_code,'EFOOTBALL-ALIAS-AND-NEW-ID-OK');
   assert.equal(virtualAliasPayload.selection_count,2);
-  assert.equal(virtualAliasPayload.fixture_matcher_version,'sportybet-alias-v2');
+  assert.equal(virtualAliasPayload.fixture_matcher_version,'sportybet-alias-v3');
   const virtualAliasValidation = virtualAliasPayload.selections.find(
     row=>row.event_id===virtualAliasLeg.event_id
   );
