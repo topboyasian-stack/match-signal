@@ -395,7 +395,7 @@ test('NBA ticket resolves SportyBet event ID separately from ESPN prediction ID 
       request: requestFor([manualLeg(one), manualLeg(two)])
     });
     const body = await response.json();
-    assert.ok(mock.calls.raw > 0, 'manual NBA market-225 totals must load independent release evidence before live validation');
+    assert.equal(mock.calls.raw, 0, 'manual NBA totals are validated against live SportyBet markets, not model-release artifacts');
     assert.equal(mock.calls.event, 2, 'each stored NBA provider ID must be checked through the single-event details endpoint');
     assert.equal(mock.calls.feed, 2, 'only the missing NBA leg should fall back to the sequential standard and exact market-225 catalogue queries');
     assert.equal(mock.calls.share, 0, 'must not request a share code when any NBA leg is missing');
@@ -436,7 +436,7 @@ test('NBA ticket with a partial SportyBet acceptance withholds the provider shar
       request: requestFor([manualLeg(one), manualLeg(two)])
     });
     const body = await response.json();
-    assert.ok(mock.calls.raw > 0, 'manual NBA market-225 totals must load independent release evidence before live validation');
+    assert.equal(mock.calls.raw, 0, 'manual NBA totals are validated against live SportyBet markets, not model-release artifacts');
     assert.equal(mock.calls.event, 2, 'both stored NBA provider IDs must be checked directly');
     assert.equal(mock.calls.feed, 0, 'current event details should avoid broad catalogue paging when both legs resolve');
     assert.equal(mock.calls.share, 1);
@@ -452,7 +452,7 @@ test('NBA ticket with a partial SportyBet acceptance withholds the provider shar
   }
 });
 
-test('manual NBA market-225 share-code preparation requires full release qualification', async () => {
+test('manual NBA market-225 share-code preparation relies on exact live-market validation, not model-release qualification', async () => {
   const one = fixture('espn-one', 'sr:match:one', 'Boston Celtics', 'New York Knicks');
   const two = fixture('espn-two', 'sr:match:two', 'Cleveland Cavaliers', 'Chicago Bulls', 30);
   const bundle = buildEvidence([one, two]);
@@ -475,7 +475,7 @@ test('manual NBA market-225 share-code preparation requires full release qualifi
     assert.equal(body.ok, true);
     assert.equal(body.booking_code, 'MANUALUNQUALIFIED');
     assert.equal(body.selection_count, 2);
-    assert.ok(mock.calls.raw > 0, 'manual NBA totals must load the independent release evidence before provider lookup');
+    assert.equal(mock.calls.raw, 0, 'manual NBA totals must not depend on model-release evidence');
     assert.equal(mock.calls.event, 2, 'after release qualification, manual NBA picks must verify both current provider IDs directly');
     assert.equal(mock.calls.feed, 0, 'direct event details should avoid broad catalogue paging when both NBA legs are current');
     assert.equal(mock.calls.share, 1, 'the full manually selected ticket should be sent for share-code preparation');
@@ -485,7 +485,7 @@ test('manual NBA market-225 share-code preparation requires full release qualifi
   }
 });
 
-test('manual NBA market-225 totals stay locked when model evidence is research-only', async () => {
+test('manual NBA market-225 totals can generate a code from exact live markets when model evidence is research-only', async () => {
   const one = fixture('espn-one', 'sr:match:one', 'Boston Celtics', 'New York Knicks');
   const two = fixture('espn-two', 'sr:match:two', 'Cleveland Cavaliers', 'Chicago Bulls', 30);
   const bundle = buildEvidence([one, two]);
@@ -493,25 +493,31 @@ test('manual NBA market-225 totals stay locked when model evidence is research-o
   const mock = installFetchMock({
     bundle,
     events: [one, two],
-    shareResponse: { bizCode: 10000, data: { shareCode: 'MUSTNOTEXIST', outcomes: [] } }
+    shareResponse: {
+      bizCode: 10000,
+      data: {
+        shareCode: 'MANUAL-LIVE-ONLY',
+        outcomes: [{ eventId: one.sportybetId, odds: 1.91 }, { eventId: two.sportybetId, odds: 1.91 }]
+      }
+    }
   });
 
   try {
     const response = await onRequest({ request: requestFor([manualLeg(one), manualLeg(two)]) });
     const body = await response.json();
-    assert.equal(response.status, 423, JSON.stringify(body));
-    assert.equal(body.error, 'NBA_RELEASE_GATE_LOCKED');
-    assert.equal(body.booking_code_withheld, true);
-    assert.equal(Object.hasOwn(body, 'booking_code'), false);
-    assert.equal(mock.calls.raw, 2, 'research-only precheck reads only the two compact reports, not the large snapshot archive');
-    assert.ok(mock.calls.event > 0, 'the provider event identity must be checked to distinguish NBA market-225 totals from non-NBA basketball totals');
-    assert.equal(mock.calls.feed, 0, 'a known NBA event ID must not need broad catalogue paging before the release gate rejects it');
-    assert.equal(mock.calls.share, 0, 'an unqualified NBA totals slip must never request a share code');
+    assert.equal(response.status, 200, JSON.stringify(body));
+    assert.equal(body.ok, true);
+    assert.equal(body.booking_code, 'MANUAL-LIVE-ONLY');
+    assert.equal(body.selection_count, 2);
+    assert.equal(mock.calls.raw, 0, 'manual code creation does not fetch model-release artifacts');
+    assert.equal(mock.calls.event, 2, 'both NBA fixtures must be resolved from current provider event details');
+    assert.equal(mock.calls.feed, 0, 'current exact event details avoid broad catalogue paging');
+    assert.equal(mock.calls.share, 1, 'the fully revalidated manual ticket reaches SportyBet share preparation');
+    assert.ok(body.selections.every(row => row.ok === true && row.market_id === '225'));
   } finally {
     mock.restore();
   }
 });
-
 test('manual NBA market-219 match winners work when the separate totals evidence remains research-only', async () => {
   const one = fixture('espn-one', 'sr:match:one', 'Boston Celtics', 'New York Knicks');
   const two = fixture('espn-two', 'sr:match:two', 'Cleveland Cavaliers', 'Chicago Bulls', 30);
@@ -593,7 +599,7 @@ test('manual NBA leg with a mismatched current market-225 line is rejected befor
     assert.equal(response.status, 409);
     assert.equal(body.error, 'MANUAL_TICKET_REJECTED_PARTIAL');
     assert.equal(body.booking_code_withheld, true);
-    assert.ok(mock.calls.raw > 0, 'manual NBA market-225 totals must load independent release evidence before live validation');
+    assert.equal(mock.calls.raw, 0, 'manual NBA totals are validated against live SportyBet markets, not model-release artifacts');
     assert.equal(mock.calls.event, 2);
     assert.equal(mock.calls.feed, 2, 'only the mismatched-line leg should use the sequential standard and exact market-225 catalogue fallback');
     assert.equal(mock.calls.share, 0, 'a leg with a stale SportyBet line must not reach the share endpoint');
