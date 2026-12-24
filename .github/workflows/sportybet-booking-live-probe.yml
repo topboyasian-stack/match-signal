@@ -22,7 +22,7 @@ concurrency:
 jobs:
   live-manual-booking:
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 30
     steps:
       - name: Validate production manual ticket path against two fresh upcoming eFootball fixtures
         env:
@@ -39,6 +39,33 @@ jobs:
             if (!r.ok) throw new Error(url+' HTTP '+r.status+': '+JSON.stringify(body).slice(0,500));
             return body;
           };
+          // Wait for the booking API change itself to be deployed before probing it.
+          // A successful eFootball test against an older deployment must not look like
+          // verification of a newer basketball/manual-ticket fix.
+          const expectedBookingVersion = 'sportybet-alias-v2';
+          const versionDeadline = Date.now() + 22 * 60 * 1000;
+          let observedBookingVersion = null;
+          while (Date.now() < versionDeadline) {
+            try {
+              const r = await fetch(origin + '/api/sportybet-booking?_t=' + Date.now(), {
+                headers:{Accept:'application/json','Cache-Control':'no-cache','Pragma':'no-cache'},
+                cache:'no-store', signal:timeout(10000)
+              });
+              const raw = await r.text();
+              let payload = null;
+              try { payload = JSON.parse(raw); } catch {}
+              observedBookingVersion = payload?.fixture_matcher_version || null;
+              if (r.status === 405 && observedBookingVersion === expectedBookingVersion) break;
+              console.log('Waiting for production booking API version ' + expectedBookingVersion + '; observed ' + (observedBookingVersion || 'unavailable') + ' (HTTP ' + r.status + ').');
+            } catch (error) {
+              console.log('Production booking API version probe failed temporarily: ' + String(error?.message || error));
+            }
+            await new Promise(resolve => setTimeout(resolve, 15000));
+          }
+          if (observedBookingVersion !== expectedBookingVersion) {
+            throw new Error('Production booking API deployment was not confirmed. Expected ' + expectedBookingVersion + ', observed ' + (observedBookingVersion || 'unavailable') + '. No share-code request was sent.');
+          }
+          console.log('Confirmed deployed booking API version: ' + observedBookingVersion);
           const now = Date.now();
           const feed = await getJson(origin+'/api/sportybet-virtual?pageSize=100&pageNum=1&timeline=168&sources=efootball&_t='+now);
           if (feed?.ok !== true || !Array.isArray(feed.events)) throw new Error('Live eFootball feed is not healthy: '+JSON.stringify({ok:feed?.ok,status:feed?.status,errors:feed?.errors}));
@@ -106,6 +133,9 @@ jobs:
           let payload;
           try { payload = JSON.parse(raw); } catch { throw new Error('Booking endpoint returned non-JSON HTTP '+response.status+': '+raw.slice(0,300)); }
           const code = String(payload?.booking_code||'').trim();
+          if (payload?.fixture_matcher_version !== expectedBookingVersion) {
+            throw new Error('Booking request reached a different API version than the one checked before the probe.');
+          }
           console.log('Manual booking API result: '+JSON.stringify({
             http_status:response.status,
             ok:payload?.ok===true,
