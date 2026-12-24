@@ -145,30 +145,38 @@ jobs:
           const rawSportDiagnostics = [];
           const rawSportLeg = async (sportId, sport, marketIds, plans) => {
             const proxy = 'https://match-signal-sportybet-proxy.topboyasian.workers.dev';
-            for (let pageNum=1; pageNum<=8; pageNum++) {
-              const params = new URLSearchParams({
-                sportId, marketId:marketIds, pageSize:'100', pageNum:String(pageNum),
-                todayGames:'false', timeline:'720', _t:String(Date.now())
-              });
-              const payload = await getJson(proxy+'/api/ng/factsCenter/pcUpcomingEvents?'+params.toString());
-              const rows = rawEvents(payload);
-              rawSportDiagnostics.push({
-                sport, sport_id:sportId, page:pageNum,
-                bizCode:payload?.bizCode ?? null,
-                tournament_count:rawTournaments(payload).length,
-                event_count:rows.length,
-                sample:rows.slice(0,2).map(({t,event})=>({
-                  id:rawEventId(event),start:event?.estimateStartTime??event?.startTime??null,
-                  home:participants(event).home,away:participants(event).away,
-                  markets:(Array.isArray(event?.markets)?event.markets:Array.isArray(event?.marketList)?event.marketList:[]).map(m=>String(m?.id??m?.marketId??'')).slice(0,12),
-                  tournament:String(t?.name||'')
-                }))
-              });
-              for (const plan of plans) {
-                const candidate = rawLegForMarket(rows,sport,plan.marketId,plan.kind);
-                if (candidate) return candidate;
+            const endpoints = [
+              {path:'/api/ng/factsCenter/pcUpcomingEvents', useMarkets:true},
+              {path:'/api/ng/factsCenter/wapConfigurableUpcomingEvents', useMarkets:false}
+            ];
+            for (const endpoint of endpoints) {
+              for (let pageNum=1; pageNum<=8; pageNum++) {
+                const params = new URLSearchParams({
+                  sportId, pageSize:'100', pageNum:String(pageNum),
+                  todayGames:'false', timeline:'720', _t:String(Date.now())
+                });
+                if (endpoint.useMarkets) params.set('marketId',marketIds);
+                const payload = await getJson(proxy+endpoint.path+'?'+params.toString());
+                const rows = rawEvents(payload);
+                rawSportDiagnostics.push({
+                  sport,sport_id:sportId,endpoint:endpoint.path,page:pageNum,
+                  bizCode:payload?.bizCode ?? null,
+                  tournament_count:rawTournaments(payload).length,
+                  event_count:rows.length,
+                  sample:rows.slice(0,2).map(({t,event})=>({
+                    id:rawEventId(event),start:event?.estimateStartTime??event?.startTime??null,
+                    home:participants(event).home,away:participants(event).away,
+                    markets:(Array.isArray(event?.markets)?event.markets:Array.isArray(event?.marketList)?event.marketList:[]).map(m=>String(m?.id??m?.marketId??'')).slice(0,12),
+                    tournament:String(t?.name||'')
+                  }))
+                });
+                if (payload?.bizCode != null && Number(payload.bizCode) !== 10000) break;
+                for (const plan of plans) {
+                  const candidate = rawLegForMarket(rows,sport,plan.marketId,plan.kind);
+                  if (candidate) return candidate;
+                }
+                if (rows.length === 0 || rawTournaments(payload).length === 0) break;
               }
-              if (rows.length === 0 || rawTournaments(payload).length === 0) break;
             }
             return null;
           };
@@ -227,8 +235,8 @@ jobs:
             if (efootballLeg) break;
           }
           const [footballLeg, tennisLeg, bballLeg] = await Promise.all([
-            rawSportLeg('sr:sport:1','football','1,18,10,29,11,26,36,14,60100,186,189,202,204,210,219', [{marketId:'18',kind:'total'},{marketId:'1',kind:'winner'}]),
-            rawSportLeg('sr:sport:5','tennis','1,18,10,29,11,26,36,14,60100,186,189,202,204,210,219', [{marketId:'189',kind:'total'},{marketId:'186',kind:'winner'},{marketId:'210',kind:'winner'}]),
+            rawSportLeg('sr:sport:1','football','1,18,10,14,16,29,45,47', [{marketId:'18',kind:'total'},{marketId:'1',kind:'winner'}]),
+            rawSportLeg('sr:sport:5','tennis','186,210,202,204,189,203,188,187', [{marketId:'189',kind:'total'},{marketId:'186',kind:'winner'},{marketId:'210',kind:'winner'}]),
             basketballLeg()
           ]);
           const selected = [footballLeg,tennisLeg,bballLeg,efootballLeg].filter(Boolean);
