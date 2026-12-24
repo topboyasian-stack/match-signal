@@ -10,7 +10,7 @@ const JSON_HEADERS = {
 
 // Returned with every JSON response so production probes can identify the
 // exact fixture resolver version that is serving manual booking validation.
-const BOOKING_FIXTURE_MATCHER_VERSION = 'sportybet-alias-v2';
+const BOOKING_FIXTURE_MATCHER_VERSION = 'sportybet-alias-v3';
 
 const ORIGIN = 'https://www.sportybet.com';
 const SPORTYBET_PROXY_ORIGIN = 'https://match-signal-sportybet-proxy.topboyasian.workers.dev';
@@ -304,8 +304,52 @@ export async function upstream(path, params, { timeoutMs = 6000, deadlineAt = nu
 }
 
 
+function unwrapSportyBetSharePayload(payload) {
+  if (!payload || typeof payload !== 'object' || Array.isArray(payload)) return payload;
+  const candidates = [
+    payload,
+    payload.data,
+    payload.data?.data,
+    payload.result,
+    payload.result?.data,
+    payload.payload,
+    payload.payload?.data,
+    payload.response,
+    payload.response?.data
+  ];
+  return candidates.find(value => value && typeof value === 'object' && !Array.isArray(value) && (
+    Object.prototype.hasOwnProperty.call(value, 'bizCode') ||
+    typeof value.shareCode === 'string' ||
+    typeof value.share_code === 'string' ||
+    Array.isArray(value.outcomes) ||
+    Array.isArray(value.unavailableOutcomes)
+  )) || payload;
+}
+
+export function extractSportyBetShareCode(payload) {
+  if (!payload || typeof payload !== 'object') return '';
+  const candidates = [
+    payload.shareCode,
+    payload.share_code,
+    payload.data?.shareCode,
+    payload.data?.share_code,
+    payload.data?.data?.shareCode,
+    payload.data?.data?.share_code,
+    payload.result?.shareCode,
+    payload.result?.share_code,
+    payload.result?.data?.shareCode,
+    payload.result?.data?.share_code,
+    payload.payload?.shareCode,
+    payload.payload?.data?.shareCode,
+    payload.response?.data?.shareCode
+  ];
+  const code = candidates.find(value => typeof value === 'string' && value.trim());
+  return String(code || '').trim().toUpperCase();
+}
+
 export async function requestSportyBetShare(selections, { deadlineAt = null, timeoutMs = 6500 } = {}) {
   const failures = [];
+  let sawSuccessfulJsonWithoutCode = false;
   const payload = JSON.stringify({
     selections: selections.map(selection => ({
       eventId: String(selection.eventId),
@@ -316,8 +360,9 @@ export async function requestSportyBetShare(selections, { deadlineAt = null, tim
   });
 
   // Route the fixed SportyBet share POST through the regional Worker first.
-  // Fall back to the direct origin only if the proxy did not return usable JSON.
-  // A valid provider business rejection is authoritative and is not retried.
+  // A successful HTTP/JSON envelope without an actual share code is NOT usable:
+  // retry the unchanged request against SportyBet directly instead of stopping
+  // at the first syntactically valid but incomplete proxy response.
   for (const origin of [SPORTYBET_PROXY_ORIGIN, ORIGIN]) {
     const remainingMs = deadlineAt == null ? timeoutMs : Math.min(timeoutMs, deadlineAt - Date.now());
     if (remainingMs < 250) {
@@ -345,12 +390,30 @@ export async function requestSportyBetShare(selections, { deadlineAt = null, tim
       const contentType = String(response.headers.get('content-type') || 'unknown');
       let parsed = null;
       try { parsed = JSON.parse(text); } catch (_) {}
+      const normalized = unwrapSportyBetSharePayload(parsed);
+      const bizCode = normalized?.bizCode ?? parsed?.bizCode ?? parsed?.data?.bizCode;
+      const shareCode = extractSportyBetShareCode(parsed);
 
-      if (parsed && parsed.bizCode != null && Number(parsed.bizCode) !== 10000) {
-        return { status: response.status, payload: parsed, origin, contentType };
+      // A provider business rejection is authoritative; never reinterpret it as success.
+      if (bizCode != null && Number(bizCode) !== 10000) {
+        return { status: response.status, payload: normalized, origin, contentType };
       }
+
+      if (response.ok && parsed && !/^\s*</.test(text) && shareCode) {
+        // Ensure downstream handling sees a canonical SportyBet response shape.
+        const canonical = normalized && typeof normalized === 'object' ? { ...normalized } : {};
+        canonical.bizCode = canonical.bizCode ?? (bizCode == null ? 10000 : bizCode);
+        canonical.data = canonical.data && typeof canonical.data === 'object'
+          ? { ...canonical.data, shareCode }
+          : { shareCode };
+        return { status: response.status, payload: canonical, origin, contentType };
+      }
+
       if (response.ok && parsed && !/^\s*</.test(text)) {
-        return { status: response.status, payload: parsed, origin, contentType };
+        sawSuccessfulJsonWithoutCode = true;
+        const keys = normalized && typeof normalized === 'object' ? Object.keys(normalized).slice(0, 12).join(',') : typeof normalized;
+        failures.push(origin + ': HTTP ' + response.status + ' returned JSON but no shareCode (bizCode=' + String(bizCode ?? 'missing') + ', fields=' + keys + ')');
+        continue;
       }
 
       const upstreamError = parsed
@@ -362,9 +425,16 @@ export async function requestSportyBetShare(selections, { deadlineAt = null, tim
     }
   }
 
+  if (sawSuccessfulJsonWithoutCode) {
+    return {
+      error: 'SPORTYBET_SHARE_CODE_MISSING',
+      message: 'SportyBet returned a successful JSON response but no booking/share code through the regional proxy or direct endpoint. No code was fabricated. ' + failures.join(' || ').slice(0, 500),
+      attempts: failures
+    };
+  }
   return {
     error: 'SPORTYBET_SHARE_UPSTREAM_UNAVAILABLE',
-    message: 'SportyBet could not return a JSON share response through the regional proxy or direct endpoint: ' + failures.join(' || ').slice(0, 700),
+    message: 'SportyBet could not return a usable JSON share response through the regional proxy or direct endpoint: ' + failures.join(' || ').slice(0, 700),
     attempts: failures
   };
 }
@@ -1674,7 +1744,7 @@ async function handlePost(context) {
     }
 
     const data = share?.data;
-    const shareCode = String(data?.shareCode || '').trim().toUpperCase();
+    const shareCode = extractSportyBetShareCode(share) || extractSportyBetShareCode(data);
     const unavailable = Array.isArray(data?.unavailableOutcomes) ? data.unavailableOutcomes : [];
     const acceptedOutcomes = Array.isArray(data?.outcomes) ? data.outcomes : [];
     const acceptedCount = acceptedOutcomes.length || Math.max(0, selections.length - unavailable.length);
