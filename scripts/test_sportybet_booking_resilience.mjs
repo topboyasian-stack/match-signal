@@ -36,11 +36,11 @@ try {
   // The current WAP catalogue can emit eventID, start_time_ms, object-valued
   // homeTeam/awayTeam and marketList rather than the PC feed's normalized names.
   // The booking validator must retain those records and resolve an exact total.
-  const aliasKickoff = Date.now() + 6 * 60 * 60 * 1000;
-  const aliasProviderId = 'sr:match:booking-alias-football';
-  const aliasPayload = {bizCode:10000,data:[{name:'Alias Football League',events:[{
-    eventID:aliasProviderId,
-    start_time_ms:aliasKickoff,
+  const wapAliasKickoff = Date.now() + 6 * 60 * 60 * 1000;
+  const wapAliasProviderId = 'sr:match:booking-alias-football';
+  const wapAliasPayload = {bizCode:10000,data:[{name:'Alias Football League',events:[{
+    eventID:wapAliasProviderId,
+    start_time_ms:wapAliasKickoff,
     homeTeam:{name:'Alias Home FC'},
     awayTeam:{name:'Alias Away FC'},
     status:'Not start',
@@ -49,23 +49,23 @@ try {
       {id:'under-alias',desc:'Under 1.5',odds:2.0,isActive:1}
     ]}]
   }]}]};
-  globalThis.fetch=async()=>jsonResponse(aliasPayload);
-  const aliasLeg={
-    event_id:'espn:alias-football',sportybet_event_id:aliasProviderId,sport:'football',
+  globalThis.fetch=async()=>jsonResponse(wapAliasPayload);
+  const wapAliasLeg={
+    event_id:'espn:alias-football',sportybet_event_id:wapAliasProviderId,sport:'football',
     market:'total',pick:'over',line:1.5,market_id:'18',
-    start_time:new Date(aliasKickoff).toISOString(),
+    start_time:new Date(wapAliasKickoff).toISOString(),
     player_1:'Alias Home FC',player_2:'Alias Away FC',match:'Alias Home FC vs Alias Away FC'
   };
-  const aliasFound=await collectEvents({
+  const wapAliasFound=await collectEvents({
     sportId:'sr:sport:1',marketId:'1,18',timeline:168,pageSize:100,maxPages:1,
     primaryPath:'/api/ng/factsCenter/wapConfigurableUpcomingEvents',
     requestTimeoutMs:500,pageBatchSize:1
-  },new Set([aliasLeg.event_id,aliasLeg.sportybet_event_id]),[aliasLeg]);
-  assert.ok(aliasFound.has(aliasProviderId),'alternate WAP provider IDs must survive catalogue normalization');
-  assert.equal(aliasFound.get(aliasProviderId).homeTeamName,'Alias Home FC');
-  assert.equal(aliasFound.get(aliasProviderId).awayTeamName,'Alias Away FC');
-  assert.equal(aliasFound.get(aliasProviderId).estimateStartTime,aliasKickoff);
-  assert.ok(aliasFound.get(aliasProviderId).markets.some(m=>String(m.id)==='18'),
+  },new Set([wapAliasLeg.event_id,wapAliasLeg.sportybet_event_id]),[wapAliasLeg]);
+  assert.ok(wapAliasFound.has(wapAliasProviderId),'alternate WAP provider IDs must survive catalogue normalization');
+  assert.equal(wapAliasFound.get(wapAliasProviderId).homeTeamName,'Alias Home FC');
+  assert.equal(wapAliasFound.get(wapAliasProviderId).awayTeamName,'Alias Away FC');
+  assert.equal(wapAliasFound.get(wapAliasProviderId).estimateStartTime,wapAliasKickoff);
+  assert.ok(wapAliasFound.get(wapAliasProviderId).markets.some(m=>String(m.id)==='18'),
     'marketList must normalize to the exact current market array');
 
   const basketballKickoff = Date.now() + 3600000;
