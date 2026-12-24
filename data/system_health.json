@@ -1,26 +1,26 @@
 {
-  "generated_at": "2026-12-24T12:03:26.302084+00:00",
+  "generated_at": "2026-12-24T12:05:36.737389+00:00",
   "status": "FAIL",
   "critical_issues": 1,
-  "warning_issues": 2,
+  "warning_issues": 3,
   "info_issues": 1,
   "checks": [
     {
       "engine": "core_prediction_pipeline",
       "status": "PASS",
-      "age_hours": 0.62,
+      "age_hours": 0.66,
       "threshold_hours": 4
     },
     {
       "engine": "odds_builder",
       "status": "PASS",
-      "age_hours": 0.01,
+      "age_hours": 0.02,
       "threshold_hours": 8
     },
     {
       "engine": "expansion",
       "status": "STALE",
-      "age_hours": 87.97,
+      "age_hours": 88.0,
       "threshold_hours": 4
     },
     {
@@ -38,21 +38,21 @@
     {
       "engine": "virtual_participant_history",
       "status": "PASS",
-      "max_input_age_minutes": 26.8,
-      "virtual_lab_status_age_minutes": 27.4,
+      "max_input_age_minutes": 28.9,
+      "virtual_lab_status_age_minutes": 29.6,
       "threshold_minutes": 30.0,
       "stale_inputs": []
     },
     {
       "engine": "tennis_forward_discovery",
       "status": "PASS",
-      "age_hours": 0.54,
+      "age_hours": 0.58,
       "threshold_hours": 8
     },
     {
       "engine": "virtual_live_feed",
-      "status": "PASS",
-      "age_hours": 0.47,
+      "status": "STALE",
+      "age_hours": 0.5,
       "threshold_hours": 0.5,
       "heartbeat_source": "virtual_lab_live.json",
       "events_count": 30
@@ -105,7 +105,12 @@
     {
       "code": "STALE_EXPANSION",
       "severity": "critical",
-      "detail": "updated_at age 87.97h exceeds 4h"
+      "detail": "updated_at age 88.00h exceeds 4h"
+    },
+    {
+      "code": "VIRTUAL_LIVE_FEED_STALE",
+      "severity": "warning",
+      "detail": "virtual_lab_live.json age 0.50h exceeds 0.50h; a downstream Unified Upcoming refresh cannot substitute for a fresh source snapshot"
     },
     {
       "code": "NBA_LIVE_OBSERVATION_STALE",
@@ -126,11 +131,11 @@
   "policy": "Proactive operational guard. Visibility is never reduced to zero just because an evidence gate is unmet.",
   "paper_only": true,
   "prediction_desk_filters": {
-    "past_kickoff_rows_hidden": 164,
+    "past_kickoff_rows_hidden": 160,
     "stale_live_flags_hidden": 0,
     "expired_settled_rows_hidden": 0,
     "virtual_market_rows_held_for_kickoff_window": 0,
     "virtual_rows_held_for_stale_participant_history": 0,
-    "virtual_rows_held_for_recent_product_drawdown": 10
+    "virtual_rows_held_for_recent_product_drawdown": 3
   }
 }
