@@ -103,7 +103,7 @@ assert.ok(liveBasketballFeed.includes("allTournaments=String(u.searchParams.get(
   liveBasketballFeed.includes("attempts.push(await fetchCatalogue(requests[1]))") &&
   !liveBasketballFeed.includes("attempts=await Promise.all(requests.map"),
   "Basketball feed must expose all-tournament mode and request exact market 225 without the previous parallel upstream burst.");
-assert.ok(sharedBooking.includes("BOOKING_FIXTURE_MATCHER_VERSION = 'sportybet-alias-v5'") &&
+assert.ok(sharedBooking.includes("BOOKING_FIXTURE_MATCHER_VERSION = 'sportybet-alias-v6'") &&
   sharedBooking.includes("const url = new URL('/api/sportybet-basketball?all=true&pageSize=100&pageNum='") &&
   sharedBooking.includes("payload?.stale === true") &&
   sharedBooking.includes("quote_freshness === 'STALE_FALLBACK'") &&
