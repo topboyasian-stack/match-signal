@@ -10,7 +10,7 @@ const JSON_HEADERS = {
 
 // Returned with every JSON response so production probes can identify the
 // exact fixture resolver version that is serving manual booking validation.
-const BOOKING_FIXTURE_MATCHER_VERSION = 'sportybet-alias-v4';
+const BOOKING_FIXTURE_MATCHER_VERSION = 'sportybet-alias-v5';
 
 const ORIGIN = 'https://www.sportybet.com';
 const SPORTYBET_PROXY_ORIGIN = 'https://match-signal-sportybet-proxy.topboyasian.workers.dev';
