@@ -130,6 +130,10 @@ export async function onRequestGet(context){
         const message=String(error?.message||error);
         if(!diagnostic)diagnostics.push({endpoint:request.path,market_id:request.marketId||null,page_num:pageNum,page_size:pageSize,timeline_hours:timeline,source_origin:origin,request_error:message});
         errors.push(origin+': '+message);
+        // Do not repeat the identical market query against the direct host after
+        // SportyBet has explicitly rejected it with a business code. The next
+        // catalogue endpoint (especially WAP upcoming) is the meaningful fallback.
+        if(/\\bbizCode\\s+\\d+/i.test(message))break;
       }
     }
     return {request,payload:null,error:errors.join(' || '),event_count:0,diagnostics};
