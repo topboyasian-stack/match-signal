@@ -133,7 +133,7 @@ export async function onRequestGet(context){
         // Do not repeat the identical market query against the direct host after
         // SportyBet has explicitly rejected it with a business code. The next
         // catalogue endpoint (especially WAP upcoming) is the meaningful fallback.
-        if(/\\bbizCode\\s+\\d+/i.test(message))break;
+        if(/\bbizCode\s+\d+/i.test(message))break;
       }
     }
     return {request,payload:null,error:errors.join(' || '),event_count:0,diagnostics};
