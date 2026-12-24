@@ -33,6 +33,17 @@ try {
   await assert.rejects(()=>upstream('/api/ng/factsCenter/pcUpcomingEvents',{marketId:'225'}),
     error=>/returned HTML instead of JSON/.test(error.message)&&!/Unexpected token/.test(error.message));
 
+  const rejectedMarketCalls=[];
+  globalThis.fetch=async input=>{
+    rejectedMarketCalls.push(new URL(typeof input==='string'?input:input.url));
+    return jsonResponse({bizCode:19411,message:'market query rejected'});
+  };
+  await assert.rejects(()=>upstream('/api/ng/factsCenter/pcUpcomingEvents',{
+    sportId:'sr:sport:1',marketId:'18'
+  }),error=>/bizCode 19411/.test(error.message));
+  assert.equal(rejectedMarketCalls.length,1,
+    'a definitive provider bizCode must not trigger a duplicate direct-host request for the same catalogue query');
+
   // The current WAP catalogue can emit eventID, start_time_ms, object-valued
   // homeTeam/awayTeam and marketList rather than the PC feed's normalized names.
   // The booking validator must retain those records and resolve an exact total.
