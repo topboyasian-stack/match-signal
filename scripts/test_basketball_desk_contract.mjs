@@ -104,10 +104,12 @@ assert.ok(liveBasketballFeed.includes("allTournaments=String(u.searchParams.get(
   !liveBasketballFeed.includes("attempts=await Promise.all(requests.map"),
   "Basketball feed must expose all-tournament mode and request exact market 225 without the previous parallel upstream burst.");
 assert.ok(sharedBooking.includes("&all=true") &&
-  sharedBooking.includes("function isNbaTournamentEvent") &&
-  sharedBooking.includes("manualNbaTotalsPresent && !nbaReleaseContext") &&
-  sharedBooking.includes("if (!manualMode && hasBasketballLeg)"),
-  "Manual non-NBA basket tickets must be routed by provider-verified competition while automated basket tickets and NBA totals retain the strict gate.");
+  !sharedBooking.includes("function isNbaTournamentEvent") &&
+  !sharedBooking.includes("manualNbaTotalsPresent && !nbaReleaseContext") &&
+  sharedBooking.includes("if (!manualMode && hasBasketballLeg)") &&
+  sharedBooking.includes("15 * 60 * 1000") &&
+  sharedBooking.includes("findBasketballSelection"),
+  "Manual Basketball tickets must use exact current SportyBet markets and fresh prices; automated Builder Basketball stays behind the strict NBA release gate.");
 assert.ok(sharedTicketDrawer.includes("if(item.sport==='basketball')return item.market==='winner'") &&
   sharedTicketDrawer.includes("String(item.market_id||'')==='219'"),
   "The shared ticket drawer must retain manual NBA market-219 winner legs on reload.");
