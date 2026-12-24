@@ -82,33 +82,30 @@ async function postJson(base, path, payload) {
 
 const probeResults = [];
 for (const base of bases) {
-  // Market-225 totals must obey the same full release decision in manual and automated flows.
+  // The shared manual ticket is user-selected, not a model-qualified NBA Builder batch.
+  // Synthetic IDs must fail exact current SportyBet validation, but not the NBA model gate.
   const manual = await postJson(base, '/api/sportybet-booking', {
     mode: 'manual',
     manual_selections: legs
   });
-  assert.equal(manual.body.ok, false, base + ' must never accept synthetic manual NBA totals');
-  assert.equal(manual.body.booking_code_withheld, true, base + ' must report that no manual NBA totals code was returned');
-  assert.equal(Object.hasOwn(manual.body, 'booking_code'), false, base + ' must never return a manual NBA totals code for synthetic fixtures');
-  if (!locallyQualified) {
-    assert.equal(manual.response.status, 423, base + ' must keep manual market-225 totals locked while current-main evidence is RESEARCH_ONLY');
-    assert.equal(manual.body.error, 'NBA_RELEASE_GATE_LOCKED');
-    assert.equal(Object.hasOwn(manual.body, 'validation'), false, 'an unqualified totals slip must be rejected before live fixture validation');
-  } else {
-    assert.equal(manual.response.status, 409, base + ' must reject synthetic manual NBA fixtures after the release gate opens');
-    assert.equal(manual.body.error, 'MANUAL_TICKET_REJECTED_PARTIAL');
-    assert.equal(manual.body.excluded_count, 2);
-    assert.ok(Array.isArray(manual.body.validation) && manual.body.validation.length === 2);
-    assert.ok(manual.body.validation.every(item => item.ok === false));
-  }
+  assert.equal(manual.body.ok, false, base + ' must not issue a code for synthetic NBA fixtures');
+  assert.equal(manual.body.booking_code_withheld, true, base + ' must report that no synthetic code was returned');
+  assert.equal(Object.hasOwn(manual.body, 'booking_code'), false, base + ' must never fabricate a booking code');
+  assert.notEqual(manual.body.error, 'NBA_RELEASE_GATE_LOCKED',
+    'manual tickets must be validated against live SportyBet events rather than the model-release gate');
+  assert.equal(manual.response.status, 409, base + ' must reach exact live-event validation and reject the synthetic fixtures');
+  assert.equal(manual.body.error, 'MANUAL_TICKET_REJECTED_PARTIAL');
+  assert.equal(manual.body.excluded_count, 2);
+  assert.ok(Array.isArray(manual.body.validation) && manual.body.validation.length === 2);
+  assert.ok(manual.body.validation.every(item => item.ok === false));
   probeResults.push({
-    base, endpoint_type: 'manual_market225_release_gate',
+    base, endpoint_type: 'manual_market225_live_validation',
     http_status: manual.response.status, error: manual.body.error,
     current_main_release_qualified: locallyQualified,
     booking_code_withheld: manual.body.booking_code_withheld,
     booking_code_present: Object.hasOwn(manual.body, 'booking_code')
   });
-  console.log('PASS: manual NBA market-225 totals obey the independent release gate', JSON.stringify(probeResults.at(-1)));
+  console.log('PASS: manual NBA market-225 request reached exact live-event validation without depending on the model-release gate', JSON.stringify(probeResults.at(-1)));
 
   // The dedicated Basketball-only booking endpoint retains the independent
   // NBA model-release gate. It must never mint a code for synthetic fixtures.
