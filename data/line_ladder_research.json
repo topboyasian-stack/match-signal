@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T18:28:02.831530+00:00",
+  "generated_at": "2026-12-26T18:33:16.502724+00:00",
   "version": "1.0.0-shadow",
   "mode": "PAPER_RESEARCH_ONLY",
   "status": "SHADOW_RESEARCH_ONLY",
@@ -10,12 +10,12 @@
   "training_label_policy": "historical_sportybet_settlements_only; user_ticket_evidence_excluded",
   "inputs": {
     "history_rows": 30000,
-    "normalized_observations": 24089,
-    "builder_generated_at": "2026-12-26T18:27:50.079169+00:00",
+    "normalized_observations": 24085,
+    "builder_generated_at": "2026-12-26T18:32:55.956352+00:00",
     "live_updated_at": "2026-12-26T18:22:08.978127+00:00",
     "live_status": "LIVE",
     "live_events": 30,
-    "desk_events": 117
+    "desk_events": 308
   },
   "policy": {
     "anchor_min_probability": 0.8,
@@ -1065,93 +1065,44 @@
       "discovery": {
         "anchor": {
           "n": 135,
-          "wins": 74,
-          "hit_rate": 0.5481481481481482,
-          "avg_odds": 1.6534814814814816,
-          "roi": -0.09185185185185184
+          "wins": 73,
+          "hit_rate": 0.5407407407407407,
+          "avg_odds": 1.6544444444444444,
+          "roi": -0.10348148148148148
         },
         "safe": {
           "n": 135,
-          "wins": 110,
-          "hit_rate": 0.8148148148148148,
-          "avg_odds": 1.2463703703703704,
-          "roi": 0.015999999999999993
+          "wins": 109,
+          "hit_rate": 0.8074074074074075,
+          "avg_odds": 1.2465925925925925,
+          "roi": 0.006962962962962959
         }
       },
       "holdout": {
         "anchor": {
-          "n": 59,
+          "n": 58,
           "wins": 36,
-          "hit_rate": 0.6101694915254238,
-          "avg_odds": 1.616949152542373,
-          "roi": -0.031016949152542363
+          "hit_rate": 0.6206896551724138,
+          "avg_odds": 1.6155172413793104,
+          "roi": -0.014310344827586197
         },
         "safe": {
-          "n": 59,
+          "n": 58,
           "wins": 47,
-          "hit_rate": 0.7966101694915254,
-          "avg_odds": 1.236949152542373,
-          "roi": -0.01898305084745764
+          "hit_rate": 0.8103448275862069,
+          "avg_odds": 1.2367241379310345,
+          "roi": -0.002068965517241393
         },
-        "safe_hit_rate_delta": 0.18644067796610164,
-        "safe_roi_delta": 0.012033898305084723
+        "safe_hit_rate_delta": 0.18965517241379304,
+        "safe_roi_delta": 0.012241379310344804
       },
       "evidence_gate": {
         "discovery_n": 135,
-        "holdout_n": 59,
+        "holdout_n": 58,
         "minimum_discovery_n": 50,
         "minimum_holdout_n": 30,
         "hit_rate_pass": true,
         "value_pass": false
-      }
-    },
-    {
-      "product": "efootball_gt",
-      "competition": "GT Leagues",
-      "anchor_line": 3.5,
-      "side": "under",
-      "safe_line": 4.5,
-      "discovery": {
-        "anchor": {
-          "n": 93,
-          "wins": 61,
-          "hit_rate": 0.6559139784946236,
-          "avg_odds": 1.4439784946236558,
-          "roi": -0.07892473118279571
-        },
-        "safe": {
-          "n": 93,
-          "wins": 76,
-          "hit_rate": 0.8172043010752689,
-          "avg_odds": 1.2618279569892472,
-          "roi": 0.0009677419354838599
-        }
-      },
-      "holdout": {
-        "anchor": {
-          "n": 41,
-          "wins": 29,
-          "hit_rate": 0.7073170731707317,
-          "avg_odds": 1.4580487804878048,
-          "roi": 0.0078048780487805
-        },
-        "safe": {
-          "n": 41,
-          "wins": 34,
-          "hit_rate": 0.8292682926829268,
-          "avg_odds": 1.2436585365853658,
-          "roi": 0.009999999999999988
-        },
-        "safe_hit_rate_delta": 0.12195121951219512,
-        "safe_roi_delta": 0.002195121951219488
-      },
-      "evidence_gate": {
-        "discovery_n": 93,
-        "holdout_n": 41,
-        "minimum_discovery_n": 50,
-        "minimum_holdout_n": 30,
-        "hit_rate_pass": true,
-        "value_pass": true
       }
     },
     {
@@ -1193,6 +1144,55 @@
         },
         "safe_hit_rate_delta": 0.17500000000000004,
         "safe_roi_delta": -0.06825000000000003
+      },
+      "evidence_gate": {
+        "discovery_n": 92,
+        "holdout_n": 40,
+        "minimum_discovery_n": 50,
+        "minimum_holdout_n": 30,
+        "hit_rate_pass": true,
+        "value_pass": true
+      }
+    },
+    {
+      "product": "efootball_gt",
+      "competition": "GT Leagues",
+      "anchor_line": 3.5,
+      "side": "under",
+      "safe_line": 4.5,
+      "discovery": {
+        "anchor": {
+          "n": 92,
+          "wins": 61,
+          "hit_rate": 0.6630434782608695,
+          "avg_odds": 1.4407608695652174,
+          "roi": -0.06934782608695653
+        },
+        "safe": {
+          "n": 92,
+          "wins": 76,
+          "hit_rate": 0.8260869565217391,
+          "avg_odds": 1.2597826086956523,
+          "roi": 0.01184782608695651
+        }
+      },
+      "holdout": {
+        "anchor": {
+          "n": 40,
+          "wins": 28,
+          "hit_rate": 0.7,
+          "avg_odds": 1.465,
+          "roi": 0.0035000000000000144
+        },
+        "safe": {
+          "n": 40,
+          "wins": 33,
+          "hit_rate": 0.825,
+          "avg_odds": 1.24575,
+          "roi": 0.006249999999999989
+        },
+        "safe_hit_rate_delta": 0.125,
+        "safe_roi_delta": 0.0027499999999999747
       },
       "evidence_gate": {
         "discovery_n": 92,
@@ -1410,38 +1410,38 @@
           "n": 84,
           "wins": 50,
           "hit_rate": 0.5952380952380952,
-          "avg_odds": 1.4642857142857142,
-          "roi": -0.13547619047619047
+          "avg_odds": 1.4607142857142859,
+          "roi": -0.13904761904761903
         },
         "safe": {
           "n": 84,
           "wins": 65,
           "hit_rate": 0.7738095238095238,
-          "avg_odds": 1.3111904761904762,
-          "roi": -0.017023809523809514
+          "avg_odds": 1.3117857142857143,
+          "roi": -0.016428571428571417
         }
       },
       "holdout": {
         "anchor": {
-          "n": 37,
-          "wins": 20,
-          "hit_rate": 0.5405405405405406,
-          "avg_odds": 1.4597297297297296,
-          "roi": -0.21648648648648647
+          "n": 36,
+          "wins": 19,
+          "hit_rate": 0.5277777777777778,
+          "avg_odds": 1.462777777777778,
+          "roi": -0.23222222222222222
         },
         "safe": {
-          "n": 37,
-          "wins": 26,
-          "hit_rate": 0.7027027027027027,
-          "avg_odds": 1.3291891891891892,
-          "roi": -0.08810810810810808
+          "n": 36,
+          "wins": 25,
+          "hit_rate": 0.6944444444444444,
+          "avg_odds": 1.3308333333333335,
+          "roi": -0.09805555555555553
         },
-        "safe_hit_rate_delta": 0.16216216216216217,
-        "safe_roi_delta": 0.1283783783783784
+        "safe_hit_rate_delta": 0.16666666666666663,
+        "safe_roi_delta": 0.13416666666666668
       },
       "evidence_gate": {
         "discovery_n": 84,
-        "holdout_n": 37,
+        "holdout_n": 36,
         "minimum_discovery_n": 50,
         "minimum_holdout_n": 30,
         "hit_rate_pass": true,
@@ -1456,18 +1456,18 @@
       "safe_line": 3.5,
       "discovery": {
         "anchor": {
-          "n": 83,
-          "wins": 21,
-          "hit_rate": 0.25301204819277107,
-          "avg_odds": 1.4644578313253012,
-          "roi": -0.6412048192771084
+          "n": 82,
+          "wins": 20,
+          "hit_rate": 0.24390243902439024,
+          "avg_odds": 1.4658536585365853,
+          "roi": -0.6532926829268293
         },
         "safe": {
-          "n": 83,
-          "wins": 64,
-          "hit_rate": 0.7710843373493976,
-          "avg_odds": 1.309277108433735,
-          "roi": -0.006385542168674688
+          "n": 82,
+          "wins": 63,
+          "hit_rate": 0.7682926829268293,
+          "avg_odds": 1.3103658536585365,
+          "roi": -0.009146341463414623
         }
       },
       "holdout": {
@@ -1489,7 +1489,7 @@
         "safe_roi_delta": 0.49972222222222223
       },
       "evidence_gate": {
-        "discovery_n": 83,
+        "discovery_n": 82,
         "holdout_n": 36,
         "minimum_discovery_n": 50,
         "minimum_holdout_n": 30,
@@ -1554,18 +1554,18 @@
       "safe_line": 4.5,
       "discovery": {
         "anchor": {
-          "n": 76,
-          "wins": 33,
-          "hit_rate": 0.4342105263157895,
-          "avg_odds": 1.4719736842105264,
-          "roi": -0.35723684210526313
+          "n": 75,
+          "wins": 32,
+          "hit_rate": 0.4266666666666667,
+          "avg_odds": 1.4696,
+          "roi": -0.3706666666666667
         },
         "safe": {
-          "n": 76,
-          "wins": 56,
-          "hit_rate": 0.7368421052631579,
-          "avg_odds": 1.3097368421052633,
-          "roi": -0.07421052631578946
+          "n": 75,
+          "wins": 55,
+          "hit_rate": 0.7333333333333333,
+          "avg_odds": 1.3117333333333332,
+          "roi": -0.07733333333333332
         }
       },
       "holdout": {
@@ -1587,7 +1587,7 @@
         "safe_roi_delta": 0.40484848484848485
       },
       "evidence_gate": {
-        "discovery_n": 76,
+        "discovery_n": 75,
         "holdout_n": 33,
         "minimum_discovery_n": 50,
         "minimum_holdout_n": 30,
@@ -1603,18 +1603,18 @@
       "safe_line": 0.5,
       "discovery": {
         "anchor": {
-          "n": 73,
+          "n": 72,
           "wins": 62,
-          "hit_rate": 0.8493150684931506,
-          "avg_odds": 1.3994520547945204,
-          "roi": 0.17095890410958905
+          "hit_rate": 0.8611111111111112,
+          "avg_odds": 1.4008333333333334,
+          "roi": 0.18722222222222223
         },
         "safe": {
-          "n": 73,
-          "wins": 72,
-          "hit_rate": 0.9863013698630136,
-          "avg_odds": 1.3794520547945206,
-          "roi": 0.35890410958904106
+          "n": 72,
+          "wins": 71,
+          "hit_rate": 0.9861111111111112,
+          "avg_odds": 1.3768055555555554,
+          "roi": 0.3559722222222222
         }
       },
       "holdout": {
@@ -1636,7 +1636,7 @@
         "safe_roi_delta": 0.46843750000000006
       },
       "evidence_gate": {
-        "discovery_n": 73,
+        "discovery_n": 72,
         "holdout_n": 32,
         "minimum_discovery_n": 50,
         "minimum_holdout_n": 30,
@@ -1660,17 +1660,17 @@
       "anchor_line": 1.5,
       "anchor_side": "over",
       "anchor_model_probability": 0.8591,
-      "anchor_current_odds": 1.73,
+      "anchor_current_odds": 1.74,
       "start_time": "2026-12-26T18:45:00+00:00",
       "desk_model_probability": null,
       "live_snapshot_at": "2026-12-26T18:22:08.978127+00:00",
       "anchor_historical_evidence": {
         "scope": "product_competition_line",
-        "n": 221,
+        "n": 220,
         "wins": 185,
-        "hit_rate": 0.837104,
-        "avg_odds": 1.43,
-        "roi": 0.190226
+        "hit_rate": 0.840909,
+        "avg_odds": 1.430591,
+        "roi": 0.195636
       },
       "safe_rungs": []
     },
@@ -5323,17 +5323,17 @@
       "anchor_line": 1.5,
       "anchor_side": "over",
       "anchor_model_probability": 0.8591,
-      "anchor_current_odds": 1.67,
+      "anchor_current_odds": 1.71,
       "start_time": "2026-12-26T19:00:00+00:00",
       "desk_model_probability": 0.8591,
       "live_snapshot_at": "2026-12-26T18:22:08.978127+00:00",
       "anchor_historical_evidence": {
         "scope": "product_competition_line",
-        "n": 221,
+        "n": 220,
         "wins": 185,
-        "hit_rate": 0.837104,
-        "avg_odds": 1.43,
-        "roi": 0.190226
+        "hit_rate": 0.840909,
+        "avg_odds": 1.430591,
+        "roi": 0.195636
       },
       "safe_rungs": []
     },
