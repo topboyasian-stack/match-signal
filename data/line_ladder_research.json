@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T15:56:35.432789+00:00",
+  "generated_at": "2026-12-26T15:59:02.913847+00:00",
   "version": "1.0.0-shadow",
   "mode": "PAPER_RESEARCH_ONLY",
   "status": "SHADOW_RESEARCH_ONLY",
@@ -11,11 +11,11 @@
   "inputs": {
     "history_rows": 30000,
     "normalized_observations": 24093,
-    "builder_generated_at": "2026-12-26T15:56:22.099507+00:00",
+    "builder_generated_at": "2026-12-26T15:58:46.318237+00:00",
     "live_updated_at": "2026-12-26T15:55:03.731951+00:00",
     "live_status": "LIVE",
     "live_events": 30,
-    "desk_events": 293
+    "desk_events": 116
   },
   "policy": {
     "anchor_min_probability": 0.8,
@@ -1645,78 +1645,34 @@
       }
     }
   ],
-  "current_anchor_count": 81,
+  "current_anchor_count": 80,
   "current_anchor_sources": [
+    "best_available_legs",
     "desk_directional_anchors"
   ],
   "current_anchors": [
     {
-      "source": "desk_directional_anchors",
+      "source": "best_available_legs",
       "product": "efootball_gt",
-      "competition": "Champions League (Virtual eComp)",
-      "event_id": "sr:match:BAaKmfF0ue0ymj9qSQbHOPw",
-      "match": "Barcelona (Virtual_3) vs Paris (Virtual_4)",
+      "competition": "GT Leagues",
+      "event_id": "sr:match:78170964",
+      "match": "Real Madrid (Lio) vs SSC Napoli (David)",
       "anchor_line": 1.5,
       "anchor_side": "over",
       "anchor_model_probability": 0.8591,
-      "anchor_current_odds": 1.28,
-      "start_time": "2026-12-26T15:52:00+00:00",
-      "desk_model_probability": 0.8591,
+      "anchor_current_odds": 1.62,
+      "start_time": "2026-12-26T16:15:00+00:00",
+      "desk_model_probability": null,
       "live_snapshot_at": "2026-12-26T15:55:03.731951+00:00",
       "anchor_historical_evidence": {
-        "scope": "product_line",
-        "n": 900,
-        "wins": 684,
-        "hit_rate": 0.76,
-        "avg_odds": 1.410778,
-        "roi": 0.068733
+        "scope": "product_competition_line",
+        "n": 222,
+        "wins": 186,
+        "hit_rate": 0.837838,
+        "avg_odds": 1.431216,
+        "roi": 0.192523
       },
-      "safe_rungs": [
-        {
-          "line": 0.5,
-          "side": "over",
-          "sportybet": {
-            "odds": 1.18,
-            "de_vig_probability": 0.7846715328467153,
-            "fair_odds": 1.013261143791145,
-            "expected_roi": 0.16455664685314675,
-            "edge_vs_de_vig": 0.20224087974069727
-          },
-          "estimated_probability": 0.986912,
-          "historical_evidence": {
-            "scope": "product_line",
-            "n": 286,
-            "wins": 261,
-            "hit_rate": 0.912587,
-            "avg_odds": 1.293671,
-            "roi": 0.186154
-          },
-          "estimation_method": "historical_safe_line_rate_plus_shrunk_anchor_gap",
-          "shadow_value_eligible": true
-        },
-        {
-          "line": 0.5,
-          "side": "over",
-          "sportybet": {
-            "odds": 2.3,
-            "de_vig_probability": 0.4025974025974026,
-            "fair_odds": 1.013261143791145,
-            "expected_roi": 1.2698985489510486,
-            "edge_vs_de_vig": 0.58431500999001
-          },
-          "estimated_probability": 0.986912,
-          "historical_evidence": {
-            "scope": "product_line",
-            "n": 286,
-            "wins": 261,
-            "hit_rate": 0.912587,
-            "avg_odds": 1.293671,
-            "roi": 0.186154
-          },
-          "estimation_method": "historical_safe_line_rate_plus_shrunk_anchor_gap",
-          "shadow_value_eligible": true
-        }
-      ]
+      "safe_rungs": []
     },
     {
       "source": "desk_directional_anchors",
@@ -2235,29 +2191,6 @@
         "hit_rate": 1.0,
         "avg_odds": 1.012,
         "roi": 0.012
-      },
-      "safe_rungs": []
-    },
-    {
-      "source": "desk_directional_anchors",
-      "product": "efootball_gt",
-      "competition": "GT Leagues",
-      "event_id": "sr:match:78170964",
-      "match": "Real Madrid (Lio) vs SSC Napoli (David)",
-      "anchor_line": 1.5,
-      "anchor_side": "over",
-      "anchor_model_probability": 0.8591,
-      "anchor_current_odds": 1.61,
-      "start_time": "2026-12-26T16:15:00+00:00",
-      "desk_model_probability": 0.8591,
-      "live_snapshot_at": "2026-12-26T15:55:03.731951+00:00",
-      "anchor_historical_evidence": {
-        "scope": "product_competition_line",
-        "n": 222,
-        "wins": 186,
-        "hit_rate": 0.837838,
-        "avg_odds": 1.431216,
-        "roi": 0.192523
       },
       "safe_rungs": []
     },
@@ -6921,18 +6854,6 @@
   ],
   "shadow_value_candidates": [
     {
-      "event_id": "sr:match:BAaKmfF0ue0ymj9qSQbHOPw",
-      "match": "Barcelona (Virtual_3) vs Paris (Virtual_4)",
-      "product": "efootball_gt",
-      "anchor_line": 1.5,
-      "anchor_side": "over",
-      "safe_line": 0.5,
-      "estimated_probability": 0.986912,
-      "odds": 2.3,
-      "expected_roi": 1.2698985489510486,
-      "edge_vs_de_vig": 0.58431500999001
-    },
-    {
       "event_id": "sr:match:200026122621685",
       "match": "AST vs ARS",
       "product": "vfootball",
@@ -6955,18 +6876,6 @@
       "odds": 1.22,
       "expected_roi": 0.1730441947082768,
       "edge_vs_de_vig": 0.1736855480502626
-    },
-    {
-      "event_id": "sr:match:BAaKmfF0ue0ymj9qSQbHOPw",
-      "match": "Barcelona (Virtual_3) vs Paris (Virtual_4)",
-      "product": "efootball_gt",
-      "anchor_line": 1.5,
-      "anchor_side": "over",
-      "safe_line": 0.5,
-      "estimated_probability": 0.986912,
-      "odds": 1.18,
-      "expected_roi": 0.16455664685314675,
-      "edge_vs_de_vig": 0.20224087974069727
     },
     {
       "event_id": "sr:match:200026122621684",
