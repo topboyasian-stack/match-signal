@@ -1,10 +1,10 @@
 {
-  "checked_at": "2026-12-26T19:39:10.253539+00:00",
-  "prediction_source_sha256": "26eb2fff708cece81748e19d26f8920edc13a21429cccdb956a0d8b38775296b",
+  "checked_at": "2026-12-26T19:43:39.882302+00:00",
+  "prediction_source_sha256": "e4eae23d50ef2dce9da0b0f50e67316c6caa74e886e0d05586ff7d4118b58814",
   "paper_only": true,
   "model_version": "nba-total-v5.1-pace-efficiency-calibrated",
   "source": "SportyBet Nigeria public NBA feed via Match Signal regional proxy",
-  "feed_error": "SportyBet source returned zero upcoming basketball events",
+  "feed_error": null,
   "feed_diagnostics": [
     {
       "collector_page_num": 1,
@@ -15,33 +15,50 @@
       "timeline_hours": 168,
       "source_origin": "https://match-signal-sportybet-proxy.topboyasian.workers.dev",
       "http_status": 200,
-      "biz_code": 19411,
+      "biz_code": 10000,
       "top_level_keys": [
         "bizCode",
-        "innerMsg",
-        "message"
+        "message",
+        "data"
       ],
-      "data_keys": [],
-      "upstream_total_events": null,
-      "tournament_count": 0,
-      "event_count": 0,
-      "response_shape": "TOURNAMENTS_FIELD_MISSING"
-    },
-    {
-      "collector_page_num": 1,
-      "endpoint": "/api/ng/factsCenter/pcUpcomingEvents",
-      "market_id": "1,18,10,29,11,26,36,14,60100,186,189,202,204,210,219",
-      "page_num": 1,
-      "page_size": 100,
-      "timeline_hours": 168,
-      "source_origin": "https://www.sportybet.com",
-      "request_error": "returned non-JSON data"
+      "data_keys": [
+        "totalNum",
+        "tournaments"
+      ],
+      "upstream_total_events": 223,
+      "tournament_count": 19,
+      "event_count": 100,
+      "response_shape": "TOURNAMENTS_PRESENT"
     },
     {
       "collector_page_num": 1,
       "endpoint": "/api/ng/factsCenter/pcUpcomingEvents",
       "market_id": "225",
       "page_num": 1,
+      "page_size": 100,
+      "timeline_hours": 168,
+      "source_origin": "https://match-signal-sportybet-proxy.topboyasian.workers.dev",
+      "http_status": 200,
+      "biz_code": 10000,
+      "top_level_keys": [
+        "bizCode",
+        "message",
+        "data"
+      ],
+      "data_keys": [
+        "totalNum",
+        "tournaments"
+      ],
+      "upstream_total_events": 226,
+      "tournament_count": 19,
+      "event_count": 100,
+      "response_shape": "TOURNAMENTS_PRESENT"
+    },
+    {
+      "collector_page_num": 2,
+      "endpoint": "/api/ng/factsCenter/pcUpcomingEvents",
+      "market_id": "1,18,10,29,11,26,36,14,60100,186,189,202,204,210,219",
+      "page_num": 2,
       "page_size": 100,
       "timeline_hours": 168,
       "source_origin": "https://match-signal-sportybet-proxy.topboyasian.workers.dev",
@@ -59,20 +76,51 @@
       "response_shape": "TOURNAMENTS_FIELD_MISSING"
     },
     {
-      "collector_page_num": 1,
+      "collector_page_num": 2,
       "endpoint": "/api/ng/factsCenter/pcUpcomingEvents",
-      "market_id": "225",
-      "page_num": 1,
+      "market_id": "1,18,10,29,11,26,36,14,60100,186,189,202,204,210,219",
+      "page_num": 2,
       "page_size": 100,
       "timeline_hours": 168,
       "source_origin": "https://www.sportybet.com",
       "request_error": "returned non-JSON data"
     },
     {
-      "collector_page_num": 1,
+      "collector_page_num": 2,
+      "endpoint": "/api/ng/factsCenter/pcUpcomingEvents",
+      "market_id": "225",
+      "page_num": 2,
+      "page_size": 100,
+      "timeline_hours": 168,
+      "source_origin": "https://match-signal-sportybet-proxy.topboyasian.workers.dev",
+      "http_status": 200,
+      "biz_code": 19411,
+      "top_level_keys": [
+        "bizCode",
+        "innerMsg",
+        "message"
+      ],
+      "data_keys": [],
+      "upstream_total_events": null,
+      "tournament_count": 0,
+      "event_count": 0,
+      "response_shape": "TOURNAMENTS_FIELD_MISSING"
+    },
+    {
+      "collector_page_num": 2,
+      "endpoint": "/api/ng/factsCenter/pcUpcomingEvents",
+      "market_id": "225",
+      "page_num": 2,
+      "page_size": 100,
+      "timeline_hours": 168,
+      "source_origin": "https://www.sportybet.com",
+      "request_error": "returned non-JSON data"
+    },
+    {
+      "collector_page_num": 2,
       "endpoint": "/api/ng/factsCenter/wapConfigurableUpcomingEvents",
       "market_id": null,
-      "page_num": 1,
+      "page_num": 2,
       "page_size": 100,
       "timeline_hours": 168,
       "source_origin": "https://match-signal-sportybet-proxy.topboyasian.workers.dev",
@@ -90,74 +138,19 @@
       "response_shape": "FLAT_EVENT_ARRAY_PRESENT"
     }
   ],
-  "feed_events": 0,
-  "feed_events_with_market_225": 0,
+  "feed_events": 7,
+  "feed_events_with_market_225": 7,
   "model_predictions_checked": 59,
   "upcoming_v5_predictions": 53,
-  "exact_fresh_market_matches": 0,
-  "prediction_price_updates": 0,
+  "exact_fresh_market_matches": 7,
+  "prediction_price_updates": 7,
   "started_or_finished_skipped": 6,
   "fresh_price_snapshots_considered": 7,
   "price_match_status_counts": {
-    "SPORTYBET_FIXTURE_NOT_LISTED_IN_FEED": 53
+    "MATCHED": 7,
+    "SPORTYBET_FIXTURE_NOT_LISTED_IN_FEED": 46
   },
   "unmatched_fixtures": [
-    {
-      "event_id": "401910188",
-      "home": "Atlanta Hawks",
-      "away": "Charlotte Hornets",
-      "start_time": "2026-12-26T20:30:00+00:00",
-      "reason": "SPORTYBET_FIXTURE_NOT_LISTED_IN_FEED",
-      "nearby_feed_candidates": []
-    },
-    {
-      "event_id": "401910189",
-      "home": "Utah Jazz",
-      "away": "Indiana Pacers",
-      "start_time": "2026-12-26T22:00:00+00:00",
-      "reason": "SPORTYBET_FIXTURE_NOT_LISTED_IN_FEED",
-      "nearby_feed_candidates": []
-    },
-    {
-      "event_id": "401910190",
-      "home": "Brooklyn Nets",
-      "away": "New Orleans Pelicans",
-      "start_time": "2026-12-26T23:00:00+00:00",
-      "reason": "SPORTYBET_FIXTURE_NOT_LISTED_IN_FEED",
-      "nearby_feed_candidates": []
-    },
-    {
-      "event_id": "401910191",
-      "home": "Orlando Magic",
-      "away": "Toronto Raptors",
-      "start_time": "2026-12-27T00:00:00+00:00",
-      "reason": "SPORTYBET_FIXTURE_NOT_LISTED_IN_FEED",
-      "nearby_feed_candidates": []
-    },
-    {
-      "event_id": "401910192",
-      "home": "Chicago Bulls",
-      "away": "Detroit Pistons",
-      "start_time": "2026-12-27T01:00:00+00:00",
-      "reason": "SPORTYBET_FIXTURE_NOT_LISTED_IN_FEED",
-      "nearby_feed_candidates": []
-    },
-    {
-      "event_id": "401910193",
-      "home": "Dallas Mavericks",
-      "away": "Phoenix Suns",
-      "start_time": "2026-12-27T01:00:00+00:00",
-      "reason": "SPORTYBET_FIXTURE_NOT_LISTED_IN_FEED",
-      "nearby_feed_candidates": []
-    },
-    {
-      "event_id": "401910194",
-      "home": "LA Clippers",
-      "away": "Memphis Grizzlies",
-      "start_time": "2026-12-27T03:30:00+00:00",
-      "reason": "SPORTYBET_FIXTURE_NOT_LISTED_IN_FEED",
-      "nearby_feed_candidates": []
-    },
     {
       "event_id": "401910195",
       "home": "Houston Rockets",
@@ -527,8 +520,8 @@
       "nearby_feed_candidates": []
     }
   ],
-  "immutable_snapshot_count_before": 21941,
-  "immutable_snapshot_count_after": 21941,
-  "immutable_snapshots_added": 0,
+  "immutable_snapshot_count_before": 21948,
+  "immutable_snapshot_count_after": 21955,
+  "immutable_snapshots_added": 7,
   "note": "Missing market-225 events are left unpriced. Per-fixture diagnostics distinguish unopened bookmaker markets from identity/time mismatch or an unusable price pair. No substitute bookmaker, old quote, synthetic price, or reconstructed line is inserted."
 }
