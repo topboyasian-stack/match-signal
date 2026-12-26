@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T00:41:36.814021+00:00",
+  "generated_at": "2026-12-26T01:02:08.999252+00:00",
   "status": "DEGRADED",
   "critical_issues": 0,
   "warning_issues": 3,
@@ -8,19 +8,19 @@
     {
       "engine": "core_prediction_pipeline",
       "status": "PASS",
-      "age_hours": 3.38,
+      "age_hours": 3.72,
       "threshold_hours": 4
     },
     {
       "engine": "odds_builder",
       "status": "PASS",
-      "age_hours": 0.07,
+      "age_hours": 0.18,
       "threshold_hours": 8
     },
     {
       "engine": "expansion",
       "status": "PASS",
-      "age_hours": 3.1,
+      "age_hours": 3.44,
       "threshold_hours": 4
     },
     {
@@ -32,30 +32,30 @@
     {
       "engine": "prediction_desk_health",
       "status": "PASS",
-      "age_hours": 0.01,
+      "age_hours": 0.02,
       "threshold_hours": 2
     },
     {
       "engine": "virtual_participant_history",
-      "status": "STALE",
-      "max_input_age_minutes": 44.2,
-      "virtual_lab_status_age_minutes": 44.8,
+      "status": "PASS",
+      "max_input_age_minutes": 22.2,
+      "virtual_lab_status_age_minutes": 23.5,
       "threshold_minutes": 30.0,
       "stale_inputs": []
     },
     {
       "engine": "tennis_forward_discovery",
       "status": "PASS",
-      "age_hours": 3.28,
+      "age_hours": 3.62,
       "threshold_hours": 8
     },
     {
       "engine": "virtual_live_feed",
       "status": "PASS",
-      "age_hours": 0.4,
+      "age_hours": 0.13,
       "threshold_hours": 0.5,
       "heartbeat_source": "virtual_lab_live.json",
-      "events_count": 289
+      "events_count": 279
     },
     {
       "engine": "nba_live_observation_recorder",
@@ -94,19 +94,14 @@
           "historical_rows_last_success": 81,
           "upcoming_rows_last_success": 28,
           "published_prediction_rows": 28,
-          "last_attempt_at": "2026-12-25T20:52:41.063051+00:00",
-          "last_successful_update_at": "2026-12-25T20:52:41.063051+00:00",
+          "last_attempt_at": "2026-12-26T00:47:48.151223+00:00",
+          "last_successful_update_at": "2026-12-26T00:47:48.151223+00:00",
           "last_error": null
         }
       }
     }
   ],
   "issues": [
-    {
-      "code": "VIRTUAL_PARTICIPANT_HISTORY_STALE",
-      "severity": "warning",
-      "detail": "input older than 30 minutes: participant_lifecycle, collector_status, model_evaluation; oldest participant/settlement/model input is 44.2 minutes old; virtual_lab_status.json is 44.8 minutes old; current eFootball/virtual predictions must remain withheld until the source collector publishes fresh data"
-    },
     {
       "code": "NBA_LIVE_OBSERVATION_STALE",
       "severity": "warning",
@@ -118,6 +113,11 @@
       "detail": "No current tennis predictions or forward-window research rows are published"
     },
     {
+      "code": "VIRTUAL_PRODUCT_EMPTY",
+      "severity": "warning",
+      "detail": "vfootball has no upcoming events in the latest live snapshot"
+    },
+    {
       "code": "SELECTION_GATE_EMPTY",
       "severity": "info",
       "detail": "Current prediction feed exists but the selected-candidate layer returned zero qualified selections; no gate was weakened"
@@ -126,11 +126,11 @@
   "policy": "Proactive operational guard. Visibility is never reduced to zero just because an evidence gate is unmet.",
   "paper_only": true,
   "prediction_desk_filters": {
-    "past_kickoff_rows_hidden": 164,
+    "past_kickoff_rows_hidden": 15,
     "stale_live_flags_hidden": 0,
     "expired_settled_rows_hidden": 0,
     "virtual_market_rows_held_for_kickoff_window": 0,
-    "virtual_rows_held_for_stale_participant_history": 426,
-    "virtual_rows_held_for_recent_product_drawdown": 8
+    "virtual_rows_held_for_stale_participant_history": 0,
+    "virtual_rows_held_for_recent_product_drawdown": 104
   }
 }
