@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T09:02:16.617907+00:00",
+  "generated_at": "2026-12-27T09:04:03.529947+00:00",
   "version": "1.0.0-shadow",
   "mode": "PAPER_RESEARCH_ONLY",
   "status": "SHADOW_RESEARCH_ONLY",
@@ -11,8 +11,8 @@
   "inputs": {
     "history_rows": 30000,
     "normalized_observations": 24103,
-    "builder_generated_at": "2026-12-27T09:01:57.851322+00:00",
-    "live_updated_at": "2026-12-27T08:40:26.175604+00:00",
+    "builder_generated_at": "2026-12-27T09:03:41.963020+00:00",
+    "live_updated_at": "2026-12-27T09:02:10.480550+00:00",
     "live_status": "LIVE",
     "live_events": 30,
     "desk_events": 222
@@ -1662,7 +1662,7 @@
       "anchor_current_odds": 1.8,
       "start_time": "2026-12-27T09:00:00+00:00",
       "desk_model_probability": 0.8558,
-      "live_snapshot_at": "2026-12-27T08:40:26.175604+00:00",
+      "live_snapshot_at": "2026-12-27T09:02:10.480550+00:00",
       "anchor_historical_evidence": {
         "scope": "product_line",
         "n": 12,
@@ -1671,7 +1671,74 @@
         "avg_odds": 1.71,
         "roi": 0.1425
       },
-      "safe_rungs": []
+      "safe_rungs": [
+        {
+          "line": 6.5,
+          "side": "under",
+          "sportybet": {
+            "odds": 1.95,
+            "de_vig_probability": 0.45833333333333337,
+            "fair_odds": 1.5636363636363635,
+            "expected_roi": 0.24709302325581395,
+            "edge_vs_de_vig": 0.1812015503875969
+          },
+          "estimated_probability": 0.639535,
+          "historical_evidence": {
+            "scope": "product_competition_line",
+            "n": 86,
+            "wins": 55,
+            "hit_rate": 0.639535,
+            "avg_odds": 1.374302,
+            "roi": -0.148605
+          },
+          "estimation_method": "historical_safe_line_rate",
+          "shadow_value_eligible": true
+        },
+        {
+          "line": 7.5,
+          "side": "under",
+          "sportybet": {
+            "odds": 1.45,
+            "de_vig_probability": 0.6233766233766234,
+            "fair_odds": 1.3947368421052633,
+            "expected_roi": 0.03962264150943384,
+            "edge_vs_de_vig": 0.09360450869884829
+          },
+          "estimated_probability": 0.716981,
+          "historical_evidence": {
+            "scope": "product_competition_line",
+            "n": 53,
+            "wins": 38,
+            "hit_rate": 0.716981,
+            "avg_odds": 1.403774,
+            "roi": -0.009245
+          },
+          "estimation_method": "historical_safe_line_rate",
+          "shadow_value_eligible": true
+        },
+        {
+          "line": 8.5,
+          "side": "under",
+          "sportybet": {
+            "odds": 1.27,
+            "de_vig_probability": 0.7093821510297483,
+            "fair_odds": 1.5897435897435896,
+            "expected_roi": -0.20112903225806456,
+            "edge_vs_de_vig": -0.0803498929652322
+          },
+          "estimated_probability": 0.629032,
+          "historical_evidence": {
+            "scope": "product_line",
+            "n": 310,
+            "wins": 195,
+            "hit_rate": 0.629032,
+            "avg_odds": 1.530548,
+            "roi": -0.063484
+          },
+          "estimation_method": "historical_safe_line_rate",
+          "shadow_value_eligible": false
+        }
+      ]
     },
     {
       "source": "desk_directional_anchors",
@@ -1685,7 +1752,7 @@
       "anchor_current_odds": 1.69,
       "start_time": "2026-12-27T09:15:00+00:00",
       "desk_model_probability": 0.8558,
-      "live_snapshot_at": "2026-12-27T08:40:26.175604+00:00",
+      "live_snapshot_at": "2026-12-27T09:02:10.480550+00:00",
       "anchor_historical_evidence": {
         "scope": "product_line",
         "n": 12,
@@ -1697,7 +1764,32 @@
       "safe_rungs": []
     }
   ],
-  "shadow_value_candidates": [],
+  "shadow_value_candidates": [
+    {
+      "event_id": "sr:match:78171434",
+      "match": "Paris Saint Germain (Fernando) vs FC Bayern Munich (Bruno)",
+      "product": "efootball_gt",
+      "anchor_line": 6.0,
+      "anchor_side": "under",
+      "safe_line": 6.5,
+      "estimated_probability": 0.639535,
+      "odds": 1.95,
+      "expected_roi": 0.24709302325581395,
+      "edge_vs_de_vig": 0.1812015503875969
+    },
+    {
+      "event_id": "sr:match:78171434",
+      "match": "Paris Saint Germain (Fernando) vs FC Bayern Munich (Bruno)",
+      "product": "efootball_gt",
+      "anchor_line": 6.0,
+      "anchor_side": "under",
+      "safe_line": 7.5,
+      "estimated_probability": 0.716981,
+      "odds": 1.45,
+      "expected_roi": 0.03962264150943384,
+      "edge_vs_de_vig": 0.09360450869884829
+    }
+  ],
   "promotion_gate": {
     "status": "HOLD",
     "reason": "Shadow layer only. It must accumulate forward observations and prove safe-rung probability calibration and price-conditioned value before any Builder integration.",
