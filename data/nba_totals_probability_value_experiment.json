@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T01:46:35.599313+00:00",
+  "generated_at": "2026-12-28T02:15:07.059426+00:00",
   "paper_only": true,
   "experiment": "NBA_TOTALS_EMPIRICAL_RESIDUAL_VALUE_V3",
   "model_version": "nba-total-v5.1-pace-efficiency-calibrated",
@@ -18080,10 +18080,10 @@
   "prospective_pregame_snapshot_coverage": {
     "cutoff_utc": "2026-11-02T02:00:00+00:00",
     "snapshot_source": "data/nba_totals_publication_snapshots.json",
-    "prospective_v5_snapshot_records": 21864,
-    "prospective_unique_fixtures_with_any_snapshot": 385,
-    "prospective_verified_fresh_market_225_snapshot_records": 21864,
-    "prospective_unique_fixtures_with_verified_fresh_market_225_snapshot": 385,
+    "prospective_v5_snapshot_records": 21867,
+    "prospective_unique_fixtures_with_any_snapshot": 386,
+    "prospective_verified_fresh_market_225_snapshot_records": 21867,
+    "prospective_unique_fixtures_with_verified_fresh_market_225_snapshot": 386,
     "prospective_settled_unique_market_selections": 252,
     "prospective_settled_selections_with_exact_snapshot_match": 252,
     "prospective_settled_selections_missing_or_mismatched_snapshot": 0,
@@ -31614,9 +31614,52 @@
   },
   "archived_history_rows_with_any_market_data": 0,
   "historical_market_line_backtest_available": false,
-  "upcoming_exact_fresh_market_225_value_diagnostics": [],
-  "upcoming_value_diagnostics_count": 0,
-  "upcoming_predictions_without_exact_fresh_pair": 54,
+  "upcoming_exact_fresh_market_225_value_diagnostics": [
+    {
+      "event_id": "401910207",
+      "matchup": "Toronto Raptors vs New Orleans Pelicans",
+      "start_time": "2026-12-29T00:30:00+00:00",
+      "quote_timestamp": "2026-12-28T02:14:45.182000+00:00",
+      "quote_age_minutes": 0.3646,
+      "forecast_total": 221.8415,
+      "sportybet_line": 223.5,
+      "over_odds": 1.9,
+      "under_odds": 1.91,
+      "model_probability": {
+        "over": 0.5395,
+        "under": 0.4605,
+        "push": 0.0
+      },
+      "market_no_vig_probability": {
+        "over": 0.5013,
+        "under": 0.4987
+      },
+      "model_probability_conditional_on_no_push": {
+        "over": 0.5395,
+        "under": 0.4605
+      },
+      "model_probability_edge": {
+        "over": 0.0382,
+        "under": -0.0382
+      },
+      "expected_value_per_unit": {
+        "over": 0.0251,
+        "under": -0.1205
+      },
+      "bootstrap_95_lower_bound": {
+        "over_probability_edge": -0.0202,
+        "under_probability_edge": -0.0932,
+        "over_expected_value": -0.0859,
+        "under_expected_value": -0.2255,
+        "method": "deterministic paired empirical-residual bootstrap; 4,000 resamples"
+      },
+      "calibration_check": "PASS",
+      "decision": "NO BET",
+      "decision_is_authorized_for_betting": false
+    }
+  ],
+  "upcoming_value_diagnostics_count": 1,
+  "upcoming_predictions_without_exact_fresh_pair": 51,
   "prospective_settled_market_bets_after_cutoff": 252,
   "prospective_minimum_sample_reached": true,
   "prospective_probability_scored_unique_fixtures": 379,
@@ -31628,12 +31671,12 @@
   "market_prices_used_as_model_inputs": false,
   "source_data_fingerprint": {
     "data/nba_history.json": "715b1bc8c0c03596f5309307a9b0362971cd5a17c039225c85ea3a50b56e1085",
-    "data/nba_predictions.json": "6516684e434f74a890e402b99f714eb2b82b51e12fcf7669f283f6ed19ccbf23",
+    "data/nba_predictions.json": "ee04d212860b1ffbf28f159c14d90e2e57f5e793258f0881374cd79215f9925a",
     "data/nba_totals_ledger.json": "19a60a8b9bd2966be9f4876baeabd20d83ca68eee8a7ca33aead22d783c2fb55",
-    "data/nba_totals_publication_snapshots.json": "40814c319f6cac1d7a68c2da0a5447671b71bc20f73206178680c7ec624f56d2",
+    "data/nba_totals_publication_snapshots.json": "68df59969f6d60d0a9b37482b08b86f52dd0e62c9b4fb45cc70923e9c1c6a2ae",
     "data/nba_totals_probability_settlements.json": "f2a0ad9ab1d347e4a66db5dea579656f77cddb11c40f9690f6fb6e402adc3d85",
-    "data/nba_totals_price_capture_status.json": "6e898c34427962f4247b822c9c7fb597f526f0ddcd2c94f2af6a8a28a794c853",
-    "data/nba_totals_oos_value_test.json": "d062b83c582e9c28f69759beb00bc28e98fe177add70f6b232071d40422d5714",
+    "data/nba_totals_price_capture_status.json": "24b8766c5d9052d05332dac0c5d7ab7dbe9b01eafe19c35fba4e2c7221cfa221",
+    "data/nba_totals_oos_value_test.json": "bbb868622e8c2077bc211d620fb2ac521121389f3c5fef2c6d46113e4804df6e",
     "scripts/expansion_pipeline.py": "b31be5dd45d79b4937f08fbe80b550e80c9add4c4c976b588197f1aa8b1fdbf3",
     "scripts/nba_totals_walk_forward.py": "3decae0437d5e19de07c5866097c2c996d15f0d701b94cee98d283e194d6172f",
     "scripts/refresh_nba_totals_oos_report.py": "5a0062724f2473bf390e8b8898b93dd98ed4db2759645ff62a46a6dfb8ad1ed0",
