@@ -7,6 +7,7 @@ on:
       - 'live.html'
       - 'match-tracker-v2.js'
       - 'scripts/test_sportmonks_live_discovery.mjs'
+      - 'scripts/test_sportmonks_prediction_board.mjs'
       - '.github/workflows/sportmonks-live-feed-monitor.yml'
   push:
     branches: [main]
@@ -15,6 +16,7 @@ on:
       - 'live.html'
       - 'match-tracker-v2.js'
       - 'scripts/test_sportmonks_live_discovery.mjs'
+      - 'scripts/test_sportmonks_prediction_board.mjs'
       - '.github/workflows/sportmonks-live-feed-monitor.yml'
   schedule:
     - cron: '23 */6 * * *'
@@ -40,7 +42,10 @@ jobs:
         run: |
           node --check functions/api/ball-tracking.js
           node --check scripts/test_sportmonks_live_discovery.mjs
+          node --check scripts/test_sportmonks_prediction_board.mjs
           node --check match-tracker-v2.js
+      - name: Test research prediction board from entitled historical and upcoming fixtures
+        run: node scripts/test_sportmonks_prediction_board.mjs
       - name: Validate Live Desk controller and preserved basketball feeds
         run: |
           node --input-type=module <<'NODE'
@@ -103,7 +108,11 @@ jobs:
           if (!live.response.ok || live.data.ok !== true) {
             throw new Error('Sportmonks live-fixture check failed: HTTP ' + live.response.status + '; ' + (live.data.code || 'UNKNOWN') + '; ' + (live.data.message || 'no provider message') + '; upstream=' + (live.data.diagnostic?.upstream_status ?? 'n/a'));
           }
+          const board = await check('prediction-board');
+          if (!board.response.ok || board.data.ok !== true) {
+            throw new Error('Sportmonks prediction-board check failed: HTTP ' + board.response.status + '; ' + (board.data.code || 'UNKNOWN') + '; ' + (board.data.message || 'no provider message') + '; upstream=' + (board.data.diagnostic?.upstream_status ?? 'n/a'));
+          }
           const entitled = (entitlement.data.leagues || []).map(row => row.name + ' (' + row.id + ')');
           const active = [...new Set((live.data.fixtures || []).map(row => row.league_name).filter(Boolean))];
-          console.log('Sportmonks entitlement feed healthy. Account leagues=' + (entitled.join(', ') || 'none returned') + '; live fixtures=' + live.data.count + '; currently live leagues=' + (active.join(', ') || 'none currently in play') + '; sampled_at=' + live.data.sampled_at);
+          console.log('Sportmonks entitlement feed healthy. Account leagues=' + (entitled.join(', ') || 'none returned') + '; live fixtures=' + live.data.count + '; forecast candidates=' + (board.data.predicted_fixture_count ?? (board.data.predictions || []).length) + '; finished fixtures used=' + (board.data.completed_fixtures_in_window ?? 0) + '; currently live leagues=' + (active.join(', ') || 'none currently in play') + '; sampled_at=' + board.data.sampled_at);
           NODE

@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<title>Match Signal — Monitored League Predictions</title>
+<link rel="stylesheet" href="./sport-hubs.css?v=20261227-monitored-predictions1">
+<link rel="stylesheet" href="./ms-design-system.css?v=20261227-monitored-predictions1">
+<link rel="stylesheet" href="./core-workspaces-design.css?v=20261227-monitored-predictions1">
+<style>
+.ml-shell{max-width:1280px;margin:0 auto;padding:24px 18px 56px;color:var(--ms-text,#edf1f7)}
+.ml-hero{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(260px,.8fr);gap:20px;align-items:stretch;margin:20px 0}
+.ml-hero-main,.ml-note,.ml-panel,.ml-card{border:1px solid rgba(150,170,200,.22);border-radius:18px;background:rgba(16,26,42,.72);padding:22px}
+.ml-kicker{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#7ee6bb;font-weight:800}
+.ml-hero h1{font-size:clamp(28px,4vw,43px);line-height:1.1;margin:10px 0 12px}
+.ml-hero p,.ml-note p{color:#b8c5d7;line-height:1.6;margin:0}
+.ml-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.ml-link,.ml-button{display:inline-flex;align-items:center;justify-content:center;border-radius:10px;padding:10px 14px;text-decoration:none;border:1px solid rgba(143,173,205,.35);background:rgba(62,86,115,.24);color:#eaf3ff;font:inherit;font-weight:700;cursor:pointer}
+.ml-button.primary{background:#1e6952;border-color:#43c69a}
+.ml-note strong{display:block;font-size:19px;margin:9px 0}
+.ml-note .ml-tag{display:inline-block;padding:5px 9px;border:1px solid #c79b55;border-radius:999px;color:#f4cf8c;font-size:11px;font-weight:800;letter-spacing:.06em}
+.ml-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}
+.ml-metric{padding:17px;border-radius:14px;border:1px solid rgba(150,170,200,.2);background:rgba(20,31,48,.7)}
+.ml-metric small{display:block;color:#aebed2;margin-bottom:8px}.ml-metric strong{display:block;font-size:28px}.ml-metric span{display:block;color:#94a8bf;font-size:12px;margin-top:4px}
+.ml-panel{margin-top:16px}
+.ml-toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.ml-toolbar input,.ml-toolbar select{min-height:42px;padding:8px 12px;border-radius:10px;border:1px solid rgba(150,170,200,.35);background:#0c1727;color:#eef4ff;font:inherit}
+.ml-toolbar input{flex:1;min-width:220px}
+.ml-status{color:#aec0d6;font-size:13px;line-height:1.5}
+.ml-board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+.ml-card{padding:19px;background:linear-gradient(150deg,rgba(27,43,63,.96),rgba(12,22,37,.97))}
+.ml-card-head{display:flex;justify-content:space-between;gap:12px;align-items:start}
+.ml-league{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:#86cde4;font-weight:800}
+.ml-date{font-size:12px;color:#a8b8ca;margin-top:5px}
+.ml-research{white-space:nowrap;font-size:10px;border:1px solid rgba(244,207,140,.55);color:#f4cf8c;border-radius:999px;padding:5px 8px;font-weight:800}
+.ml-card h3{font-size:21px;line-height:1.25;margin:15px 0 6px}
+.ml-scoreline{color:#a9bad0;font-size:13px}
+.ml-pick{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 13px;margin:14px 0;border-radius:12px;background:rgba(56,181,136,.11);border:1px solid rgba(86,205,163,.22)}
+.ml-pick small{display:block;color:#9eb6c5;font-size:11px}.ml-pick strong{font-size:16px}
+.ml-pick .ml-main-prob{font-size:23px;color:#8fe0bd;font-weight:900}
+.ml-probs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ml-prob{padding:10px;border-radius:10px;background:rgba(8,15,26,.5);border:1px solid rgba(150,170,200,.12)}
+.ml-prob small{display:block;color:#aebfd2;font-size:11px}.ml-prob strong{display:block;font-size:18px;margin-top:5px}
+.ml-bar{height:4px;background:rgba(150,170,200,.15);border-radius:99px;overflow:hidden;margin-top:8px}.ml-bar i{display:block;height:100%;background:#54c99a}
+.ml-foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:13px;color:#9fb1c6;font-size:12px;line-height:1.5}
+.ml-empty{padding:24px;border:1px dashed rgba(150,170,200,.3);border-radius:14px;color:#b5c5d9;line-height:1.6}
+.ml-leagues{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ml-league-chip{border:1px solid rgba(150,170,200,.2);border-radius:999px;padding:7px 10px;font-size:12px;color:#c5d5e6;background:rgba(20,31,48,.65)}
+.ml-footnote{font-size:12px;line-height:1.65;color:#91a6be;margin-top:14px}
+@media(max-width:800px){.ml-hero{grid-template-columns:1fr}.ml-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.ml-board{grid-template-columns:1fr}.ml-hero-main,.ml-note,.ml-panel{padding:17px}}
+</style>
+</head>
+<body data-page="monitored-leagues">
+<div class="ms-wrap">
+  <div id="msNav"></div>
+  <main class="ml-shell">
+    <header class="ml-hero">
+      <section class="ml-hero-main">
+        <div class="ml-kicker">Match Signal / Newly monitored competitions</div>
+        <h1>Monitored League Predictions</h1>
+        <p>Live predictions from fixtures and completed results already available through the leagues covered by the connected SportMonks account. New competitions appear here immediately as research estimates, even before they qualify for the main betting shortlist.</p>
+        <div class="ml-actions">
+          <button id="mlRefresh" class="ml-button primary" type="button">Refresh predictions</button>
+          <a class="ml-link" href="./index.html">Main Prediction Desk</a>
+          <a class="ml-link" href="./live.html">Live Desk</a>
+        </div>
+      </section>
+      <aside class="ml-note">
+        <span class="ml-tag">RESEARCH ONLY</span>
+        <strong>Predictions are visible; betting qualification stays locked.</strong>
+        <p>The first-pass model uses recent finished matches in each covered league to estimate goals and 1X2 probabilities. It does not invent bookmaker prices, and it cannot promote its own output into Qualified Best or Odds Builder.</p>
+        <p class="ml-footnote">Source: SportMonks account-entitled football leagues. The connected account must have a working token and fixture access.</p>
+      </aside>
+    </header>
+    <section class="ml-metrics" aria-label="Monitored prediction summary">
+      <div class="ml-metric"><small>Covered leagues</small><strong id="mlLeagueCount">—</strong><span>Account entitlements</span></div>
+      <div class="ml-metric"><small>Forecasts ready</small><strong id="mlPredictionCount">—</strong><span>Next 14 days</span></div>
+      <div class="ml-metric"><small>Completed matches</small><strong id="mlHistoryCount">—</strong><span>Recent history window</span></div>
+      <div class="ml-metric"><small>Last source check</small><strong id="mlSampledAt">—</strong><span>SportMonks feed</span></div>
+    </section>
+    <section class="ml-panel">
+      <div class="ml-kicker">Current forecast feed</div>
+      <h2 style="margin:8px 0 0">Upcoming matches in monitored leagues</h2>
+      <p class="ml-status" id="mlStatus" role="status" aria-live="polite">Connecting to the covered-league fixture and result feed…</p>
+      <div class="ml-toolbar">
+        <select id="mlLeagueFilter" aria-label="Filter by league"><option value="">All covered leagues</option></select>
+        <input id="mlSearch" type="search" placeholder="Search a team or league" aria-label="Search a team or league">
+      </div>
+      <div id="mlBoard" class="ml-board"><div class="ml-empty">Loading covered-league fixtures and calculating research estimates…</div></div>
+      <div class="ml-footnote">Probability basis: a league-adjusted Poisson model with shrinkage toward available league scoring averages. Evidence counts show how many completed matches were found in the captured history window. Probabilities may be unstable for new teams or thin cohorts. There are no current SportyBet quotes attached to this feed.</div>
+    </section>
+    <section class="ml-panel">
+      <div class="ml-kicker">Source coverage</div>
+      <h2 style="margin:8px 0 0">Leagues being monitored</h2>
+      <p class="ml-status">This list comes from the active SportMonks account entitlement response, not a hard-coded league list.</p>
+      <div id="mlLeagueList" class="ml-leagues"><span class="ml-league-chip">Waiting for source response…</span></div>
+    </section>
+  </main>
+</div>
+<script src="./sport-hubs.js?v=20261227-monitored-predictions1"></script>
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const esc=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const pct=value=>Number.isFinite(Number(value))?(Number(value)*100).toFixed(1)+'%':'—';
+const dt=value=>{const d=new Date(value);return Number.isNaN(d.getTime())?'Time pending':d.toLocaleString([], {weekday:'short',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'});};
+const state={rows:[],leagues:[]};
+function setStatus(message){$('mlStatus').textContent=message;}
+function renderLeagues(){
+  const old=$('mlLeagueFilter').value;
+  $('mlLeagueFilter').innerHTML='<option value="">All covered leagues</option>'+state.leagues.map(x=>'<option value="'+esc(x.id)+'">'+esc(x.name)+'</option>').join('');
+  $('mlLeagueFilter').value=state.leagues.some(x=>x.id===old)?old:'';
+  $('mlLeagueList').innerHTML=state.leagues.length?state.leagues.map(x=>'<span class="ml-league-chip">'+esc(x.name)+' · '+esc(x.completed_matches_in_window??0)+' recent results</span>').join(''):'<span class="ml-league-chip">No covered leagues returned</span>';
+}
+function renderRows(){
+  const league=$('mlLeagueFilter').value;
+  const query=$('mlSearch').value.trim().toLowerCase();
+  const rows=state.rows.filter(x=>(!league||String(x.league_id)===league)&&(!query||(String(x.league)+' '+String(x.home)+' '+String(x.away)).toLowerCase().includes(query)));
+  if(!rows.length){
+    $('mlBoard').innerHTML='<div class="ml-empty">No future fixtures were returned for the selected leagues in the next 14 days. The source check still reports covered leagues and completed-result counts above; completed matches are not shown as future predictions.</div>';
+    return;
+  }
+  $('mlBoard').innerHTML=rows.map(row=>{
+    const probs=row.probabilities||{};
+    const options=[['home','Home'],['draw','Draw'],['away','Away']];
+    const best=row.pick||'home';
+    const bestLabel=best==='home'?row.home:best==='away'?row.away:'Draw';
+    const expected=row.expected_goals||{};
+    return '<article class="ml-card">'+
+      '<div class="ml-card-head"><div><div class="ml-league">'+esc(row.league)+'</div><div class="ml-date">'+esc(dt(row.kickoff))+'</div></div><span class="ml-research">RESEARCH</span></div>'+
+      '<h3>'+esc(row.home)+' <span style="color:#8ca5bf">vs</span> '+esc(row.away)+'</h3>'+
+      '<div class="ml-scoreline">Expected goals: '+esc(Number(expected.home||0).toFixed(2))+' – '+esc(Number(expected.away||0).toFixed(2))+'</div>'+
+      '<div class="ml-pick"><div><small>Highest model outcome · not a qualified selection</small><strong>'+esc(bestLabel)+'</strong></div><div class="ml-main-prob">'+esc(pct(probs[best]))+'</div></div>'+
+      '<div class="ml-probs">'+options.map(([key,label])=>'<div class="ml-prob"><small>'+label+'</small><strong>'+esc(pct(probs[key]))+'</strong><div class="ml-bar"><i style="width:'+Math.max(0,Math.min(100,Number(probs[key]||0)*100))+'%"></i></div></div>').join('')+'</div>'+
+      '<div class="ml-foot"><span>History: '+esc(row.evidence?.league_completed_matches_in_window??0)+' league results</span><span>Team matches: '+esc(row.evidence?.home_team_completed_matches_in_window??0)+' / '+esc(row.evidence?.away_team_completed_matches_in_window??0)+'</span><span>'+esc(row.evidence_status||'EARLY_SAMPLE_RESEARCH_ONLY')+'</span></div>'+
+      '<div class="ml-footnote">Model v0.1 · No SportyBet quote · Betting qualified: no</div>'+
+      '</article>';
+  }).join('');
+}
+async function load(){
+  $('mlRefresh').disabled=true;
+  $('mlRefresh').textContent='Refreshing…';
+  setStatus('Requesting the account-covered leagues, recent results and next 14 days of fixtures…');
+  try{
+    const response=await fetch('./api/ball-tracking?mode=prediction-board&diagnostic=1&_t='+Date.now(),{cache:'no-store'});
+    const data=await response.json();
+    if(!response.ok||data.ok!==true){
+      state.rows=[];state.leagues=[];
+      $('mlLeagueCount').textContent='—';$('mlPredictionCount').textContent='—';$('mlHistoryCount').textContent='—';$('mlSampledAt').textContent='—';
+      renderLeagues();renderRows();
+      setStatus((data.message||'The monitored-league prediction feed is unavailable.')+' ('+(data.code||'HTTP '+response.status)+')');
+      return;
+    }
+    state.rows=Array.isArray(data.predictions)?data.predictions:[];
+    state.leagues=Array.isArray(data.covered_leagues)?data.covered_leagues:[];
+    $('mlLeagueCount').textContent=String(data.league_count??state.leagues.length);
+    $('mlPredictionCount').textContent=String(data.predicted_fixture_count??state.rows.length);
+    $('mlHistoryCount').textContent=String(data.completed_fixtures_in_window??0);
+    const sampled=new Date(data.sampled_at||Date.now());
+    $('mlSampledAt').textContent=Number.isNaN(sampled.getTime())?'—':sampled.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+    renderLeagues();renderRows();
+    setStatus(state.rows.length+' research forecasts from '+state.leagues.length+' entitled leagues. Source checked '+dt(data.sampled_at)+'. '+(data.window?.truncated?'The API history window hit its page cap; refresh after the next collection cycle for remaining results.':''));
+  }catch(error){
+    state.rows=[];state.leagues=[];renderLeagues();renderRows();
+    setStatus('Could not read the forecast endpoint. '+String(error?.message||error));
+  }finally{
+    $('mlRefresh').disabled=false;$('mlRefresh').textContent='Refresh predictions';
+  }
+}
+$('mlRefresh').addEventListener('click',load);
+$('mlLeagueFilter').addEventListener('change',renderRows);
+$('mlSearch').addEventListener('input',renderRows);
+load();
+})();
+</script>
+</body>
+</html>
