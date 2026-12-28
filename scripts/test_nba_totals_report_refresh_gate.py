@@ -241,7 +241,7 @@ def run():
     assert "git fetch origin main" in fingerprint_guard and "git reset --hard origin/main" in fingerprint_guard, (
         "The promotion must re-read latest main while waiting for a concurrent report publication."
     )
-    assert "seq 1 30" in fingerprint_guard and "sleep 10" in fingerprint_guard, (
+    assert "seq 1 60" in fingerprint_guard and "sleep 10" in fingerprint_guard, (
         "A report publication race must be retried for a bounded period, then fail closed instead of deploying stale reports."
     )
 
