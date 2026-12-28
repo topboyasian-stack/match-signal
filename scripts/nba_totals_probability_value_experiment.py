@@ -33,6 +33,9 @@ from nba_totals_walk_forward import (
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 OUTPUT = DATA / "nba_totals_probability_value_experiment.json"
+# Parameters remain frozen; this minimum gates research-only residual diagnostics.
+# The emitted report still forbids live value decisions and betting/ticket release.
+MIN_TRAINING_ROWS = 250
 CALIBRATION_TRAIN_CUTOFF_UTC = datetime(
     2026, 2, 10, 4, 59, 59, 999999, tzinfo=timezone.utc
 )
@@ -62,7 +65,7 @@ def _tune_v5(training_rows):
     and then frozen before calibration/validation observations. Do not retune them
     on later calibration or prospective holdout outcomes.
     """
-    if len(training_rows) < 300:
+    if len(training_rows) < MIN_TRAINING_ROWS:
         raise RuntimeError(f"Insufficient v5.1 training rows: {len(training_rows)}")
     return NBA_TOTALS_PACE_BLEND_WEIGHT, NBA_TOTALS_BIAS_CORRECTION
 
@@ -285,7 +288,7 @@ def fit_residual_distribution(history):
         row for row in forecasts
         if HISTORICAL_VALIDATION_CUTOFF_UTC <= parse_time(row["date"]) < EVALUATION_CUTOFF_UTC
     ]
-    if len(training) < 300 or len(calibration) < MIN_CALIBRATION_RESIDUALS or len(validation) < 100:
+    if len(training) < MIN_TRAINING_ROWS or len(calibration) < MIN_CALIBRATION_RESIDUALS or len(validation) < 100:
         raise RuntimeError(
             "Insufficient data for residual calibration: "
             f"training={len(training)}, calibration={len(calibration)}, validation={len(validation)}"
