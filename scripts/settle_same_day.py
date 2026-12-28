@@ -12,6 +12,10 @@ from pathlib import Path
 
 import requests
 from prediction_identity import football_result_participants_match, prediction_identity_key
+from national_youth_womens_games_live import (
+    load_context as load_national_youth_context,
+    settle_predictions as settle_national_youth_predictions,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
@@ -226,6 +230,31 @@ def main():
     performance_path = DATA / "tennis_performance.json"
     history = load(history_path, [])
     count, settlement_stats = settle(history)
+
+    # Settle isolated youth-competition research forecasts from the saved, source-checked
+    # result archive as part of the normal recurring settlement job. Research rows remain
+    # excluded from production calibration and bookmaker qualification.
+    youth_context = load_national_youth_context(DATA / "national_youth_womens_games_2026_research.json")
+    youth_settled_before = {
+        str(p.get("event_id") or "")
+        for p in history
+        if isinstance(p, dict)
+        and p.get("league") == "National Youth Women's Football Games"
+        and p.get("research_only")
+        and p.get("settled")
+    }
+    history = settle_national_youth_predictions(history, youth_context)
+    youth_rows = [
+        p for p in history
+        if isinstance(p, dict)
+        and p.get("league") == "National Youth Women's Football Games"
+        and p.get("research_only")
+    ]
+    youth_settled = [p for p in youth_rows if p.get("settled") and p.get("correct") is not None]
+    youth_newly_settled = sum(
+        1 for p in youth_settled
+        if str(p.get("event_id") or "") not in youth_settled_before
+    )
     settled = [p for p in history if p.get("settled")]
     summary = {
         "settled": len(settled),
@@ -241,12 +270,30 @@ def main():
             "correct": sum(bool(p.get("correct")) for p in group),
             "accuracy": round(sum(bool(p.get("correct")) for p in group) / len(group), 4) if group else 0.0,
         }
+    summary["research_only"] = {
+        "national_youth_womens_games": {
+            "settled": len(youth_settled),
+            "correct": sum(bool(p.get("correct")) for p in youth_settled),
+            "accuracy": round(sum(bool(p.get("correct")) for p in youth_settled) / len(youth_settled), 4) if youth_settled else None,
+            "brier": round(sum(float(p.get("brier", 0) or 0) for p in youth_settled) / len(youth_settled), 6) if youth_settled else None,
+            "newly_settled": youth_newly_settled,
+            "source_refresh_status": youth_context.get("source_status", {}).get("refresh_status"),
+            "result_rows_available": youth_context.get("source_status", {}).get("results_available", 0),
+            "betting_qualified": False,
+        }
+    }
     tennis_performance = build_tennis_performance(settled)
     # Preserve the complete append-only prediction ledger; summaries may be rolling, history is not.
     save(history_path, history)
     save(accuracy_path, {"updated_at": datetime.now(timezone.utc).isoformat(), "summary": summary, "recent_settled": [p for p in history if p.get("settled")][-50:]})
     save(performance_path, tennis_performance)
-    print(f"Settlement complete: {count} newly settled | total settled {summary['settled']} | tennis newly settled {settlement_stats['tennis_newly_settled']} | tennis O/U {settlement_stats['tennis_ou_settled']}")
+    print(
+        f"Settlement complete: {count} senior football/tennis newly settled"
+        f" | youth research newly settled {youth_newly_settled}/{len(youth_rows)}"
+        f" | total settled {summary['settled']}"
+        f" | tennis newly settled {settlement_stats['tennis_newly_settled']}"
+        f" | tennis O/U {settlement_stats['tennis_ou_settled']}"
+    )
 
 
 if __name__ == "__main__":
