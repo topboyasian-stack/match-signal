@@ -4,6 +4,7 @@ from datetime import datetime, timedelta, timezone
 
 from nba_totals_probability_value_experiment import (
     _tune_v5,
+    MIN_TRAINING_ROWS,
     _settlement_probabilities,
     _value_decision,
     snapshot_clv_audit,
@@ -20,7 +21,7 @@ from expansion_pipeline import NBA_TOTALS_PACE_BLEND_WEIGHT, NBA_TOTALS_BIAS_COR
 def test_probability_calibration_uses_the_frozen_production_parameters():
     training_rows = [
         {"base_total": 220.0, "pace_total": 222.0, "pace_available": True, "actual_total": 221.0}
-        for _ in range(300)
+        for _ in range(MIN_TRAINING_ROWS)
     ]
     assert _tune_v5(training_rows) == (
         NBA_TOTALS_PACE_BLEND_WEIGHT,
@@ -28,6 +29,16 @@ def test_probability_calibration_uses_the_frozen_production_parameters():
     )
     assert NBA_TOTALS_PACE_BLEND_WEIGHT == 0.8
     assert NBA_TOTALS_BIAS_CORRECTION == 0.3542
+
+
+
+def test_probability_calibration_rejects_below_minimum_training_rows():
+    try:
+        _tune_v5([{} for _ in range(MIN_TRAINING_ROWS - 1)])
+    except RuntimeError as exc:
+        assert "Insufficient v5.1 training rows" in str(exc)
+    else:
+        raise AssertionError("The research calibration gate must reject training samples below its minimum")
 
 
 def test_probability_mass_and_integer_push():
