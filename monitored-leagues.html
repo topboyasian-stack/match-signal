@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,follow">
-<meta name="match-signal-build" content="MS-MONITORED-LEAGUES-2026.12.28.3">
+<meta name="match-signal-build" content="MS-MONITORED-LEAGUES-2026.12.28.4">
 <title>Match Signal — Monitored League Predictions</title>
 <link rel="stylesheet" href="./sport-hubs.css?v=20261227-monitored-predictions1">
 <link rel="stylesheet" href="./ms-design-system.css?v=20261227-monitored-predictions1">
@@ -146,8 +146,7 @@ async function load(){
   setStatus('Requesting the account-covered leagues, recent results and next 14 days of fixtures…');
   try{
     // Use the same canonical endpoint checked by the production deployment smoke test.
-    const endpoint=new URL('/api/ball-tracking',window.location.origin);
-    endpoint.searchParams.set('mode','prediction-board');
+    const endpoint=new URL('/api/ball-tracking?mode=prediction-board',window.location.origin);
     endpoint.searchParams.set('_t',String(Date.now()));
     const response=await fetch(endpoint.toString(),{cache:'no-store',headers:{Accept:'application/json'}});
     const contentType=String(response.headers.get('content-type')||'').toLowerCase();
