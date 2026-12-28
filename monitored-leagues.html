@@ -144,12 +144,24 @@ async function load(){
   $('mlRefresh').textContent='Refreshing…';
   setStatus('Requesting the account-covered leagues, recent results and next 14 days of fixtures…');
   try{
-    const response=await fetch('./api/ball-tracking?mode=prediction-board&diagnostic=1&_t='+Date.now(),{cache:'no-store'});
-    const data=await response.json();
+    // Use the same canonical endpoint checked by the production deployment smoke test.
+    const endpoint=new URL('/api/ball-tracking',window.location.origin);
+    endpoint.searchParams.set('mode','prediction-board');
+    endpoint.searchParams.set('_t',String(Date.now()));
+    const response=await fetch(endpoint.toString(),{cache:'no-store',headers:{Accept:'application/json'}});
+    const contentType=String(response.headers.get('content-type')||'').toLowerCase();
+    const body=await response.text();
+    let data;
+    try{
+      data=JSON.parse(body);
+    }catch(parseError){
+      throw new Error('Forecast endpoint returned non-JSON HTTP '+response.status+' ('+(contentType||'content type missing')+'). Check the deployed /api/ball-tracking route.');
+    }
     if(!response.ok||data.ok!==true){
       state.rows=[];state.leagues=[];
       $('mlLeagueCount').textContent='—';$('mlPredictionCount').textContent='—';$('mlHistoryCount').textContent='—';$('mlSampledAt').textContent='—';
-      renderLeagues();renderRows();
+      renderLeagues();
+      $('mlBoard').innerHTML='<div class="ml-empty">Forecast feed unavailable: '+esc(data.message||('HTTP '+response.status))+'</div>';
       setStatus((data.message||'The monitored-league prediction feed is unavailable.')+' ('+(data.code||'HTTP '+response.status)+')');
       return;
     }
@@ -163,8 +175,11 @@ async function load(){
     renderLeagues();renderRows();
     setStatus(state.rows.length+' research forecasts from '+state.leagues.length+' entitled leagues. Source checked '+dt(data.sampled_at)+'. '+(data.window?.truncated?'The API history window hit its page cap; refresh after the next collection cycle for remaining results.':''));
   }catch(error){
-    state.rows=[];state.leagues=[];renderLeagues();renderRows();
-    setStatus('Could not read the forecast endpoint. '+String(error?.message||error));
+    state.rows=[];state.leagues=[];
+    $('mlLeagueCount').textContent='—';$('mlPredictionCount').textContent='—';$('mlHistoryCount').textContent='—';$('mlSampledAt').textContent='—';
+    renderLeagues();
+    $('mlBoard').innerHTML='<div class="ml-empty">'+esc(String(error?.message||error))+'</div>';
+    setStatus('Forecast feed unavailable. '+String(error?.message||error));
   }finally{
     $('mlRefresh').disabled=false;$('mlRefresh').textContent='Refresh predictions';
   }
