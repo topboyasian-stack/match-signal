@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T13:14:27.280642+00:00",
+  "generated_at": "2026-12-29T16:02:12.254663+00:00",
   "engine_version": "V6.1-RESEARCH-GATED",
   "mode": "PAPER_ONLY",
   "target_legs": "Upcoming Desk is primary only after its own settled-ticket sample (n≥10) and realized flat-stake ROI ≥2% pass; otherwise use a separately qualified fallback or NO_BET. Desk 2–4 legs target 3.00x–4.00x with exact-line walk-forward and fresh-price gates; standard fallback 2.80x minimum / 2.80x preferred; compact eFootball 2.00x+ only when all gates pass",
@@ -73,17 +73,19 @@
       "source": "canonical_predictions_stale_no_fallback",
       "stats": {
         "provider": "SportyBet NG",
-        "fetched_at": "2026-12-29T13:14:10.525944+00:00",
-        "football_events": 649,
-        "tennis_events": 153,
+        "fetched_at": "2026-12-29T16:01:54.871561+00:00",
+        "football_events": 674,
+        "tennis_events": 0,
         "matched": 53,
         "unmatched": 59,
         "match_errors": [],
-        "fetch_errors": [],
+        "fetch_errors": [
+          "tennis: SportyBet bizCode 19411"
+        ],
         "per_sport": {
           "football": {
             "predictions_seen": 112,
-            "events_fetched": 649,
+            "events_fetched": 674,
             "matched_events": 53,
             "unmatched_events": 59,
             "winner_market_available": 53,
@@ -494,6 +496,18 @@
                     "competition_identity_ok": false
                   },
                   {
+                    "event_id": "sr:match:73463822",
+                    "home": "El Gouna FC",
+                    "away": "AL Ahly SC (EGY)",
+                    "tournament": "Premier League",
+                    "start_time_ms": 1799161200000,
+                    "kickoff_delta_minutes": 120.0,
+                    "name_direct": 0.2239,
+                    "name_reverse": 0.3239,
+                    "combined_score": 0.4381,
+                    "competition_identity_ok": false
+                  },
+                  {
                     "event_id": "sr:match:76511472",
                     "home": "Southampton",
                     "away": "Millwall FC",
@@ -504,18 +518,6 @@
                     "name_reverse": 0.1435,
                     "combined_score": 0.3993,
                     "competition_identity_ok": false
-                  },
-                  {
-                    "event_id": "sr:match:72341552",
-                    "home": "Barnsley FC",
-                    "away": "Notts County",
-                    "tournament": "League One",
-                    "start_time_ms": 1798815600000,
-                    "kickoff_delta_minutes": 5640.0,
-                    "name_direct": 0.4833,
-                    "name_reverse": 0.175,
-                    "combined_score": 0.3963,
-                    "competition_identity_ok": false
                   }
                 ]
               }
@@ -525,7 +527,7 @@
           },
           "tennis": {
             "predictions_seen": 0,
-            "events_fetched": 153,
+            "events_fetched": 0,
             "matched_events": 0,
             "unmatched_events": 0,
             "winner_market_available": 0,
@@ -534,6 +536,7 @@
             "market_id_counts": {},
             "match_examples": [],
             "unmatched_examples": [],
+            "fetch_error": "SportyBet bizCode 19411",
             "match_rate": 0.0,
             "winner_price_coverage": 0.0
           }
@@ -592,10 +595,10 @@
       "score_derived_evidence": {
         "enabled": true,
         "source": "data/virtual_lab_archive/settlements/*.jsonl final scores",
-        "unique_score_events": 488,
+        "unique_score_events": 491,
         "conflicting_score_events_skipped": 0,
         "derived_product_line_side_pairs": 32,
-        "derived_rows": 15616,
+        "derived_rows": 15712,
         "min_direct_observations_before_replay": 8,
         "max_replayed_half_line": 25.5,
         "policy": "Active eFootball only; half-goal lines only; one row per unique event; used only when direct exact line/side history has fewer than 8 rows; current exact SportyBet quote and all value/quality/ticket gates remain mandatory.",
@@ -616,7 +619,7 @@
       "price_snapshot_sources": {},
       "live_quote_refresh": {
         "source": null,
-        "live_events": 260,
+        "live_events": 30,
         "matched_by_id": 0,
         "matched_by_match": 0,
         "matched_by_participant_time": 0,
@@ -636,33 +639,33 @@
         "policy": "paper-only Desk lane; base model and model-qualified competition + active Desk calibration + >=100 exact-line walk-forward rows at >=60%; exact-line research can cross the official raw model-line allowlist without changing official qualification; current SportyBet quote and standard Builder price/edge gates remain mandatory"
       },
       "quote_join": {
-        "live_events": 260,
-        "live_match_keys": 255,
-        "live_pair_keys": 239,
+        "live_events": 30,
+        "live_match_keys": 30,
+        "live_pair_keys": 30,
         "matched_by_id": 0,
         "matched_by_match": 0,
         "matched_by_participant_time": 0,
         "unmatched": 135,
         "samples": [
           {
-            "event_id": "sr:match:BAaLAgFnifGm955bsL1ldpQ",
+            "event_id": "sr:match:78220422",
             "match": null,
-            "participant_1": "Bayern Munchen (Frantsuz)",
-            "participant_2": "Paris (TikitakaMaster)",
+            "participant_1": "Celtic Glasgow (Eminem)",
+            "participant_2": "RB Salzburg (Fernando)",
             "source": "cloudflare_proxy"
           },
           {
-            "event_id": "sr:match:BAaLAgGZefV-8xUTWxN|gTA",
+            "event_id": "sr:match:78218570",
             "match": null,
-            "participant_1": "Liverpool (imagin)",
-            "participant_2": "Atleti (zoyir)",
+            "participant_1": "Crystal Palace (Shelby)",
+            "participant_2": "AZ Alkmaar (Jose)",
             "source": "cloudflare_proxy"
           },
           {
-            "event_id": "sr:match:BAaK8-iuRfMqOlFibr1JGBg",
+            "event_id": "sr:match:78220306",
             "match": null,
-            "participant_1": "Bologna (vladl3n)",
-            "participant_2": "Juventus (alosdvxl)",
+            "participant_1": "RB Leipzig (Penn)",
+            "participant_2": "TSG 1899 Hoffenheim (Bolt)",
             "source": "cloudflare_proxy"
           }
         ]
