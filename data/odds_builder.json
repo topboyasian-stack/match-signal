@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T22:14:17.258309+00:00",
+  "generated_at": "2026-12-29T22:20:37.353461+00:00",
   "engine_version": "V6.1-RESEARCH-GATED",
   "mode": "PAPER_ONLY",
   "target_legs": "Upcoming Desk is primary only after its own settled-ticket sample (n≥10) and realized flat-stake ROI ≥2% pass; otherwise use a separately qualified fallback or NO_BET. Desk 2–4 legs target 3.00x–4.00x with exact-line walk-forward and fresh-price gates; standard fallback 2.80x minimum / 2.80x preferred; compact eFootball 2.00x+ only when all gates pass",
@@ -73,7 +73,7 @@
       "source": "canonical_predictions_stale_no_fallback",
       "stats": {
         "provider": "SportyBet NG",
-        "fetched_at": "2026-12-29T22:14:01.296973+00:00",
+        "fetched_at": "2026-12-29T22:20:22.306906+00:00",
         "football_events": 665,
         "tennis_events": 144,
         "matched": 53,
@@ -562,7 +562,7 @@
       "rejected_evidence": 0,
       "rejected_ticket_performance": 0,
       "rejected_results_first": 0,
-      "current_feed_events": 0,
+      "current_feed_events": 1,
       "model_templates": 0,
       "current_market_candidates": 0,
       "evidence_value_candidates": 0,
@@ -578,8 +578,8 @@
         ],
         "research_only_counts": {
           "vfootball": {
-            "market_rows": 0,
-            "unique_events": 0
+            "market_rows": 10,
+            "unique_events": 1
           },
           "zoom": {
             "market_rows": 0,
@@ -616,11 +616,11 @@
       "price_snapshot_sources": {},
       "live_quote_refresh": {
         "source": null,
-        "live_events": 126,
+        "live_events": 219,
         "matched_by_id": 0,
-        "matched_by_match": 0,
+        "matched_by_match": 10,
         "matched_by_participant_time": 0,
-        "unmatched": 135
+        "unmatched": 125
       },
       "upcoming_desk_research": {
         "enabled": true,
@@ -632,37 +632,39 @@
         "min_combined_odds": 3.0,
         "max_combined_odds": 4.0,
         "max_legs": 4,
-        "rejections": {},
+        "rejections": {
+          "outside_active_efootball_scope": 10
+        },
         "policy": "paper-only Desk lane; base model and model-qualified competition + active Desk calibration + >=100 exact-line walk-forward rows at >=60%; exact-line research can cross the official raw model-line allowlist without changing official qualification; current SportyBet quote and standard Builder price/edge gates remain mandatory"
       },
       "quote_join": {
-        "live_events": 126,
-        "live_match_keys": 90,
-        "live_pair_keys": 90,
+        "live_events": 219,
+        "live_match_keys": 146,
+        "live_pair_keys": 146,
         "matched_by_id": 0,
-        "matched_by_match": 0,
+        "matched_by_match": 10,
         "matched_by_participant_time": 0,
-        "unmatched": 135,
+        "unmatched": 125,
         "samples": [
           {
-            "event_id": "sr:match:BAaK|Vjpue6S52FvOf2URBw",
+            "event_id": "sr:match:200026122923913",
             "match": null,
-            "participant_1": "Brazil (Kavviro)",
-            "participant_2": "Spain (reddevil)",
+            "participant_1": "MON",
+            "participant_2": "UDI",
             "source": "cloudflare_proxy"
           },
           {
-            "event_id": "sr:match:BAaK|VlbJcz-AK7uzqZSkJA",
+            "event_id": "sr:match:200026122921921",
             "match": null,
-            "participant_1": "England (kkikus)",
-            "participant_2": "Argentina (Simaponika)",
+            "participant_1": "ARS",
+            "participant_2": "LIV",
             "source": "cloudflare_proxy"
           },
           {
-            "event_id": "sr:match:BAaK8-0PIcYeEyIIkJVKxdw",
+            "event_id": "sr:match:200026122921925",
             "match": null,
-            "participant_1": "Morocco (fantazer)",
-            "participant_2": "Netherlands (Kostolom89)",
+            "participant_1": "AST",
+            "participant_2": "EVE",
             "source": "cloudflare_proxy"
           }
         ]
