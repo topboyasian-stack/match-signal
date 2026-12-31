@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T01:44:36.675159+00:00",
+  "generated_at": "2026-12-31T01:57:12.049777+00:00",
   "engine_version": "V6.1-RESEARCH-GATED",
   "mode": "PAPER_ONLY",
   "target_legs": "Upcoming Desk is primary only after its own settled-ticket sample (n≥10) and realized flat-stake ROI ≥2% pass; otherwise use a separately qualified fallback or NO_BET. Desk 2–4 legs target 3.00x–4.00x with exact-line walk-forward and fresh-price gates; standard fallback 2.80x minimum / 2.80x preferred; compact eFootball 2.00x+ only when all gates pass",
@@ -73,7 +73,7 @@
       "source": "canonical_predictions_stale_no_fallback",
       "stats": {
         "provider": "SportyBet NG",
-        "fetched_at": "2026-12-31T01:44:20.960170+00:00",
+        "fetched_at": "2026-12-31T01:56:56.791766+00:00",
         "football_events": 746,
         "tennis_events": 136,
         "matched": 56,
@@ -562,7 +562,7 @@
       "rejected_evidence": 0,
       "rejected_ticket_performance": 0,
       "rejected_results_first": 0,
-      "current_feed_events": 1,
+      "current_feed_events": 0,
       "model_templates": 0,
       "current_market_candidates": 0,
       "evidence_value_candidates": 0,
@@ -578,8 +578,8 @@
         ],
         "research_only_counts": {
           "vfootball": {
-            "market_rows": 10,
-            "unique_events": 1
+            "market_rows": 0,
+            "unique_events": 0
           },
           "zoom": {
             "market_rows": 0,
@@ -592,10 +592,10 @@
       "score_derived_evidence": {
         "enabled": true,
         "source": "data/virtual_lab_archive/settlements/*.jsonl final scores",
-        "unique_score_events": 607,
+        "unique_score_events": 630,
         "conflicting_score_events_skipped": 0,
         "derived_product_line_side_pairs": 33,
-        "derived_rows": 20031,
+        "derived_rows": 20790,
         "min_direct_observations_before_replay": 8,
         "max_replayed_half_line": 25.5,
         "policy": "Active eFootball only; half-goal lines only; one row per unique event; used only when direct exact line/side history has fewer than 8 rows; current exact SportyBet quote and all value/quality/ticket gates remain mandatory.",
@@ -616,11 +616,11 @@
       "price_snapshot_sources": {},
       "live_quote_refresh": {
         "source": null,
-        "live_events": 121,
+        "live_events": 30,
         "matched_by_id": 0,
-        "matched_by_match": 10,
+        "matched_by_match": 0,
         "matched_by_participant_time": 0,
-        "unmatched": 125
+        "unmatched": 135
       },
       "upcoming_desk_research": {
         "enabled": true,
@@ -632,39 +632,37 @@
         "min_combined_odds": 3.0,
         "max_combined_odds": 4.0,
         "max_legs": 4,
-        "rejections": {
-          "outside_active_efootball_scope": 10
-        },
+        "rejections": {},
         "policy": "paper-only Desk lane; base model and model-qualified competition + active Desk calibration + >=100 exact-line walk-forward rows at >=60%; exact-line research can cross the official raw model-line allowlist without changing official qualification; current SportyBet quote and standard Builder price/edge gates remain mandatory"
       },
       "quote_join": {
-        "live_events": 121,
-        "live_match_keys": 100,
-        "live_pair_keys": 100,
+        "live_events": 30,
+        "live_match_keys": 30,
+        "live_pair_keys": 30,
         "matched_by_id": 0,
-        "matched_by_match": 10,
+        "matched_by_match": 0,
         "matched_by_participant_time": 0,
-        "unmatched": 125,
+        "unmatched": 135,
         "samples": [
           {
-            "event_id": "sr:match:78285410",
+            "event_id": "sr:match:78286200",
+            "match": null,
+            "participant_1": "AFC Bournemouth (Penn)",
+            "participant_2": "Aston Villa (Bolt)",
+            "source": "cloudflare_proxy"
+          },
+          {
+            "event_id": "sr:match:78285154",
             "match": null,
             "participant_1": "Arsenal FC (Slap)",
-            "participant_2": "AFC Bournemouth (Penn)",
+            "participant_2": "Manchester City FC (Lost)",
             "source": "cloudflare_proxy"
           },
           {
-            "event_id": "sr:match:BAaLEdas3ffio0Dn5uhMMUA",
+            "event_id": "sr:match:78285446",
             "match": null,
-            "participant_1": "Belgium (Maxa)",
-            "participant_2": "Netherlands (Ganger_29)",
-            "source": "cloudflare_proxy"
-          },
-          {
-            "event_id": "sr:match:BAaLEdbVNfPKZLuXaWSr-xg",
-            "match": null,
-            "participant_1": "Portugal (Taz)",
-            "participant_2": "Morocco (Hyper)",
+            "participant_1": "Atletico Madrid (Habibi)",
+            "participant_2": "Real Madrid (Bruno)",
             "source": "cloudflare_proxy"
           }
         ]
