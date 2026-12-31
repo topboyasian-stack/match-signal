@@ -12,7 +12,8 @@
     "round": "Qualifying 1st Round",
     "rankings": {
       "p1": null,
-      "p2": null
+      "p2": null,
+      "gap": null
     },
     "form": {
       "p1": 0.5,
@@ -21,15 +22,15 @@
       "p2_last10": ""
     },
     "probabilities": {
-      "p1": 0.5,
-      "p2": 0.5
+      "p1": 0.4983,
+      "p2": 0.5017
     },
-    "pick": "p1",
-    "confidence": 0.5,
+    "pick": "p2",
+    "confidence": 0.5017,
     "analytics": {
       "set_win_prob": {
-        "p1": 0.5,
-        "p2": 0.5
+        "p1": 0.4989,
+        "p2": 0.5011
       },
       "straight_sets": {
         "p1": 0.25,
@@ -40,12 +41,12 @@
       "expected_games": 27.5,
       "total_games": {
         "line": 17.5,
-        "over": 0.5,
-        "under": 0.5,
-        "pick": null,
-        "base_model_over": 0.775235,
-        "base_model_under": 0.224765,
-        "source": "fixture-specific continuous set/game model",
+        "over": 0.741,
+        "under": 0.259,
+        "pick": "over",
+        "base_model_over": 0.7752,
+        "base_model_under": 0.2248,
+        "source": "continuous tennis model + walk-forward O/U calibration v4",
         "model_line_before_market_alignment": 22.5,
         "market_alignment_status": "EXACT_SPORTYBET_TOTAL_LINE_RECALCULATED",
         "market_available_lines": [
@@ -62,14 +63,35 @@
         "expected_total": 21.901,
         "model": "V5.1 matchup-conditioned empirical total-games distribution",
         "market_line_source": "SportyBet NG full-match Total Games market 189",
-        "confidence_floor_met": true
+        "confidence_floor_met": true,
+        "calibration_status": "PAPER_RESEARCH",
+        "calibration_features": {
+          "line": 17.5,
+          "three_sets_bin": "mid",
+          "confidence_bin": "low",
+          "tour": "ATP",
+          "empirical_over_rate": 0.6039,
+          "calibration_source": "line+three_sets+confidence",
+          "empirical_weight": 0.2,
+          "prior_model_over": 0.7752,
+          "global_over_rate": 0.4418
+        }
       },
       "games_handicap": {
         "estimated_margin_p1": 0.0,
         "pick": null
-      }
+      },
+      "set_win_prob_source": "stationary per-set probability inverted from the current calibrated ATP match probability; not conditional on set number or prior set outcomes",
+      "elo": {
+        "p1": 1500.0,
+        "p2": 1500.0,
+        "p1_win_prob": 0.5,
+        "weight": 0.0
+      },
+      "walkforward_raw_p1": 0.5,
+      "walkforward_calibrated_p1": 0.4983
     },
-    "model": "ESPN fixture + ATP/WTA ranking + recent form",
+    "model": "ESPN ATP base + prequential player Elo + chronological probability calibration",
     "prediction_status": "watch_projection",
     "projection_tier": "baseline_plus_enrichment",
     "evidence_depth": "tennis_forward_window_ranking_form_watch",
@@ -667,7 +689,8 @@
         "specifier": "setnr=1|total=12.5",
         "lastOddsChangeTime": 1798732723096
       }
-    ]
+    ],
+    "model_version": "2026-11-10-atp-prequential-set-win-sync"
   },
   {
     "sport": "tennis",
@@ -682,7 +705,8 @@
     "round": "Qualifying 1st Round",
     "rankings": {
       "p1": null,
-      "p2": null
+      "p2": null,
+      "gap": null
     },
     "form": {
       "p1": 0.5,
@@ -691,15 +715,15 @@
       "p2_last10": ""
     },
     "probabilities": {
-      "p1": 0.5,
-      "p2": 0.5
+      "p1": 0.4983,
+      "p2": 0.5017
     },
-    "pick": "p1",
-    "confidence": 0.5,
+    "pick": "p2",
+    "confidence": 0.5017,
     "analytics": {
       "set_win_prob": {
-        "p1": 0.5,
-        "p2": 0.5
+        "p1": 0.4989,
+        "p2": 0.5011
       },
       "straight_sets": {
         "p1": 0.25,
@@ -724,9 +748,18 @@
       "games_handicap": {
         "estimated_margin_p1": 0.0,
         "pick": null
-      }
+      },
+      "set_win_prob_source": "stationary per-set probability inverted from the current calibrated ATP match probability; not conditional on set number or prior set outcomes",
+      "elo": {
+        "p1": 1500.0,
+        "p2": 1500.0,
+        "p1_win_prob": 0.5,
+        "weight": 0.0
+      },
+      "walkforward_raw_p1": 0.5,
+      "walkforward_calibrated_p1": 0.4983
     },
-    "model": "ESPN fixture + ATP/WTA ranking + recent form",
+    "model": "ESPN ATP base + prequential player Elo + chronological probability calibration",
     "prediction_status": "watch_projection",
     "projection_tier": "baseline_plus_enrichment",
     "evidence_depth": "tennis_forward_window_ranking_form_watch",
@@ -774,7 +807,8 @@
       }
     },
     "live_eligible": false,
-    "testing_mode": "paper"
+    "testing_mode": "paper",
+    "model_version": "2026-11-10-atp-prequential-set-win-sync"
   },
   {
     "sport": "tennis",
@@ -789,7 +823,8 @@
     "round": "Qualifying 1st Round",
     "rankings": {
       "p1": null,
-      "p2": null
+      "p2": null,
+      "gap": null
     },
     "form": {
       "p1": 0.5,
@@ -798,15 +833,15 @@
       "p2_last10": ""
     },
     "probabilities": {
-      "p1": 0.5,
-      "p2": 0.5
+      "p1": 0.4965,
+      "p2": 0.5035
     },
-    "pick": "p1",
-    "confidence": 0.5,
+    "pick": "p2",
+    "confidence": 0.5035,
     "analytics": {
       "set_win_prob": {
-        "p1": 0.5,
-        "p2": 0.5
+        "p1": 0.4977,
+        "p2": 0.5023
       },
       "straight_sets": {
         "p1": 0.25,
@@ -817,12 +852,12 @@
       "expected_games": 27.5,
       "total_games": {
         "line": 18.5,
-        "over": 0.5,
-        "under": 0.5,
-        "pick": null,
-        "base_model_over": 0.714942,
-        "base_model_under": 0.285058,
-        "source": "fixture-specific continuous set/game model",
+        "over": 0.7147,
+        "under": 0.2853,
+        "pick": "over",
+        "base_model_over": 0.7149,
+        "base_model_under": 0.2851,
+        "source": "continuous tennis model + walk-forward O/U calibration v4",
         "model_line_before_market_alignment": 22.5,
         "market_alignment_status": "EXACT_SPORTYBET_TOTAL_LINE_RECALCULATED",
         "market_available_lines": [
@@ -839,14 +874,35 @@
         "expected_total": 21.901,
         "model": "V5.1 matchup-conditioned empirical total-games distribution",
         "market_line_source": "SportyBet NG full-match Total Games market 189",
-        "confidence_floor_met": true
+        "confidence_floor_met": true,
+        "calibration_status": "PAPER_RESEARCH",
+        "calibration_features": {
+          "line": 18.5,
+          "three_sets_bin": "mid",
+          "confidence_bin": "low",
+          "tour": "ATP",
+          "empirical_over_rate": 0.7135,
+          "calibration_source": "line+three_sets+confidence+tour",
+          "empirical_weight": 0.2,
+          "prior_model_over": 0.7149,
+          "global_over_rate": 0.4418
+        }
       },
       "games_handicap": {
         "estimated_margin_p1": 0.0,
         "pick": null
-      }
+      },
+      "set_win_prob_source": "stationary per-set probability inverted from the current calibrated ATP match probability; not conditional on set number or prior set outcomes",
+      "elo": {
+        "p1": 1488.0,
+        "p2": 1500.0,
+        "p1_win_prob": 0.4827,
+        "weight": 0.75
+      },
+      "walkforward_raw_p1": 0.4871,
+      "walkforward_calibrated_p1": 0.4965
     },
-    "model": "ESPN fixture + ATP/WTA ranking + recent form",
+    "model": "ESPN ATP base + prequential player Elo + chronological probability calibration",
     "prediction_status": "watch_projection",
     "projection_tier": "baseline_plus_enrichment",
     "evidence_depth": "tennis_forward_window_ranking_form_watch",
@@ -1444,7 +1500,8 @@
         "specifier": "setnr=1|total=12.5",
         "lastOddsChangeTime": 1798733740590
       }
-    ]
+    ],
+    "model_version": "2026-11-10-atp-prequential-set-win-sync"
   },
   {
     "sport": "tennis",
@@ -1459,7 +1516,8 @@
     "round": "Qualifying 1st Round",
     "rankings": {
       "p1": null,
-      "p2": null
+      "p2": null,
+      "gap": null
     },
     "form": {
       "p1": 0.5,
@@ -1468,15 +1526,15 @@
       "p2_last10": ""
     },
     "probabilities": {
-      "p1": 0.5,
-      "p2": 0.5
+      "p1": 0.4983,
+      "p2": 0.5017
     },
-    "pick": "p1",
-    "confidence": 0.5,
+    "pick": "p2",
+    "confidence": 0.5017,
     "analytics": {
       "set_win_prob": {
-        "p1": 0.5,
-        "p2": 0.5
+        "p1": 0.4989,
+        "p2": 0.5011
       },
       "straight_sets": {
         "p1": 0.25,
@@ -1487,12 +1545,12 @@
       "expected_games": 27.5,
       "total_games": {
         "line": 15.5,
-        "over": 0.5,
-        "under": 0.5,
-        "pick": null,
-        "base_model_over": 0.872044,
-        "base_model_under": 0.127956,
-        "source": "fixture-specific continuous set/game model",
+        "over": 0.872,
+        "under": 0.128,
+        "pick": "over",
+        "base_model_over": 0.872,
+        "base_model_under": 0.128,
+        "source": "continuous tennis model + walk-forward O/U calibration v4",
         "model_line_before_market_alignment": 22.5,
         "market_alignment_status": "EXACT_SPORTYBET_TOTAL_LINE_RECALCULATED",
         "market_available_lines": [
@@ -1508,14 +1566,35 @@
         "expected_total": 21.901,
         "model": "V5.1 matchup-conditioned empirical total-games distribution",
         "market_line_source": "SportyBet NG full-match Total Games market 189",
-        "confidence_floor_met": true
+        "confidence_floor_met": true,
+        "calibration_status": "PAPER_RESEARCH",
+        "calibration_features": {
+          "line": 15.5,
+          "three_sets_bin": "mid",
+          "confidence_bin": "low",
+          "tour": "ATP",
+          "empirical_over_rate": null,
+          "calibration_source": "upstream_only",
+          "empirical_weight": 0.0,
+          "prior_model_over": 0.872,
+          "global_over_rate": 0.4418
+        }
       },
       "games_handicap": {
         "estimated_margin_p1": 0.0,
         "pick": null
-      }
+      },
+      "set_win_prob_source": "stationary per-set probability inverted from the current calibrated ATP match probability; not conditional on set number or prior set outcomes",
+      "elo": {
+        "p1": 1500.0,
+        "p2": 1500.0,
+        "p1_win_prob": 0.5,
+        "weight": 0.0
+      },
+      "walkforward_raw_p1": 0.5,
+      "walkforward_calibrated_p1": 0.4983
     },
-    "model": "ESPN fixture + ATP/WTA ranking + recent form",
+    "model": "ESPN ATP base + prequential player Elo + chronological probability calibration",
     "prediction_status": "watch_projection",
     "projection_tier": "baseline_plus_enrichment",
     "evidence_depth": "tennis_forward_window_ranking_form_watch",
@@ -2077,7 +2156,8 @@
         "specifier": "setnr=1|total=12.5",
         "lastOddsChangeTime": 1798732727015
       }
-    ]
+    ],
+    "model_version": "2026-11-10-atp-prequential-set-win-sync"
   },
   {
     "sport": "tennis",
@@ -2092,7 +2172,8 @@
     "round": "Qualifying 1st Round",
     "rankings": {
       "p1": null,
-      "p2": null
+      "p2": null,
+      "gap": null
     },
     "form": {
       "p1": 0.5,
@@ -2101,15 +2182,15 @@
       "p2_last10": ""
     },
     "probabilities": {
-      "p1": 0.5,
-      "p2": 0.5
+      "p1": 0.4983,
+      "p2": 0.5017
     },
-    "pick": "p1",
-    "confidence": 0.5,
+    "pick": "p2",
+    "confidence": 0.5017,
     "analytics": {
       "set_win_prob": {
-        "p1": 0.5,
-        "p2": 0.5
+        "p1": 0.4989,
+        "p2": 0.5011
       },
       "straight_sets": {
         "p1": 0.25,
@@ -2120,12 +2201,12 @@
       "expected_games": 27.5,
       "total_games": {
         "line": 18.5,
-        "over": 0.5,
-        "under": 0.5,
-        "pick": null,
-        "base_model_over": 0.714946,
-        "base_model_under": 0.285054,
-        "source": "fixture-specific continuous set/game model",
+        "over": 0.7147,
+        "under": 0.2853,
+        "pick": "over",
+        "base_model_over": 0.7149,
+        "base_model_under": 0.2851,
+        "source": "continuous tennis model + walk-forward O/U calibration v4",
         "model_line_before_market_alignment": 22.5,
         "market_alignment_status": "EXACT_SPORTYBET_TOTAL_LINE_RECALCULATED",
         "market_available_lines": [
@@ -2142,14 +2223,35 @@
         "expected_total": 21.901,
         "model": "V5.1 matchup-conditioned empirical total-games distribution",
         "market_line_source": "SportyBet NG full-match Total Games market 189",
-        "confidence_floor_met": true
+        "confidence_floor_met": true,
+        "calibration_status": "PAPER_RESEARCH",
+        "calibration_features": {
+          "line": 18.5,
+          "three_sets_bin": "mid",
+          "confidence_bin": "low",
+          "tour": "ATP",
+          "empirical_over_rate": 0.7135,
+          "calibration_source": "line+three_sets+confidence+tour",
+          "empirical_weight": 0.2,
+          "prior_model_over": 0.7149,
+          "global_over_rate": 0.4418
+        }
       },
       "games_handicap": {
         "estimated_margin_p1": 0.0,
         "pick": null
-      }
+      },
+      "set_win_prob_source": "stationary per-set probability inverted from the current calibrated ATP match probability; not conditional on set number or prior set outcomes",
+      "elo": {
+        "p1": 1500.0,
+        "p2": 1500.0,
+        "p1_win_prob": 0.5,
+        "weight": 0.0
+      },
+      "walkforward_raw_p1": 0.5,
+      "walkforward_calibrated_p1": 0.4983
     },
-    "model": "ESPN fixture + ATP/WTA ranking + recent form",
+    "model": "ESPN ATP base + prequential player Elo + chronological probability calibration",
     "prediction_status": "watch_projection",
     "projection_tier": "baseline_plus_enrichment",
     "evidence_depth": "tennis_forward_window_ranking_form_watch",
@@ -2747,7 +2849,8 @@
         "specifier": "setnr=1|total=12.5",
         "lastOddsChangeTime": 1798733332754
       }
-    ]
+    ],
+    "model_version": "2026-11-10-atp-prequential-set-win-sync"
   },
   {
     "sport": "tennis",
@@ -2762,7 +2865,8 @@
     "round": "Qualifying 1st Round",
     "rankings": {
       "p1": null,
-      "p2": null
+      "p2": null,
+      "gap": null
     },
     "form": {
       "p1": 0.5,
@@ -2771,15 +2875,15 @@
       "p2_last10": ""
     },
     "probabilities": {
-      "p1": 0.5,
-      "p2": 0.5
+      "p1": 0.4983,
+      "p2": 0.5017
     },
-    "pick": "p1",
-    "confidence": 0.5,
+    "pick": "p2",
+    "confidence": 0.5017,
     "analytics": {
       "set_win_prob": {
-        "p1": 0.5,
-        "p2": 0.5
+        "p1": 0.4989,
+        "p2": 0.5011
       },
       "straight_sets": {
         "p1": 0.25,
@@ -2790,12 +2894,12 @@
       "expected_games": 27.5,
       "total_games": {
         "line": 17.5,
-        "over": 0.5,
-        "under": 0.5,
-        "pick": null,
-        "base_model_over": 0.775233,
-        "base_model_under": 0.224767,
-        "source": "fixture-specific continuous set/game model",
+        "over": 0.741,
+        "under": 0.259,
+        "pick": "over",
+        "base_model_over": 0.7752,
+        "base_model_under": 0.2248,
+        "source": "continuous tennis model + walk-forward O/U calibration v4",
         "model_line_before_market_alignment": 22.5,
         "market_alignment_status": "EXACT_SPORTYBET_TOTAL_LINE_RECALCULATED",
         "market_available_lines": [
@@ -2813,14 +2917,35 @@
         "expected_total": 21.901,
         "model": "V5.1 matchup-conditioned empirical total-games distribution",
         "market_line_source": "SportyBet NG full-match Total Games market 189",
-        "confidence_floor_met": true
+        "confidence_floor_met": true,
+        "calibration_status": "PAPER_RESEARCH",
+        "calibration_features": {
+          "line": 17.5,
+          "three_sets_bin": "mid",
+          "confidence_bin": "low",
+          "tour": "ATP",
+          "empirical_over_rate": 0.6039,
+          "calibration_source": "line+three_sets+confidence",
+          "empirical_weight": 0.2,
+          "prior_model_over": 0.7752,
+          "global_over_rate": 0.4418
+        }
       },
       "games_handicap": {
         "estimated_margin_p1": 0.0,
         "pick": null
-      }
+      },
+      "set_win_prob_source": "stationary per-set probability inverted from the current calibrated ATP match probability; not conditional on set number or prior set outcomes",
+      "elo": {
+        "p1": 1500.0,
+        "p2": 1500.0,
+        "p1_win_prob": 0.5,
+        "weight": 0.0
+      },
+      "walkforward_raw_p1": 0.5,
+      "walkforward_calibrated_p1": 0.4983
     },
-    "model": "ESPN fixture + ATP/WTA ranking + recent form",
+    "model": "ESPN ATP base + prequential player Elo + chronological probability calibration",
     "prediction_status": "watch_projection",
     "projection_tier": "baseline_plus_enrichment",
     "evidence_depth": "tennis_forward_window_ranking_form_watch",
@@ -3454,7 +3579,8 @@
         "specifier": "setnr=1|total=12.5",
         "lastOddsChangeTime": 1798730912768
       }
-    ]
+    ],
+    "model_version": "2026-11-10-atp-prequential-set-win-sync"
   },
   {
     "sport": "tennis",
@@ -3469,7 +3595,8 @@
     "round": "Qualifying 1st Round",
     "rankings": {
       "p1": null,
-      "p2": null
+      "p2": null,
+      "gap": null
     },
     "form": {
       "p1": 0.5,
@@ -3478,15 +3605,15 @@
       "p2_last10": ""
     },
     "probabilities": {
-      "p1": 0.5,
-      "p2": 0.5
+      "p1": 0.4965,
+      "p2": 0.5035
     },
-    "pick": "p1",
-    "confidence": 0.5,
+    "pick": "p2",
+    "confidence": 0.5035,
     "analytics": {
       "set_win_prob": {
-        "p1": 0.5,
-        "p2": 0.5
+        "p1": 0.4977,
+        "p2": 0.5023
       },
       "straight_sets": {
         "p1": 0.25,
@@ -3497,12 +3624,12 @@
       "expected_games": 27.5,
       "total_games": {
         "line": 18.5,
-        "over": 0.5,
-        "under": 0.5,
-        "pick": null,
-        "base_model_over": 0.714946,
-        "base_model_under": 0.285054,
-        "source": "fixture-specific continuous set/game model",
+        "over": 0.7147,
+        "under": 0.2853,
+        "pick": "over",
+        "base_model_over": 0.7149,
+        "base_model_under": 0.2851,
+        "source": "continuous tennis model + walk-forward O/U calibration v4",
         "model_line_before_market_alignment": 22.5,
         "market_alignment_status": "EXACT_SPORTYBET_TOTAL_LINE_RECALCULATED",
         "market_available_lines": [
@@ -3519,14 +3646,35 @@
         "expected_total": 21.901,
         "model": "V5.1 matchup-conditioned empirical total-games distribution",
         "market_line_source": "SportyBet NG full-match Total Games market 189",
-        "confidence_floor_met": true
+        "confidence_floor_met": true,
+        "calibration_status": "PAPER_RESEARCH",
+        "calibration_features": {
+          "line": 18.5,
+          "three_sets_bin": "mid",
+          "confidence_bin": "low",
+          "tour": "ATP",
+          "empirical_over_rate": 0.7135,
+          "calibration_source": "line+three_sets+confidence+tour",
+          "empirical_weight": 0.2,
+          "prior_model_over": 0.7149,
+          "global_over_rate": 0.4418
+        }
       },
       "games_handicap": {
         "estimated_margin_p1": 0.0,
         "pick": null
-      }
+      },
+      "set_win_prob_source": "stationary per-set probability inverted from the current calibrated ATP match probability; not conditional on set number or prior set outcomes",
+      "elo": {
+        "p1": 1500.0,
+        "p2": 1512.0,
+        "p1_win_prob": 0.4827,
+        "weight": 0.75
+      },
+      "walkforward_raw_p1": 0.4871,
+      "walkforward_calibrated_p1": 0.4965
     },
-    "model": "ESPN fixture + ATP/WTA ranking + recent form",
+    "model": "ESPN ATP base + prequential player Elo + chronological probability calibration",
     "prediction_status": "watch_projection",
     "projection_tier": "baseline_plus_enrichment",
     "evidence_depth": "tennis_forward_window_ranking_form_watch",
@@ -4124,7 +4272,8 @@
         "specifier": "setnr=1|total=12.5",
         "lastOddsChangeTime": 1798732722989
       }
-    ]
+    ],
+    "model_version": "2026-11-10-atp-prequential-set-win-sync"
   },
   {
     "sport": "tennis",
@@ -4139,7 +4288,8 @@
     "round": "Qualifying 1st Round",
     "rankings": {
       "p1": null,
-      "p2": null
+      "p2": null,
+      "gap": null
     },
     "form": {
       "p1": 0.5,
@@ -4148,15 +4298,15 @@
       "p2_last10": ""
     },
     "probabilities": {
-      "p1": 0.5,
-      "p2": 0.5
+      "p1": 0.4983,
+      "p2": 0.5017
     },
-    "pick": "p1",
-    "confidence": 0.5,
+    "pick": "p2",
+    "confidence": 0.5017,
     "analytics": {
       "set_win_prob": {
-        "p1": 0.5,
-        "p2": 0.5
+        "p1": 0.4989,
+        "p2": 0.5011
       },
       "straight_sets": {
         "p1": 0.25,
@@ -4167,12 +4317,12 @@
       "expected_games": 27.5,
       "total_games": {
         "line": 17.5,
-        "over": 0.5,
-        "under": 0.5,
-        "pick": null,
-        "base_model_over": 0.775233,
-        "base_model_under": 0.224767,
-        "source": "fixture-specific continuous set/game model",
+        "over": 0.741,
+        "under": 0.259,
+        "pick": "over",
+        "base_model_over": 0.7752,
+        "base_model_under": 0.2248,
+        "source": "continuous tennis model + walk-forward O/U calibration v4",
         "model_line_before_market_alignment": 22.5,
         "market_alignment_status": "EXACT_SPORTYBET_TOTAL_LINE_RECALCULATED",
         "market_available_lines": [
@@ -4190,14 +4340,35 @@
         "expected_total": 21.901,
         "model": "V5.1 matchup-conditioned empirical total-games distribution",
         "market_line_source": "SportyBet NG full-match Total Games market 189",
-        "confidence_floor_met": true
+        "confidence_floor_met": true,
+        "calibration_status": "PAPER_RESEARCH",
+        "calibration_features": {
+          "line": 17.5,
+          "three_sets_bin": "mid",
+          "confidence_bin": "low",
+          "tour": "ATP",
+          "empirical_over_rate": 0.6039,
+          "calibration_source": "line+three_sets+confidence",
+          "empirical_weight": 0.2,
+          "prior_model_over": 0.7752,
+          "global_over_rate": 0.4418
+        }
       },
       "games_handicap": {
         "estimated_margin_p1": 0.0,
         "pick": null
-      }
+      },
+      "set_win_prob_source": "stationary per-set probability inverted from the current calibrated ATP match probability; not conditional on set number or prior set outcomes",
+      "elo": {
+        "p1": 1500.0,
+        "p2": 1500.0,
+        "p1_win_prob": 0.5,
+        "weight": 0.0
+      },
+      "walkforward_raw_p1": 0.5,
+      "walkforward_calibrated_p1": 0.4983
     },
-    "model": "ESPN fixture + ATP/WTA ranking + recent form",
+    "model": "ESPN ATP base + prequential player Elo + chronological probability calibration",
     "prediction_status": "watch_projection",
     "projection_tier": "baseline_plus_enrichment",
     "evidence_depth": "tennis_forward_window_ranking_form_watch",
@@ -4831,7 +5002,8 @@
         "specifier": "setnr=1|total=12.5",
         "lastOddsChangeTime": 1798732843407
       }
-    ]
+    ],
+    "model_version": "2026-11-10-atp-prequential-set-win-sync"
   },
   {
     "sport": "tennis",
@@ -4846,7 +5018,8 @@
     "round": "Qualifying 1st Round",
     "rankings": {
       "p1": null,
-      "p2": null
+      "p2": null,
+      "gap": null
     },
     "form": {
       "p1": 0.5,
@@ -4855,15 +5028,15 @@
       "p2_last10": ""
     },
     "probabilities": {
-      "p1": 0.5,
-      "p2": 0.5
+      "p1": 0.4983,
+      "p2": 0.5017
     },
-    "pick": "p1",
-    "confidence": 0.5,
+    "pick": "p2",
+    "confidence": 0.5017,
     "analytics": {
       "set_win_prob": {
-        "p1": 0.5,
-        "p2": 0.5
+        "p1": 0.4989,
+        "p2": 0.5011
       },
       "straight_sets": {
         "p1": 0.25,
@@ -4874,12 +5047,12 @@
       "expected_games": 27.5,
       "total_games": {
         "line": 26.5,
-        "over": 0.5,
-        "under": 0.5,
-        "pick": null,
-        "base_model_over": 0.248414,
-        "base_model_under": 0.751586,
-        "source": "fixture-specific continuous set/game model",
+        "over": 0.2484,
+        "under": 0.7516,
+        "pick": "under",
+        "base_model_over": 0.2484,
+        "base_model_under": 0.7516,
+        "source": "continuous tennis model + walk-forward O/U calibration v4",
         "model_line_before_market_alignment": 22.5,
         "market_alignment_status": "EXACT_SPORTYBET_TOTAL_LINE_RECALCULATED",
         "market_available_lines": [
@@ -4897,14 +5070,35 @@
         "expected_total": 21.901,
         "model": "V5.1 matchup-conditioned empirical total-games distribution",
         "market_line_source": "SportyBet NG full-match Total Games market 189",
-        "confidence_floor_met": true
+        "confidence_floor_met": true,
+        "calibration_status": "PAPER_RESEARCH",
+        "calibration_features": {
+          "line": 26.5,
+          "three_sets_bin": "mid",
+          "confidence_bin": "low",
+          "tour": "ATP",
+          "empirical_over_rate": null,
+          "calibration_source": "upstream_only",
+          "empirical_weight": 0.0,
+          "prior_model_over": 0.2484,
+          "global_over_rate": 0.4418
+        }
       },
       "games_handicap": {
         "estimated_margin_p1": 0.0,
         "pick": null
-      }
+      },
+      "set_win_prob_source": "stationary per-set probability inverted from the current calibrated ATP match probability; not conditional on set number or prior set outcomes",
+      "elo": {
+        "p1": 1500.0,
+        "p2": 1500.0,
+        "p1_win_prob": 0.5,
+        "weight": 0.0
+      },
+      "walkforward_raw_p1": 0.5,
+      "walkforward_calibrated_p1": 0.4983
     },
-    "model": "ESPN fixture + ATP/WTA ranking + recent form",
+    "model": "ESPN ATP base + prequential player Elo + chronological probability calibration",
     "prediction_status": "watch_projection",
     "projection_tier": "baseline_plus_enrichment",
     "evidence_depth": "tennis_forward_window_ranking_form_watch",
@@ -5538,7 +5732,8 @@
         "specifier": "setnr=1|total=12.5",
         "lastOddsChangeTime": 1798729465568
       }
-    ]
+    ],
+    "model_version": "2026-11-10-atp-prequential-set-win-sync"
   },
   {
     "sport": "tennis",
@@ -5553,7 +5748,8 @@
     "round": "Qualifying 1st Round",
     "rankings": {
       "p1": null,
-      "p2": null
+      "p2": null,
+      "gap": null
     },
     "form": {
       "p1": 0.5,
@@ -5562,15 +5758,15 @@
       "p2_last10": ""
     },
     "probabilities": {
-      "p1": 0.5,
-      "p2": 0.5
+      "p1": 0.4983,
+      "p2": 0.5017
     },
-    "pick": "p1",
-    "confidence": 0.5,
+    "pick": "p2",
+    "confidence": 0.5017,
     "analytics": {
       "set_win_prob": {
-        "p1": 0.5,
-        "p2": 0.5
+        "p1": 0.4989,
+        "p2": 0.5011
       },
       "straight_sets": {
         "p1": 0.25,
@@ -5581,12 +5777,12 @@
       "expected_games": 27.5,
       "total_games": {
         "line": 17.5,
-        "over": 0.5,
-        "under": 0.5,
-        "pick": null,
-        "base_model_over": 0.77524,
-        "base_model_under": 0.22476,
-        "source": "fixture-specific continuous set/game model",
+        "over": 0.741,
+        "under": 0.259,
+        "pick": "over",
+        "base_model_over": 0.7752,
+        "base_model_under": 0.2248,
+        "source": "continuous tennis model + walk-forward O/U calibration v4",
         "model_line_before_market_alignment": 22.5,
         "market_alignment_status": "EXACT_SPORTYBET_TOTAL_LINE_RECALCULATED",
         "market_available_lines": [
@@ -5603,14 +5799,35 @@
         "expected_total": 21.901,
         "model": "V5.1 matchup-conditioned empirical total-games distribution",
         "market_line_source": "SportyBet NG full-match Total Games market 189",
-        "confidence_floor_met": true
+        "confidence_floor_met": true,
+        "calibration_status": "PAPER_RESEARCH",
+        "calibration_features": {
+          "line": 17.5,
+          "three_sets_bin": "mid",
+          "confidence_bin": "low",
+          "tour": "ATP",
+          "empirical_over_rate": 0.6039,
+          "calibration_source": "line+three_sets+confidence",
+          "empirical_weight": 0.2,
+          "prior_model_over": 0.7752,
+          "global_over_rate": 0.4418
+        }
       },
       "games_handicap": {
         "estimated_margin_p1": 0.0,
         "pick": null
-      }
+      },
+      "set_win_prob_source": "stationary per-set probability inverted from the current calibrated ATP match probability; not conditional on set number or prior set outcomes",
+      "elo": {
+        "p1": 1500.0,
+        "p2": 1500.0,
+        "p1_win_prob": 0.5,
+        "weight": 0.0
+      },
+      "walkforward_raw_p1": 0.5,
+      "walkforward_calibrated_p1": 0.4983
     },
-    "model": "ESPN fixture + ATP/WTA ranking + recent form",
+    "model": "ESPN ATP base + prequential player Elo + chronological probability calibration",
     "prediction_status": "watch_projection",
     "projection_tier": "baseline_plus_enrichment",
     "evidence_depth": "tennis_forward_window_ranking_form_watch",
@@ -6208,7 +6425,8 @@
         "specifier": "setnr=1|total=12.5",
         "lastOddsChangeTime": 1798732961046
       }
-    ]
+    ],
+    "model_version": "2026-11-10-atp-prequential-set-win-sync"
   },
   {
     "sport": "tennis",
@@ -6223,7 +6441,8 @@
     "round": "Qualifying 1st Round",
     "rankings": {
       "p1": null,
-      "p2": null
+      "p2": null,
+      "gap": null
     },
     "form": {
       "p1": 0.5,
@@ -6232,15 +6451,15 @@
       "p2_last10": ""
     },
     "probabilities": {
-      "p1": 0.5,
-      "p2": 0.5
+      "p1": 0.4983,
+      "p2": 0.5017
     },
-    "pick": "p1",
-    "confidence": 0.5,
+    "pick": "p2",
+    "confidence": 0.5017,
     "analytics": {
       "set_win_prob": {
-        "p1": 0.5,
-        "p2": 0.5
+        "p1": 0.4989,
+        "p2": 0.5011
       },
       "straight_sets": {
         "p1": 0.25,
@@ -6251,12 +6470,12 @@
       "expected_games": 27.5,
       "total_games": {
         "line": 18.5,
-        "over": 0.5,
-        "under": 0.5,
-        "pick": null,
-        "base_model_over": 0.714959,
-        "base_model_under": 0.285041,
-        "source": "fixture-specific continuous set/game model",
+        "over": 0.7147,
+        "under": 0.2853,
+        "pick": "over",
+        "base_model_over": 0.715,
+        "base_model_under": 0.285,
+        "source": "continuous tennis model + walk-forward O/U calibration v4",
         "model_line_before_market_alignment": 22.5,
         "market_alignment_status": "EXACT_SPORTYBET_TOTAL_LINE_RECALCULATED",
         "market_available_lines": [
@@ -6272,14 +6491,35 @@
         "expected_total": 21.901,
         "model": "V5.1 matchup-conditioned empirical total-games distribution",
         "market_line_source": "SportyBet NG full-match Total Games market 189",
-        "confidence_floor_met": true
+        "confidence_floor_met": true,
+        "calibration_status": "PAPER_RESEARCH",
+        "calibration_features": {
+          "line": 18.5,
+          "three_sets_bin": "mid",
+          "confidence_bin": "low",
+          "tour": "ATP",
+          "empirical_over_rate": 0.7135,
+          "calibration_source": "line+three_sets+confidence+tour",
+          "empirical_weight": 0.2,
+          "prior_model_over": 0.715,
+          "global_over_rate": 0.4418
+        }
       },
       "games_handicap": {
         "estimated_margin_p1": 0.0,
         "pick": null
-      }
+      },
+      "set_win_prob_source": "stationary per-set probability inverted from the current calibrated ATP match probability; not conditional on set number or prior set outcomes",
+      "elo": {
+        "p1": 1500.0,
+        "p2": 1500.0,
+        "p1_win_prob": 0.5,
+        "weight": 0.0
+      },
+      "walkforward_raw_p1": 0.5,
+      "walkforward_calibrated_p1": 0.4983
     },
-    "model": "ESPN fixture + ATP/WTA ranking + recent form",
+    "model": "ESPN ATP base + prequential player Elo + chronological probability calibration",
     "prediction_status": "watch_projection",
     "projection_tier": "baseline_plus_enrichment",
     "evidence_depth": "tennis_forward_window_ranking_form_watch",
@@ -6841,7 +7081,8 @@
         "specifier": "setnr=1|total=12.5",
         "lastOddsChangeTime": 1798733087174
       }
-    ]
+    ],
+    "model_version": "2026-11-10-atp-prequential-set-win-sync"
   },
   {
     "sport": "tennis",
@@ -6856,7 +7097,8 @@
     "round": "Qualifying 1st Round",
     "rankings": {
       "p1": null,
-      "p2": null
+      "p2": null,
+      "gap": null
     },
     "form": {
       "p1": 0.5,
@@ -6865,15 +7107,15 @@
       "p2_last10": ""
     },
     "probabilities": {
-      "p1": 0.5,
-      "p2": 0.5
+      "p1": 0.4983,
+      "p2": 0.5017
     },
-    "pick": "p1",
-    "confidence": 0.5,
+    "pick": "p2",
+    "confidence": 0.5017,
     "analytics": {
       "set_win_prob": {
-        "p1": 0.5,
-        "p2": 0.5
+        "p1": 0.4989,
+        "p2": 0.5011
       },
       "straight_sets": {
         "p1": 0.25,
@@ -6884,12 +7126,12 @@
       "expected_games": 27.5,
       "total_games": {
         "line": 17.5,
-        "over": 0.5,
-        "under": 0.5,
-        "pick": null,
-        "base_model_over": 0.77524,
-        "base_model_under": 0.22476,
-        "source": "fixture-specific continuous set/game model",
+        "over": 0.741,
+        "under": 0.259,
+        "pick": "over",
+        "base_model_over": 0.7752,
+        "base_model_under": 0.2248,
+        "source": "continuous tennis model + walk-forward O/U calibration v4",
         "model_line_before_market_alignment": 22.5,
         "market_alignment_status": "EXACT_SPORTYBET_TOTAL_LINE_RECALCULATED",
         "market_available_lines": [
@@ -6907,14 +7149,35 @@
         "expected_total": 21.901,
         "model": "V5.1 matchup-conditioned empirical total-games distribution",
         "market_line_source": "SportyBet NG full-match Total Games market 189",
-        "confidence_floor_met": true
+        "confidence_floor_met": true,
+        "calibration_status": "PAPER_RESEARCH",
+        "calibration_features": {
+          "line": 17.5,
+          "three_sets_bin": "mid",
+          "confidence_bin": "low",
+          "tour": "ATP",
+          "empirical_over_rate": 0.6039,
+          "calibration_source": "line+three_sets+confidence",
+          "empirical_weight": 0.2,
+          "prior_model_over": 0.7752,
+          "global_over_rate": 0.4418
+        }
       },
       "games_handicap": {
         "estimated_margin_p1": 0.0,
         "pick": null
-      }
+      },
+      "set_win_prob_source": "stationary per-set probability inverted from the current calibrated ATP match probability; not conditional on set number or prior set outcomes",
+      "elo": {
+        "p1": 1500.0,
+        "p2": 1500.0,
+        "p1_win_prob": 0.5,
+        "weight": 0.0
+      },
+      "walkforward_raw_p1": 0.5,
+      "walkforward_calibrated_p1": 0.4983
     },
-    "model": "ESPN fixture + ATP/WTA ranking + recent form",
+    "model": "ESPN ATP base + prequential player Elo + chronological probability calibration",
     "prediction_status": "watch_projection",
     "projection_tier": "baseline_plus_enrichment",
     "evidence_depth": "tennis_forward_window_ranking_form_watch",
@@ -7548,7 +7811,8 @@
         "specifier": "setnr=1|total=12.5",
         "lastOddsChangeTime": 1798732959777
       }
-    ]
+    ],
+    "model_version": "2026-11-10-atp-prequential-set-win-sync"
   },
   {
     "sport": "football",
