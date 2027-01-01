@@ -40,6 +40,8 @@ CURRENT_YEAR_START = "20260101"
 MIN_BACKTEST_MATCHES = 500
 MAX_SELECTION_BRIER = 0.235
 MIN_SELECTION_ACCURACY = 0.60
+MIN_SELECTION_VALIDATION_MATCHES = 50
+MIN_SELECTION_CONFIDENCE = 0.60
 LICENSE = "CC BY-NC-SA 4.0 (non-commercial use only; share-alike)"
 ATTRIBUTION = (
     "Match history compiled by Jeff Sackmann/Tennis Abstract; used via the "
@@ -481,10 +483,28 @@ def build_statistics(matches: list[dict[str, Any]], archive_rows: list[dict[str,
         sample = backtest[tour]
         brier = sum((row["p"] - row["actual"]) ** 2 for row in sample) / len(sample) if sample else None
         accuracy = sum(row["p"] >= 0.5 for row in sample) / len(sample) if sample else None
+        high_confidence = [
+            row for row in sample
+            if max(float(row["p"]), 1.0 - float(row["p"])) >= MIN_SELECTION_CONFIDENCE
+        ]
+        high_brier = (
+            sum((row["p"] - row["actual"]) ** 2 for row in high_confidence) / len(high_confidence)
+            if high_confidence else None
+        )
+        high_accuracy = (
+            sum(row["p"] >= 0.5 for row in high_confidence) / len(high_confidence)
+            if high_confidence else None
+        )
+        selection_pass = (
+            len(high_confidence) >= MIN_SELECTION_VALIDATION_MATCHES
+            and high_brier is not None and high_brier <= MAX_SELECTION_BRIER
+            and high_accuracy is not None and high_accuracy >= MIN_SELECTION_ACCURACY
+        )
         passed = (
             len(sample) >= MIN_BACKTEST_MATCHES
             and brier is not None and brier <= MAX_SELECTION_BRIER
             and accuracy is not None and accuracy >= MIN_SELECTION_ACCURACY
+            and selection_pass
         )
         validation[tour] = {
             "method": "chronological Elo walk-forward; each 2026 fixture predicted before its result updated ratings",
@@ -492,6 +512,14 @@ def build_statistics(matches: list[dict[str, Any]], archive_rows: list[dict[str,
             "accuracy": round(accuracy, 4) if accuracy is not None else None,
             "brier_score": round(brier, 5) if brier is not None else None,
             "coin_flip_brier_baseline": 0.25,
+            "selection_confidence_threshold": MIN_SELECTION_CONFIDENCE,
+            "selection_validation": {
+                "sample_size": len(high_confidence),
+                "accuracy": round(high_accuracy, 4) if high_accuracy is not None else None,
+                "brier_score": round(high_brier, 5) if high_brier is not None else None,
+                "minimum_sample_size": MIN_SELECTION_VALIDATION_MATCHES,
+                "passed": bool(selection_pass),
+            },
             "minimum_sample_size": MIN_BACKTEST_MATCHES,
             "maximum_brier_to_pass": MAX_SELECTION_BRIER,
             "minimum_accuracy_to_pass": MIN_SELECTION_ACCURACY,
