@@ -176,8 +176,8 @@ def main():
         assert generated_collector_output not in collector_paths, (
             f"Collector output {generated_collector_output} must not trigger another expensive collector run."
         )
-    assert "cancel-in-progress: true" in collector, (
-        "A newer bounded collector run must be able to replace a stuck run that blocks fresh participant/model inputs."
+    assert "cancel-in-progress: false" in collector, (
+        "A newer trigger must wait rather than cancel settlement/evaluation; the 15-minute job timeout bounds stuck runs."
     )
     assert "timeout-minutes: 15" in collector, (
         "The collector needs a bounded job timeout aligned with its 15-minute schedule."
