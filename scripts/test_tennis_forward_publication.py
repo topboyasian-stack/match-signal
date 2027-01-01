@@ -24,9 +24,12 @@ class TennisForwardPublicationTests(unittest.TestCase):
             generate,
         )
         stats_refresh = source.index("python scripts/tennis_external_stats.py", reset)
-        stage = source.index("git add data/predictions.json data/tennis_forward_status.json data/tennis_external_stats.json", merge)
+        market_refresh = source.index("python scripts/enrich_sportybet_odds.py", generate)
+        stage = source.index("git add data/predictions.json data/tennis_forward_status.json data/tennis_external_stats.json data/sportybet_odds_snapshot.json", merge)
         self.assertLess(reset, stats_refresh)
         self.assertLess(stats_refresh, generate)
+        self.assertLess(generate, market_refresh)
+        self.assertLess(market_refresh, merge)
         push = source.index("if git push origin main; then", stage)
         retry = source.index("sleep $((attempt * 2))", push)
         self.assertLess(fetch, reset)
@@ -43,6 +46,7 @@ class TennisForwardPublicationTests(unittest.TestCase):
         self.assertIn("'.github/workflows/tennis-forward-window.yml'", source)
         self.assertIn("'scripts/tennis_forward_window.py'", source)
         self.assertIn("'scripts/tennis_external_stats.py'", source)
+        self.assertIn("'scripts/enrich_sportybet_odds.py'", source)
         self.assertIn("'scripts/test_tennis_external_stats.py'", source)
         self.assertIn("'scripts/merge_generated_feed.py'", source)
 
