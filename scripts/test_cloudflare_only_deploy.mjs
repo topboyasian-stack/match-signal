@@ -107,6 +107,12 @@ const researchLaneProbe = [
 const laneProbe = spawnSync(process.execPath, ["--experimental-default-type=module", "--input-type=module", "-e", researchLaneProbe], { encoding: "utf8" });
 assert.equal(laneProbe.status, 0, "Research-alternative executable contract failed: " + (laneProbe.stdout || "") + (laneProbe.stderr || ""));
 const cloudflare = fs.readFileSync(path.join(workflowsDir, "cloudflare-pages.yml"), "utf8");
+assert.ok(
+  cloudflare.includes("countUpcomingEfootballPredictions") &&
+  cloudflare.includes("future eFootball prediction rows") &&
+  cloudflare.includes("productionEfootballRows > 0"),
+  "Cloudflare production smoke must verify future eFootball predictions on the deployed Upcoming board."
+);
 assert.match(cloudflare, /name:\s*Deploy Match Signal to Cloudflare Pages/);
 assert.ok(
   cloudflare.includes("      - 'functions/api/ball-tracking.js'") &&

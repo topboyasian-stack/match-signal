@@ -1037,6 +1037,22 @@ jobs:
           // Static UI and data can propagate at different times on the production hostname.
           // First verify the exact immutable deployment board, then require the aliased
           // production hostname to serve that same fresh board before smoke-testing assets.
+          const countUpcomingEfootballPredictions = (board) => {
+            const now = Date.now();
+            const horizon = now + 7 * 24 * 60 * 60 * 1000;
+            const events = Array.isArray(board?.events) ? board.events : [];
+            return events.filter(row => {
+              const product = String(row?.product || '').toLowerCase();
+              const start = Date.parse(String(row?.start_time || ''));
+              const pick = String(row?.pick || row?.selection || '').trim().toLowerCase();
+              const probability = Number(row?.probability ?? row?.model_probability);
+              return ['efootball_gt','efootball_adriatic'].includes(product) &&
+                Number.isFinite(start) && start > now && start <= horizon &&
+                ['over','under'].includes(pick) &&
+                Number.isFinite(probability) && probability > 0 && probability < 1 &&
+                row?.line !== null && row?.line !== undefined;
+            }).length;
+          };
           let immutableBoardGeneratedAt = null;
           try {
             const {r,body}=await getFrom(deploymentBase, '/data/unified_upcoming.json');
@@ -1044,6 +1060,12 @@ jobs:
               failures.push('Immutable Cloudflare deployment /data/unified_upcoming.json HTTP '+r.status);
             } else {
               const deployedBoard=JSON.parse(body);
+              const immutableEfootballRows = countUpcomingEfootballPredictions(deployedBoard);
+              if (immutableEfootballRows < 1) {
+                failures.push('Immutable Cloudflare deployment Upcoming board has no future eFootball prediction rows with probability and exact totals line.');
+              } else {
+                console.log('Immutable Cloudflare deployment includes '+immutableEfootballRows+' future eFootball prediction rows.');
+              }
               immutableBoardGeneratedAt=Date.parse(String(deployedBoard.generated_at||''));
               const age=Date.now()-immutableBoardGeneratedAt;
               if (!Array.isArray(deployedBoard.events)) failures.push('Immutable Cloudflare deployment board is missing events');
@@ -1062,16 +1084,17 @@ jobs:
               try {
                 const snapshot=await getFrom(base, '/data/unified_upcoming.json');
                 const deployed=JSON.parse(snapshot.body);
+                const productionEfootballRows = countUpcomingEfootballPredictions(deployed);
                 const generated=Date.parse(String(deployed.generated_at||''));
                 const age=Date.now()-generated;
                 const sameDeploymentBoard=Number.isFinite(generated) && generated >= immutableBoardGeneratedAt-15000;
                 const fresh=age >= -120000 && age <= 30*60*1000;
-                if (snapshot.r.ok && Array.isArray(deployed.events) && sameDeploymentBoard && fresh) {
+                if (snapshot.r.ok && Array.isArray(deployed.events) && sameDeploymentBoard && fresh && productionEfootballRows > 0) {
                   verifiedProductionBoard=snapshot;
-                  console.log('Cloudflare production hostname now serves the freshly deployed Prediction Desk board (attempt '+attempt+'): '+deployed.generated_at+'.');
+                  console.log('Cloudflare production hostname now serves the freshly deployed Prediction Desk board (attempt '+attempt+'): '+deployed.generated_at+'; upcoming eFootball prediction rows='+productionEfootballRows+'.');
                   break;
                 }
-                console.log('Waiting for Cloudflare production board propagation (attempt '+attempt+'/10): deployed='+String(deployed.generated_at||'missing')+', expected_at_or_after='+new Date(immutableBoardGeneratedAt-15000).toISOString()+', age_ms='+(Number.isFinite(age)?age:'invalid')+'.');
+                console.log('Waiting for Cloudflare production board propagation (attempt '+attempt+'/10): deployed='+String(deployed.generated_at||'missing')+', upcoming_eFootball_rows='+productionEfootballRows+', expected_at_or_after='+new Date(immutableBoardGeneratedAt-15000).toISOString()+', age_ms='+(Number.isFinite(age)?age:'invalid')+'.');
               } catch(e) {
                 console.log('Waiting for Cloudflare production board propagation (attempt '+attempt+'/10): '+String(e.message||e));
               }
