@@ -110,7 +110,16 @@ jobs:
         run: python scripts/test_virtual_lab_model_eval.py
 
       - name: Run strict chronological model evaluation
+        id: model_eval
+        # This retrospective research pass is expensive on the full settlement ledger.
+        # A timeout must not block fresh participant/settlement data from publishing.
+        timeout-minutes: 5
+        continue-on-error: true
         run: python scripts/virtual_lab_model_eval.py
+
+      - name: Record deferred model evaluation without blocking fresh inputs
+        if: ${{ steps.model_eval.outcome != 'success' }}
+        run: echo "::warning::Strict chronological model evaluation exceeded its five-minute budget or failed. Fresh participant/settlement artifacts continue; the last complete model evaluation is preserved and no model promotion is granted."
 
       - name: Build participant performance profiles
         run: python scripts/virtual_lab_participant_profiles.py
@@ -167,6 +176,8 @@ jobs:
 
       - name: Publish collector artifacts
         shell: bash
+        env:
+          MODEL_EVAL_OUTCOME: ${{ steps.model_eval.outcome }}
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
@@ -186,7 +197,11 @@ jobs:
             timeout --signal=TERM --kill-after=10s 45s env GIT_TERMINAL_PROMPT=0 git fetch origin main
             git reset --hard origin/main
             python scripts/virtual_lab_collector.py
-            python scripts/virtual_lab_model_eval.py
+            if [ "${MODEL_EVAL_OUTCOME:-success}" = "success" ]; then
+              timeout --signal=TERM --kill-after=10s 300s python scripts/virtual_lab_model_eval.py || echo "::warning::Model evaluation exceeded its five-minute conflict-recovery budget; keeping the last complete evaluation artifact."
+            else
+              echo "::warning::Skipping a duplicate model evaluation after the primary run was deferred; preserving the last complete artifact."
+            fi
             python scripts/virtual_lab_participant_profiles.py
             python scripts/virtual_lab_h2h_enricher.py
             python scripts/virtual_lab_confirmed_participants.py

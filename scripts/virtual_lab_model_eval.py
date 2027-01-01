@@ -467,7 +467,11 @@ def main():
       "line_scope_policy":{"mode":"observed_history_lines","default_lines":list(DEFAULT_LINES),"current_feed_lines_are_not_promoted_without_settled_history":True},
       "paper_only":True
     }
-    OUTPUT.write_text(json.dumps(out,indent=2)+"\n")
+    # Atomic replacement keeps a time-limited evaluation from truncating the
+    # last complete report if the runner is terminated during JSON serialization.
+    temporary_output=OUTPUT.with_suffix(OUTPUT.suffix+".tmp")
+    temporary_output.write_text(json.dumps(out,indent=2)+"\n")
+    temporary_output.replace(OUTPUT)
     # Keep Actions logs concise; the complete evaluation belongs in the JSON
     # artifact, not megabytes of repeated console output.
     print(json.dumps({

@@ -194,6 +194,16 @@ def main():
             f"Collector settlement must keep its runtime bounded: missing {runtime_budget}."
         )
 
+    model_eval_step = collector.split("      - name: Run strict chronological model evaluation", 1)[1].split("      - name:", 1)[0]
+    assert "id: model_eval" in model_eval_step, model_eval_step
+    assert "timeout-minutes: 5" in model_eval_step, model_eval_step
+    assert "continue-on-error: true" in model_eval_step, model_eval_step
+    assert "if: ${{ steps.model_eval.outcome != 'success' }}" in collector
+    assert "MODEL_EVAL_OUTCOME: ${{ steps.model_eval.outcome }}" in collector
+    assert "timeout --signal=TERM --kill-after=10s 300s python scripts/virtual_lab_model_eval.py" in collector, (
+        "Conflict recovery must not rerun strict evaluation without a timeout."
+    )
+
     # Unified Upcoming is the single owner of the canonical all-sports board,
     # eFootball candidate pool and shared system-health artifact. Autopilot and
     # live/settlement collectors must not publish the same files concurrently.
