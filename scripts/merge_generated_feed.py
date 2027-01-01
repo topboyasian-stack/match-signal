@@ -27,27 +27,30 @@ def main():
     by_id = {str(r.get("event_id")): r for r in latest if r.get("event_id")}
     added = 0
     corrected = 0
+    external_refreshed = 0
     for row in generated:
         event_id = str(row.get("event_id") or "")
         if not event_id:
             continue
         if event_id in by_id:
             coverage = row.get("coverage") or {}
-            if (
-                str(row.get("sport") or "").lower() == "tennis"
-                and coverage.get("tour_identity_corrected") is True
-            ):
-                # A source-confirmed tour correction is the one intentional
-                # same-ID update allowed through this otherwise additive merge.
-                # The forward generator preserves provider market fields.
+            is_tennis = str(row.get("sport") or "").lower() == "tennis"
+            if is_tennis and coverage.get("tour_identity_corrected") is True:
+                # A source-confirmed tour correction is an intentional same-ID update.
                 by_id[event_id] = row
                 corrected += 1
+            elif is_tennis and coverage.get("external_stats_refreshed") is True:
+                # External-stat rescoring refreshes every current tennis fixture ID,
+                # not just newly discovered rows. Market evidence is preserved by the
+                # caller; this lets new model probabilities supersede stale 50/50 data.
+                by_id[event_id] = row
+                external_refreshed += 1
             continue
         by_id[event_id] = row
         added += 1
     merged = sorted(by_id.values(), key=lambda r: (str(r.get("start_time") or ""), str(r.get("sport") or ""), str(r.get("player_1") or "")))
     generated_path.write_text(json.dumps(merged, indent=2, ensure_ascii=False), encoding="utf-8")
-    print(json.dumps({"latest_rows": len(latest), "generated_rows": len(generated), "final_rows": len(merged), "added_rows": added, "tour_identity_corrections": corrected}, indent=2))
+    print(json.dumps({"latest_rows": len(latest), "generated_rows": len(generated), "final_rows": len(merged), "added_rows": added, "tour_identity_corrections": corrected, "external_stats_refreshed": external_refreshed}, indent=2))
 
 
 if __name__ == "__main__":
