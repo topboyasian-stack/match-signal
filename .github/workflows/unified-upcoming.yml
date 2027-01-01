@@ -139,11 +139,12 @@ jobs:
     if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 35
-    # One shared publisher lock is required: normal and promotion-child board jobs
-    # must not push generated artifacts concurrently. The outer workflow queues remain
-    # event-specific; this job-level lock serializes the actual build/publish phase.
+    # The Virtual Lab Collector completion gets an isolated recovery lane so frequent
+    # unrelated upstream completions cannot replace its queued board rebuild. Publishing
+    # already rebases/retries on main and rejects stale candidates to handle cross-lane races.
+    # Normal and promotion-child publishers retain their own serialized lanes.
     concurrency:
-      group: match-signal-unified-board-publisher-v13-${{ github.event_name == 'workflow_dispatch' && inputs.promotion_child == true && 'promotion' || 'normal' }}
+      group: match-signal-unified-board-publisher-v14-${{ github.event_name == 'workflow_run' && github.event.workflow_run.name == 'Match Signal Virtual Lab Collector' && 'collector-recovery' || github.event_name == 'workflow_dispatch' && inputs.promotion_child == true && 'promotion' || 'normal' }}
       cancel-in-progress: false
     steps:
       - name: Checkout latest main
