@@ -39,6 +39,13 @@ SESSION.headers.update({
 
 PENDING_CAP=12000
 HISTORY_CAP=30000
+# Bound result ingestion so a slow provider cannot monopolize the collector lock.
+RESULT_HTTP_TIMEOUT_SECONDS=8
+RESULT_HTTP_MAX_ATTEMPTS=2
+RESULT_RECENT_WINDOW_LIMIT=8
+RESULT_HISTORICAL_WINDOW_LIMIT=2
+RESULT_MAX_PAGES_PER_WINDOW=3
+RESULT_SETTLEMENT_BUDGET_SECONDS=240
 COLLECTOR_VERSION="3.0.0-v1"
 SCHEMA_VERSION=1
 SUPPORTED_PRODUCTS={"efootball_gt","efootball_adriatic","vfootball","zoom"}
@@ -69,9 +76,11 @@ def num(value):
 
 def proxy_json(url, params):
     last=None
-    for attempt in range(3):
+    for attempt in range(RESULT_HTTP_MAX_ATTEMPTS):
         try:
-            response=SESSION.get(url,params=params,timeout=25)
+            response=SESSION.get(
+                url,params=params,timeout=RESULT_HTTP_TIMEOUT_SECONDS
+            )
             response.raise_for_status()
             payload=response.json()
             if not isinstance(payload,dict):
@@ -81,7 +90,10 @@ def proxy_json(url, params):
             return payload
         except Exception as exc:
             last=exc
-            time.sleep(1+attempt)
+            # Retry once, quickly; long per-request retries multiplied across
+            # historical windows previously starved fresh inputs and board refreshes.
+            if attempt+1<RESULT_HTTP_MAX_ATTEMPTS:
+                time.sleep(0.5)
     raise RuntimeError(f"{url} failed: {last}")
 
 
@@ -540,6 +552,8 @@ def settle(pending):
         "recent_windows_queried":0,"historical_windows_queried":0,
         "result_windows_queried":0,"result_events_seen":0,
         "settlement_window_cursor":None,
+        "settlement_budget_seconds":RESULT_SETTLEMENT_BUDGET_SECONDS,
+        "settlement_budget_exhausted":False,
     }
     if not unresolved:
         return [],0,[],empty_meta
@@ -586,7 +600,7 @@ def settle(pending):
         [w for w in windows if w["latest_start_ms"]<recent_cutoff],
         key=lambda w:(w["latest_start_ms"],w["key"])
     )
-    selected_recent=_balanced_recent_windows(recent,48)
+    selected_recent=_balanced_recent_windows(recent,RESULT_RECENT_WINDOW_LIMIT)
     selected_historical=[]
     if historical:
         keys=[w["key"] for w in historical]
@@ -595,7 +609,7 @@ def settle(pending):
             first_index=(prior_index+1)%len(historical)
         except ValueError:
             first_index=0
-        take=min(16,len(historical))
+        take=min(RESULT_HISTORICAL_WINDOW_LIMIT,len(historical))
         selected_historical=[historical[(first_index+i)%len(historical)] for i in range(take)]
     selected_keys={w["key"] for w in selected_recent}
     selected=[w for w in selected_recent]
@@ -608,8 +622,16 @@ def settle(pending):
     index={}
     errors=[]
     result_events_seen=0
+    deadline=time.monotonic()+RESULT_SETTLEMENT_BUDGET_SECONDS
+    budget_exhausted=False
     for window in sorted(selected,key=lambda w:(w["latest_start_ms"],w["source"],w["category_id"],w["tournament_id"])):
-        for page_num in range(1,9):
+        if time.monotonic()>=deadline:
+            budget_exhausted=True
+            break
+        for page_num in range(1,RESULT_MAX_PAGES_PER_WINDOW+1):
+            if time.monotonic()>=deadline:
+                budget_exhausted=True
+                break
             try:
                 params={
                     "source":window["source"],
@@ -643,6 +665,8 @@ def settle(pending):
                     f"window={window['startTime']}..{window['endTime']} page {page_num}: {exc}"
                 )
                 break
+        if budget_exhausted:
+            break
 
     settlement_meta={
         "sportybet_settled":0,"conflicts":0,
@@ -652,6 +676,8 @@ def settle(pending):
         "result_windows_queried":len(selected),
         "result_events_seen":result_events_seen,
         "settlement_window_cursor":next_cursor,
+        "settlement_budget_seconds":RESULT_SETTLEMENT_BUDGET_SECONDS,
+        "settlement_budget_exhausted":budget_exhausted,
     }
 
     history=[]
