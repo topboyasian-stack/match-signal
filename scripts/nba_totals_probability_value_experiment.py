@@ -288,13 +288,23 @@ def fit_residual_distribution(history):
         row for row in forecasts
         if HISTORICAL_VALIDATION_CUTOFF_UTC <= parse_time(row["date"]) < EVALUATION_CUTOFF_UTC
     ]
-    if len(training) < MIN_TRAINING_ROWS or len(calibration) < MIN_CALIBRATION_RESIDUALS or len(validation) < 100:
+    if len(calibration) < MIN_CALIBRATION_RESIDUALS or len(validation) < 100:
         raise RuntimeError(
-            "Insufficient data for residual calibration: "
+            "Insufficient data for residual diagnostics: "
             f"training={len(training)}, calibration={len(calibration)}, validation={len(validation)}"
         )
 
-    weight, bias = _tune_v5(training)
+    # The production model parameters are frozen constants; they are not refit
+    # from this research window. Keep computing descriptive residual diagnostics
+    # when the historical training window is marginally short, but explicitly
+    # block calibration-authorized value decisions unless the training minimum
+    # is met. This makes the failure visible in the report instead of leaving
+    # the source fingerprint stale, without weakening the underlying gate.
+    training_minimum_met = len(training) >= MIN_TRAINING_ROWS
+    if training_minimum_met:
+        weight, bias = _tune_v5(training)
+    else:
+        weight, bias = NBA_TOTALS_PACE_BLEND_WEIGHT, NBA_TOTALS_BIAS_CORRECTION
     calibration_residuals = [
         float(row["actual_total"]) - _prediction(row, weight, bias)
         for row in calibration
@@ -316,6 +326,9 @@ def fit_residual_distribution(history):
         "weight": weight,
         "bias": bias,
         "training_n": len(training),
+        "minimum_training_rows": MIN_TRAINING_ROWS,
+        "training_minimum_met": training_minimum_met,
+        "training_gate_status": "PASS" if training_minimum_met else "BLOCKED_INSUFFICIENT_TRAINING_SAMPLE",
         "calibration_n": len(calibration),
         "validation_n": len(validation),
         "calibration_residuals": calibration_residuals,
@@ -1036,7 +1049,8 @@ def run_experiment(history, ledger, predictions, now=None, snapshots=None, proba
     residuals = fitted.pop("calibration_residuals")
     historical_probability_scores = fitted.pop("historical_probability_validation")
     calibration_ok = (
-        fitted["coverage_check"] == "PASS"
+        fitted["training_minimum_met"] is True
+        and fitted["coverage_check"] == "PASS"
         and fitted["calibration_n"] >= MIN_CALIBRATION_RESIDUALS
     )
 
@@ -1181,6 +1195,10 @@ def run_experiment(history, ledger, predictions, now=None, snapshots=None, proba
             "train_cutoff_utc": CALIBRATION_TRAIN_CUTOFF_UTC.isoformat(),
             "validation_cutoff_utc": HISTORICAL_VALIDATION_CUTOFF_UTC.isoformat(),
             "training_n": fitted["training_n"],
+            "minimum_training_rows": fitted["minimum_training_rows"],
+            "training_minimum_met": fitted["training_minimum_met"],
+            "training_gate_status": fitted["training_gate_status"],
+            "calibration_authorized": bool(calibration_ok),
             "calibration_residuals_n": fitted["calibration_n"],
             "validation_n": fitted["validation_n"],
             "pace_blend_weight": fitted["weight"],
