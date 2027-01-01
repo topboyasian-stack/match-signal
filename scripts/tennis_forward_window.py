@@ -124,6 +124,11 @@ def apply_external_tennis_model(row, report):
     except (ValueError, TypeError):
         return
 
+    # The probability was just recomputed from this external-stat snapshot.
+    # The selective gate uses calculated_at (not only the data file timestamp)
+    # to enforce its pre-kickoff 12-hour model-age requirement.
+    row["calculated_at"] = report.get("generated_at") or datetime.now(timezone.utc).isoformat()
+
     tour = str(row.get("league") or row.get("tour") or "").upper()
     if tour not in {"ATP", "WTA"}:
         _clear_tennis_pick(row, "NO_TOUR_STATS", "tour identity is not ATP or WTA", report)
