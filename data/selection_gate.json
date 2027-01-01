@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T11:17:10.025603+00:00",
+  "generated_at": "2027-01-01T11:28:17.244Z",
   "status": "ok",
   "mode": "PAPER_ONLY",
   "input_predictions": 242,
@@ -8,10 +8,10 @@
   "research_candidates": 31,
   "filtered_predictions": 242,
   "confidence_filtered_predictions": 211,
-  "selection_rate": 0.0,
+  "selection_rate": 0,
   "rejection_reasons": {
     "research_only_youth_cohort": 30,
-    "confidence_below_0.65 + no_current_value_signal": 1,
+    "confidence_below_0.65 + current_quote_has_no_qualifying_value": 1,
     "confidence_below_0.65 + fixture_outside_12h_builder_horizon": 180,
     "fixture_outside_12h_builder_horizon": 31
   },
@@ -25,5 +25,16 @@
   "selected_artifact": "data/selection_gate_selected.json",
   "candidate_pool_artifact": "data/selection_candidates.json",
   "candidate_pool_independent": true,
-  "policy": "PAPER ONLY. Selection requires a model prediction generated within 12 hours before kickoff, positive current model-vs-SportyBet value, a quote no older than 15 minutes, and kickoff within 12 hours. Live eligibility remains a separate risk gate."
+  "policy": "PAPER ONLY. Selection requires a model prediction generated within 12 hours before kickoff, confidence >= 0.65, positive current model-vs-SportyBet value (edge >= 3.5 percentage points and expected return >= 5%), a quote no older than 15 minutes, and kickoff within 12 hours. Live eligibility remains a separate risk gate.",
+  "current_recheck": {
+    "generated_at": "2027-01-01T11:28:17.244Z",
+    "tennis_upcoming_rows": 51,
+    "tennis_rows_with_two_sided_current_winner_quotes": 47,
+    "tennis_rows_with_model_edge_and_expected_value": 40,
+    "tennis_rows_with_positive_value_signal": 17,
+    "external_stats_generated_at": "2027-01-01T11:20:57.659708+00:00",
+    "sportybet_snapshot_at": "2027-01-01T11:20:58.731143+00:00",
+    "tennis_formal_selections": 0,
+    "note": "Rechecked against current external tennis stats and SportyBet prices. A model candidate is not a final selection unless the 0.65 confidence, 15-minute quote, 12-hour kickoff/model timing, 3.5% edge and 5% expected-return gates all pass."
+  }
 }
