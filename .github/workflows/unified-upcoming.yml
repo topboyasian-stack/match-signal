@@ -187,7 +187,8 @@ jobs:
           assert "group: match-signal-unified-upcoming-" in concurrency and "'promotion'" in concurrency
           assert "github.event.workflow_run.name" in concurrency
           unified_job = source.split("\n  unified:\n", 1)[1]
-          assert "group: match-signal-unified-board-publisher-v13-" in unified_job
+          assert "group: match-signal-unified-board-publisher-v14-" in unified_job
+          assert "collector-recovery" in unified_job
           assert "inputs.promotion_child == true" in unified_job
           assert "'promotion' || 'normal'" in unified_job
           assert "cancel-in-progress: false" in unified_job
