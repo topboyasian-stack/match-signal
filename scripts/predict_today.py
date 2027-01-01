@@ -1290,7 +1290,13 @@ def build_tennis_form(tour, start_date, end_date):
     return form
 
 
-def fetch_current_predictions():
+def fetch_current_predictions(include_watch=False):
+    """Fetch current fixture projections.
+
+    The include_watch keyword is accepted for the unified desk's stale-feed
+    recovery path. This source-only fallback keeps valid fixtures visible;
+    evidence and betting qualification are evaluated downstream.
+    """
     predictions, errors = [], []
     qc = {"rejected_total": 0, "rejected_by_reason": {}, "rejected_by_tour": {}}
 

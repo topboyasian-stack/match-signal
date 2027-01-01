@@ -1711,8 +1711,23 @@ def main():
             for r in live_predictions:
                 x=dict(r)
                 x["source_engine"]="unified_live_refresh"
-                x["projection_tier"]="deep_model"
-                x["evidence_depth"]="fresh_public_schedule_plus_model"
+                if str(x.get("sport") or "").lower()=="tennis":
+                    # This direct schedule/ranking-form fallback restores fixture
+                    # visibility when the canonical pipeline is stale. It is not
+                    # the validated ATP prequential engine and must never qualify
+                    # a tennis row for the Builder.
+                    is_wta=str(x.get("league") or "").upper()=="WTA"
+                    x["prediction_status"]="watch_projection"
+                    x["projection_tier"]="baseline_plus_enrichment"
+                    x["evidence_depth"]="wta_ranking_form_research_baseline" if is_wta else "tennis_live_refresh_ranking_form_watch"
+                    x["qualification_status"]="TENNIS_WTA_RESEARCH_ONLY_NOT_QUALIFIED" if is_wta else "TENNIS_LIVE_REFRESH_WATCH_NOT_QUALIFIED"
+                    x["betting_qualified"]=False
+                    x["qualified_for_builder"]=False
+                    x["research_only"]=True
+                    x["live_eligible"]=False
+                else:
+                    x["projection_tier"]="deep_model"
+                    x["evidence_depth"]="fresh_public_schedule_plus_model"
                 x["paper_only"]=True
                 add(refreshed_rows,x)
             rows=merge_live_core_refresh(rows,refreshed_rows)
@@ -1759,7 +1774,7 @@ def main():
         if prev is None or rank.get(str(r.get("projection_tier")),0)>rank.get(str(prev.get("projection_tier")),0):
             by_id[key]=r
     retired_sports={"darts","table_tennis","basketball"}
-    retired_leagues={"EPL","MLS","Primeira Liga","Serie A","Saudi Pro League","WTA"}
+    retired_leagues={"EPL","MLS","Primeira Liga","Serie A","Saudi Pro League"}
     final=[r for r in by_id.values()
            if str(r.get("sport") or "").lower() not in retired_sports
            and str(r.get("league") or "") not in retired_leagues]

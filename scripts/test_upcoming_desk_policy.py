@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Regression tests for Upcoming publication freshness and evidence gates."""
+import re
 import runpy
 import unittest
 from datetime import datetime, timedelta, timezone
@@ -956,6 +957,24 @@ class UpcomingDeskPolicyTests(unittest.TestCase):
         self.assertEqual(gate(legacy, "efootball_gt")["status"], "RECENT_PRODUCT_EVIDENCE_PENDING")
         self.assertEqual(gate({}, "efootball_gt")["status"], "RECENT_PRODUCT_EVIDENCE_PENDING")
 
+
+    def test_wta_is_not_retired_from_the_unified_board(self):
+        upcoming_source = (ROOT / "scripts" / "unified_upcoming.py").read_text(encoding="utf-8")
+        retired = re.search(r"retired_leagues\s*=\s*\{([^}]*)\}", upcoming_source)
+        self.assertIsNotNone(retired, "the board's retired-league policy must remain explicit")
+        self.assertNotIn("WTA", retired.group(1))
+
+    def test_stale_feed_tennis_fallback_is_visible_but_never_qualified(self):
+        upcoming_source = (ROOT / "scripts" / "unified_upcoming.py").read_text(encoding="utf-8")
+        predictor_source = (ROOT / "scripts" / "predict_today.py").read_text(encoding="utf-8")
+        self.assertIn("def fetch_current_predictions(include_watch=False):", predictor_source)
+        fallback = upcoming_source.split("from predict_today import fetch_current_predictions", 1)[1].split(
+            "rows=merge_live_core_refresh", 1
+        )[0]
+        self.assertIn('"TENNIS_WTA_RESEARCH_ONLY_NOT_QUALIFIED"', fallback)
+        self.assertIn('"TENNIS_LIVE_REFRESH_WATCH_NOT_QUALIFIED"', fallback)
+        self.assertIn('x["qualified_for_builder"]=False', fallback)
+        self.assertIn('x["betting_qualified"]=False', fallback)
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
