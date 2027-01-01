@@ -119,7 +119,7 @@ class FreshnessDeployOrderingTests(unittest.TestCase):
         # GitHub replaces older pending runs within one concurrency group. The Builder's
         # pre/post refresh must therefore use a dedicated group and exact dispatch filtering.
         self.assertIn(
-            "group: match-signal-unified-upcoming-v15-${{ github.event_name }}-",
+            "group: match-signal-unified-upcoming-v16-${{ github.event_name }}-",
             BOARD_WORKFLOW,
             "push/schedule/dispatch/upstream events must not compete for one pending board slot",
         )
@@ -619,9 +619,9 @@ class FreshnessDeployOrderingTests(unittest.TestCase):
 
     def test_publishing_refresh_is_not_cancelled_or_dispatched_twice(self):
         self.assertIn("cancel-in-progress: false", BOARD_WORKFLOW, "scheduled board refreshes must be allowed to publish before the next run")
-        self.assertIn("group: match-signal-unified-board-publisher-v15", BOARD_WORKFLOW)
+        self.assertIn("group: match-signal-unified-board-publisher-v16", BOARD_WORKFLOW)
         self.assertIn(
-            "    concurrency:\n      group: match-signal-unified-board-publisher-v15-${{ github.event_name == 'workflow_run' && (github.event.workflow_run.name == 'Match Signal Virtual Lab Collector' || github.event.workflow_run.name == 'Match Signal Virtual Lab Live Sync') && 'source-recovery' || github.event_name == 'workflow_dispatch' && inputs.promotion_child == true && 'promotion' || 'normal' }}\n      cancel-in-progress: false",
+            "    concurrency:\n      group: match-signal-unified-board-publisher-v16-${{ github.event_name == 'workflow_run' && (github.event.workflow_run.name == 'Match Signal Virtual Lab Collector' || github.event.workflow_run.name == 'Match Signal Virtual Lab Live Sync') && 'source-recovery' || github.event_name == 'workflow_dispatch' && inputs.promotion_child == true && 'promotion' || 'normal' }}\n      cancel-in-progress: false",
             BOARD_WORKFLOW,
         )
         self.assertNotIn("gh workflow run cloudflare-pages.yml", BOARD_WORKFLOW)

@@ -69,7 +69,7 @@ def main():
     autopilot_paths = push_paths("autopilot-refresh.yml")
     board_concurrency = board.split("\nconcurrency:\n", 1)[1].split("\njobs:\n", 1)[0]
     # Keep this suite on the collector trigger list so lock-generation repairs immediately rerun the recovery gate.
-    assert "group: match-signal-unified-upcoming-v15-${{ github.event_name }}-" in board_concurrency, (
+    assert "group: match-signal-unified-upcoming-v16-${{ github.event_name }}-" in board_concurrency, (
         "Bump the board queue generation to release stale runs after publisher lock changes."
     )
     assert "github.event_name" in board_concurrency, (
@@ -88,7 +88,7 @@ def main():
         "The five-minute Upcoming schedule must not cancel an active slow board build before publication."
     )
     unified_job = board.split("\n  unified:\n", 1)[1]
-    assert "group: match-signal-unified-board-publisher-v15-${{ github.event_name == 'workflow_run' && (github.event.workflow_run.name == 'Match Signal Virtual Lab Collector' || github.event.workflow_run.name == 'Match Signal Virtual Lab Live Sync') && 'source-recovery' || github.event_name == 'workflow_dispatch' && inputs.promotion_child == true && 'promotion' || 'normal' }}" in unified_job and "cancel-in-progress: false" in unified_job, (
+    assert "group: match-signal-unified-board-publisher-v16-${{ github.event_name == 'workflow_run' && (github.event.workflow_run.name == 'Match Signal Virtual Lab Collector' || github.event.workflow_run.name == 'Match Signal Virtual Lab Live Sync') && 'source-recovery' || github.event_name == 'workflow_dispatch' && inputs.promotion_child == true && 'promotion' || 'normal' }}" in unified_job and "cancel-in-progress: false" in unified_job, (
         "Normal board publications serialize together; promotion children use a separate slot, while the rebase and stale-publication guard protects concurrent publication."
     )
     assert "cancel-in-progress: false" in unified_job, (

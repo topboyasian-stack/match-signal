@@ -131,7 +131,7 @@ concurrency:
   # the slower model + publication steps from ever updating the canonical board.
   # Promotion-child refreshes remain isolated from the normal schedule.
   # Queue generation 15 releases stale v14 board queues after the publication gap. Collector/live-sync recovery and promotion-child builds remain isolated from ordinary refreshes; each lane rebases, retries, and rejects stale candidates before pushing.
-  group: match-signal-unified-upcoming-v15-${{ github.event_name }}-${{ github.event_name == 'workflow_run' && github.event.workflow_run.name || github.event_name == 'workflow_dispatch' && inputs.promotion_child && 'promotion' || 'normal' }}
+  group: match-signal-unified-upcoming-v16-${{ github.event_name }}-${{ github.event_name == 'workflow_run' && github.event.workflow_run.name || github.event_name == 'workflow_dispatch' && inputs.promotion_child && 'promotion' || 'normal' }}
   cancel-in-progress: false
 
 jobs:
@@ -143,7 +143,7 @@ jobs:
     # collector/live-sync recovery or promotion-child publication. Each lane's publisher
     # still rebases, retries, and rejects stale candidates before pushing.
     concurrency:
-      group: match-signal-unified-board-publisher-v15-${{ github.event_name == 'workflow_run' && (github.event.workflow_run.name == 'Match Signal Virtual Lab Collector' || github.event.workflow_run.name == 'Match Signal Virtual Lab Live Sync') && 'source-recovery' || github.event_name == 'workflow_dispatch' && inputs.promotion_child == true && 'promotion' || 'normal' }}
+      group: match-signal-unified-board-publisher-v16-${{ github.event_name == 'workflow_run' && (github.event.workflow_run.name == 'Match Signal Virtual Lab Collector' || github.event.workflow_run.name == 'Match Signal Virtual Lab Live Sync') && 'source-recovery' || github.event_name == 'workflow_dispatch' && inputs.promotion_child == true && 'promotion' || 'normal' }}
       cancel-in-progress: false
     steps:
       - name: Checkout latest main
@@ -186,7 +186,7 @@ jobs:
           assert "group: match-signal-unified-upcoming-" in concurrency and "'promotion'" in concurrency
           assert "github.event.workflow_run.name" in concurrency
           unified_job = source.split("\n  unified:\n", 1)[1]
-          assert "group: match-signal-unified-board-publisher-v15" in unified_job
+          assert "group: match-signal-unified-board-publisher-v16" in unified_job
           assert "source-recovery" in unified_job
           assert "inputs.promotion_child == true" in unified_job
           assert "'promotion' || 'normal'" in unified_job
