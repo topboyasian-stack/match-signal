@@ -66,9 +66,10 @@ permissions:
   actions: write
   contents: read
 
-# Fresh v22 namespace releases stale queued promotion runs after the monitored-league mixed release was routed here.
+# Fresh v23 namespace releases the stranded v22 promotion queue so the ordered
+# board -> Builder -> board -> Builder -> Pages handoff can resume.
 concurrency:
-  group: builder-production-promotion-v22
+  group: builder-production-promotion-v23
   cancel-in-progress: false
 
 jobs:
