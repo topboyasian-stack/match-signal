@@ -66,10 +66,10 @@ permissions:
   actions: write
   contents: read
 
-# Fresh v27 namespace releases stale v26 promotion queues after post-build children were cancelled by competing promotions.
+# Fresh v28 namespace launches ordered promotion with the new eFootball public-board freshness watchdog.
 # Each child board is tagged with its parent run ID; the ordered board -> Builder -> board -> Builder -> Pages handoff remains mandatory.
 concurrency:
-  group: builder-production-promotion-v27
+  group: builder-production-promotion-v28
   cancel-in-progress: false
 
 jobs:
