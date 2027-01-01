@@ -395,6 +395,49 @@ def _value_decision(forecast, line, over_odds, under_odds, residuals,
     over_ev = _ev({"win": probabilities["over"], "loss": probabilities["under"]}, over_odds)
     under_ev = _ev({"win": probabilities["under"], "loss": probabilities["over"]}, under_odds)
 
+    # When the calibration gate is blocked, return descriptive probabilities
+    # but skip resampling entirely. No value decision is made from an
+    # under-sampled training window, and unnecessary bootstrap work is avoided.
+    if not calibration_ok:
+        return {
+            "forecast_total": round(float(forecast), 4),
+            "sportybet_line": float(line),
+            "over_odds": float(over_odds),
+            "under_odds": float(under_odds),
+            "model_probability": {
+                "over": round(probabilities["over"], 4),
+                "under": round(probabilities["under"], 4),
+                "push": round(probabilities["push"], 4),
+            },
+            "market_no_vig_probability": {
+                "over": round(no_vig_over, 4),
+                "under": round(no_vig_under, 4),
+            },
+            "model_probability_conditional_on_no_push": {
+                "over": round(model_over_no_push, 4),
+                "under": round(model_under_no_push, 4),
+            },
+            "model_probability_edge": {
+                "over": round(model_over_no_push - no_vig_over, 4),
+                "under": round(model_under_no_push - no_vig_under, 4),
+            },
+            "expected_value_per_unit": {
+                "over": round(over_ev, 4),
+                "under": round(under_ev, 4),
+            },
+            "bootstrap_95_lower_bound": {
+                "over_probability_edge": None,
+                "under_probability_edge": None,
+                "over_expected_value": None,
+                "under_expected_value": None,
+                "method": "NOT RUN: calibration gate blocked",
+            },
+            "calibration_check": "FAIL",
+            "decision": "NO BET",
+            "decision_is_authorized_for_betting": False,
+            "calibration_block_reason": "TRAINING_SAMPLE_OR_RESIDUAL_COVERAGE_GATE_BLOCKED",
+        }
+
     rng = random.Random(20261102 + sum(ord(ch) for ch in str(seed_key)))
     over_edge_samples, under_edge_samples = [], []
     over_ev_samples, under_ev_samples = [], []
