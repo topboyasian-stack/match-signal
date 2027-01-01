@@ -11,6 +11,8 @@ on:
     paths:
       - '.github/workflows/tennis-forward-window.yml'
       - 'scripts/tennis_forward_window.py'
+      - 'scripts/tennis_external_stats.py'
+      - 'scripts/test_tennis_external_stats.py'
       - 'scripts/predict_today.py'
       - 'scripts/run_pipeline.py'
       - 'scripts/production_pipeline.py'
@@ -48,6 +50,11 @@ jobs:
           git fetch origin main
           git reset --hard origin/main
 
+      - name: Test external tennis statistics and no-pick contract
+        run: |
+          python -m py_compile scripts/tennis_external_stats.py scripts/tennis_forward_window.py scripts/merge_generated_feed.py
+          python scripts/test_tennis_external_stats.py
+
       - name: Generate and publish extended tennis coverage with retry
         shell: bash
         run: |
@@ -64,10 +71,13 @@ jobs:
             git reset --hard origin/main
             git show origin/main:data/predictions.json > /tmp/pre_window_latest.json
 
+            # Refresh player stats from public historical results and recent ESPN results
+            # after rebasing, so each retry predicts from a consistent current-main snapshot.
+            python scripts/tennis_external_stats.py
             python scripts/tennis_forward_window.py
             python scripts/merge_generated_feed.py /tmp/pre_window_latest.json data/predictions.json
 
-            git add data/predictions.json data/tennis_forward_status.json
+            git add data/predictions.json data/tennis_forward_status.json data/tennis_external_stats.json
             if git diff --cached --quiet; then
               echo "No forward-window changes to publish."
               exit 0
