@@ -5,8 +5,9 @@ Fresh Virtual snapshot synchronization is a publication dependency.
 
 Every supported engine contributes its forward window to one chronological
 surface. Existing evidence controls confidence/status, but it does not decide
-whether an event is visible. Collector-recovery runs must rebuild this board from the
-latest committed participant lifecycle, settlement status, and model-evaluation inputs.
+whether an event is visible. Collector-recovery runs rebuild from the latest committed
+participant lifecycle, settlement status, and model-evaluation inputs; stale evidence
+must never be disguised as a current qualified pick.
 
 Core Football/Tennis use their published model probabilities.
 PDL/Eredivisie/Saudi and other experimental rows use their own published
