@@ -175,9 +175,24 @@ def main():
         assert generated_collector_output not in collector_paths, (
             f"Collector output {generated_collector_output} must not trigger another expensive collector run."
         )
-    assert "cancel-in-progress: false" in collector, (
-        "The full collector must finish publishing fresh participant/model inputs even when the next 15-minute cadence arrives."
+    assert "cancel-in-progress: true" in collector, (
+        "A newer bounded collector run must be able to replace a stuck run that blocks fresh participant/model inputs."
     )
+    assert "timeout-minutes: 15" in collector, (
+        "The collector needs a bounded job timeout aligned with its 15-minute schedule."
+    )
+    collector_script = (ROOT / "scripts" / "virtual_lab_collector.py").read_text(encoding="utf-8")
+    for runtime_budget in (
+        "RESULT_HTTP_TIMEOUT_SECONDS=8",
+        "RESULT_HTTP_MAX_ATTEMPTS=2",
+        "RESULT_RECENT_WINDOW_LIMIT=8",
+        "RESULT_HISTORICAL_WINDOW_LIMIT=2",
+        "RESULT_MAX_PAGES_PER_WINDOW=3",
+        "RESULT_SETTLEMENT_BUDGET_SECONDS=240",
+    ):
+        assert runtime_budget in collector_script, (
+            f"Collector settlement must keep its runtime bounded: missing {runtime_budget}."
+        )
 
     # Unified Upcoming is the single owner of the canonical all-sports board,
     # eFootball candidate pool and shared system-health artifact. Autopilot and
