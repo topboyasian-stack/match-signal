@@ -26,15 +26,28 @@ def main():
     generated = load(generated_path)
     by_id = {str(r.get("event_id")): r for r in latest if r.get("event_id")}
     added = 0
+    corrected = 0
     for row in generated:
         event_id = str(row.get("event_id") or "")
-        if not event_id or event_id in by_id:
+        if not event_id:
+            continue
+        if event_id in by_id:
+            coverage = row.get("coverage") or {}
+            if (
+                str(row.get("sport") or "").lower() == "tennis"
+                and coverage.get("tour_identity_corrected") is True
+            ):
+                # A source-confirmed tour correction is the one intentional
+                # same-ID update allowed through this otherwise additive merge.
+                # The forward generator preserves provider market fields.
+                by_id[event_id] = row
+                corrected += 1
             continue
         by_id[event_id] = row
         added += 1
     merged = sorted(by_id.values(), key=lambda r: (str(r.get("start_time") or ""), str(r.get("sport") or ""), str(r.get("player_1") or "")))
     generated_path.write_text(json.dumps(merged, indent=2, ensure_ascii=False), encoding="utf-8")
-    print(json.dumps({"latest_rows": len(latest), "generated_rows": len(generated), "final_rows": len(merged), "added_rows": added}, indent=2))
+    print(json.dumps({"latest_rows": len(latest), "generated_rows": len(generated), "final_rows": len(merged), "added_rows": added, "tour_identity_corrections": corrected}, indent=2))
 
 
 if __name__ == "__main__":

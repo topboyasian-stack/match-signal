@@ -1073,17 +1073,34 @@ def tennis_rankings(tour):
 
 
 def infer_tennis_tour(event, source_tour, rankings_by_tour=None):
-    """Infer tour from player ranking identity or explicit event metadata.
+    """Resolve tennis tour using draw metadata first, then player ranking IDs.
 
-    ESPN's tennis scoreboard can group a tournament's events under a broad
-    endpoint. Prefer player IDs present in exactly one tour's ranking table;
-    use explicit tournament metadata next, and the requested feed only as a
-    fallback. Never mix WTA ranking/form data into the ATP model.
+    ESPN sometimes returns women's events from a broad tennis endpoint. The
+    grouping's draw_type (for example, Women's Singles) is a stronger cue than
+    the endpoint used to fetch it. Use tour-specific ranking IDs as the next
+    source and never pool ATP model history into WTA forecasts.
     """
+    event = event or {}
     rankings_by_tour = rankings_by_tour or {}
-    competitors = (event or {}).get("competitors") or []
+
+    def explicit_tour(value):
+        label = str(value or "").lower()
+        says_wta = bool(re.search(r"\bwta\b|\bwomen(?:'s)?\b|\bladies\b", label))
+        says_atp = bool(re.search(r"\batp\b|\bmen(?:'s)?\b", label))
+        if says_wta and not says_atp:
+            return "WTA"
+        if says_atp and not says_wta:
+            return "ATP"
+        return None
+
+    # A draw type is the strongest tour identifier when it states the draw.
+    tour = explicit_tour(event.get("draw_type"))
+    if tour:
+        return tour
+
+    competitors = event.get("competitors") or []
     scores = {}
-    for tour, ranks in rankings_by_tour.items():
+    for tour_name, ranks in rankings_by_tour.items():
         if not isinstance(ranks, dict):
             continue
         matched = 0
@@ -1095,22 +1112,20 @@ def infer_tennis_tour(event, source_tour, rankings_by_tour=None):
             } - {""}
             if any(player_id in ranks for player_id in ids):
                 matched += 1
-        scores[str(tour).upper()] = matched
+        scores[str(tour_name).upper()] = matched
     if scores:
         best = max(scores.values())
-        winners = [tour for tour, score in scores.items() if score == best]
+        winners = [tour_name for tour_name, score in scores.items() if score == best]
         if best > 0 and len(winners) == 1:
             return winners[0]
 
-    meta = " ".join(str((event or {}).get(key) or "") for key in (
-        "tournament_name", "name", "shortName", "league", "displayName"
-    )).lower()
-    if re.search(r"\bwta\b|\bwomen(?:'s)?\b|\bladies\b", meta):
-        return "WTA"
-    if re.search(r"\batp\b|\bmen(?:'s)?\b", meta):
-        return "ATP"
+    # Check event/tournament metadata one field at a time. Skip labels that
+    # mention both tours rather than guessing from an ambiguous tournament name.
+    for key in ("tournament_name", "name", "shortName", "league", "displayName"):
+        tour = explicit_tour(event.get(key))
+        if tour:
+            return tour
     return str(source_tour or "TENNIS").upper()
-
 
 def mark_tennis_watch_projection(prediction, qualification_status, evidence_depth):
     """Keep a forecast visible without treating it as betting-qualified."""

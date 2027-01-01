@@ -66,6 +66,27 @@ class TennisForwardPublicationTests(unittest.TestCase):
             with self.subTest(add_line=line):
                 self.assertIn("data/prediction_desk_health.json", line)
 
+    def test_draw_type_metadata_overrides_a_broad_source_endpoint(self):
+        import sys
+        sys.path.insert(0, str(ROOT / "scripts"))
+        from predict_today import infer_tennis_tour
+
+        self.assertEqual(
+            infer_tennis_tour({"draw_type": "Women's Singles", "tournament_name": "Brisbane"}, "ATP", {}),
+            "WTA",
+        )
+        self.assertEqual(
+            infer_tennis_tour({"draw_type": "Men's Singles", "tournament_name": "Brisbane"}, "WTA", {}),
+            "ATP",
+        )
+
+    def test_existing_rows_are_reclassified_only_with_explicit_tour_identity(self):
+        generator = (ROOT / "scripts" / "tennis_forward_window.py").read_text(encoding="utf-8")
+        merger = (ROOT / "scripts" / "merge_generated_feed.py").read_text(encoding="utf-8")
+        self.assertIn('"tour_identity_corrected": True', generator)
+        self.assertIn('"reclassified_existing": 0', generator)
+        self.assertIn('coverage.get("tour_identity_corrected") is True', merger)
+
     def test_both_tours_are_visible_but_wta_and_low_confidence_rows_stay_watch_only(self):
         predictor = (ROOT / "scripts" / "predict_today.py").read_text(encoding="utf-8")
         runner = (ROOT / "scripts" / "run_pipeline.py").read_text(encoding="utf-8")
