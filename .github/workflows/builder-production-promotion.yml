@@ -66,10 +66,10 @@ permissions:
   actions: write
   contents: read
 
-# Fresh v23 namespace releases the stranded v22 promotion queue so the ordered
-# board -> Builder -> board -> Builder -> Pages handoff can resume.
+# Fresh v24 namespace releases stale v23 promotion dispatches after the board
+# recovery-lane contract changed; the ordered board -> Builder -> board -> Pages handoff resumes.
 concurrency:
-  group: builder-production-promotion-v23
+  group: builder-production-promotion-v24
   cancel-in-progress: false
 
 jobs:
