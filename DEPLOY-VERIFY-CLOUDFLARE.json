@@ -1,22 +1,22 @@
 {
-  "status": "VERIFIED_WITH_DIAGNOSTIC_INCOMPLETE",
+  "status": "VERIFIED",
   "core_pages_status": "VERIFIED",
   "qualified_best_quote_coverage_status": "VALID_ZERO",
-  "qualified_best_candidate_pool_rows": 3,
+  "qualified_best_candidate_pool_rows": 125,
   "qualified_best_model_qualified_rows": 0,
-  "booking_api_status": "NO_FUTURE_BATCH",
+  "booking_api_status": "VERIFIED",
   "qualified_alternatives_status": "READY",
-  "qualified_alternatives_count": 129,
+  "qualified_alternatives_count": 125,
   "qualified_alternatives": {
-    "verified_at": "2027-01-01T15:33:21.200Z",
+    "verified_at": "2027-01-01T15:46:58.422Z",
     "endpoint": "/api/public/market-alternatives",
     "api_status": "OK",
     "status": "READY",
-    "alternative_count": 129,
-    "visible_candidate_count": 133,
-    "unique_fixture_count": 89,
-    "builder_qualified_count": 13,
-    "research_only_count": 120,
+    "alternative_count": 125,
+    "visible_candidate_count": 129,
+    "unique_fixture_count": 87,
+    "builder_qualified_count": 0,
+    "research_only_count": 129,
     "sports": [
       "efootball",
       "football",
@@ -54,20 +54,6 @@
       {
         "sport": "efootball",
         "product": "efootball_gt",
-        "event_id": "sr:match:BAaLGHNcAeOGXubMcNOReHw",
-        "match": "Man City (Virtual_1) vs Real Madrid (Virtual_2)",
-        "market": "total",
-        "pick": "over",
-        "line": 3.5,
-        "odds": 3.05,
-        "probability": 0.804878,
-        "start_time": "2027-01-01T15:40:00+00:00",
-        "quote_status": "STALE",
-        "qualification_status": "RESEARCH_ONLY_QUOTE_NOT_CURRENT"
-      },
-      {
-        "sport": "efootball",
-        "product": "efootball_gt",
         "event_id": "sr:match:BAaLGHPdgc9OWHTycFR|hyQ",
         "match": "Juventus (Virtual_5) vs Man City (Virtual_1)",
         "market": "total",
@@ -92,24 +78,38 @@
         "start_time": "2027-01-01T16:16:00+00:00",
         "quote_status": "STALE",
         "qualification_status": "RESEARCH_ONLY_QUOTE_NOT_CURRENT"
+      },
+      {
+        "sport": "efootball",
+        "product": "efootball_gt",
+        "event_id": "sr:match:BAaLGHOULdGKoMfXJlHeG4g",
+        "match": "Liverpool (Virtual_6) vs Real Madrid (Virtual_2)",
+        "market": "total",
+        "pick": "over",
+        "line": 4.5,
+        "odds": 2.9,
+        "probability": 0.666667,
+        "start_time": "2027-01-01T16:16:00+00:00",
+        "quote_status": "STALE",
+        "qualification_status": "RESEARCH_ONLY_QUOTE_NOT_CURRENT"
       }
     ]
   },
   "shared_ticket_drawer_status": "READY",
   "provider": "Cloudflare Pages",
-  "source_commit": "b7d03219780e75dbfa8f4bdfb6fce1d2f73bc16e",
-  "verified_at": "2027-01-01T15:33:45.417740+00:00",
+  "source_commit": "95513d335831b37479504aea6208a493c34666eb",
+  "verified_at": "2027-01-01T15:47:22.205319+00:00",
   "live_virtual_feed": {
-    "verified_at": "2027-01-01T15:33:45.093Z",
+    "verified_at": "2027-01-01T15:47:21.847Z",
     "status": "VALID_ZERO_QUALIFIED_CANDIDATES",
     "coverage_state": "VALID_ZERO",
     "scan_complete": true,
     "scan_stop_reason": "no_model_qualified_candidates",
     "no_model_qualified_candidates": true,
     "paper_only": true,
-    "candidate_artifact_rows": 29,
-    "candidate_pool_rows_in_next_7_days": 3,
-    "candidate_pool_unique_events_in_next_7_days": 3,
+    "candidate_artifact_rows": 156,
+    "candidate_pool_rows_in_next_7_days": 125,
+    "candidate_pool_unique_events_in_next_7_days": 73,
     "model_qualified_candidate_rows_in_next_7_days": 0,
     "virtual_candidate_rows_in_next_7_days": 0,
     "snapshot_gate_qualified_fixtures": 0,
@@ -126,7 +126,7 @@
       {
         "page": 1,
         "count": 15,
-        "fetched_at": "2027-01-01T15:33:45.075Z",
+        "fetched_at": "2027-01-01T15:47:21.839Z",
         "status": "LIVE"
       }
     ],
@@ -156,19 +156,44 @@
     "qualified_examples": []
   },
   "booking_api": {
-    "verified_at": "2027-01-01T15:33:38.214Z",
-    "status": "NO_FUTURE_BATCH",
-    "http_status": null,
-    "ok": false,
-    "batch_id": null,
-    "selection_count": 0,
+    "verified_at": "2027-01-01T15:47:11.172Z",
+    "status": "VOLATILE_MARKET",
+    "http_status": 409,
+    "ok": true,
+    "batch_id": "DESK-BATCH-02",
+    "selection_count": 2,
     "booking_code_available": false,
-    "error": null,
-    "message": null
+    "error": "EFOOTBALL_SLIP_REJECTED_PARTIAL",
+    "message": "At least one eFootball leg failed current SportyBet validation. No share code was created. Refresh the whole ticket and add the current qualified selections again.",
+    "volatile_market": true,
+    "validation": [
+      {
+        "event_id": "sr:match:BAaLOusgMdFW1B7C3Ucknxw",
+        "sport": "virtual",
+        "match": "Sporting CP (lzrn) vs Juventus (Dicca)",
+        "market": "virtual_total",
+        "pick": "Sporting CP (lzrn) vs Juventus (Dicca) \u2014 O/U under 5.5",
+        "line": 5.5,
+        "ok": false,
+        "excluded": true,
+        "reason": "Event is no longer present in SportyBet current catalogue."
+      },
+      {
+        "event_id": "sr:match:BAaLGHQdKczGVhbgDVTJkkQ",
+        "sport": "virtual",
+        "match": "Liverpool (Virtual_6) vs Barcelona (Virtual_3)",
+        "market": "virtual_total",
+        "pick": "Liverpool (Virtual_6) vs Barcelona (Virtual_3) \u2014 O/U over 1.5",
+        "line": 1.5,
+        "ok": false,
+        "excluded": true,
+        "reason": "Event is no longer present in SportyBet current catalogue."
+      }
+    ]
   },
   "nba_ticket_gate_probe_status": "PASS",
   "nba_ticket_gate_probe": {
-    "verified_at": "2027-01-01T15:33:43.958Z",
+    "verified_at": "2027-01-01T15:47:20.748Z",
     "status": "PASS",
     "probe_type": "manual_and_automated_nba_release_gate",
     "current_main_release_qualified": false,
@@ -193,7 +218,7 @@
         "booking_code_present": false
       },
       {
-        "base": "https://0b8f7bb5.match-signal.pages.dev",
+        "base": "https://9e96e34e.match-signal.pages.dev",
         "endpoint_type": "manual_market225_live_validation",
         "http_status": 409,
         "error": "MANUAL_TICKET_REJECTED_PARTIAL",
@@ -202,7 +227,7 @@
         "booking_code_present": false
       },
       {
-        "base": "https://0b8f7bb5.match-signal.pages.dev",
+        "base": "https://9e96e34e.match-signal.pages.dev",
         "endpoint_type": "automated_basketball_builder",
         "http_status": 423,
         "error": "NBA_RELEASE_GATE_LOCKED",
@@ -219,7 +244,7 @@
     "live_virtual_proxy",
     "virtual_lab_live_snapshot",
     "live_production_data",
-    "booking_api_post_not_verified",
+    "booking_api_post",
     "qualified_best_valid_zero",
     "nba_ticket_gate_fail_closed",
     "qualified_alternatives_live"
