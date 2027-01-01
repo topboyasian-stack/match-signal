@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T05:37:47.877825+00:00",
+  "generated_at": "2027-01-01T05:40:48.615229+00:00",
   "engine_version": "V6.1-RESEARCH-GATED",
   "mode": "PAPER_ONLY",
   "target_legs": "Upcoming Desk is primary only after its own settled-ticket sample (n≥10) and realized flat-stake ROI ≥2% pass; otherwise use a separately qualified fallback or NO_BET. Desk 2–4 legs target 3.00x–4.00x with exact-line walk-forward and fresh-price gates; standard fallback 2.80x minimum / 2.80x preferred; compact eFootball 2.00x+ only when all gates pass",
@@ -73,87 +73,492 @@
       "source": "canonical_predictions_stale_no_fallback",
       "stats": {
         "provider": "SportyBet NG",
-        "fetched_at": "2027-01-01T05:37:43.310101+00:00",
-        "football_events": 0,
-        "tennis_events": 0,
-        "matched": 0,
-        "unmatched": 172,
+        "fetched_at": "2027-01-01T05:40:27.253079+00:00",
+        "football_events": 792,
+        "tennis_events": 105,
+        "matched": 57,
+        "unmatched": 115,
         "match_errors": [],
-        "fetch_errors": [
-          "football: 403 Client Error: Forbidden for url: https://match-signal.pages.dev/api/sportybet?sportId=sr%3Asport%3A1&marketId=1%2C18%2C10%2C29%2C11%2C14%2C26%2C36%2C60100%2C186%2C189%2C202%2C204%2C210&pageSize=100&pageNum=3&todayGames=false&timeline=720&_t=1798781867464",
-          "tennis: 403 Client Error: Forbidden for url: https://match-signal.pages.dev/api/sportybet?sportId=sr%3Asport%3A5&marketId=186%2C189%2C202%2C204%2C210&pageSize=100&pageNum=1&todayGames=false&timeline=720&_t=1798781867743"
-        ],
+        "fetch_errors": [],
         "per_sport": {
           "football": {
             "predictions_seen": 123,
-            "events_fetched": 0,
-            "matched_events": 0,
-            "unmatched_events": 123,
-            "winner_market_available": 0,
-            "total_market_available": 0,
+            "events_fetched": 792,
+            "matched_events": 56,
+            "unmatched_events": 67,
+            "winner_market_available": 56,
+            "total_market_available": 56,
             "unmatched_reason_counts": {
-              "market_feed_empty": 123
+              "no_sufficient_fixture_match": 67
             },
-            "market_id_counts": {},
-            "match_examples": [],
-            "unmatched_examples": [
+            "market_id_counts": {
+              "1": 56,
+              "10": 56,
+              "11": 56,
+              "14": 56,
+              "18": 56,
+              "26": 56,
+              "29": 56,
+              "36": 56,
+              "60100": 56
+            },
+            "match_examples": [
               {
-                "event_id": "401882750",
+                "prediction_event_id": "401882750",
+                "sportybet_event_id": "sr:match:72478818",
                 "league": "La Liga",
-                "player_1": "Rayo Vallecano",
-                "player_2": "Atlético Madrid",
-                "start_time": "2027-01-02T13:00Z",
-                "reason": "market_feed_empty"
+                "sportybet_tournament": "LaLiga",
+                "match": "Rayo Vallecano vs Atletico Madrid",
+                "kickoff_delta_minutes": 0.0,
+                "match_score": 1.0,
+                "match_method": "direct",
+                "market_ids": [
+                  "1",
+                  "10",
+                  "11",
+                  "14",
+                  "18",
+                  "26",
+                  "29",
+                  "36",
+                  "60100"
+                ],
+                "winner_market_available": true,
+                "total_market_count": 12
               },
               {
-                "event_id": "401882753",
+                "prediction_event_id": "401882753",
+                "sportybet_event_id": "sr:match:72478812",
                 "league": "La Liga",
-                "player_1": "Levante",
-                "player_2": "Valencia",
-                "start_time": "2027-01-02T15:15Z",
-                "reason": "market_feed_empty"
+                "sportybet_tournament": "LaLiga",
+                "match": "Levante vs Valencia",
+                "kickoff_delta_minutes": 0.0,
+                "match_score": 1.0,
+                "match_method": "direct",
+                "market_ids": [
+                  "1",
+                  "10",
+                  "11",
+                  "14",
+                  "18",
+                  "26",
+                  "29",
+                  "36",
+                  "60100"
+                ],
+                "winner_market_available": true,
+                "total_market_count": 12
               },
               {
-                "event_id": "401876367",
+                "prediction_event_id": "401876367",
+                "sportybet_event_id": "sr:match:72036364",
                 "league": "Ligue 1",
-                "player_1": "Brest",
-                "player_2": "Marseille",
-                "start_time": "2027-01-02T16:00Z",
-                "reason": "market_feed_empty"
+                "sportybet_tournament": "Ligue 1",
+                "match": "Brest vs Marseille",
+                "kickoff_delta_minutes": 0.0,
+                "match_score": 1.0,
+                "match_method": "direct",
+                "market_ids": [
+                  "1",
+                  "10",
+                  "11",
+                  "14",
+                  "18",
+                  "26",
+                  "29",
+                  "36",
+                  "60100"
+                ],
+                "winner_market_available": true,
+                "total_market_count": 12
               },
               {
-                "event_id": "401882748",
+                "prediction_event_id": "401882748",
+                "sportybet_event_id": "sr:match:72478822",
                 "league": "La Liga",
-                "player_1": "Real Sociedad",
-                "player_2": "Osasuna",
-                "start_time": "2027-01-02T17:30Z",
-                "reason": "market_feed_empty"
+                "sportybet_tournament": "LaLiga",
+                "match": "Real Sociedad vs Osasuna",
+                "kickoff_delta_minutes": 0.0,
+                "match_score": 1.0,
+                "match_method": "direct",
+                "market_ids": [
+                  "1",
+                  "10",
+                  "11",
+                  "14",
+                  "18",
+                  "26",
+                  "29",
+                  "36",
+                  "60100"
+                ],
+                "winner_market_available": true,
+                "total_market_count": 12
               },
               {
-                "event_id": "401876363",
+                "prediction_event_id": "401876363",
+                "sportybet_event_id": "sr:match:72036374",
                 "league": "Ligue 1",
-                "player_1": "AS Monaco",
-                "player_2": "Nice",
-                "start_time": "2027-01-02T20:00Z",
-                "reason": "market_feed_empty"
+                "sportybet_tournament": "Ligue 1",
+                "match": "Monaco vs Nice",
+                "kickoff_delta_minutes": 0.0,
+                "match_score": 0.918,
+                "match_method": "direct",
+                "market_ids": [
+                  "1",
+                  "10",
+                  "11",
+                  "14",
+                  "18",
+                  "26",
+                  "29",
+                  "36",
+                  "60100"
+                ],
+                "winner_market_available": true,
+                "total_market_count": 12
+              },
+              {
+                "prediction_event_id": "401882754",
+                "sportybet_event_id": "sr:match:72478810",
+                "league": "La Liga",
+                "sportybet_tournament": "LaLiga",
+                "match": "Espanyol vs Barcelona",
+                "kickoff_delta_minutes": 0.0,
+                "match_score": 1.0,
+                "match_method": "direct",
+                "market_ids": [
+                  "1",
+                  "10",
+                  "11",
+                  "14",
+                  "18",
+                  "26",
+                  "29",
+                  "36",
+                  "60100"
+                ],
+                "winner_market_available": true,
+                "total_market_count": 12
+              },
+              {
+                "prediction_event_id": "401876364",
+                "sportybet_event_id": "sr:match:72036372",
+                "league": "Ligue 1",
+                "sportybet_tournament": "Ligue 1",
+                "match": "Lorient vs AJ Auxerre",
+                "kickoff_delta_minutes": 0.0,
+                "match_score": 1.0,
+                "match_method": "direct",
+                "market_ids": [
+                  "1",
+                  "10",
+                  "11",
+                  "14",
+                  "18",
+                  "26",
+                  "29",
+                  "36",
+                  "60100"
+                ],
+                "winner_market_available": true,
+                "total_market_count": 12
+              },
+              {
+                "prediction_event_id": "401876361",
+                "sportybet_event_id": "sr:match:72036378",
+                "league": "Ligue 1",
+                "sportybet_tournament": "Ligue 1",
+                "match": "Toulouse vs Angers",
+                "kickoff_delta_minutes": 0.0,
+                "match_score": 1.0,
+                "match_method": "direct",
+                "market_ids": [
+                  "1",
+                  "10",
+                  "11",
+                  "14",
+                  "18",
+                  "26",
+                  "29",
+                  "36",
+                  "60100"
+                ],
+                "winner_market_available": true,
+                "total_market_count": 13
               }
             ],
-            "fetch_error": "403 Client Error: Forbidden for url: https://match-signal.pages.dev/api/sportybet?sportId=sr%3Asport%3A1&marketId=1%2C18%2C10%2C29%2C11%2C14%2C26%2C36%2C60100%2C186%2C189%2C202%2C204%2C210&pageSize=100&pageNum=3&todayGames=false&timeline=72",
-            "match_rate": 0.0,
-            "winner_price_coverage": 0.0
+            "unmatched_examples": [
+              {
+                "event_id": "401876360",
+                "league": "Ligue 1",
+                "player_1": "Troyes",
+                "player_2": "Stade Rennais",
+                "start_time": "2027-01-02T20:00Z",
+                "reason": "no_sufficient_fixture_match",
+                "nearest_markets": [
+                  {
+                    "event_id": "sr:match:72036380",
+                    "home": "ESTAC Troyes",
+                    "away": "Rennes",
+                    "tournament": "Ligue 1",
+                    "start_time_ms": 1798920000000,
+                    "kickoff_delta_minutes": 0.0,
+                    "name_direct": 0.8333,
+                    "name_reverse": 0.3611,
+                    "combined_score": 0.8633,
+                    "competition_identity_ok": false
+                  },
+                  {
+                    "event_id": "sr:match:72036396",
+                    "home": "Rennes",
+                    "away": "Lens",
+                    "tournament": "Ligue 1",
+                    "start_time_ms": 1800128700000,
+                    "kickoff_delta_minutes": 20145.0,
+                    "name_direct": 0.55,
+                    "name_reverse": 0.7,
+                    "combined_score": 0.574,
+                    "competition_identity_ok": false
+                  },
+                  {
+                    "event_id": "sr:match:72036364",
+                    "home": "Brest",
+                    "away": "Marseille",
+                    "tournament": "Ligue 1",
+                    "start_time_ms": 1798905600000,
+                    "kickoff_delta_minutes": 240.0,
+                    "name_direct": 0.4727,
+                    "name_reverse": 0.4061,
+                    "combined_score": 0.5526,
+                    "competition_identity_ok": false
+                  }
+                ]
+              },
+              {
+                "event_id": "401882751",
+                "league": "La Liga",
+                "player_1": "Racing Santander",
+                "player_2": "Athletic Club",
+                "start_time": "2027-01-03T17:30Z",
+                "reason": "no_sufficient_fixture_match",
+                "nearest_markets": [
+                  {
+                    "event_id": "sr:match:72478816",
+                    "home": "Racing Santander",
+                    "away": "Athletic Bilbao",
+                    "tournament": "LaLiga",
+                    "start_time_ms": 1798997400000,
+                    "kickoff_delta_minutes": 0.0,
+                    "name_direct": 0.8478,
+                    "name_reverse": 0.254,
+                    "combined_score": 0.8752,
+                    "competition_identity_ok": false
+                  },
+                  {
+                    "event_id": "sr:match:72478830",
+                    "home": "Atletico Madrid",
+                    "away": "Racing Santander",
+                    "tournament": "LaLiga",
+                    "start_time_ms": 1799499600000,
+                    "kickoff_delta_minutes": 8370.0,
+                    "name_direct": 0.2218,
+                    "name_reverse": 0.8043,
+                    "combined_score": 0.6596,
+                    "competition_identity_ok": false
+                  },
+                  {
+                    "event_id": "sr:match:72201822",
+                    "home": "Rangers",
+                    "away": "Celtic",
+                    "tournament": "Premiership",
+                    "start_time_ms": 1798977600000,
+                    "kickoff_delta_minutes": 330.0,
+                    "name_direct": 0.5466,
+                    "name_reverse": 0.2242,
+                    "combined_score": 0.6076,
+                    "competition_identity_ok": false
+                  }
+                ]
+              },
+              {
+                "event_id": "401876359",
+                "league": "Ligue 1",
+                "player_1": "Lens",
+                "player_2": "Paris Saint-Germain",
+                "start_time": "2027-01-03T19:45Z",
+                "reason": "no_sufficient_fixture_match",
+                "nearest_markets": [
+                  {
+                    "event_id": "sr:match:72036368",
+                    "home": "Lens",
+                    "away": "PSG",
+                    "tournament": "Ligue 1",
+                    "start_time_ms": 1799005500000,
+                    "kickoff_delta_minutes": 0.0,
+                    "name_direct": 0.6364,
+                    "name_reverse": 0.1863,
+                    "combined_score": 0.7018,
+                    "competition_identity_ok": false
+                  },
+                  {
+                    "event_id": "sr:match:73068332",
+                    "home": "UE Sant Andreu",
+                    "away": "Real Jaen CF",
+                    "tournament": "Primera Federacion",
+                    "start_time_ms": 1798996500000,
+                    "kickoff_delta_minutes": 150.0,
+                    "name_direct": 0.254,
+                    "name_reverse": 0.4429,
+                    "combined_score": 0.5338,
+                    "competition_identity_ok": false
+                  },
+                  {
+                    "event_id": "sr:match:72939290",
+                    "home": "UD Santarem",
+                    "away": "Louletano DC",
+                    "tournament": "Liga Portugal 3",
+                    "start_time_ms": 1798992000000,
+                    "kickoff_delta_minutes": 225.0,
+                    "name_direct": 0.1312,
+                    "name_reverse": 0.4208,
+                    "combined_score": 0.511,
+                    "competition_identity_ok": false
+                  }
+                ]
+              },
+              {
+                "event_id": "401882755",
+                "league": "La Liga",
+                "player_1": "Celta Vigo",
+                "player_2": "Deportivo",
+                "start_time": "2027-01-03T20:00Z",
+                "reason": "no_sufficient_fixture_match",
+                "nearest_markets": [
+                  {
+                    "event_id": "sr:match:72478808",
+                    "home": "Celta",
+                    "away": "RC Deportivo de A Coruna",
+                    "tournament": "LaLiga",
+                    "start_time_ms": 1799006400000,
+                    "kickoff_delta_minutes": 0.0,
+                    "name_direct": 0.6061,
+                    "name_reverse": 0.3193,
+                    "combined_score": 0.677,
+                    "competition_identity_ok": false
+                  },
+                  {
+                    "event_id": "sr:match:72477720",
+                    "home": "Club Deportivo Eldense",
+                    "away": "AD Ceuta",
+                    "tournament": "LaLiga 2",
+                    "start_time_ms": 1799092800000,
+                    "kickoff_delta_minutes": 1440.0,
+                    "name_direct": 0.2505,
+                    "name_reverse": 0.5684,
+                    "combined_score": 0.5561,
+                    "competition_identity_ok": false
+                  },
+                  {
+                    "event_id": "sr:match:73583736",
+                    "home": "RC Portuense",
+                    "away": "Xerez Deportivo FC",
+                    "tournament": "Tercera Federacion, Group 10",
+                    "start_time_ms": 1798992000000,
+                    "kickoff_delta_minutes": 240.0,
+                    "name_direct": 0.4659,
+                    "name_reverse": 0.3505,
+                    "combined_score": 0.547,
+                    "competition_identity_ok": false
+                  }
+                ]
+              },
+              {
+                "event_id": "yallasport-snapshot|2027-01-05|Barnsley U21|Millwall U21",
+                "league": "England Amateur - U21 Professional Development League",
+                "player_1": "Barnsley U21",
+                "player_2": "Millwall U21",
+                "start_time": "2027-01-05T13:00:00+00:00",
+                "reason": "no_sufficient_fixture_match",
+                "nearest_markets": [
+                  {
+                    "event_id": "sr:match:73463822",
+                    "home": "El Gouna FC",
+                    "away": "AL Ahly SC (EGY)",
+                    "tournament": "Premier League",
+                    "start_time_ms": 1799161200000,
+                    "kickoff_delta_minutes": 120.0,
+                    "name_direct": 0.2239,
+                    "name_reverse": 0.3239,
+                    "combined_score": 0.4381,
+                    "competition_identity_ok": false
+                  },
+                  {
+                    "event_id": "sr:match:76511472",
+                    "home": "Southampton",
+                    "away": "Millwall FC",
+                    "tournament": "FA Cup",
+                    "start_time_ms": 1799436600000,
+                    "kickoff_delta_minutes": 4710.0,
+                    "name_direct": 0.487,
+                    "name_reverse": 0.1435,
+                    "combined_score": 0.3993,
+                    "competition_identity_ok": false
+                  },
+                  {
+                    "event_id": "sr:match:73068324",
+                    "home": "Real Murcia CF",
+                    "away": "Villarreal CF B",
+                    "tournament": "Primera Federacion",
+                    "start_time_ms": 1799093700000,
+                    "kickoff_delta_minutes": 1005.0,
+                    "name_direct": 0.337,
+                    "name_reverse": 0.3406,
+                    "combined_score": 0.3965,
+                    "competition_identity_ok": false
+                  }
+                ]
+              }
+            ],
+            "match_rate": 0.4553,
+            "winner_price_coverage": 1.0
           },
           "tennis": {
             "predictions_seen": 49,
-            "events_fetched": 0,
-            "matched_events": 0,
-            "unmatched_events": 49,
-            "winner_market_available": 0,
-            "total_market_available": 0,
+            "events_fetched": 105,
+            "matched_events": 1,
+            "unmatched_events": 48,
+            "winner_market_available": 1,
+            "total_market_available": 1,
             "unmatched_reason_counts": {
-              "market_feed_empty": 49
+              "no_sufficient_fixture_match": 48
             },
-            "market_id_counts": {},
-            "match_examples": [],
+            "market_id_counts": {
+              "186": 1,
+              "189": 1,
+              "202": 1,
+              "204": 1
+            },
+            "match_examples": [
+              {
+                "prediction_event_id": "187973",
+                "sportybet_event_id": "sr:match:78349654",
+                "league": "ATP",
+                "sportybet_tournament": "WTA Brisbane, Australia Women Singles",
+                "match": "Alexandrova, Ekaterina vs Bejlek, Sara",
+                "kickoff_delta_minutes": 240.0,
+                "match_score": 0.8896,
+                "match_method": "direct",
+                "market_ids": [
+                  "186",
+                  "189",
+                  "202",
+                  "204"
+                ],
+                "winner_market_available": true,
+                "total_market_count": 11
+              }
+            ],
             "unmatched_examples": [
               {
                 "event_id": "188948",
@@ -161,7 +566,45 @@
                 "player_1": "Aliaksandra Sasnovich",
                 "player_2": "Maddison Inglis",
                 "start_time": "2027-01-01T00:00Z",
-                "reason": "market_feed_empty"
+                "reason": "no_sufficient_fixture_match",
+                "nearest_markets": [
+                  {
+                    "event_id": "sr:match:78140470",
+                    "home": "Swiatek, Iga (Srl)",
+                    "away": "Keys, Madison (Srl)",
+                    "tournament": "SRL Winter Invitational Funchal, POR, Women",
+                    "start_time_ms": 1798826400000,
+                    "kickoff_delta_minutes": 1080.0,
+                    "name_direct": 0.457,
+                    "name_reverse": 0.3288,
+                    "combined_score": 0.4872,
+                    "competition_identity_ok": true
+                  },
+                  {
+                    "event_id": "sr:match:78211878",
+                    "home": "Chikami, Shohei",
+                    "away": "Aihara, Kazuki",
+                    "tournament": "UTR PTT Saitama Men 01",
+                    "start_time_ms": 1798794300000,
+                    "kickoff_delta_minutes": 545.0,
+                    "name_direct": 0.3143,
+                    "name_reverse": 0.4077,
+                    "combined_score": 0.4803,
+                    "competition_identity_ok": true
+                  },
+                  {
+                    "event_id": "sr:match:111111114872262",
+                    "home": "Walid Ahouda/Yassine Dlimi",
+                    "away": "Marko Maric/Tadija Radovanovic",
+                    "tournament": "ITF M25 Marrakech Doubles",
+                    "start_time_ms": 1798815600000,
+                    "kickoff_delta_minutes": 900.0,
+                    "name_direct": 0.3896,
+                    "name_reverse": 0.4304,
+                    "combined_score": 0.4767,
+                    "competition_identity_ok": true
+                  }
+                ]
               },
               {
                 "event_id": "188952",
@@ -169,7 +612,45 @@
                 "player_1": "Anastasia Zakharova",
                 "player_2": "Irina-Camelia Begu-Crivoi",
                 "start_time": "2027-01-01T00:00Z",
-                "reason": "market_feed_empty"
+                "reason": "no_sufficient_fixture_match",
+                "nearest_markets": [
+                  {
+                    "event_id": "sr:match:111111114866695",
+                    "home": "Aya El Sayed",
+                    "away": "Maria Sholokhova",
+                    "tournament": "ITF W15 Monastir",
+                    "start_time_ms": 1798797600000,
+                    "kickoff_delta_minutes": 600.0,
+                    "name_direct": 0.251,
+                    "name_reverse": 0.4193,
+                    "combined_score": 0.4863,
+                    "competition_identity_ok": true
+                  },
+                  {
+                    "event_id": "sr:match:111111114865976",
+                    "home": "Maria Golovina",
+                    "away": "Victoria Milovanova",
+                    "tournament": "ITF W35 Pune",
+                    "start_time_ms": 1798784220000,
+                    "kickoff_delta_minutes": 377.0,
+                    "name_direct": 0.3939,
+                    "name_reverse": 0.2868,
+                    "combined_score": 0.4795,
+                    "competition_identity_ok": true
+                  },
+                  {
+                    "event_id": "sr:match:111111114871830",
+                    "home": "Ekaterina Yashina/Ksenia Zaytseva",
+                    "away": "Reina Goto/Ikumi Yamazaki",
+                    "tournament": "ITF W35 Pune Doubles",
+                    "start_time_ms": 1798791420000,
+                    "kickoff_delta_minutes": 497.0,
+                    "name_direct": 0.3908,
+                    "name_reverse": 0.3887,
+                    "combined_score": 0.4694,
+                    "competition_identity_ok": true
+                  }
+                ]
               },
               {
                 "event_id": "188953",
@@ -177,7 +658,45 @@
                 "player_1": "Jodie Burrage",
                 "player_2": "Kayla Day",
                 "start_time": "2027-01-01T00:00Z",
-                "reason": "market_feed_empty"
+                "reason": "no_sufficient_fixture_match",
+                "nearest_markets": [
+                  {
+                    "event_id": "sr:match:78212238",
+                    "home": "Furuya, Michiru",
+                    "away": "Tosaka, Ayane",
+                    "tournament": "UTR PTT Saitama Women 01",
+                    "start_time_ms": 1798782600000,
+                    "kickoff_delta_minutes": 350.0,
+                    "name_direct": 0.3492,
+                    "name_reverse": 0.2104,
+                    "combined_score": 0.4445,
+                    "competition_identity_ok": true
+                  },
+                  {
+                    "event_id": "sr:match:111111114866695",
+                    "home": "Aya El Sayed",
+                    "away": "Maria Sholokhova",
+                    "tournament": "ITF W15 Monastir",
+                    "start_time_ms": 1798797600000,
+                    "kickoff_delta_minutes": 600.0,
+                    "name_direct": 0.2,
+                    "name_reverse": 0.3547,
+                    "combined_score": 0.4333,
+                    "competition_identity_ok": true
+                  },
+                  {
+                    "event_id": "sr:match:111111114866590",
+                    "home": "Kasra Rahmani",
+                    "away": "Kris Van Wyk",
+                    "tournament": "ITF M15 Monastir",
+                    "start_time_ms": 1798797600000,
+                    "kickoff_delta_minutes": 600.0,
+                    "name_direct": 0.2198,
+                    "name_reverse": 0.3473,
+                    "combined_score": 0.4273,
+                    "competition_identity_ok": true
+                  }
+                ]
               },
               {
                 "event_id": "188949",
@@ -185,7 +704,45 @@
                 "player_1": "Lizette Cabrera",
                 "player_2": "Kristina Liutova",
                 "start_time": "2027-01-01T00:00Z",
-                "reason": "market_feed_empty"
+                "reason": "no_sufficient_fixture_match",
+                "nearest_markets": [
+                  {
+                    "event_id": "sr:match:78342502",
+                    "home": "Wen, Evan",
+                    "away": "Lee, Harrison",
+                    "tournament": "UTR PTT Philadelphia Men 01",
+                    "start_time_ms": 1798815600000,
+                    "kickoff_delta_minutes": 900.0,
+                    "name_direct": 0.2733,
+                    "name_reverse": 0.4259,
+                    "combined_score": 0.473,
+                    "competition_identity_ok": true
+                  },
+                  {
+                    "event_id": "sr:match:111111114866601",
+                    "home": "Amir Omarkhanov",
+                    "away": "Toufik Sahtali",
+                    "tournament": "ITF M15 Monastir",
+                    "start_time_ms": 1798801200000,
+                    "kickoff_delta_minutes": 660.0,
+                    "name_direct": 0.3667,
+                    "name_reverse": 0.198,
+                    "combined_score": 0.4394,
+                    "competition_identity_ok": true
+                  },
+                  {
+                    "event_id": "sr:match:111111114866590",
+                    "home": "Kasra Rahmani",
+                    "away": "Kris Van Wyk",
+                    "tournament": "ITF M15 Monastir",
+                    "start_time_ms": 1798797600000,
+                    "kickoff_delta_minutes": 600.0,
+                    "name_direct": 0.3571,
+                    "name_reverse": 0.2835,
+                    "combined_score": 0.4354,
+                    "competition_identity_ok": true
+                  }
+                ]
               },
               {
                 "event_id": "188956",
@@ -193,15 +750,52 @@
                 "player_1": "Anastasiia Sobolieva",
                 "player_2": "Noma Noha Akugue",
                 "start_time": "2027-01-01T01:30Z",
-                "reason": "market_feed_empty"
+                "reason": "no_sufficient_fixture_match",
+                "nearest_markets": [
+                  {
+                    "event_id": "sr:match:111111114871830",
+                    "home": "Ekaterina Yashina/Ksenia Zaytseva",
+                    "away": "Reina Goto/Ikumi Yamazaki",
+                    "tournament": "ITF W35 Pune Doubles",
+                    "start_time_ms": 1798791420000,
+                    "kickoff_delta_minutes": 407.0,
+                    "name_direct": 0.3916,
+                    "name_reverse": 0.2744,
+                    "combined_score": 0.4757,
+                    "competition_identity_ok": true
+                  },
+                  {
+                    "event_id": "sr:match:111111114866695",
+                    "home": "Aya El Sayed",
+                    "away": "Maria Sholokhova",
+                    "tournament": "ITF W15 Monastir",
+                    "start_time_ms": 1798797600000,
+                    "kickoff_delta_minutes": 510.0,
+                    "name_direct": 0.3125,
+                    "name_reverse": 0.3929,
+                    "combined_score": 0.4703,
+                    "competition_identity_ok": true
+                  },
+                  {
+                    "event_id": "sr:match:111111114866655",
+                    "home": "Eva Zabolotnaia",
+                    "away": "Amarni Banks",
+                    "tournament": "ITF W15 Monastir",
+                    "start_time_ms": 1798801200000,
+                    "kickoff_delta_minutes": 570.0,
+                    "name_direct": 0.3786,
+                    "name_reverse": 0.255,
+                    "combined_score": 0.4548,
+                    "competition_identity_ok": true
+                  }
+                ]
               }
             ],
-            "fetch_error": "403 Client Error: Forbidden for url: https://match-signal.pages.dev/api/sportybet?sportId=sr%3Asport%3A5&marketId=186%2C189%2C202%2C204%2C210&pageSize=100&pageNum=1&todayGames=false&timeline=720&_t=1798781867743",
-            "match_rate": 0.0,
-            "winner_price_coverage": 0.0
+            "match_rate": 0.0204,
+            "winner_price_coverage": 1.0
           }
         },
-        "coverage": 0.0
+        "coverage": 0.3314
       }
     },
     "risk_reasons": [
@@ -226,7 +820,7 @@
       "rejected_evidence": 14,
       "rejected_ticket_performance": 0,
       "rejected_results_first": 0,
-      "current_feed_events": 77,
+      "current_feed_events": 20,
       "model_templates": 6,
       "current_market_candidates": 26,
       "evidence_value_candidates": 4,
@@ -321,15 +915,15 @@
         "efootball_gt|1.5": 2
       },
       "price_snapshot_sources": {
-        "fresh_unified_sportybet_snapshot": 13
+        "fresh_direct_sportybet_match": 13
       },
       "live_quote_refresh": {
-        "source": "live_refresh_unavailable",
-        "live_events": 0,
-        "matched_by_id": 0,
+        "source": null,
+        "live_events": 220,
+        "matched_by_id": 113,
         "matched_by_match": 0,
         "matched_by_participant_time": 0,
-        "unmatched": 170
+        "unmatched": 57
       },
       "upcoming_desk_research": {
         "enabled": true,
@@ -342,27 +936,43 @@
         "max_combined_odds": 4.0,
         "max_legs": 4,
         "rejections": {
-          "outside_active_efootball_scope": 157,
+          "outside_active_efootball_scope": 100,
           "desk_probability_below_0_60": 10,
           "model_competition_not_qualified": 2
         },
         "policy": "paper-only Desk lane; base model and model-qualified competition + active Desk calibration + >=100 exact-line walk-forward rows at >=60%; exact-line research can cross the official raw model-line allowlist without changing official qualification; current SportyBet quote and standard Builder price/edge gates remain mandatory"
       },
       "quote_join": {
-        "live_events": 0,
-        "live_match_keys": 0,
-        "live_pair_keys": 0,
-        "matched_by_id": 0,
+        "live_events": 220,
+        "live_match_keys": 162,
+        "live_pair_keys": 151,
+        "matched_by_id": 113,
         "matched_by_match": 0,
         "matched_by_participant_time": 0,
-        "unmatched": 170,
+        "unmatched": 57,
         "samples": [
           {
-            "refresh_error": "bizCode=19411"
+            "event_id": "sr:match:78340066",
+            "match": null,
+            "participant_1": "Olympiacos Piraeus (Lio)",
+            "participant_2": "Bayer 04 Leverkusen (Tifosi)",
+            "source": "cloudflare_proxy"
+          },
+          {
+            "event_id": "sr:match:78340378",
+            "match": null,
+            "participant_1": "Olympique Marseille (Crysis)",
+            "participant_2": "Sl Benfica (Dusan)",
+            "source": "cloudflare_proxy"
+          },
+          {
+            "event_id": "sr:match:BAaLMscWXdi2|YUrBOYF-PA",
+            "match": null,
+            "participant_1": "Chelsea (why)",
+            "participant_2": "Liverpool (imagin)",
+            "source": "cloudflare_proxy"
           }
-        ],
-        "source": "live_refresh_unavailable",
-        "market_samples": []
+        ]
       },
       "stale_unified_prices_used": false,
       "current_feed_is_price_authority": true,
@@ -1701,7 +2311,7 @@
       "product": "efootball_gt",
       "edge_percent": 17.31,
       "odds_fresh": true,
-      "market_odds_age_seconds": 104.5,
+      "market_odds_age_seconds": 5.3,
       "data_quality": 0.75,
       "uncertainty": 0.126,
       "market_complete": true,
@@ -1736,12 +2346,12 @@
         "historical_breaks": 599,
         "reason": "cycle_confidence_below_78_percent"
       },
-      "market_odds_timestamp": "2027-01-01T05:36:06.131032+00:00",
+      "market_odds_timestamp": "2027-01-01T05:40:48.905914+00:00",
       "sportybet_event_id": "sr:match:BAaLGH0kkfGCiuik4rNxgWA",
-      "sportybet_market_id": null,
-      "sportybet_specifier": null,
-      "sportybet_outcome_id": null,
-      "sportybet_outcome_name": null
+      "sportybet_market_id": "18",
+      "sportybet_specifier": "total=1.5",
+      "sportybet_outcome_id": "12",
+      "sportybet_outcome_name": "Over 1.5"
     }
   ],
   "combined_odds_selected": null,
@@ -2116,7 +2726,7 @@
       "product": "efootball_gt",
       "edge_percent": -27.33,
       "odds_fresh": true,
-      "market_odds_age_seconds": 104.3,
+      "market_odds_age_seconds": 4.9,
       "data_quality": 0.75,
       "uncertainty": 0.091,
       "market_complete": true,
@@ -2227,12 +2837,12 @@
         "historical_breaks": 0,
         "reason": "model_probability_below_78_percent"
       },
-      "market_odds_timestamp": "2027-01-01T05:36:06.130967+00:00",
+      "market_odds_timestamp": "2027-01-01T05:40:48.905914+00:00",
       "sportybet_event_id": "sr:match:78340016",
-      "sportybet_market_id": null,
-      "sportybet_specifier": null,
-      "sportybet_outcome_id": null,
-      "sportybet_outcome_name": null
+      "sportybet_market_id": "18",
+      "sportybet_specifier": "total=3.5",
+      "sportybet_outcome_id": "12",
+      "sportybet_outcome_name": "Over 3.5"
     },
     {
       "sport": "virtual",
@@ -2312,7 +2922,7 @@
       "product": "efootball_gt",
       "edge_percent": -24.56,
       "odds_fresh": true,
-      "market_odds_age_seconds": 104.3,
+      "market_odds_age_seconds": 5.0,
       "data_quality": 0.75,
       "uncertainty": 0.091,
       "market_complete": true,
@@ -2423,12 +3033,12 @@
         "historical_breaks": 0,
         "reason": "model_probability_below_78_percent"
       },
-      "market_odds_timestamp": "2027-01-01T05:36:06.131017+00:00",
+      "market_odds_timestamp": "2027-01-01T05:40:48.905914+00:00",
       "sportybet_event_id": "sr:match:78340566",
-      "sportybet_market_id": null,
-      "sportybet_specifier": null,
-      "sportybet_outcome_id": null,
-      "sportybet_outcome_name": null
+      "sportybet_market_id": "18",
+      "sportybet_specifier": "total=3.5",
+      "sportybet_outcome_id": "12",
+      "sportybet_outcome_name": "Over 3.5"
     },
     {
       "sport": "virtual",
@@ -2504,7 +3114,7 @@
       "product": "efootball_gt",
       "edge_percent": 1.67,
       "odds_fresh": true,
-      "market_odds_age_seconds": 104.3,
+      "market_odds_age_seconds": 5.0,
       "data_quality": 0.75,
       "uncertainty": 0.071,
       "market_complete": true,
@@ -2615,12 +3225,12 @@
         "historical_breaks": 599,
         "reason": "high_probability_streak_break"
       },
-      "market_odds_timestamp": "2027-01-01T05:36:06.131032+00:00",
+      "market_odds_timestamp": "2027-01-01T05:40:48.905914+00:00",
       "sportybet_event_id": "sr:match:BAaLGH0kkfGCiuik4rNxgWA",
-      "sportybet_market_id": null,
-      "sportybet_specifier": null,
-      "sportybet_outcome_id": null,
-      "sportybet_outcome_name": null
+      "sportybet_market_id": "18",
+      "sportybet_specifier": "total=1.5",
+      "sportybet_outcome_id": "12",
+      "sportybet_outcome_name": "Over 1.5"
     },
     {
       "sport": "virtual",
@@ -2696,7 +3306,7 @@
       "product": "efootball_gt",
       "edge_percent": 0.13,
       "odds_fresh": true,
-      "market_odds_age_seconds": 104.5,
+      "market_odds_age_seconds": 5.3,
       "data_quality": 0.75,
       "uncertainty": 0.071,
       "market_complete": true,
@@ -2807,12 +3417,12 @@
         "historical_breaks": 599,
         "reason": "high_probability_streak_break"
       },
-      "market_odds_timestamp": "2027-01-01T05:36:06.131049+00:00",
+      "market_odds_timestamp": "2027-01-01T05:40:48.905914+00:00",
       "sportybet_event_id": "sr:match:BAaLGHKT0cb6HFwQTNWjthA",
-      "sportybet_market_id": null,
-      "sportybet_specifier": null,
-      "sportybet_outcome_id": null,
-      "sportybet_outcome_name": null
+      "sportybet_market_id": "18",
+      "sportybet_specifier": "total=1.5",
+      "sportybet_outcome_id": "12",
+      "sportybet_outcome_name": "Over 1.5"
     },
     {
       "sport": "virtual",
@@ -2890,7 +3500,7 @@
       "product": "efootball_gt",
       "edge_percent": 17.31,
       "odds_fresh": true,
-      "market_odds_age_seconds": 104.5,
+      "market_odds_age_seconds": 5.3,
       "data_quality": 0.75,
       "uncertainty": 0.126,
       "market_complete": true,
@@ -2925,12 +3535,12 @@
         "historical_breaks": 599,
         "reason": "cycle_confidence_below_78_percent"
       },
-      "market_odds_timestamp": "2027-01-01T05:36:06.131032+00:00",
+      "market_odds_timestamp": "2027-01-01T05:40:48.905914+00:00",
       "sportybet_event_id": "sr:match:BAaLGH0kkfGCiuik4rNxgWA",
-      "sportybet_market_id": null,
-      "sportybet_specifier": null,
-      "sportybet_outcome_id": null,
-      "sportybet_outcome_name": null
+      "sportybet_market_id": "18",
+      "sportybet_specifier": "total=1.5",
+      "sportybet_outcome_id": "12",
+      "sportybet_outcome_name": "Over 1.5"
     }
   ],
   "settled_legs": [],
