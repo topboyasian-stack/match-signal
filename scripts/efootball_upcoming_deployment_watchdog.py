@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Detect and recover a stale public Upcoming board through ordered promotion.
+"""Detect and recover a stale public Upcoming board through ordered promotion. Small, independent watchdog.
 
 The prediction engine already republishes data on main. Cloudflare Pages serves a
 static snapshot, so this monitor compares the public snapshot's generated_at with
