@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T20:31:03.420588+00:00",
+  "generated_at": "2027-01-01T20:36:38.245142+00:00",
   "engine_version": "V6.1-RESEARCH-GATED",
   "mode": "PAPER_ONLY",
   "target_legs": "Upcoming Desk is primary only after its own settled-ticket sample (n≥10) and realized flat-stake ROI ≥2% pass; otherwise use a separately qualified fallback or NO_BET. Desk 2–4 legs target 3.00x–4.00x with exact-line walk-forward and fresh-price gates; standard fallback 2.80x minimum / 2.80x preferred; compact eFootball 2.00x+ only when all gates pass",
@@ -73,7 +73,7 @@
       "source": "canonical_predictions",
       "stats": {
         "provider": "SportyBet NG",
-        "fetched_at": "2027-01-01T20:30:40.210585+00:00",
+        "fetched_at": "2027-01-01T20:36:19.014706+00:00",
         "football_events": 800,
         "tennis_events": 143,
         "matched": 64,
@@ -942,21 +942,21 @@
   "candidate_diagnostics": {
     "football_candidates": 0,
     "tennis_candidates": 25,
-    "virtual_candidates": 202,
+    "virtual_candidates": 237,
     "virtual_gate_diagnostics": {
-      "seen": 177,
-      "qualified": 177,
+      "seen": 171,
+      "qualified": 171,
       "evidence_pass": 0,
-      "rejected_evidence": 193,
+      "rejected_evidence": 153,
       "rejected_ticket_performance": 0,
       "rejected_results_first": 0,
-      "current_feed_events": 105,
+      "current_feed_events": 94,
       "model_templates": 22,
-      "current_market_candidates": 354,
-      "evidence_value_candidates": 161,
+      "current_market_candidates": 342,
+      "evidence_value_candidates": 189,
       "reasons": {
-        "recent_evidence_below_threshold": 193,
-        "efootball_evidence_value_lane": 161
+        "recent_evidence_below_threshold": 153,
+        "efootball_evidence_value_lane": 189
       },
       "virtual_scope_policy": {
         "active_products": [
@@ -969,7 +969,7 @@
         ],
         "research_only_counts": {
           "vfootball": {
-            "market_rows": 100,
+            "market_rows": 96,
             "unique_events": 10
           },
           "zoom": {
@@ -1094,21 +1094,16 @@
       "score_derived_evidence": {
         "enabled": true,
         "source": "data/virtual_lab_archive/settlements/*.jsonl final scores",
-        "unique_score_events": 294,
+        "unique_score_events": 323,
         "conflicting_score_events_skipped": 0,
-        "derived_product_line_side_pairs": 34,
-        "derived_rows": 9996,
+        "derived_product_line_side_pairs": 33,
+        "derived_rows": 10659,
         "min_direct_observations_before_replay": 8,
         "max_replayed_half_line": 25.5,
         "policy": "Active eFootball only; half-goal lines only; one row per unique event; used only when direct exact line/side history has fewer than 8 rows; current exact SportyBet quote and all value/quality/ticket gates remain mandatory.",
-        "thin_direct_keys_replaced": 34
+        "thin_direct_keys_replaced": 33
       },
       "score_derived_model_template_keys": [
-        [
-          "efootball_gt",
-          "0.5",
-          "under"
-        ],
         [
           "efootball_gt",
           "10.5",
@@ -1127,43 +1122,43 @@
       ],
       "discovery_universe": {
         "scope": "all current SportyBet eFootball events and every observed O/U line inside the Builder horizon",
-        "events_scanned": 95,
-        "product_line_pairs_scanned": 13,
+        "events_scanned": 84,
+        "product_line_pairs_scanned": 11,
         "modelable_product_line_side_pairs": 22,
-        "product_line_side_pairs_without_8_settled_observations": 4,
-        "score_derived_modelable_product_line_side_pairs": 4,
+        "product_line_side_pairs_without_8_settled_observations": 0,
+        "score_derived_modelable_product_line_side_pairs": 3,
         "note": "No-evidence lines remain discovery-only. Thin eFootball half-line keys may use one outcome per unique settled score when fewer than 8 direct exact-line/side rows exist; current exact-line SportyBet price and all existing gates remain mandatory."
       },
       "current_product_counts": {
-        "efootball_gt": 177
+        "efootball_gt": 171
       },
       "current_market_line_counts": {
-        "efootball_gt|5.5": 47,
-        "efootball_gt|6.5": 38,
-        "efootball_gt|2.5": 12,
-        "efootball_gt|3.5": 16,
-        "efootball_gt|4.5": 27,
-        "efootball_gt|7.5": 11,
-        "efootball_gt|1.5": 9,
         "efootball_gt|9.5": 7,
         "efootball_gt|10.5": 3,
+        "efootball_gt|6.5": 37,
+        "efootball_gt|7.5": 11,
+        "efootball_gt|4.5": 27,
+        "efootball_gt|5.5": 45,
+        "efootball_gt|1.5": 8,
+        "efootball_gt|2.5": 11,
+        "efootball_gt|3.5": 15,
         "efootball_gt|8.5": 6,
         "efootball_gt|0.5": 1
       },
       "price_snapshot_sources": {
-        "fresh_direct_sportybet_match": 177
+        "fresh_direct_sportybet_match": 171
       },
       "live_quote_refresh": {
         "source": null,
-        "live_events": 110,
-        "matched_by_id": 286,
+        "live_events": 107,
+        "matched_by_id": 261,
         "matched_by_match": 0,
         "matched_by_participant_time": 0,
         "unmatched": 85
       },
       "upcoming_desk_research": {
         "enabled": true,
-        "candidate_count": 41,
+        "candidate_count": 48,
         "min_desk_probability": 0.6,
         "min_raw_model_probability": 0.65,
         "min_walkforward_n": 100,
@@ -1172,44 +1167,43 @@
         "max_combined_odds": 4.0,
         "max_legs": 4,
         "rejections": {
-          "outside_active_efootball_scope": 100,
-          "model_competition_not_qualified": 92,
-          "raw_model_probability_below_0_65": 23,
-          "outside_builder_horizon": 19,
-          "desk_probability_below_0_60": 12,
-          "recent_settled_line_side_loss_streak": 8,
-          "desk_calibration_not_active": 1
+          "outside_active_efootball_scope": 96,
+          "model_competition_not_qualified": 84,
+          "raw_model_probability_below_0_65": 24,
+          "desk_probability_below_0_60": 13,
+          "desk_calibration_not_active": 1,
+          "recent_settled_line_side_loss_streak": 1
         },
         "policy": "paper-only Desk lane; base model and model-qualified competition + active Desk calibration + >=100 exact-line walk-forward rows at >=60%; exact-line research can cross the official raw model-line allowlist without changing official qualification; current SportyBet quote and standard Builder price/edge gates remain mandatory"
       },
       "quote_join": {
-        "live_events": 110,
-        "live_match_keys": 110,
-        "live_pair_keys": 99,
-        "matched_by_id": 286,
+        "live_events": 107,
+        "live_match_keys": 107,
+        "live_pair_keys": 95,
+        "matched_by_id": 261,
         "matched_by_match": 0,
         "matched_by_participant_time": 0,
         "unmatched": 85,
         "samples": [
           {
-            "event_id": "sr:match:200027010121027",
+            "event_id": "sr:match:78340200",
             "match": null,
-            "participant_1": "MCI",
-            "participant_2": "COV",
+            "participant_1": "Como 1907 (Walnut)",
+            "participant_2": "SS Lazio (Acid)",
             "source": "cloudflare_proxy"
           },
           {
-            "event_id": "sr:match:200027010121025",
+            "event_id": "sr:match:78339266",
             "match": null,
-            "participant_1": "LIV",
-            "participant_2": "BHA",
+            "participant_1": "FC Barcelona (Fox)",
+            "participant_2": "Real Betis (Jack)",
             "source": "cloudflare_proxy"
           },
           {
-            "event_id": "sr:match:200027010121020",
+            "event_id": "sr:match:78340036",
             "match": null,
-            "participant_1": "NEW",
-            "participant_2": "MUN",
+            "participant_1": "Sevilla FC (Kratos)",
+            "participant_2": "Real Madrid (Rossi)",
             "source": "cloudflare_proxy"
           }
         ]
@@ -1218,20 +1212,20 @@
       "current_feed_is_price_authority": true,
       "price_authority": "fresh SportyBet snapshot collected in-process immediately before Builder qualification"
     },
-    "evaluated": 227,
+    "evaluated": 262,
     "individual_leg_diagnostics": {
-      "builder_eligible_leg_count": 142,
-      "efootball_exact_evidence_leg_candidates": 104,
-      "efootball_exact_evidence_at_65_percent_floor": 84,
-      "efootball_exact_evidence_below_65_percent_floor": 20,
+      "builder_eligible_leg_count": 163,
+      "efootball_exact_evidence_leg_candidates": 118,
+      "efootball_exact_evidence_at_65_percent_floor": 108,
+      "efootball_exact_evidence_below_65_percent_floor": 10,
       "efootball_exact_evidence_min_probability": 0.65,
       "standard_construction_min_probability": 0.8,
       "ticket_qualification_independent": true,
       "note": "Individual leg eligibility is not a qualified ticket. Whole-ticket odds, ROI, timing, correlation, exact evidence, and current quote gates still apply."
     },
     "rejections": {
-      "REJECTED": 85,
-      "LIVE_VALUE": 142
+      "REJECTED": 99,
+      "LIVE_VALUE": 163
     },
     "selection_diversity": {
       "participant_correlation_skips": 0,
@@ -1316,7 +1310,7 @@
       "desk_research_diagnostics": {
         "enabled": true,
         "source": "Unified Upcoming selected-side desk-calibrated probability + exact-line walk-forward holdout",
-        "candidate_count": 33,
+        "candidate_count": 40,
         "raw_min_probability": 0.65,
         "desk_min_probability": 0.6,
         "walkforward_min_n": 100,
@@ -1327,11 +1321,11 @@
         "max_legs": 4,
         "max_batches": 4,
         "open_ticket_event_count": 7,
-        "combinations_checked": 46904,
-        "rejected_correlated": 44676,
-        "rejected_kickoff_span": 152,
-        "rejected_outside_odds": 1720,
-        "rejected_conservative_roi": 100,
+        "combinations_checked": 102050,
+        "rejected_correlated": 85563,
+        "rejected_kickoff_span": 2128,
+        "rejected_outside_odds": 11339,
+        "rejected_conservative_roi": 2553,
         "batches_selected": 1,
         "reason": null,
         "leg_rejections": {},
@@ -1340,7 +1334,7 @@
         "real_money_execution": false,
         "paper_only": true,
         "used_unique_events": 2,
-        "candidate_combinations_passed_all_gates": 256,
+        "candidate_combinations_passed_all_gates": 467,
         "selected_combined_odds": [
           3.268
         ],
@@ -1348,7 +1342,7 @@
           2
         ],
         "expected_roi": [
-          0.482718
+          0.465551
         ],
         "settled_performance_gate": {
           "lane": "upcoming_desk_research",
@@ -1382,7 +1376,7 @@
       "upcoming_desk_research_diagnostics": {
         "enabled": true,
         "source": "Unified Upcoming selected-side desk-calibrated probability + exact-line walk-forward holdout",
-        "candidate_count": 33,
+        "candidate_count": 40,
         "raw_min_probability": 0.65,
         "desk_min_probability": 0.6,
         "walkforward_min_n": 100,
@@ -1393,11 +1387,11 @@
         "max_legs": 4,
         "max_batches": 4,
         "open_ticket_event_count": 7,
-        "combinations_checked": 46904,
-        "rejected_correlated": 44676,
-        "rejected_kickoff_span": 152,
-        "rejected_outside_odds": 1720,
-        "rejected_conservative_roi": 100,
+        "combinations_checked": 102050,
+        "rejected_correlated": 85563,
+        "rejected_kickoff_span": 2128,
+        "rejected_outside_odds": 11339,
+        "rejected_conservative_roi": 2553,
         "batches_selected": 1,
         "reason": null,
         "leg_rejections": {},
@@ -1406,7 +1400,7 @@
         "real_money_execution": false,
         "paper_only": true,
         "used_unique_events": 2,
-        "candidate_combinations_passed_all_gates": 256,
+        "candidate_combinations_passed_all_gates": 467,
         "selected_combined_odds": [
           3.268
         ],
@@ -1414,7 +1408,7 @@
           2
         ],
         "expected_roi": [
-          0.482718
+          0.465551
         ],
         "settled_performance_gate": {
           "lane": "upcoming_desk_research",
@@ -2153,8 +2147,8 @@
   "candidates_considered": {
     "football": 0,
     "tennis": 25,
-    "virtual": 202,
-    "all_built": 227
+    "virtual": 237,
+    "all_built": 262
   },
   "qualified_legs": [
     {
@@ -2186,11 +2180,11 @@
         "diagnostic_historical_reason": "insufficient_settled_exact_line_side_sample"
       },
       "raw_model_probability": 0.8558,
-      "walkforward_exact_line_n": 216,
-      "walkforward_exact_line_hit_rate": 0.7361111111111112,
+      "walkforward_exact_line_n": 220,
+      "walkforward_exact_line_hit_rate": 0.7318181818181818,
       "desk_learning_adjustment_source": "EXACT_LINE_DIRECTION",
       "desk_official_qualification_pass": false,
-      "desk_official_qualification_status": "PARTICIPANT_HISTORY_STALE",
+      "desk_official_qualification_status": "RECENT_PRODUCT_DRAWDOWN_PAUSE",
       "upcoming_desk_research_only": true,
       "model_fair_odds": 1.294,
       "bookmaker_odds": 1.9,
@@ -2233,7 +2227,7 @@
       "product": "efootball_gt",
       "edge_percent": 28.62,
       "odds_fresh": true,
-      "market_odds_age_seconds": 3.9,
+      "market_odds_age_seconds": 3.6,
       "data_quality": 0.75,
       "uncertainty": 0.095,
       "market_complete": true,
@@ -2244,8 +2238,8 @@
       "source": "Upcoming Desk desk-calibrated walk-forward estimate · research-only",
       "market_source": "SportyBet NG",
       "recent_evidence": {
-        "n": 216,
-        "hit_rate": 0.736111,
+        "n": 220,
+        "hit_rate": 0.731818,
         "source": "unified_upcoming.json",
         "scope": "selected product + exact O/U line + selected side · walk-forward holdout"
       },
@@ -2268,7 +2262,7 @@
         "historical_breaks": 0,
         "reason": "model_probability_below_78_percent"
       },
-      "market_odds_timestamp": "2027-01-01T20:31:03.673298+00:00",
+      "market_odds_timestamp": "2027-01-01T20:36:38.464963+00:00",
       "sportybet_event_id": "sr:match:BAaLMBzFMeSi8TA9BpwI|HA",
       "sportybet_market_id": "18",
       "sportybet_specifier": "total=6.5",
@@ -2304,11 +2298,11 @@
         "diagnostic_historical_reason": "insufficient_settled_exact_line_side_sample"
       },
       "raw_model_probability": 0.8558,
-      "walkforward_exact_line_n": 216,
-      "walkforward_exact_line_hit_rate": 0.7361111111111112,
+      "walkforward_exact_line_n": 220,
+      "walkforward_exact_line_hit_rate": 0.7318181818181818,
       "desk_learning_adjustment_source": "EXACT_LINE_DIRECTION",
       "desk_official_qualification_pass": false,
-      "desk_official_qualification_status": "PARTICIPANT_HISTORY_STALE",
+      "desk_official_qualification_status": "RECENT_PRODUCT_DRAWDOWN_PAUSE",
       "upcoming_desk_research_only": true,
       "model_fair_odds": 1.294,
       "bookmaker_odds": 1.72,
@@ -2351,7 +2345,7 @@
       "product": "efootball_gt",
       "edge_percent": 23.51,
       "odds_fresh": true,
-      "market_odds_age_seconds": 3.9,
+      "market_odds_age_seconds": 3.6,
       "data_quality": 0.75,
       "uncertainty": 0.095,
       "market_complete": true,
@@ -2362,8 +2356,8 @@
       "source": "Upcoming Desk desk-calibrated walk-forward estimate · research-only",
       "market_source": "SportyBet NG",
       "recent_evidence": {
-        "n": 216,
-        "hit_rate": 0.736111,
+        "n": 220,
+        "hit_rate": 0.731818,
         "source": "unified_upcoming.json",
         "scope": "selected product + exact O/U line + selected side · walk-forward holdout"
       },
@@ -2386,7 +2380,7 @@
         "historical_breaks": 0,
         "reason": "model_probability_below_78_percent"
       },
-      "market_odds_timestamp": "2027-01-01T20:31:03.673298+00:00",
+      "market_odds_timestamp": "2027-01-01T20:36:38.464963+00:00",
       "sportybet_event_id": "sr:match:BAaLOueTbcDKUIojM3QbDmQ",
       "sportybet_market_id": "18",
       "sportybet_specifier": "total=6.5",
@@ -2424,11 +2418,11 @@
         "diagnostic_historical_reason": "insufficient_settled_exact_line_side_sample"
       },
       "raw_model_probability": 0.8558,
-      "walkforward_exact_line_n": 216,
-      "walkforward_exact_line_hit_rate": 0.7361111111111112,
+      "walkforward_exact_line_n": 220,
+      "walkforward_exact_line_hit_rate": 0.7318181818181818,
       "desk_learning_adjustment_source": "EXACT_LINE_DIRECTION",
       "desk_official_qualification_pass": false,
-      "desk_official_qualification_status": "PARTICIPANT_HISTORY_STALE",
+      "desk_official_qualification_status": "RECENT_PRODUCT_DRAWDOWN_PAUSE",
       "upcoming_desk_research_only": true,
       "model_fair_odds": 1.294,
       "bookmaker_odds": 1.9,
@@ -2471,7 +2465,7 @@
       "product": "efootball_gt",
       "edge_percent": 28.62,
       "odds_fresh": true,
-      "market_odds_age_seconds": 3.9,
+      "market_odds_age_seconds": 3.6,
       "data_quality": 0.75,
       "uncertainty": 0.095,
       "market_complete": true,
@@ -2482,8 +2476,8 @@
       "source": "Upcoming Desk desk-calibrated walk-forward estimate · research-only",
       "market_source": "SportyBet NG",
       "recent_evidence": {
-        "n": 216,
-        "hit_rate": 0.736111,
+        "n": 220,
+        "hit_rate": 0.731818,
         "source": "unified_upcoming.json",
         "scope": "selected product + exact O/U line + selected side · walk-forward holdout"
       },
@@ -2506,7 +2500,7 @@
         "historical_breaks": 0,
         "reason": "model_probability_below_78_percent"
       },
-      "market_odds_timestamp": "2027-01-01T20:31:03.673298+00:00",
+      "market_odds_timestamp": "2027-01-01T20:36:38.464963+00:00",
       "sportybet_event_id": "sr:match:BAaLMBzFMeSi8TA9BpwI|HA",
       "sportybet_market_id": "18",
       "sportybet_specifier": "total=6.5",
@@ -2542,11 +2536,11 @@
         "diagnostic_historical_reason": "insufficient_settled_exact_line_side_sample"
       },
       "raw_model_probability": 0.8558,
-      "walkforward_exact_line_n": 216,
-      "walkforward_exact_line_hit_rate": 0.7361111111111112,
+      "walkforward_exact_line_n": 220,
+      "walkforward_exact_line_hit_rate": 0.7318181818181818,
       "desk_learning_adjustment_source": "EXACT_LINE_DIRECTION",
       "desk_official_qualification_pass": false,
-      "desk_official_qualification_status": "PARTICIPANT_HISTORY_STALE",
+      "desk_official_qualification_status": "RECENT_PRODUCT_DRAWDOWN_PAUSE",
       "upcoming_desk_research_only": true,
       "model_fair_odds": 1.294,
       "bookmaker_odds": 1.72,
@@ -2589,7 +2583,7 @@
       "product": "efootball_gt",
       "edge_percent": 23.51,
       "odds_fresh": true,
-      "market_odds_age_seconds": 3.9,
+      "market_odds_age_seconds": 3.6,
       "data_quality": 0.75,
       "uncertainty": 0.095,
       "market_complete": true,
@@ -2600,8 +2594,8 @@
       "source": "Upcoming Desk desk-calibrated walk-forward estimate · research-only",
       "market_source": "SportyBet NG",
       "recent_evidence": {
-        "n": 216,
-        "hit_rate": 0.736111,
+        "n": 220,
+        "hit_rate": 0.731818,
         "source": "unified_upcoming.json",
         "scope": "selected product + exact O/U line + selected side · walk-forward holdout"
       },
@@ -2624,7 +2618,7 @@
         "historical_breaks": 0,
         "reason": "model_probability_below_78_percent"
       },
-      "market_odds_timestamp": "2027-01-01T20:31:03.673298+00:00",
+      "market_odds_timestamp": "2027-01-01T20:36:38.464963+00:00",
       "sportybet_event_id": "sr:match:BAaLOueTbcDKUIojM3QbDmQ",
       "sportybet_market_id": "18",
       "sportybet_specifier": "total=6.5",
@@ -2959,11 +2953,11 @@
             "diagnostic_historical_reason": "insufficient_settled_exact_line_side_sample"
           },
           "raw_model_probability": 0.8558,
-          "walkforward_exact_line_n": 216,
-          "walkforward_exact_line_hit_rate": 0.7361111111111112,
+          "walkforward_exact_line_n": 220,
+          "walkforward_exact_line_hit_rate": 0.7318181818181818,
           "desk_learning_adjustment_source": "EXACT_LINE_DIRECTION",
           "desk_official_qualification_pass": false,
-          "desk_official_qualification_status": "PARTICIPANT_HISTORY_STALE",
+          "desk_official_qualification_status": "RECENT_PRODUCT_DRAWDOWN_PAUSE",
           "upcoming_desk_research_only": true,
           "model_fair_odds": 1.294,
           "bookmaker_odds": 1.9,
@@ -3006,7 +3000,7 @@
           "product": "efootball_gt",
           "edge_percent": 28.62,
           "odds_fresh": true,
-          "market_odds_age_seconds": 3.9,
+          "market_odds_age_seconds": 3.6,
           "data_quality": 0.75,
           "uncertainty": 0.095,
           "market_complete": true,
@@ -3017,8 +3011,8 @@
           "source": "Upcoming Desk desk-calibrated walk-forward estimate · research-only",
           "market_source": "SportyBet NG",
           "recent_evidence": {
-            "n": 216,
-            "hit_rate": 0.736111,
+            "n": 220,
+            "hit_rate": 0.731818,
             "source": "unified_upcoming.json",
             "scope": "selected product + exact O/U line + selected side · walk-forward holdout"
           },
@@ -3041,7 +3035,7 @@
             "historical_breaks": 0,
             "reason": "model_probability_below_78_percent"
           },
-          "market_odds_timestamp": "2027-01-01T20:31:03.673298+00:00",
+          "market_odds_timestamp": "2027-01-01T20:36:38.464963+00:00",
           "sportybet_event_id": "sr:match:BAaLMBzFMeSi8TA9BpwI|HA",
           "sportybet_market_id": "18",
           "sportybet_specifier": "total=6.5",
@@ -3077,11 +3071,11 @@
             "diagnostic_historical_reason": "insufficient_settled_exact_line_side_sample"
           },
           "raw_model_probability": 0.8558,
-          "walkforward_exact_line_n": 216,
-          "walkforward_exact_line_hit_rate": 0.7361111111111112,
+          "walkforward_exact_line_n": 220,
+          "walkforward_exact_line_hit_rate": 0.7318181818181818,
           "desk_learning_adjustment_source": "EXACT_LINE_DIRECTION",
           "desk_official_qualification_pass": false,
-          "desk_official_qualification_status": "PARTICIPANT_HISTORY_STALE",
+          "desk_official_qualification_status": "RECENT_PRODUCT_DRAWDOWN_PAUSE",
           "upcoming_desk_research_only": true,
           "model_fair_odds": 1.294,
           "bookmaker_odds": 1.72,
@@ -3124,7 +3118,7 @@
           "product": "efootball_gt",
           "edge_percent": 23.51,
           "odds_fresh": true,
-          "market_odds_age_seconds": 3.9,
+          "market_odds_age_seconds": 3.6,
           "data_quality": 0.75,
           "uncertainty": 0.095,
           "market_complete": true,
@@ -3135,8 +3129,8 @@
           "source": "Upcoming Desk desk-calibrated walk-forward estimate · research-only",
           "market_source": "SportyBet NG",
           "recent_evidence": {
-            "n": 216,
-            "hit_rate": 0.736111,
+            "n": 220,
+            "hit_rate": 0.731818,
             "source": "unified_upcoming.json",
             "scope": "selected product + exact O/U line + selected side · walk-forward holdout"
           },
@@ -3159,7 +3153,7 @@
             "historical_breaks": 0,
             "reason": "model_probability_below_78_percent"
           },
-          "market_odds_timestamp": "2027-01-01T20:31:03.673298+00:00",
+          "market_odds_timestamp": "2027-01-01T20:36:38.464963+00:00",
           "sportybet_event_id": "sr:match:BAaLOueTbcDKUIojM3QbDmQ",
           "sportybet_market_id": "18",
           "sportybet_specifier": "total=6.5",
@@ -3169,8 +3163,8 @@
       ],
       "leg_count": 2,
       "combined_odds": 3.268,
-      "combined_model_rating": 45.37,
-      "combined_model_probability": 0.453708,
+      "combined_model_rating": 44.85,
+      "combined_model_probability": 0.448455,
       "raw_combined_model_probability": 0.597065,
       "ticket_calibration_gamma": 1.0,
       "ticket_calibration_mode": "upcoming_desk_exact_line_wilson_lower_bound_independence_proxy",
@@ -3187,7 +3181,7 @@
       "research_only_promotion_held": true,
       "paper_only": true,
       "real_money_execution": false,
-      "conservative_expected_roi": 0.482718,
+      "conservative_expected_roi": 0.465551,
       "kickoff_span_minutes": 1.0,
       "probability_policy": "product of 95% Wilson lower bounds from each exact product + line + side walk-forward sample; independence proxy, not trained whole-ticket calibration",
       "qualification_note": "Research-only construction from Desk-calibrated probabilities; it does not change the official Upcoming qualification flag or promote the historical settled-ticket lane.",
@@ -3257,7 +3251,7 @@
       "product": null,
       "edge_percent": -15.32,
       "odds_fresh": true,
-      "market_odds_age_seconds": 7.9,
+      "market_odds_age_seconds": 6.8,
       "data_quality": 0.2,
       "uncertainty": 0.047,
       "market_complete": true,
@@ -3280,7 +3274,7 @@
         "confidence": 0.0,
         "reason": "not_virtual"
       },
-      "market_odds_timestamp": "2027-01-01T20:30:59.405132+00:00",
+      "market_odds_timestamp": "2027-01-01T20:36:35.044192+00:00",
       "sportybet_event_id": "sr:match:78348622",
       "sportybet_market_id": "186",
       "sportybet_specifier": null,
@@ -3296,7 +3290,7 @@
         "model_probability": 0.6354,
         "model_probability_source": "published tennis winner probability",
         "sportybet_market_id": "186",
-        "quote_timestamp": "2027-01-01T20:30:59.405132+00:00",
+        "quote_timestamp": "2027-01-01T20:36:35.044192+00:00",
         "paper_only": true,
         "real_money_execution": false
       }
@@ -3520,7 +3514,7 @@
       "product": null,
       "edge_percent": -0.53,
       "odds_fresh": true,
-      "market_odds_age_seconds": 7.8,
+      "market_odds_age_seconds": 6.7,
       "data_quality": 0.4,
       "uncertainty": 0.053,
       "market_complete": true,
@@ -3543,7 +3537,7 @@
         "confidence": 0.0,
         "reason": "not_virtual"
       },
-      "market_odds_timestamp": "2027-01-01T20:30:59.493884+00:00",
+      "market_odds_timestamp": "2027-01-01T20:36:35.110905+00:00",
       "sportybet_event_id": "sr:match:78348614",
       "sportybet_market_id": "186",
       "sportybet_specifier": null,
@@ -3559,7 +3553,7 @@
         "model_probability": 0.652,
         "model_probability_source": "published tennis winner probability",
         "sportybet_market_id": "186",
-        "quote_timestamp": "2027-01-01T20:30:59.493884+00:00",
+        "quote_timestamp": "2027-01-01T20:36:35.110905+00:00",
         "paper_only": true,
         "real_money_execution": false
       }
@@ -3617,7 +3611,7 @@
       "product": null,
       "edge_percent": 10.33,
       "odds_fresh": true,
-      "market_odds_age_seconds": 7.8,
+      "market_odds_age_seconds": 6.7,
       "data_quality": 0.75,
       "uncertainty": 0.051,
       "market_complete": true,
@@ -3640,7 +3634,7 @@
         "confidence": 0.0,
         "reason": "not_virtual"
       },
-      "market_odds_timestamp": "2027-01-01T20:30:59.511505+00:00",
+      "market_odds_timestamp": "2027-01-01T20:36:35.124020+00:00",
       "sportybet_event_id": "sr:match:78354800",
       "sportybet_market_id": "186",
       "sportybet_specifier": null,
@@ -3656,7 +3650,7 @@
         "model_probability": 0.6459,
         "model_probability_source": "published tennis winner probability",
         "sportybet_market_id": "186",
-        "quote_timestamp": "2027-01-01T20:30:59.511505+00:00",
+        "quote_timestamp": "2027-01-01T20:36:35.124020+00:00",
         "paper_only": true,
         "real_money_execution": false
       }
@@ -3714,7 +3708,7 @@
       "product": null,
       "edge_percent": 40.71,
       "odds_fresh": true,
-      "market_odds_age_seconds": 7.8,
+      "market_odds_age_seconds": 6.7,
       "data_quality": 0.2,
       "uncertainty": 0.046,
       "market_complete": true,
@@ -3737,7 +3731,7 @@
         "confidence": 0.0,
         "reason": "not_virtual"
       },
-      "market_odds_timestamp": "2027-01-01T20:30:59.529742+00:00",
+      "market_odds_timestamp": "2027-01-01T20:36:35.137753+00:00",
       "sportybet_event_id": "sr:match:78348612",
       "sportybet_market_id": "186",
       "sportybet_specifier": null,
@@ -3753,7 +3747,7 @@
         "model_probability": 0.6309,
         "model_probability_source": "published tennis winner probability",
         "sportybet_market_id": "186",
-        "quote_timestamp": "2027-01-01T20:30:59.529742+00:00",
+        "quote_timestamp": "2027-01-01T20:36:35.137753+00:00",
         "paper_only": true,
         "real_money_execution": false
       }
@@ -3811,7 +3805,7 @@
       "product": null,
       "edge_percent": -5.58,
       "odds_fresh": true,
-      "market_odds_age_seconds": 7.7,
+      "market_odds_age_seconds": 6.7,
       "data_quality": 0.75,
       "uncertainty": 0.036,
       "market_complete": true,
@@ -3834,7 +3828,7 @@
         "confidence": 0.0,
         "reason": "not_virtual"
       },
-      "market_odds_timestamp": "2027-01-01T20:30:59.545582+00:00",
+      "market_odds_timestamp": "2027-01-01T20:36:35.149491+00:00",
       "sportybet_event_id": "sr:match:78354798",
       "sportybet_market_id": "186",
       "sportybet_specifier": null,
@@ -3850,7 +3844,7 @@
         "model_probability": 0.6015,
         "model_probability_source": "published tennis winner probability",
         "sportybet_market_id": "186",
-        "quote_timestamp": "2027-01-01T20:30:59.545582+00:00",
+        "quote_timestamp": "2027-01-01T20:36:35.149491+00:00",
         "paper_only": true,
         "real_money_execution": false
       }
@@ -3908,7 +3902,7 @@
       "product": null,
       "edge_percent": 8.16,
       "odds_fresh": true,
-      "market_odds_age_seconds": 7.9,
+      "market_odds_age_seconds": 6.8,
       "data_quality": 0.2,
       "uncertainty": 0.133,
       "market_complete": true,
@@ -3931,7 +3925,7 @@
         "confidence": 0.0,
         "reason": "not_virtual"
       },
-      "market_odds_timestamp": "2027-01-01T20:30:59.405132+00:00",
+      "market_odds_timestamp": "2027-01-01T20:36:35.044192+00:00",
       "sportybet_event_id": "sr:match:78348622",
       "sportybet_market_id": "189",
       "sportybet_specifier": "total=16.5",
@@ -3947,7 +3941,7 @@
         "model_probability": 0.87958,
         "model_probability_source": "V5.1 prior-only matchup-conditioned total-games distribution",
         "sportybet_market_id": "189",
-        "quote_timestamp": "2027-01-01T20:30:59.405132+00:00",
+        "quote_timestamp": "2027-01-01T20:36:35.044192+00:00",
         "paper_only": true,
         "real_money_execution": false
       }
@@ -4005,7 +3999,7 @@
       "product": null,
       "edge_percent": 6.99,
       "odds_fresh": true,
-      "market_odds_age_seconds": 7.9,
+      "market_odds_age_seconds": 6.8,
       "data_quality": 0.2,
       "uncertainty": 0.104,
       "market_complete": true,
@@ -4028,7 +4022,7 @@
         "confidence": 0.0,
         "reason": "not_virtual"
       },
-      "market_odds_timestamp": "2027-01-01T20:30:59.405132+00:00",
+      "market_odds_timestamp": "2027-01-01T20:36:35.044192+00:00",
       "sportybet_event_id": "sr:match:78348622",
       "sportybet_market_id": "189",
       "sportybet_specifier": "total=17.5",
@@ -4044,7 +4038,7 @@
         "model_probability": 0.797584,
         "model_probability_source": "V5.1 prior-only matchup-conditioned total-games distribution",
         "sportybet_market_id": "189",
-        "quote_timestamp": "2027-01-01T20:30:59.405132+00:00",
+        "quote_timestamp": "2027-01-01T20:36:35.044192+00:00",
         "paper_only": true,
         "real_money_execution": false
       }
@@ -4102,7 +4096,7 @@
       "product": null,
       "edge_percent": 11.82,
       "odds_fresh": true,
-      "market_odds_age_seconds": 7.9,
+      "market_odds_age_seconds": 6.8,
       "data_quality": 0.2,
       "uncertainty": 0.09,
       "market_complete": true,
@@ -4125,7 +4119,7 @@
         "confidence": 0.0,
         "reason": "not_virtual"
       },
-      "market_odds_timestamp": "2027-01-01T20:30:59.405132+00:00",
+      "market_odds_timestamp": "2027-01-01T20:36:35.044192+00:00",
       "sportybet_event_id": "sr:match:78348622",
       "sportybet_market_id": "189",
       "sportybet_specifier": "total=18.5",
@@ -4141,7 +4135,7 @@
         "model_probability": 0.758271,
         "model_probability_source": "V5.1 prior-only matchup-conditioned total-games distribution",
         "sportybet_market_id": "189",
-        "quote_timestamp": "2027-01-01T20:30:59.405132+00:00",
+        "quote_timestamp": "2027-01-01T20:36:35.044192+00:00",
         "paper_only": true,
         "real_money_execution": false
       }
@@ -4199,7 +4193,7 @@
       "product": null,
       "edge_percent": 16.73,
       "odds_fresh": true,
-      "market_odds_age_seconds": 7.9,
+      "market_odds_age_seconds": 6.8,
       "data_quality": 0.2,
       "uncertainty": 0.078,
       "market_complete": true,
@@ -4222,7 +4216,7 @@
         "confidence": 0.0,
         "reason": "not_virtual"
       },
-      "market_odds_timestamp": "2027-01-01T20:30:59.405132+00:00",
+      "market_odds_timestamp": "2027-01-01T20:36:35.044192+00:00",
       "sportybet_event_id": "sr:match:78348622",
       "sportybet_market_id": "189",
       "sportybet_specifier": "total=19.5",
@@ -4238,7 +4232,7 @@
         "model_probability": 0.722819,
         "model_probability_source": "V5.1 prior-only matchup-conditioned total-games distribution",
         "sportybet_market_id": "189",
-        "quote_timestamp": "2027-01-01T20:30:59.405132+00:00",
+        "quote_timestamp": "2027-01-01T20:36:35.044192+00:00",
         "paper_only": true,
         "real_money_execution": false
       }
@@ -4296,7 +4290,7 @@
       "product": null,
       "edge_percent": 15.96,
       "odds_fresh": true,
-      "market_odds_age_seconds": 7.9,
+      "market_odds_age_seconds": 6.8,
       "data_quality": 0.2,
       "uncertainty": 0.049,
       "market_complete": true,
@@ -4319,7 +4313,7 @@
         "confidence": 0.0,
         "reason": "not_virtual"
       },
-      "market_odds_timestamp": "2027-01-01T20:30:59.405132+00:00",
+      "market_odds_timestamp": "2027-01-01T20:36:35.044192+00:00",
       "sportybet_event_id": "sr:match:78348622",
       "sportybet_market_id": "189",
       "sportybet_specifier": "total=20.5",
@@ -4335,7 +4329,7 @@
         "model_probability": 0.639943,
         "model_probability_source": "V5.1 prior-only matchup-conditioned total-games distribution",
         "sportybet_market_id": "189",
-        "quote_timestamp": "2027-01-01T20:30:59.405132+00:00",
+        "quote_timestamp": "2027-01-01T20:36:35.044192+00:00",
         "paper_only": true,
         "real_money_execution": false
       }
@@ -4393,7 +4387,7 @@
       "product": null,
       "edge_percent": 4.23,
       "odds_fresh": true,
-      "market_odds_age_seconds": 7.8,
+      "market_odds_age_seconds": 6.7,
       "data_quality": 0.4,
       "uncertainty": 0.101,
       "market_complete": true,
@@ -4416,7 +4410,7 @@
         "confidence": 0.0,
         "reason": "not_virtual"
       },
-      "market_odds_timestamp": "2027-01-01T20:30:59.493884+00:00",
+      "market_odds_timestamp": "2027-01-01T20:36:35.110905+00:00",
       "sportybet_event_id": "sr:match:78348614",
       "sportybet_market_id": "189",
       "sportybet_specifier": "total=17.5",
@@ -4432,7 +4426,7 @@
         "model_probability": 0.787859,
         "model_probability_source": "V5.1 prior-only matchup-conditioned total-games distribution",
         "sportybet_market_id": "189",
-        "quote_timestamp": "2027-01-01T20:30:59.493884+00:00",
+        "quote_timestamp": "2027-01-01T20:36:35.110905+00:00",
         "paper_only": true,
         "real_money_execution": false
       }
@@ -4490,7 +4484,7 @@
       "product": null,
       "edge_percent": 5.27,
       "odds_fresh": true,
-      "market_odds_age_seconds": 7.8,
+      "market_odds_age_seconds": 6.7,
       "data_quality": 0.4,
       "uncertainty": 0.075,
       "market_complete": true,
@@ -4513,7 +4507,7 @@
         "confidence": 0.0,
         "reason": "not_virtual"
       },
-      "market_odds_timestamp": "2027-01-01T20:30:59.493884+00:00",
+      "market_odds_timestamp": "2027-01-01T20:36:35.110905+00:00",
       "sportybet_event_id": "sr:match:78348614",
       "sportybet_market_id": "189",
       "sportybet_specifier": "total=18.5",
@@ -4529,7 +4523,7 @@
         "model_probability": 0.71303,
         "model_probability_source": "V5.1 prior-only matchup-conditioned total-games distribution",
         "sportybet_market_id": "189",
-        "quote_timestamp": "2027-01-01T20:30:59.493884+00:00",
+        "quote_timestamp": "2027-01-01T20:36:35.110905+00:00",
         "paper_only": true,
         "real_money_execution": false
       }
@@ -4587,7 +4581,7 @@
       "product": null,
       "edge_percent": 1.81,
       "odds_fresh": true,
-      "market_odds_age_seconds": 7.8,
+      "market_odds_age_seconds": 6.7,
       "data_quality": 0.4,
       "uncertainty": 0.036,
       "market_complete": true,
@@ -4610,7 +4604,7 @@
         "confidence": 0.0,
         "reason": "not_virtual"
       },
-      "market_odds_timestamp": "2027-01-01T20:30:59.493884+00:00",
+      "market_odds_timestamp": "2027-01-01T20:36:35.110905+00:00",
       "sportybet_event_id": "sr:match:78348614",
       "sportybet_market_id": "189",
       "sportybet_specifier": "total=19.5",
@@ -4626,7 +4620,7 @@
         "model_probability": 0.603355,
         "model_probability_source": "V5.1 prior-only matchup-conditioned total-games distribution",
         "sportybet_market_id": "189",
-        "quote_timestamp": "2027-01-01T20:30:59.493884+00:00",
+        "quote_timestamp": "2027-01-01T20:36:35.110905+00:00",
         "paper_only": true,
         "real_money_execution": false
       }
@@ -4684,7 +4678,7 @@
       "product": null,
       "edge_percent": -0.44,
       "odds_fresh": true,
-      "market_odds_age_seconds": 7.8,
+      "market_odds_age_seconds": 6.7,
       "data_quality": 0.75,
       "uncertainty": 0.063,
       "market_complete": true,
@@ -4707,7 +4701,7 @@
         "confidence": 0.0,
         "reason": "not_virtual"
       },
-      "market_odds_timestamp": "2027-01-01T20:30:59.511505+00:00",
+      "market_odds_timestamp": "2027-01-01T20:36:35.124020+00:00",
       "sportybet_event_id": "sr:match:78354800",
       "sportybet_market_id": "189",
       "sportybet_specifier": "total=19.5",
@@ -4723,7 +4717,7 @@
         "model_probability": 0.678967,
         "model_probability_source": "V5.1 prior-only matchup-conditioned total-games distribution",
         "sportybet_market_id": "189",
-        "quote_timestamp": "2027-01-01T20:30:59.511505+00:00",
+        "quote_timestamp": "2027-01-01T20:36:35.124020+00:00",
         "paper_only": true,
         "real_money_execution": false
       }
@@ -4781,7 +4775,7 @@
       "product": null,
       "edge_percent": 1.48,
       "odds_fresh": true,
-      "market_odds_age_seconds": 7.8,
+      "market_odds_age_seconds": 6.7,
       "data_quality": 0.75,
       "uncertainty": 0.044,
       "market_complete": true,
@@ -4804,7 +4798,7 @@
         "confidence": 0.0,
         "reason": "not_virtual"
       },
-      "market_odds_timestamp": "2027-01-01T20:30:59.511505+00:00",
+      "market_odds_timestamp": "2027-01-01T20:36:35.124020+00:00",
       "sportybet_event_id": "sr:match:78354800",
       "sportybet_market_id": "189",
       "sportybet_specifier": "total=20.5",
@@ -4820,7 +4814,7 @@
         "model_probability": 0.625758,
         "model_probability_source": "V5.1 prior-only matchup-conditioned total-games distribution",
         "sportybet_market_id": "189",
-        "quote_timestamp": "2027-01-01T20:30:59.511505+00:00",
+        "quote_timestamp": "2027-01-01T20:36:35.124020+00:00",
         "paper_only": true,
         "real_money_execution": false
       }
@@ -4878,7 +4872,7 @@
       "product": null,
       "edge_percent": 5.07,
       "odds_fresh": true,
-      "market_odds_age_seconds": 7.8,
+      "market_odds_age_seconds": 6.7,
       "data_quality": 0.75,
       "uncertainty": 0.038,
       "market_complete": true,
@@ -4901,7 +4895,7 @@
         "confidence": 0.0,
         "reason": "not_virtual"
       },
-      "market_odds_timestamp": "2027-01-01T20:30:59.511505+00:00",
+      "market_odds_timestamp": "2027-01-01T20:36:35.124020+00:00",
       "sportybet_event_id": "sr:match:78354800",
       "sportybet_market_id": "189",
       "sportybet_specifier": "total=21.5",
@@ -4917,7 +4911,7 @@
         "model_probability": 0.607728,
         "model_probability_source": "V5.1 prior-only matchup-conditioned total-games distribution",
         "sportybet_market_id": "189",
-        "quote_timestamp": "2027-01-01T20:30:59.511505+00:00",
+        "quote_timestamp": "2027-01-01T20:36:35.124020+00:00",
         "paper_only": true,
         "real_money_execution": false
       }
@@ -4975,7 +4969,7 @@
       "product": null,
       "edge_percent": 6.64,
       "odds_fresh": true,
-      "market_odds_age_seconds": 7.8,
+      "market_odds_age_seconds": 6.7,
       "data_quality": 0.75,
       "uncertainty": 0.046,
       "market_complete": true,
@@ -4998,7 +4992,7 @@
         "confidence": 0.0,
         "reason": "not_virtual"
       },
-      "market_odds_timestamp": "2027-01-01T20:30:59.511505+00:00",
+      "market_odds_timestamp": "2027-01-01T20:36:35.124020+00:00",
       "sportybet_event_id": "sr:match:78354800",
       "sportybet_market_id": "189",
       "sportybet_specifier": "total=23.5",
@@ -5014,7 +5008,7 @@
         "model_probability": 0.631939,
         "model_probability_source": "V5.1 prior-only matchup-conditioned total-games distribution",
         "sportybet_market_id": "189",
-        "quote_timestamp": "2027-01-01T20:30:59.511505+00:00",
+        "quote_timestamp": "2027-01-01T20:36:35.124020+00:00",
         "paper_only": true,
         "real_money_execution": false
       }
@@ -5072,7 +5066,7 @@
       "product": null,
       "edge_percent": 8.14,
       "odds_fresh": true,
-      "market_odds_age_seconds": 7.8,
+      "market_odds_age_seconds": 6.7,
       "data_quality": 0.75,
       "uncertainty": 0.056,
       "market_complete": true,
@@ -5095,7 +5089,7 @@
         "confidence": 0.0,
         "reason": "not_virtual"
       },
-      "market_odds_timestamp": "2027-01-01T20:30:59.511505+00:00",
+      "market_odds_timestamp": "2027-01-01T20:36:35.124020+00:00",
       "sportybet_event_id": "sr:match:78354800",
       "sportybet_market_id": "189",
       "sportybet_specifier": "total=24.5",
@@ -5111,7 +5105,7 @@
         "model_probability": 0.659765,
         "model_probability_source": "V5.1 prior-only matchup-conditioned total-games distribution",
         "sportybet_market_id": "189",
-        "quote_timestamp": "2027-01-01T20:30:59.511505+00:00",
+        "quote_timestamp": "2027-01-01T20:36:35.124020+00:00",
         "paper_only": true,
         "real_money_execution": false
       }
@@ -7777,6 +7771,7 @@
     "sr:match:BAaLMBunqfHuDqokBmRLoZQ",
     "sr:match:BAaLMBv71cEOZHGkHS5zDDw",
     "sr:match:BAaLMByeCfWK6-ta8MkHB5A",
+    "sr:match:BAaLMBzFMeSi8TA9BpwI|HA",
     "sr:match:BAaLMs24kdA-vSD6QH5j21Q",
     "sr:match:BAaLMscl8etG01VKZ0ONYuQ",
     "sr:match:BAaLMsjqveqqVTF6kqCp25Q",
@@ -7806,6 +7801,7 @@
     "sr:match:BAaLOtsrTcxaPoQFzsgNqoA",
     "sr:match:BAaLOtxiofEWa4C7BnyWSmw",
     "sr:match:BAaLOuW3YeH6H-PZXKsCyxA",
+    "sr:match:BAaLOueTbcDKUIojM3QbDmQ",
     "sr:match:BAaLOusLmeHCvDTfWrndqag",
     "sr:match:BAaLOutHbc1uURQZDlFIC-A",
     "sr:match:BAaLOutuJfViYLl--AxlqAw",
