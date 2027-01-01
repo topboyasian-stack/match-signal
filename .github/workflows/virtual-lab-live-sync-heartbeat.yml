@@ -2,8 +2,8 @@ name: Match Signal Virtual Lab Live Sync
 
 on:
   schedule:
-    # Use a fresh workflow identity and an offset five-minute poll; successful syncs continue to trigger eFootball research downstream.
-    - cron: '1-59/5 * * * *'
+    # Re-arm the offset five-minute poll under a new concurrency namespace; a successful sync must keep the eFootball feed fresh.
+    - cron: '2-59/5 * * * *'
   workflow_dispatch:
   push:
     branches: [main]
@@ -16,7 +16,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: match-signal-virtual-lab-sync
+  group: match-signal-virtual-lab-sync-v2
   cancel-in-progress: false
 
 jobs:
