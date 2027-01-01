@@ -46,7 +46,7 @@ def board_counts(payload: dict[str, Any]) -> dict[str, int]:
             continue
         product = str(row.get("product") or "").lower()
         sport = str(row.get("sport") or "").lower()
-        if product in {"efootball_gt", "efootball_adriatic", "vfootball"} or sport == "efootball":
+        if product in {"efootball_gt", "efootball_adriatic"} or sport == "efootball":
             counts["efootball"] += 1
         if sport == "virtual":
             counts["virtual"] += 1
