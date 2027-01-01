@@ -48,6 +48,8 @@ class TennisForwardPublicationTests(unittest.TestCase):
         self.assertIn("'scripts/tennis_external_stats.py'", source)
         self.assertIn("'scripts/enrich_sportybet_odds.py'", source)
         self.assertIn("'scripts/test_tennis_external_stats.py'", source)
+        self.assertIn("'scripts/test_tennis_market_value.py'", source)
+        self.assertIn("python scripts/test_tennis_market_value.py", source)
         self.assertIn("'scripts/merge_generated_feed.py'", source)
 
     def test_failed_push_does_not_silently_end_successfully(self):
