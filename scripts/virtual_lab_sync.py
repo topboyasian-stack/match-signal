@@ -14,7 +14,7 @@ DIRECT_PC="https://www.sportybet.com/api/ng/factsCenter/pcUpcomingEvents"
 DIRECT_VFL="https://www.sportybet.com/api/ng/factsCenter/wapConfigurableUpcomingEvents"
 HEADERS={"Accept":"application/json, text/plain, */*","Content-Type":"application/json","Current-Country":"NG","Origin":"https://www.sportybet.com","Referer":"https://www.sportybet.com/ng/","User-Agent":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/152.0.0.0 Safari/537.36"}
 SPORTY_MARKETS="1,18,10,29,11,26,36,14,60100,186,189,202,204,210"
-SYNC_BUILD="2027-01-01-vl-v2"
+SYNC_BUILD="2027-01-01-vl-v3"
 
 def request(url, params):
     r=requests.get(url,params=params,headers=HEADERS,timeout=25)

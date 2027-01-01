@@ -130,8 +130,8 @@ concurrency:
   # Let a board build finish. Cancelling an active refresh every five minutes prevented
   # the slower model + publication steps from ever updating the canonical board.
   # Promotion-child refreshes remain isolated from the normal schedule.
-  # Queue generation 13 releases stale generation-12 locks. Normal board publishers remain serialized; the ordered promotion child gets a dedicated publisher slot so unrelated upstream completions cannot replace its pending run. The publish step rebases, retries, and skips stale candidates before pushing.
-  group: match-signal-unified-upcoming-v14-${{ github.event_name }}-${{ github.event_name == 'workflow_run' && github.event.workflow_run.name || github.event_name == 'workflow_dispatch' && inputs.promotion_child && 'promotion' || 'normal' }}
+  # Queue generation 15 releases stale v14 board queues. Workflow builds remain separated by trigger, while one shared publisher lock serializes all final board writes. The publish step still rebases, retries, and skips stale candidates before pushing.
+  group: match-signal-unified-upcoming-v15-${{ github.event_name }}-${{ github.event_name == 'workflow_run' && github.event.workflow_run.name || github.event_name == 'workflow_dispatch' && inputs.promotion_child && 'promotion' || 'normal' }}
   cancel-in-progress: false
 
 jobs:
@@ -139,12 +139,11 @@ jobs:
     if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 35
-    # The Virtual Lab Collector completion gets an isolated recovery lane so frequent
-    # unrelated upstream completions cannot replace its queued board rebuild. Publishing
-    # already rebases/retries on main and rejects stale candidates to handle cross-lane races.
-    # Normal and promotion-child publishers retain their own serialized lanes.
+    # All board publishers share a single lock even when their build triggers are isolated.
+    # This prevents scheduled, source-recovery, and promotion-child runs from racing the
+    # main-branch board commit. The publish step still rebases and rejects stale candidates.
     concurrency:
-      group: match-signal-unified-board-publisher-v14-${{ github.event_name == 'workflow_run' && (github.event.workflow_run.name == 'Match Signal Virtual Lab Collector' || github.event.workflow_run.name == 'Match Signal Virtual Lab Live Sync') && 'source-recovery' || github.event_name == 'workflow_dispatch' && inputs.promotion_child == true && 'promotion' || 'normal' }}
+      group: match-signal-unified-board-publisher-v15
       cancel-in-progress: false
     steps:
       - name: Checkout latest main
@@ -187,7 +186,7 @@ jobs:
           assert "group: match-signal-unified-upcoming-" in concurrency and "'promotion'" in concurrency
           assert "github.event.workflow_run.name" in concurrency
           unified_job = source.split("\n  unified:\n", 1)[1]
-          assert "group: match-signal-unified-board-publisher-v14-" in unified_job
+          assert "group: match-signal-unified-board-publisher-v15" in unified_job
           assert "source-recovery" in unified_job
           assert "inputs.promotion_child == true" in unified_job
           assert "'promotion' || 'normal'" in unified_job
