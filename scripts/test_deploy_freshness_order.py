@@ -621,7 +621,7 @@ class FreshnessDeployOrderingTests(unittest.TestCase):
         self.assertIn("cancel-in-progress: false", BOARD_WORKFLOW, "scheduled board refreshes must be allowed to publish before the next run")
         self.assertIn("group: match-signal-unified-board-publisher-v15", BOARD_WORKFLOW)
         self.assertIn(
-            "    concurrency:\n      # All board publishers share a single lock even when their build triggers are isolated.\n      # This prevents scheduled, source-recovery, and promotion-child runs from racing the\n      # main-branch board commit. The publish step still rebases and rejects stale candidates.\n      group: match-signal-unified-board-publisher-v15\n      cancel-in-progress: false",
+            "    concurrency:\n      group: match-signal-unified-board-publisher-v15\n      cancel-in-progress: false",
             BOARD_WORKFLOW,
         )
         self.assertNotIn("gh workflow run cloudflare-pages.yml", BOARD_WORKFLOW)
