@@ -104,7 +104,60 @@ def test_inplay_score_is_never_settled_as_a_final_result():
     assert pending["live"].get("settled") is not True
 
 
+def test_result_requests_have_a_short_retry_budget():
+    from unittest.mock import Mock
+
+    response=Mock()
+    response.raise_for_status.side_effect=RuntimeError("upstream unavailable")
+    with (
+        patch.object(collector.SESSION,"get",return_value=response) as get,
+        patch.object(collector.time,"sleep") as sleep,
+    ):
+        try:
+            collector.proxy_json("https://example.invalid/results",{"pageNum":1})
+        except RuntimeError as exc:
+            assert "upstream unavailable" in str(exc)
+        else:
+            raise AssertionError("unavailable upstream must remain an explicit failure")
+
+    assert get.call_count==collector.RESULT_HTTP_MAX_ATTEMPTS,get.call_count
+    assert all(call.kwargs["timeout"]==collector.RESULT_HTTP_TIMEOUT_SECONDS for call in get.call_args_list)
+    assert sleep.call_count==collector.RESULT_HTTP_MAX_ATTEMPTS-1,sleep.call_count
+
+
+def test_settlement_has_strict_window_page_and_time_budgets():
+    assert collector.RESULT_RECENT_WINDOW_LIMIT==8
+    assert collector.RESULT_HISTORICAL_WINDOW_LIMIT==2
+    assert collector.RESULT_MAX_PAGES_PER_WINDOW==3
+    assert collector.RESULT_SETTLEMENT_BUDGET_SECONDS==240
+    assert collector.RESULT_HTTP_TIMEOUT_SECONDS==8
+    assert collector.RESULT_HTTP_MAX_ATTEMPTS==2
+
+    now=datetime(2026,11,2,19,30,tzinfo=timezone.utc)
+    kickoff=now-timedelta(hours=1)
+    pending={"budget":pending_row("budget",kickoff)}
+    calls=[]
+    # Establish a fresh deadline, then simulate it being reached before the
+    # first external request; defer settlement rather than guess an outcome.
+    clock=iter([100.0,341.0])
+    with (
+        patch.object(collector,"proxy_json",side_effect=lambda *_args,**_kwargs:calls.append(1)),
+        patch.object(collector,"STATUS_PATH",Path("/tmp/match-signal-settlement-test-budget.json")),
+        patch.object(collector.time,"time",return_value=now.timestamp()),
+        patch.object(collector.time,"monotonic",side_effect=lambda:next(clock)),
+    ):
+        settled,count,errors,meta=collector.settle(pending)
+
+    assert not settled and count==0
+    assert not errors,errors
+    assert not calls,calls
+    assert meta["settlement_budget_exhausted"] is True,meta
+    assert pending["budget"].get("settled") is not True
+
+
 if __name__=="__main__":
     test_old_fixtures_in_same_scope_are_queried_in_bounded_windows()
     test_inplay_score_is_never_settled_as_a_final_result()
+    test_result_requests_have_a_short_retry_budget()
+    test_settlement_has_strict_window_page_and_time_budgets()
     print("Virtual Lab bounded exact-scope settlement tests passed")
