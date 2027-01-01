@@ -958,6 +958,17 @@ class UpcomingDeskPolicyTests(unittest.TestCase):
         self.assertEqual(gate({}, "efootball_gt")["status"], "RECENT_PRODUCT_EVIDENCE_PENDING")
 
 
+    def test_missing_tennis_tour_coverage_triggers_fallback_even_for_a_fresh_feed(self):
+        missing = ns["missing_core_tennis_tours"]
+        atp = self.row("future-atp", self.now + timedelta(hours=8), sport="tennis", league="ATP")
+        wta = self.row("future-wta", self.now + timedelta(hours=9), sport="tennis", league="WTA")
+        old_atp = self.row("old-atp", self.now - timedelta(minutes=1), sport="tennis", league="ATP")
+
+        self.assertEqual(missing([atp], self.now), ["WTA"])
+        self.assertEqual(missing([wta], self.now), ["ATP"])
+        self.assertEqual(missing([atp, wta], self.now), [])
+        self.assertEqual(missing([old_atp, wta], self.now), ["ATP"])
+
     def test_wta_is_not_retired_from_the_unified_board(self):
         upcoming_source = (ROOT / "scripts" / "unified_upcoming.py").read_text(encoding="utf-8")
         retired = re.search(r"retired_leagues\s*=\s*\{([^}]*)\}", upcoming_source)
