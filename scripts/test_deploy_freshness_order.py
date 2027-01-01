@@ -126,9 +126,9 @@ class FreshnessDeployOrderingTests(unittest.TestCase):
         self.assertIn("github.event.workflow_run.name", BOARD_WORKFLOW)
         self.assertIn("inputs.promotion_child", BOARD_WORKFLOW)
         self.assertIn("cancel-in-progress: false", BOARD_WORKFLOW)
-        self.assertIn('dispatch_url="$(gh workflow run unified-upcoming.yml --ref main -f promotion_child=true)"', PROMOTION_WORKFLOW)
+        self.assertIn('dispatch_url="$(gh workflow run unified-upcoming.yml --ref main -f promotion_child=true -f promotion_id="$GITHUB_RUN_ID")"', PROMOTION_WORKFLOW)
         self.assertIn('board_run_id="$(dispatch_validated_board_run)"', PROMOTION_WORKFLOW)
-        self.assertIn('board_dispatch_url="$(gh workflow run unified-upcoming.yml --ref main -f promotion_child=true)"', PROMOTION_WORKFLOW)
+        self.assertIn('board_dispatch_url="$(gh workflow run unified-upcoming.yml --ref main -f promotion_child=true -f promotion_id="$GITHUB_RUN_ID")"', PROMOTION_WORKFLOW)
         self.assertIn('board_run_id="${board_dispatch_url##*/}"', PROMOTION_WORKFLOW)
         self.assertIn('deploy_dispatch_url="$(gh workflow run cloudflare-pages.yml --ref main -f source=ordered-promotion)"', PROMOTION_WORKFLOW)
         self.assertIn('deploy_run_id="${deploy_dispatch_url##*/}"', PROMOTION_WORKFLOW)
@@ -621,7 +621,7 @@ class FreshnessDeployOrderingTests(unittest.TestCase):
         self.assertIn("cancel-in-progress: false", BOARD_WORKFLOW, "scheduled board refreshes must be allowed to publish before the next run")
         self.assertIn("group: match-signal-unified-board-publisher-v17", BOARD_WORKFLOW)
         self.assertIn(
-            "    concurrency:\n      group: match-signal-unified-board-publisher-v17-${{ github.event_name == 'workflow_run' && (github.event.workflow_run.name == 'Match Signal Virtual Lab Collector' || github.event.workflow_run.name == 'Match Signal Virtual Lab Live Sync') && 'source-recovery' || github.event_name == 'workflow_dispatch' && inputs.promotion_child == true && 'promotion' || 'normal' }}\n      cancel-in-progress: false",
+            "    concurrency:\n      group: match-signal-unified-board-publisher-v17-${{ github.event_name == 'workflow_run' && (github.event.workflow_run.name == 'Match Signal Virtual Lab Collector' || github.event.workflow_run.name == 'Match Signal Virtual Lab Live Sync') && 'source-recovery' || github.event_name == 'workflow_dispatch' && inputs.promotion_child == true && format('promotion-{0}', inputs.promotion_id || 'legacy') || 'normal' }}\n      cancel-in-progress: false",
             BOARD_WORKFLOW,
         )
         self.assertNotIn("gh workflow run cloudflare-pages.yml", BOARD_WORKFLOW)

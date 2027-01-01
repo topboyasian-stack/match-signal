@@ -193,7 +193,7 @@ jobs:
           assert "group: match-signal-unified-board-publisher-v17" in unified_job
           assert "source-recovery" in unified_job
           assert "inputs.promotion_child == true" in unified_job
-          assert "'promotion' || 'normal'" in unified_job
+          assert "format('promotion-{0}', inputs.promotion_id || 'legacy')" in unified_job
           assert "cancel-in-progress: false" in unified_job
           publish = source.rsplit('      - name: Publish unified board and health', 1)[1]
           assert 'Newer unified board already published; skipping stale candidate.' in publish
