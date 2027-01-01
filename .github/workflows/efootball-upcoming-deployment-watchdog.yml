@@ -21,7 +21,7 @@ concurrency:
 
 jobs:
   verify-and-recover:
-    if: \${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' || github.event.workflow_run.name == 'Deploy Match Signal to Cloudflare Pages' }}
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' || github.event.workflow_run.name == 'Deploy Match Signal to Cloudflare Pages' }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -38,6 +38,6 @@ jobs:
         run: python scripts/test_efootball_upcoming_deployment_watchdog.py
       - name: Compare public board with latest main and recover stale deployment
         env:
-          GH_TOKEN: \${{ github.token }}
+          GH_TOKEN: ${{ github.token }}
           MATCH_SIGNAL_PUBLIC_BASE: https://match-signal.pages.dev
         run: python scripts/efootball_upcoming_deployment_watchdog.py
