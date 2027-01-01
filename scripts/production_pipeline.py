@@ -20,9 +20,11 @@ DATA = ROOT / "data"
 FEED = DATA / "predictions.json"
 CORE_LEAGUES = {"La Liga", "Bundesliga", "Ligue 1", "Champions League"}
 EXPERIMENTAL_LEAGUES = {"Eredivisie", "England Amateur - U21 Professional Development League"}
-TENNIS_LEAGUES = {"ATP"}
+TENNIS_LEAGUES = {"ATP", "WTA"}
 RETIRED_LEAGUES = {"EPL", "MLS", "Primeira Liga", "Serie A", "Saudi Pro League"}
-RETIRED_TENNIS = {"WTA"}
+# WTA is visible in research mode; it remains unqualified until independent
+# WTA model calibration passes its validation gate.
+RETIRED_TENNIS = set()
 
 
 def load_rows():

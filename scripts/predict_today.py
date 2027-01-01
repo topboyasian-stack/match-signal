@@ -19,16 +19,15 @@ DATA = ROOT / "data"
 DATA.mkdir(exist_ok=True)
 
 ESPN = "https://site.api.espn.com/apis/site/v2/sports"
-# Active core production scope. Retired or evidence-incomplete lanes remain
-# available through their preserved research artifacts, but are no longer
-# regenerated into the canonical prediction feed.
+# Core tennis fixture discovery covers both tours. The prequential model is
+# calibrated on ATP only; WTA projections remain explicitly research-only.
 FOOTBALL_LEAGUES = {
     "La Liga": "esp.1",
     "Bundesliga": "ger.1",
     "Ligue 1": "fra.1",
     "Champions League": "uefa.champions",
 }
-TENNIS_LEAGUES = {"ATP": "atp"}
+TENNIS_LEAGUES = {"ATP": "atp", "WTA": "wta"}
 
 # Validated schedule corrections for public-feed timestamps that are stale or
 # wrong at the source. Keep these narrow and event-specific; never apply a
@@ -1073,6 +1072,59 @@ def tennis_rankings(tour):
         return {}
 
 
+def infer_tennis_tour(event, source_tour, rankings_by_tour=None):
+    """Infer tour from player ranking identity or explicit event metadata.
+
+    ESPN's tennis scoreboard can group a tournament's events under a broad
+    endpoint. Prefer player IDs present in exactly one tour's ranking table;
+    use explicit tournament metadata next, and the requested feed only as a
+    fallback. Never mix WTA ranking/form data into the ATP model.
+    """
+    rankings_by_tour = rankings_by_tour or {}
+    competitors = (event or {}).get("competitors") or []
+    scores = {}
+    for tour, ranks in rankings_by_tour.items():
+        if not isinstance(ranks, dict):
+            continue
+        matched = 0
+        for competitor in competitors[:2]:
+            athlete = competitor.get("athlete") or {}
+            ids = {
+                str(athlete.get("id") or "").strip(),
+                str(competitor.get("id") or "").strip(),
+            } - {""}
+            if any(player_id in ranks for player_id in ids):
+                matched += 1
+        scores[str(tour).upper()] = matched
+    if scores:
+        best = max(scores.values())
+        winners = [tour for tour, score in scores.items() if score == best]
+        if best > 0 and len(winners) == 1:
+            return winners[0]
+
+    meta = " ".join(str((event or {}).get(key) or "") for key in (
+        "tournament_name", "name", "shortName", "league", "displayName"
+    )).lower()
+    if re.search(r"\bwta\b|\bwomen(?:'s)?\b|\bladies\b", meta):
+        return "WTA"
+    if re.search(r"\batp\b|\bmen(?:'s)?\b", meta):
+        return "ATP"
+    return str(source_tour or "TENNIS").upper()
+
+
+def mark_tennis_watch_projection(prediction, qualification_status, evidence_depth):
+    """Keep a forecast visible without treating it as betting-qualified."""
+    prediction["prediction_status"] = "watch_projection"
+    prediction["projection_tier"] = "baseline_plus_enrichment"
+    prediction["evidence_depth"] = evidence_depth
+    prediction["qualification_status"] = qualification_status
+    prediction["betting_qualified"] = False
+    prediction["qualified_for_builder"] = False
+    prediction["research_only"] = True
+    prediction["paper_only"] = True
+    return prediction
+
+
 GENERIC_TENNIS_NAMES = {"", "player 1", "player 2", "tbd", "tba", "unknown", "unknown player", "team 1", "team 2"}
 DOUBLES_DRAW_MARKERS = ("double", "doubles", "mixed", "team")
 
@@ -1184,7 +1236,7 @@ def tennis_prediction(event, tour, rankings, form_map):
             "total_games": {"line": total_line, "over": round(over_games, 4), "under": round(1 - over_games, 4), "pick": "over" if over_games >= 0.5 else "under", "base_model_over": round(over_games, 4), "base_model_under": round(1 - over_games, 4), "source": "fixture-specific continuous set/game model"},
             "games_handicap": {"estimated_margin_p1": round(-handicap, 2), "pick": "p1" if handicap <= 0 else "p2"},
         },
-        "model": "ESPN fixture + ATP/WTA ranking + recent form",
+        "model": f"ESPN {tour} fixture + {tour} ranking + recent form",
     }
 
 
@@ -1274,6 +1326,12 @@ def fetch_current_predictions():
                     continue
                 prediction = tennis_prediction(event, tour, rankings, form_map)
                 if prediction:
+                    if tour == "WTA":
+                        mark_tennis_watch_projection(
+                            prediction,
+                            "TENNIS_WTA_RESEARCH_ONLY_NOT_QUALIFIED",
+                            "wta_ranking_form_research_baseline",
+                        )
                     predictions.append(prediction)
                     accepted_for_tour += 1
                 else:

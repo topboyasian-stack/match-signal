@@ -66,11 +66,21 @@ class TennisForwardPublicationTests(unittest.TestCase):
             with self.subTest(add_line=line):
                 self.assertIn("data/prediction_desk_health.json", line)
 
-    def test_discovery_scope_stays_explicitly_atp_only_and_watch_only(self):
+    def test_both_tours_are_visible_but_wta_and_low_confidence_rows_stay_watch_only(self):
+        predictor = (ROOT / "scripts" / "predict_today.py").read_text(encoding="utf-8")
+        runner = (ROOT / "scripts" / "run_pipeline.py").read_text(encoding="utf-8")
+        production = (ROOT / "scripts" / "production_pipeline.py").read_text(encoding="utf-8")
         generator = (ROOT / "scripts" / "tennis_forward_window.py").read_text(encoding="utf-8")
-        self.assertIn('"scope": "active ATP singles only; WTA retired"', generator)
-        self.assertIn('"qualification_status"] = "TENNIS_FORWARD_WATCH_NOT_QUALIFIED"', generator)
-        self.assertIn('"qualified_for_builder"] = False', generator)
+
+        self.assertIn('TENNIS_LEAGUES = {"ATP": "atp", "WTA": "wta"}', predictor)
+        self.assertIn('TENNIS_LEAGUES = {"ATP", "WTA"}', production)
+        self.assertIn('def fetch_current_predictions(history=None, include_watch=True):', runner)
+        self.assertIn('if tour == "WTA":', runner)
+        self.assertIn('"TENNIS_WTA_RESEARCH_ONLY_NOT_QUALIFIED"', runner)
+        self.assertIn('"scope": "ATP + WTA singles; ATP calibrated, WTA research-only"', generator)
+        self.assertIn('"TENNIS_FORWARD_WATCH_NOT_QUALIFIED"', generator)
+        self.assertIn('"qualified_for_builder"] = False', predictor)
+        self.assertIn('"qualification_status"] = qualification_status', predictor)
 
 
 if __name__ == "__main__":

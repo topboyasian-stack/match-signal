@@ -298,6 +298,8 @@ def enhanced_tennis_prediction(event, tour, rankings, form_map, base_tennis_pred
 
 
 ns = runpy.run_path("scripts/predict_today.py")
+infer_tennis_tour = ns["infer_tennis_tour"]
+mark_tennis_watch_projection = ns["mark_tennis_watch_projection"]
 fetch_scoreboard = ns["fetch_scoreboard"]
 flatten_tennis_board = ns["flatten_tennis_board"]
 tennis_rankings = ns["tennis_rankings"]
@@ -415,7 +417,7 @@ def fallback_football_events_for_date(league, date):
         })
     return events
 
-def fetch_current_predictions(history=None, include_watch=False):
+def fetch_current_predictions(history=None, include_watch=True):
     predictions, errors = [], []
     qc = {
         "rejected_total": 0,
@@ -469,25 +471,44 @@ def fetch_current_predictions(history=None, include_watch=False):
 
     tennis_end = today + timedelta(days=7)
     form_start = today - timedelta(days=60)
-    for tour in TENNIS_LEAGUES:
+    rankings_by_tour = {tour: tennis_rankings(tour) for tour in TENNIS_LEAGUES}
+    form_by_tour = {
+        tour: recent_tennis_form(tour, fetch_scoreboard, flatten_tennis_board, form_start, today - timedelta(days=1))
+        for tour in TENNIS_LEAGUES
+    }
+    for source_tour in TENNIS_LEAGUES:
         try:
-            board = fetch_scoreboard("tennis", tour.lower(), f"{today:%Y%m%d}-{tennis_end:%Y%m%d}")
-            rankings = tennis_rankings(tour)
-            form_map = recent_tennis_form(tour, fetch_scoreboard, flatten_tennis_board, form_start, today - timedelta(days=1))
+            board = fetch_scoreboard("tennis", source_tour.lower(), f"{today:%Y%m%d}-{tennis_end:%Y%m%d}")
             accepted = 0
             for event in flatten_tennis_board(board):
                 if event.get("status", {}).get("type", {}).get("completed"):
                     continue
                 valid, reason = tennis_fixture_quality(event)
                 if not valid:
-                    reject(tour, reason)
+                    reject(source_tour, reason)
                     continue
+                tour = infer_tennis_tour(event, source_tour, rankings_by_tour)
+                rankings = rankings_by_tour.get(tour, {})
+                form_map = form_by_tour.get(tour, {})
                 prediction = enhanced_tennis_prediction(event, tour, rankings, form_map, base_tennis_prediction, amercan_to_prob, normalise, history=history)
                 if not prediction:
                     reject(tour, "prediction construction failed")
                     continue
+
+                # ATP is the only calibrated tennis model. WTA fixtures still
+                # receive an explicit ranking/form forecast, but they remain
+                # paper research rows and can never enter Qualified Best.
+                if tour == "WTA":
+                    mark_tennis_watch_projection(
+                        prediction,
+                        "TENNIS_WTA_RESEARCH_ONLY_NOT_QUALIFIED",
+                        "wta_ranking_form_research_baseline",
+                    )
+                    predictions.append(prediction)
+                    accepted += 1
+                    continue
+
                 confidence = float(prediction.get("confidence") or 0)
-                # A low confidence record is retained only when the model has enough independent signals.
                 quality = prediction.get("signal_quality", {}).get("components", 0)
                 threshold = 0.52 if quality >= 3 else 0.55
                 if confidence < threshold:
@@ -500,11 +521,11 @@ def fetch_current_predictions(history=None, include_watch=False):
                             "signal_components": quality,
                         })
                     if include_watch:
-                        prediction["prediction_status"] = "watch_projection"
-                        prediction["projection_tier"] = "baseline_plus_enrichment"
-                        prediction["evidence_depth"] = "ranking_form_market_or_recent_form"
-                        prediction["qualification_status"] = "not_qualified"
-                        prediction["paper_only"] = True
+                        mark_tennis_watch_projection(
+                            prediction,
+                            "TENNIS_LOW_CONFIDENCE_WATCH_NOT_QUALIFIED",
+                            "low_confidence_tennis_watch",
+                        )
                         predictions.append(prediction)
                         accepted += 1
                     continue
@@ -516,9 +537,9 @@ def fetch_current_predictions(history=None, include_watch=False):
                 predictions.append(prediction)
                 accepted += 1
             if accepted == 0:
-                errors.append(f"tennis:{tour}:no actionable singles matches in next 7 days")
+                errors.append(f"tennis:{source_tour}:no singles forecasts in next 7 days")
         except Exception as exc:
-            errors.append(f"tennis:{tour}:{exc}")
+            errors.append(f"tennis:{source_tour}:{exc}")
 
     predictions = dedupe_tennis_predictions(predictions, qc)
     predictions.sort(key=lambda p: (p.get("start_time") or "", p["sport"], p["player_1"]))
@@ -540,11 +561,31 @@ def main():
     youth_predictions = build_national_youth_predictions(youth_context)
     predictions.extend(youth_predictions)
     sportybet_market_status = attach_sportybet_market_layer(predictions)
+
+    # Some ESPN tennis scoreboard responses contain a broad event grouping.
+    # When a matched SportyBet fixture explicitly identifies its tour, use that
+    # provider metadata to correct the label. This also repairs legacy ATP labels
+    # on WTA-only tournament fixtures without changing their forecast values.
+    for prediction in predictions:
+        if str(prediction.get("sport") or "").lower() != "tennis":
+            continue
+        snapshot = prediction.get("sportybet_market_snapshot") or {}
+        market_league = str(snapshot.get("league") or "").lower()
+        if "wta" in market_league or "women" in market_league or "ladies" in market_league:
+            prediction["league"] = "WTA"
+            mark_tennis_watch_projection(
+                prediction,
+                "TENNIS_WTA_RESEARCH_ONLY_NOT_QUALIFIED",
+                "wta_ranking_form_market_identity_research",
+            )
+        elif "atp" in market_league or "men singles" in market_league or "men's singles" in market_league:
+            prediction["league"] = "ATP"
+
     # V5 historical calibration is applied only after settlement and before
     # publication. This keeps the current event out of its own calibration fit.
     calibration_now = datetime.now(timezone.utc)
     for prediction in predictions:
-        if prediction.get("sport") == "tennis" and (prediction.get("analytics") or {}).get("total_games", {}).get("pick") in {"over", "under"}:
+        if prediction.get("sport") == "tennis" and not prediction.get("research_only") and str(prediction.get("league") or "") == "ATP" and (prediction.get("analytics") or {}).get("total_games", {}).get("pick") in {"over", "under"}:
             total = prediction["analytics"]["total_games"]
             raw_over = float(total.get("over") or 0.5)
             raw_under = float(total.get("under") or (1.0 - raw_over))

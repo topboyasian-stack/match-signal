@@ -11,6 +11,10 @@ on:
     paths:
       - 'scripts/run_pipeline.py'
       - 'scripts/predict_today.py'
+      - 'scripts/run_pipeline.py'
+      - 'scripts/production_pipeline.py'
+      - 'scripts/test_tennis_forward_publication.py'
+      - 'scripts/tennis_forward_window.py'
       - 'scripts/independent_football_model.py'
       - 'scripts/build_football_team_history.py'
       - 'scripts/test_ucl_dual_competition_model.py'
@@ -81,6 +85,8 @@ jobs:
           git reset --hard origin/main
       - name: Test exact-line tennis SportyBet alignment
         run: python scripts/test_enrich_sportybet_odds.py
+      - name: Verify ATP/WTA fixture coverage and watch-only publication contract
+        run: python scripts/test_tennis_forward_publication.py
       - name: Test workflow trigger boundaries and optional source failure isolation
         run: python scripts/test_workflow_trigger_boundaries.py
       - name: Run football competition-safe market matching tests
