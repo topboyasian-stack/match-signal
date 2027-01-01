@@ -23,6 +23,8 @@ Paper-only throughout.
 
 The scheduled board refresh regenerates recent eFootball learning evidence; keep
 that refresh behind regression checks and preserve the strict quality gates.
+
+# Recovery runs must re-publish after workflow trigger-boundary regression fixes.
 """
 from __future__ import annotations
 import json, math
