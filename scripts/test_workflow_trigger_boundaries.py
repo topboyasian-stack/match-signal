@@ -68,6 +68,7 @@ def main():
     collector_paths = push_paths("virtual-lab-collector.yml")
     autopilot_paths = push_paths("autopilot-refresh.yml")
     board_concurrency = board.split("\nconcurrency:\n", 1)[1].split("\njobs:\n", 1)[0]
+    # Keep this suite on the collector trigger list so lock-generation repairs immediately rerun the recovery gate.
     assert "group: match-signal-unified-upcoming-v14-${{ github.event_name }}-" in board_concurrency, (
         "Bump the board queue generation to release stale runs after publisher lock changes."
     )
