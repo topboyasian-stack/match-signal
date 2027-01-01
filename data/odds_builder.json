@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T06:18:53.089324+00:00",
+  "generated_at": "2027-01-01T06:20:24.202953+00:00",
   "engine_version": "V6.1-RESEARCH-GATED",
   "mode": "PAPER_ONLY",
   "target_legs": "Upcoming Desk is primary only after its own settled-ticket sample (n≥10) and realized flat-stake ROI ≥2% pass; otherwise use a separately qualified fallback or NO_BET. Desk 2–4 legs target 3.00x–4.00x with exact-line walk-forward and fresh-price gates; standard fallback 2.80x minimum / 2.80x preferred; compact eFootball 2.00x+ only when all gates pass",
@@ -73,15 +73,15 @@
       "source": "canonical_predictions_stale_no_fallback",
       "stats": {
         "provider": "SportyBet NG",
-        "fetched_at": "2027-01-01T06:18:44.679601+00:00",
+        "fetched_at": "2027-01-01T06:20:14.546836+00:00",
         "football_events": 0,
         "tennis_events": 0,
         "matched": 0,
         "unmatched": 169,
         "match_errors": [],
         "fetch_errors": [
-          "football: 403 Client Error: Forbidden for url: https://match-signal.pages.dev/api/sportybet?sportId=sr%3Asport%3A1&marketId=1%2C18%2C10%2C29%2C11%2C14%2C26%2C36%2C60100%2C186%2C189%2C202%2C204%2C210&pageSize=100&pageNum=6&todayGames=false&timeline=720&_t=1798784332659",
-          "tennis: 403 Client Error: Forbidden for url: https://match-signal.pages.dev/api/sportybet?sportId=sr%3Asport%3A5&marketId=186%2C189%2C202%2C204%2C210&pageSize=100&pageNum=1&todayGames=false&timeline=720&_t=1798784332913"
+          "football: 403 Client Error: Forbidden for url: https://match-signal.pages.dev/api/sportybet?sportId=sr%3Asport%3A1&marketId=1%2C18%2C10%2C29%2C11%2C14%2C26%2C36%2C60100%2C186%2C189%2C202%2C204%2C210&pageSize=100&pageNum=6&todayGames=false&timeline=720&_t=1798784423757",
+          "tennis: 403 Client Error: Forbidden for url: https://match-signal.pages.dev/api/sportybet?sportId=sr%3Asport%3A5&marketId=186%2C189%2C202%2C204%2C210&pageSize=100&pageNum=1&todayGames=false&timeline=720&_t=1798784424063"
         ],
         "per_sport": {
           "football": {
@@ -196,7 +196,7 @@
                 "reason": "market_feed_empty"
               }
             ],
-            "fetch_error": "403 Client Error: Forbidden for url: https://match-signal.pages.dev/api/sportybet?sportId=sr%3Asport%3A5&marketId=186%2C189%2C202%2C204%2C210&pageSize=100&pageNum=1&todayGames=false&timeline=720&_t=1798784332913",
+            "fetch_error": "403 Client Error: Forbidden for url: https://match-signal.pages.dev/api/sportybet?sportId=sr%3Asport%3A5&marketId=186%2C189%2C202%2C204%2C210&pageSize=100&pageNum=1&todayGames=false&timeline=720&_t=1798784424063",
             "match_rate": 0.0,
             "winner_price_coverage": 0.0
           }
@@ -246,7 +246,7 @@
         ],
         "research_only_counts": {
           "vfootball": {
-            "market_rows": 100,
+            "market_rows": 83,
             "unique_events": 10
           },
           "zoom": {
@@ -321,15 +321,16 @@
         "efootball_gt|1.5": 2
       },
       "price_snapshot_sources": {
-        "fresh_direct_sportybet_match": 11
+        "fresh_direct_sportybet_match": 7,
+        "fresh_unified_sportybet_snapshot": 4
       },
       "live_quote_refresh": {
         "source": null,
-        "live_events": 240,
-        "matched_by_id": 111,
+        "live_events": 127,
+        "matched_by_id": 57,
         "matched_by_match": 0,
         "matched_by_participant_time": 0,
-        "unmatched": 58
+        "unmatched": 112
       },
       "upcoming_desk_research": {
         "enabled": true,
@@ -342,40 +343,40 @@
         "max_combined_odds": 4.0,
         "max_legs": 4,
         "rejections": {
-          "outside_active_efootball_scope": 100,
+          "outside_active_efootball_scope": 83,
           "desk_probability_below_0_60": 8,
           "model_competition_not_qualified": 2
         },
         "policy": "paper-only Desk lane; base model and model-qualified competition + active Desk calibration + >=100 exact-line walk-forward rows at >=60%; exact-line research can cross the official raw model-line allowlist without changing official qualification; current SportyBet quote and standard Builder price/edge gates remain mandatory"
       },
       "quote_join": {
-        "live_events": 240,
-        "live_match_keys": 174,
-        "live_pair_keys": 164,
-        "matched_by_id": 111,
+        "live_events": 127,
+        "live_match_keys": 105,
+        "live_pair_keys": 95,
+        "matched_by_id": 57,
         "matched_by_match": 0,
         "matched_by_participant_time": 0,
-        "unmatched": 58,
+        "unmatched": 112,
         "samples": [
           {
-            "event_id": "sr:match:200027010121800",
+            "event_id": "sr:match:200027010122807",
             "match": null,
-            "participant_1": "ARS",
-            "participant_2": "MUN",
+            "participant_1": "VIL",
+            "participant_2": "RMA",
             "source": "cloudflare_proxy"
           },
           {
-            "event_id": "sr:match:200027010121802",
+            "event_id": "sr:match:200027010122806",
             "match": null,
-            "participant_1": "AST",
-            "participant_2": "CRY",
+            "participant_1": "RBB",
+            "participant_2": "FCB",
             "source": "cloudflare_proxy"
           },
           {
-            "event_id": "sr:match:200027010121807",
+            "event_id": "sr:match:200027010122803",
             "match": null,
-            "participant_1": "BOU",
-            "participant_2": "LEE",
+            "participant_1": "OSA",
+            "participant_2": "ATM",
             "source": "cloudflare_proxy"
           }
         ]
@@ -1717,7 +1718,7 @@
       "product": "efootball_gt",
       "edge_percent": 17.02,
       "odds_fresh": true,
-      "market_odds_age_seconds": 4.8,
+      "market_odds_age_seconds": 489.5,
       "data_quality": 0.75,
       "uncertainty": 0.125,
       "market_complete": true,
@@ -1752,12 +1753,12 @@
         "historical_breaks": 0,
         "reason": "no_current_opposite_side_streak_break"
       },
-      "market_odds_timestamp": "2027-01-01T06:18:53.296747+00:00",
+      "market_odds_timestamp": "2027-01-01T06:12:18.411221+00:00",
       "sportybet_event_id": "sr:match:BAaLGH0kkfGCiuik4rNxgWA",
-      "sportybet_market_id": "18",
-      "sportybet_specifier": "total=1.5",
-      "sportybet_outcome_id": "12",
-      "sportybet_outcome_name": "Over 1.5"
+      "sportybet_market_id": null,
+      "sportybet_specifier": null,
+      "sportybet_outcome_id": null,
+      "sportybet_outcome_name": null
     }
   ],
   "combined_odds_selected": null,
@@ -2132,7 +2133,7 @@
       "product": "efootball_gt",
       "edge_percent": -25.67,
       "odds_fresh": true,
-      "market_odds_age_seconds": 4.5,
+      "market_odds_age_seconds": 3.2,
       "data_quality": 0.75,
       "uncertainty": 0.091,
       "market_complete": true,
@@ -2243,7 +2244,7 @@
         "historical_breaks": 0,
         "reason": "model_probability_below_78_percent"
       },
-      "market_odds_timestamp": "2027-01-01T06:18:53.296747+00:00",
+      "market_odds_timestamp": "2027-01-01T06:20:24.456185+00:00",
       "sportybet_event_id": "sr:match:78340566",
       "sportybet_market_id": "18",
       "sportybet_specifier": "total=3.5",
@@ -2324,7 +2325,7 @@
       "product": "efootball_gt",
       "edge_percent": 1.67,
       "odds_fresh": true,
-      "market_odds_age_seconds": 4.6,
+      "market_odds_age_seconds": 489.2,
       "data_quality": 0.75,
       "uncertainty": 0.071,
       "market_complete": true,
@@ -2435,12 +2436,12 @@
         "historical_breaks": 0,
         "reason": "no_current_opposite_side_streak_break"
       },
-      "market_odds_timestamp": "2027-01-01T06:18:53.296747+00:00",
+      "market_odds_timestamp": "2027-01-01T06:12:18.411221+00:00",
       "sportybet_event_id": "sr:match:BAaLGH0kkfGCiuik4rNxgWA",
-      "sportybet_market_id": "18",
-      "sportybet_specifier": "total=1.5",
-      "sportybet_outcome_id": "12",
-      "sportybet_outcome_name": "Over 1.5"
+      "sportybet_market_id": null,
+      "sportybet_specifier": null,
+      "sportybet_outcome_id": null,
+      "sportybet_outcome_name": null
     },
     {
       "sport": "virtual",
@@ -2516,7 +2517,7 @@
       "product": "efootball_gt",
       "edge_percent": 0.13,
       "odds_fresh": true,
-      "market_odds_age_seconds": 4.8,
+      "market_odds_age_seconds": 489.5,
       "data_quality": 0.75,
       "uncertainty": 0.071,
       "market_complete": true,
@@ -2627,12 +2628,12 @@
         "historical_breaks": 0,
         "reason": "no_current_opposite_side_streak_break"
       },
-      "market_odds_timestamp": "2027-01-01T06:18:53.296747+00:00",
+      "market_odds_timestamp": "2027-01-01T06:12:18.411234+00:00",
       "sportybet_event_id": "sr:match:BAaLGHKT0cb6HFwQTNWjthA",
-      "sportybet_market_id": "18",
-      "sportybet_specifier": "total=1.5",
-      "sportybet_outcome_id": "12",
-      "sportybet_outcome_name": "Over 1.5"
+      "sportybet_market_id": null,
+      "sportybet_specifier": null,
+      "sportybet_outcome_id": null,
+      "sportybet_outcome_name": null
     },
     {
       "sport": "virtual",
@@ -2710,7 +2711,7 @@
       "product": "efootball_gt",
       "edge_percent": 17.02,
       "odds_fresh": true,
-      "market_odds_age_seconds": 4.8,
+      "market_odds_age_seconds": 489.5,
       "data_quality": 0.75,
       "uncertainty": 0.125,
       "market_complete": true,
@@ -2745,12 +2746,12 @@
         "historical_breaks": 0,
         "reason": "no_current_opposite_side_streak_break"
       },
-      "market_odds_timestamp": "2027-01-01T06:18:53.296747+00:00",
+      "market_odds_timestamp": "2027-01-01T06:12:18.411221+00:00",
       "sportybet_event_id": "sr:match:BAaLGH0kkfGCiuik4rNxgWA",
-      "sportybet_market_id": "18",
-      "sportybet_specifier": "total=1.5",
-      "sportybet_outcome_id": "12",
-      "sportybet_outcome_name": "Over 1.5"
+      "sportybet_market_id": null,
+      "sportybet_specifier": null,
+      "sportybet_outcome_id": null,
+      "sportybet_outcome_name": null
     }
   ],
   "settled_legs": [],
