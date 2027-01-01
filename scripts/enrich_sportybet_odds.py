@@ -326,6 +326,110 @@ def align_tennis_total_prediction(prediction, totals, history, missing_status=No
     prediction["analytics"] = analytics
     return True
 
+
+def apply_tennis_winner_value(prediction, winner, fetched_at):
+    """Attach exact, no-vig winner edge/EV values used by the selective paper gate.
+
+    The provider's raw prices are retained unchanged. The gate compares each
+    model probability with the market's normalized (overround-removed) implied
+    probability, then calculates expected return at the selected side's price.
+    """
+    if str(prediction.get("sport") or "").lower() != "tennis":
+        return None
+
+    prediction["model_edge_vs_market"] = None
+    prediction["model_edge"] = None
+    prediction["expected_value"] = None
+    insights = {
+        "provider": "SportyBet NG",
+        "available": False,
+        "snapshot_at": None,
+        "winner_model_edge_vs_market": None,
+        "winner_expected_value": None,
+        "winner_value_signal": False,
+        "winner": None,
+    }
+    if not isinstance(winner, dict):
+        prediction["market_insights"] = insights
+        return None
+
+    p1_odds, p2_odds = number(winner.get("p1")), number(winner.get("p2"))
+    if p1_odds is None or p2_odds is None or p1_odds <= 1 or p2_odds <= 1:
+        prediction["market_insights"] = insights
+        return None
+
+    model_probs = prediction.get("probabilities") or {}
+    model_p1, model_p2 = number(model_probs.get("p1")), number(model_probs.get("p2"))
+    if model_p1 is None or model_p2 is None or not (0 < model_p1 < 1 and 0 < model_p2 < 1):
+        insights.update({
+            "available": True,
+            "snapshot_at": fetched_at,
+            "reason": "exact bookmaker winner quote present but model probabilities unavailable",
+        })
+        prediction["market_insights"] = insights
+        return None
+
+    implied_p1, implied_p2 = 1.0 / p1_odds, 1.0 / p2_odds
+    overround = implied_p1 + implied_p2
+    if not (overround > 0 and math.isfinite(overround)):
+        prediction["market_insights"] = insights
+        return None
+    fair_p1, fair_p2 = implied_p1 / overround, implied_p2 / overround
+
+    pick = str(prediction.get("pick") or "").lower()
+    if pick not in {"p1", "p2"}:
+        insights.update({
+            "available": True,
+            "snapshot_at": fetched_at,
+            "reason": "no model winner side",
+        })
+        prediction["market_insights"] = insights
+        return None
+
+    model_pick_probability = model_p1 if pick == "p1" else model_p2
+    market_fair_probability = fair_p1 if pick == "p1" else fair_p2
+    picked_odds = p1_odds if pick == "p1" else p2_odds
+    edge = model_pick_probability - market_fair_probability
+    expected_value = model_pick_probability * picked_odds - 1.0
+    value_signal = edge >= 0.035 and expected_value >= 0.05
+
+    prediction["model_edge_vs_market"] = round(edge, 6)
+    prediction["model_edge"] = round(edge, 6)
+    prediction["expected_value"] = round(expected_value, 6)
+    prediction["market_insights"] = {
+        "provider": "SportyBet NG",
+        "available": True,
+        "snapshot_at": fetched_at,
+        "winner": {
+            "market_id": winner.get("market_id"),
+            "market": winner.get("market"),
+            "p1_book_odds": p1_odds,
+            "p2_book_odds": p2_odds,
+            "p1_raw_implied_probability": round(implied_p1, 6),
+            "p2_raw_implied_probability": round(implied_p2, 6),
+            "overround": round(overround, 6),
+            "p1_fair_probability": round(fair_p1, 6),
+            "p2_fair_probability": round(fair_p2, 6),
+            "model_p1_probability": round(model_p1, 6),
+            "model_p2_probability": round(model_p2, 6),
+        },
+        "picked_side": pick,
+        "picked_model_probability": round(model_pick_probability, 6),
+        "picked_bookmaker_odds": picked_odds,
+        "picked_market_fair_probability": round(market_fair_probability, 6),
+        "winner_model_edge_vs_market": round(edge, 6),
+        "winner_expected_value": round(expected_value, 6),
+        "winner_value_signal": bool(value_signal),
+        "value_gate": {
+            "minimum_model_edge": 0.035,
+            "minimum_expected_value": 0.05,
+            "model_edge_passed": edge >= 0.035,
+            "expected_value_passed": expected_value >= 0.05,
+        },
+    }
+    return {"edge": edge, "expected_value": expected_value, "value_signal": value_signal}
+
+
 def main():
     predictions=load(DATA/'predictions.json',[])
     tennis_history=load(DATA/'tennis_prediction_archive.json',[])
@@ -357,10 +461,12 @@ def main():
         if not event:
             if sport=='tennis':
                 align_tennis_total_prediction(p,[],tennis_history,missing_status='SPORTYBET_EVENT_UNMATCHED',updated_at=fetched_at)
+                apply_tennis_winner_value(p,None,fetched_at)
             continue
         winner,totals=extract_markets(p,event)
         if sport=='tennis':
             align_tennis_total_prediction(p,totals,tennis_history,updated_at=fetched_at)
+            apply_tennis_winner_value(p,winner,fetched_at)
         snap={'source':'SportyBet NG web API via Cloudflare proxy','fetched_at':fetched_at,'match_type':match_type,'sportybet_event_id':event.get('eventId'),'league':event.get('_league'),'sportybet_start_time':event.get('estimateStartTime')}
         if winner:
             snap['winner']=winner; winner_prices+=1
