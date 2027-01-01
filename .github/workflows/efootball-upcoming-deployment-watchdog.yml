@@ -1,0 +1,43 @@
+name: Match Signal eFootball Upcoming Deployment Watchdog
+
+on:
+  schedule:
+    # Independent freshness heartbeat; does not replace the five-minute board builder.
+    - cron: '7,17,27,37,47,57 * * * *'
+  workflow_run:
+    workflows:
+      - "Match Signal Unified Upcoming Board"
+      - "Deploy Match Signal to Cloudflare Pages"
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: read
+
+concurrency:
+  group: match-signal-efootball-upcoming-deployment-watchdog
+  cancel-in-progress: false
+
+jobs:
+  verify-and-recover:
+    if: \${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' || github.event.workflow_run.name == 'Deploy Match Signal to Cloudflare Pages' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout the latest published board source
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Regression-test stale-board recovery policy
+        run: python scripts/test_efootball_upcoming_deployment_watchdog.py
+      - name: Compare public board with latest main and recover stale deployment
+        env:
+          GH_TOKEN: \${{ github.token }}
+          MATCH_SIGNAL_PUBLIC_BASE: https://match-signal.pages.dev
+        run: python scripts/efootball_upcoming_deployment_watchdog.py
