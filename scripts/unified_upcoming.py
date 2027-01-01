@@ -1656,6 +1656,23 @@ def core_feed_stale(generated_at, now):
     return stamp is None or stamp < now - timedelta(hours=4)
 
 
+def missing_core_tennis_tours(rows, now=NOW):
+    """Find ATP/WTA tours missing from the next-seven-day core feed."""
+    required = {"ATP", "WTA"}
+    horizon = now + timedelta(days=7)
+    present = set()
+    for row in rows if isinstance(rows, list) else []:
+        if str(row.get("sport") or "").lower() != "tennis":
+            continue
+        start = dt(row.get("start_time"))
+        if start is None or start <= now or start > horizon:
+            continue
+        tour = str(row.get("league") or row.get("tour") or "").strip().upper()
+        if tour in required:
+            present.add(tour)
+    return sorted(required - present)
+
+
 def merge_live_core_refresh(rows, refreshed_rows):
     """Replace stale core copies with fresh model rows for the same fixture."""
     refreshed_ids = {
@@ -1684,6 +1701,7 @@ def main():
         lifecycle, virtual_status, virtual_evaluation, NOW
     )
     core_source=load("predictions.json",[])
+    missing_tennis_tours = missing_core_tennis_tours(core_source, NOW)
     selected_rows=load("selection_candidates.json",[])
     selection_map={}
     for s in selected_rows if isinstance(selected_rows,list) else []:
@@ -1703,7 +1721,7 @@ def main():
     # A full but expired core feed is still unusable. Previously the row-count
     # check suppressed the live Football/Tennis refresh whenever old fixtures
     # remained in predictions.json, leaving Upcoming populated by virtual rows.
-    if core_stale or len(core_source)<10:
+    if core_stale or len(core_source)<10 or missing_tennis_tours:
         try:
             from predict_today import fetch_current_predictions
             live_predictions, live_errors, _qc = fetch_current_predictions(include_watch=True)
@@ -1731,7 +1749,7 @@ def main():
                 x["paper_only"]=True
                 add(refreshed_rows,x)
             rows=merge_live_core_refresh(rows,refreshed_rows)
-            live_meta={"attempted":True,"rows":len(live_predictions),"refreshed_rows":len(refreshed_rows),"replaced_stale_core_rows":len(refreshed_rows),"errors":live_errors}
+            live_meta={"attempted":True,"rows":len(live_predictions),"refreshed_rows":len(refreshed_rows),"replaced_stale_core_rows":len(refreshed_rows),"reason":"missing_tennis_tour_coverage" if missing_tennis_tours else ("stale_core_feed" if core_stale else "core_feed_empty"),"missing_tennis_tours":missing_tennis_tours,"errors":live_errors}
         except Exception as exc:
             live_meta={"attempted":True,"rows":0,"errors":[str(exc)]}
     else:
