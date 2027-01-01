@@ -92,6 +92,22 @@ def test_short_training_window_publishes_diagnostics_but_blocks_calibration():
     assert fitted["historical_probability_validation"]["unique_validation_games"] == 120
 
 
+def test_blocked_calibration_skips_bootstrap_and_forces_no_bet():
+    result = _value_decision(
+        forecast=220.0,
+        line=220.5,
+        over_odds=1.90,
+        under_odds=1.90,
+        residuals=[-3, -2, -1, 0, 1, 2, 3],
+        calibration_ok=False,
+    )
+    assert result["calibration_check"] == "FAIL"
+    assert result["decision"] == "NO BET"
+    assert result["decision_is_authorized_for_betting"] is False
+    assert result["bootstrap_95_lower_bound"]["method"] == "NOT RUN: calibration gate blocked"
+    assert result["bootstrap_95_lower_bound"]["over_probability_edge"] is None
+
+
 def test_probability_mass_and_integer_push():
     probabilities = _settlement_probabilities(
         200.0, 200.0, [-2, -1, 0, 0, 1, 2]
