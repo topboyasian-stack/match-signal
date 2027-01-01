@@ -131,7 +131,7 @@ concurrency:
   # the slower model + publication steps from ever updating the canonical board.
   # Promotion-child refreshes remain isolated from the normal schedule.
   # Queue generation 13 releases stale generation-12 locks. Normal board publishers remain serialized; the ordered promotion child gets a dedicated publisher slot so unrelated upstream completions cannot replace its pending run. The publish step rebases, retries, and skips stale candidates before pushing.
-  group: match-signal-unified-upcoming-v13-${{ github.event_name }}-${{ github.event_name == 'workflow_run' && github.event.workflow_run.name || github.event_name == 'workflow_dispatch' && inputs.promotion_child && 'promotion' || 'normal' }}
+  group: match-signal-unified-upcoming-v14-${{ github.event_name }}-${{ github.event_name == 'workflow_run' && github.event.workflow_run.name || github.event_name == 'workflow_dispatch' && inputs.promotion_child && 'promotion' || 'normal' }}
   cancel-in-progress: false
 
 jobs:
