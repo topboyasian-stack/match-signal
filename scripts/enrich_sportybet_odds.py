@@ -64,9 +64,14 @@ def fetch(sport, page=1):
             r=curl_requests.get('https://www.sportybet.com/api/ng/factsCenter/pcUpcomingEvents',params=params,headers=headers,timeout=30,impersonate='chrome')
             if r.status_code==200 and r.text.strip():
                 body=r.json()
-                if isinstance(body,dict) and not body.get('ok'):
+                # A 200 response with an empty or differently shaped body is not
+                # evidence that SportyBet has no fixtures. Only accept direct data
+                # when it contains usable market events; otherwise try the proxy.
+                if isinstance(body,dict) and body.get('ok') is not False and flatten(body):
                     return body
-            direct_error=f'HTTP {r.status_code}' if r is not None else 'no response'
+                direct_error='HTTP 200 but no usable fixtures in direct SportyBet payload'
+            else:
+                direct_error=f'HTTP {r.status_code}' if r is not None else 'no response'
         except Exception as exc:
             direct_error=str(exc)
     try:
@@ -75,6 +80,8 @@ def fetch(sport, page=1):
         body=r.json()
         if not isinstance(body,dict):raise RuntimeError('SportyBet proxy returned non-object JSON')
         if body.get('ok') is False:raise RuntimeError(body.get('error') or 'SportyBet proxy error')
+        if not flatten(body):
+            raise RuntimeError('SportyBet proxy returned no usable market fixtures')
         return body
     except Exception as proxy_error:
         raise RuntimeError(f'direct SportyBet={direct_error}; proxy={proxy_error}')
