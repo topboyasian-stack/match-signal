@@ -1,6 +1,12 @@
 name: Match Signal eFootball Upcoming Deployment Watchdog
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/efootball_upcoming_deployment_watchdog.py'
+      - 'scripts/test_efootball_upcoming_deployment_watchdog.py'
+      - '.github/workflows/efootball-upcoming-deployment-watchdog.yml'
   schedule:
     # Independent freshness heartbeat; does not replace the five-minute board builder.
     - cron: '7,17,27,37,47,57 * * * *'
