@@ -66,10 +66,10 @@ permissions:
   actions: write
   contents: read
 
-# Fresh v26 namespace releases stale v24 promotion queues after concurrent board publishing was isolated.
-# The ordered board -> Builder -> board -> Builder -> Pages handoff remains mandatory.
+# Fresh v27 namespace releases stale v26 promotion queues after post-build children were cancelled by competing promotions.
+# Each child board is tagged with its parent run ID; the ordered board -> Builder -> board -> Builder -> Pages handoff remains mandatory.
 concurrency:
-  group: builder-production-promotion-v26
+  group: builder-production-promotion-v27
   cancel-in-progress: false
 
 jobs:
@@ -95,7 +95,7 @@ jobs:
           dispatch_count=0
           dispatch_promotion_child_board() {
             local dispatch_url run_id
-            dispatch_url="$(gh workflow run unified-upcoming.yml --ref main -f promotion_child=true)"
+            dispatch_url="$(gh workflow run unified-upcoming.yml --ref main -f promotion_child=true -f promotion_id="$GITHUB_RUN_ID")"
             run_id="${dispatch_url##*/}"
             if ! [[ "$run_id" =~ ^[0-9]+$ ]]; then
               echo "Could not parse promotion-child Unified Upcoming run ID from: $dispatch_url" >&2
@@ -278,7 +278,7 @@ jobs:
           dispatch_validated_post_build_board() {
             local board_dispatch_url board_run_id candidate_sha merge_base
             for dispatch_attempt in $(seq 1 4); do
-              board_dispatch_url="$(gh workflow run unified-upcoming.yml --ref main -f promotion_child=true)"
+              board_dispatch_url="$(gh workflow run unified-upcoming.yml --ref main -f promotion_child=true -f promotion_id="$GITHUB_RUN_ID")"
               board_run_id="${board_dispatch_url##*/}"
               if ! [[ "$board_run_id" =~ ^[0-9]+$ ]]; then
                 echo "Could not parse post-build Unified Upcoming run ID from: $board_dispatch_url" >&2
@@ -306,11 +306,21 @@ jobs:
             board_status="$(get_workflow_run_field "$board_run_id" status)"
             if [ "$board_status" = "completed" ]; then
               board_conclusion="$(get_workflow_run_field "$board_run_id" conclusion)"
-              if [ "$board_conclusion" != "success" ]; then
-                echo "Post-build Unified Upcoming run $board_run_id failed: $board_conclusion" >&2
-                exit 1
+              if [ "$board_conclusion" = "success" ]; then
+                break
               fi
-              break
+              if [ "$board_conclusion" = "cancelled" ] || [ "$board_conclusion" = "skipped" ]; then
+                dispatch_count=$((dispatch_count + 1))
+                if [ "$dispatch_count" -gt 5 ]; then
+                  echo "Post-build Unified Upcoming child was superseded more than five times." >&2
+                  exit 1
+                fi
+                echo "Post-build Unified Upcoming run $board_run_id was superseded ($board_conclusion); dispatching a fresh child under this promotion ID."
+                board_run_id="$(dispatch_validated_post_build_board)"
+                continue
+              fi
+              echo "Post-build Unified Upcoming run $board_run_id failed: $board_conclusion" >&2
+              exit 1
             fi
             if [ "$attempt" -eq 180 ]; then
               echo "Timed out waiting for post-build Unified Upcoming run $board_run_id." >&2
