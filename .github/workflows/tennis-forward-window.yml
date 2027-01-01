@@ -13,6 +13,7 @@ on:
       - 'scripts/tennis_forward_window.py'
       - 'scripts/tennis_external_stats.py'
       - 'scripts/test_tennis_external_stats.py'
+      - 'scripts/test_tennis_forward_publication.py'
       - 'scripts/predict_today.py'
       - 'scripts/run_pipeline.py'
       - 'scripts/production_pipeline.py'
@@ -52,8 +53,9 @@ jobs:
 
       - name: Test external tennis statistics and no-pick contract
         run: |
-          python -m py_compile scripts/tennis_external_stats.py scripts/tennis_forward_window.py scripts/merge_generated_feed.py
+          python -m py_compile scripts/tennis_external_stats.py scripts/tennis_forward_window.py scripts/merge_generated_feed.py scripts/test_tennis_forward_publication.py
           python scripts/test_tennis_external_stats.py
+          python scripts/test_tennis_forward_publication.py
 
       - name: Generate and publish extended tennis coverage with retry
         shell: bash
