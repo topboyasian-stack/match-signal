@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T12:24:03.122902+00:00",
+  "generated_at": "2027-01-01T12:49:55.194524+00:00",
   "version": "1.0.0-shadow",
   "mode": "PAPER_RESEARCH_ONLY",
   "status": "SHADOW_RESEARCH_ONLY",
@@ -11,10 +11,10 @@
   "inputs": {
     "history_rows": 30000,
     "normalized_observations": 23999,
-    "builder_generated_at": "2027-01-01T12:23:47.999800+00:00",
-    "live_updated_at": "2027-01-01T11:56:34.497144+00:00",
+    "builder_generated_at": "2027-01-01T12:49:37.643781+00:00",
+    "live_updated_at": "2027-01-01T12:46:51.583578+00:00",
     "live_status": "LIVE",
-    "live_events": 120,
+    "live_events": 261,
     "desk_events": 184
   },
   "policy": {
@@ -1645,36 +1645,2740 @@
       }
     }
   ],
-  "current_anchor_count": 1,
+  "current_anchor_count": 40,
   "current_anchor_sources": [
-    "best_available_legs"
+    "best_available_legs",
+    "desk_directional_anchors"
   ],
   "current_anchors": [
     {
       "source": "best_available_legs",
       "product": "efootball_gt",
-      "competition": "GT Leagues",
-      "event_id": "sr:match:78339156",
-      "match": "Arsenal FC (Potter) vs Manchester City FC (Viper)",
+      "competition": "Bundesliga (Virtual eComp)",
+      "event_id": "sr:match:BAaLGH26vd4iRjKLyNp0qrQ",
+      "match": "B Dortmund (Virtual_12) vs Leipzig (Virtual_13)",
       "anchor_line": 1.5,
       "anchor_side": "over",
       "anchor_model_probability": 0.8562,
-      "anchor_current_odds": 1.71,
-      "start_time": "2027-01-01T12:30:00+00:00",
+      "anchor_current_odds": 1.33,
+      "start_time": "2027-01-01T12:52:00+00:00",
       "desk_model_probability": null,
-      "live_snapshot_at": "2027-01-01T11:56:34.497144+00:00",
+      "live_snapshot_at": "2027-01-01T12:46:51.583578+00:00",
+      "anchor_historical_evidence": {
+        "scope": "product_line",
+        "n": 964,
+        "wins": 726,
+        "hit_rate": 0.753112,
+        "avg_odds": 1.410467,
+        "roi": 0.059367
+      },
+      "safe_rungs": []
+    },
+    {
+      "source": "desk_directional_anchors",
+      "product": "vfootball",
+      "competition": "Virtual",
+      "event_id": "sr:match:200027010121900",
+      "match": "BOU vs HUL",
+      "anchor_line": 0.5,
+      "anchor_side": "over",
+      "anchor_model_probability": 0.8514,
+      "anchor_current_odds": 1.04,
+      "start_time": "2027-01-01T12:40:00+00:00",
+      "desk_model_probability": 0.8514,
+      "live_snapshot_at": "2027-01-01T12:46:51.583578+00:00",
       "anchor_historical_evidence": {
         "scope": "product_competition_line",
-        "n": 211,
-        "wins": 176,
-        "hit_rate": 0.834123,
-        "avg_odds": 1.406682,
-        "roi": 0.160427
+        "n": 1436,
+        "wins": 1335,
+        "hit_rate": 0.929666,
+        "avg_odds": 1.080341,
+        "roi": 0.002744
+      },
+      "safe_rungs": []
+    },
+    {
+      "source": "desk_directional_anchors",
+      "product": "vfootball",
+      "competition": "Virtual",
+      "event_id": "sr:match:200027010121900",
+      "match": "BOU vs HUL",
+      "anchor_line": 3.5,
+      "anchor_side": "under",
+      "anchor_model_probability": 0.8658,
+      "anchor_current_odds": 1.39,
+      "start_time": "2027-01-01T12:40:00+00:00",
+      "desk_model_probability": 0.8658,
+      "live_snapshot_at": "2027-01-01T12:46:51.583578+00:00",
+      "anchor_historical_evidence": {
+        "scope": "product_competition_line",
+        "n": 1466,
+        "wins": 1040,
+        "hit_rate": 0.709413,
+        "avg_odds": 1.350164,
+        "roi": -0.059659
+      },
+      "safe_rungs": [
+        {
+          "line": 4.5,
+          "side": "under",
+          "sportybet": {
+            "odds": 1.19,
+            "de_vig_probability": 0.8092948717948717,
+            "fair_odds": 1.0187044483669203,
+            "expected_roi": 0.1681503913207434,
+            "edge_vs_de_vig": 0.17234411250827408
+          },
+          "estimated_probability": 0.981639,
+          "historical_evidence": {
+            "scope": "product_competition_line",
+            "n": 1467,
+            "wins": 1268,
+            "hit_rate": 0.864349,
+            "avg_odds": 1.140511,
+            "roi": -0.022993
+          },
+          "estimation_method": "historical_safe_line_rate_plus_shrunk_anchor_gap",
+          "shadow_value_eligible": true
+        },
+        {
+          "line": 4.5,
+          "side": "under",
+          "sportybet": {
+            "odds": 1.0,
+            "de_vig_probability": null,
+            "fair_odds": 1.0187044483669203,
+            "expected_roi": null,
+            "edge_vs_de_vig": null
+          },
+          "estimated_probability": 0.981639,
+          "historical_evidence": {
+            "scope": "product_competition_line",
+            "n": 1467,
+            "wins": 1268,
+            "hit_rate": 0.864349,
+            "avg_odds": 1.140511,
+            "roi": -0.022993
+          },
+          "estimation_method": "historical_safe_line_rate_plus_shrunk_anchor_gap",
+          "shadow_value_eligible": false
+        },
+        {
+          "line": 4.5,
+          "side": "under",
+          "sportybet": {
+            "odds": 1.01,
+            "de_vig_probability": 0.9490927419354839,
+            "fair_odds": 1.0187044483669203,
+            "expected_roi": -0.008544625853822763,
+            "edge_vs_de_vig": 0.032546242367661904
+          },
+          "estimated_probability": 0.981639,
+          "historical_evidence": {
+            "scope": "product_competition_line",
+            "n": 1467,
+            "wins": 1268,
+            "hit_rate": 0.864349,
+            "avg_odds": 1.140511,
+            "roi": -0.022993
+          },
+          "estimation_method": "historical_safe_line_rate_plus_shrunk_anchor_gap",
+          "shadow_value_eligible": false
+        }
+      ]
+    },
+    {
+      "source": "desk_directional_anchors",
+      "product": "vfootball",
+      "competition": "Virtual",
+      "event_id": "sr:match:200027010121900",
+      "match": "BOU vs HUL",
+      "anchor_line": 4.5,
+      "anchor_side": "under",
+      "anchor_model_probability": 0.9449,
+      "anchor_current_odds": 1.15,
+      "start_time": "2027-01-01T12:40:00+00:00",
+      "desk_model_probability": 0.9449,
+      "live_snapshot_at": "2027-01-01T12:46:51.583578+00:00",
+      "anchor_historical_evidence": {
+        "scope": "product_competition_line",
+        "n": 1467,
+        "wins": 1268,
+        "hit_rate": 0.864349,
+        "avg_odds": 1.140511,
+        "roi": -0.022993
+      },
+      "safe_rungs": [
+        {
+          "line": 5.5,
+          "side": "under",
+          "sportybet": {
+            "odds": 1.05,
+            "de_vig_probability": 0.9125,
+            "fair_odds": 1.0005002501250624,
+            "expected_roi": 0.04947500000000016,
+            "edge_vs_de_vig": 0.08700000000000008
+          },
+          "estimated_probability": 0.9995,
+          "historical_evidence": {
+            "scope": "product_competition_line",
+            "n": 1434,
+            "wins": 1351,
+            "hit_rate": 0.94212,
+            "avg_odds": 1.054742,
+            "roi": -0.010579
+          },
+          "estimation_method": "historical_safe_line_rate_plus_shrunk_anchor_gap",
+          "shadow_value_eligible": true
+        },
+        {
+          "line": 6.5,
+          "side": "under",
+          "sportybet": {
+            "odds": 1.01,
+            "de_vig_probability": 0.9520190023752969,
+            "fair_odds": 1.0005002501250624,
+            "expected_roi": 0.009495000000000031,
+            "edge_vs_de_vig": 0.04748099762470315
+          },
+          "estimated_probability": 0.9995,
+          "historical_evidence": {
+            "scope": "product_competition_line",
+            "n": 993,
+            "wins": 968,
+            "hit_rate": 0.974824,
+            "avg_odds": 1.023484,
+            "roi": -0.004079
+          },
+          "estimation_method": "historical_safe_line_rate_plus_shrunk_anchor_gap",
+          "shadow_value_eligible": false
+        },
+        {
+          "line": 7.5,
+          "side": "under",
+          "sportybet": {
+            "odds": 1.0,
+            "de_vig_probability": null,
+            "fair_odds": 1.0005002501250624,
+            "expected_roi": null,
+            "edge_vs_de_vig": null
+          },
+          "estimated_probability": 0.9995,
+          "historical_evidence": {
+            "scope": "product_competition_line",
+            "n": 276,
+            "wins": 270,
+            "hit_rate": 0.978261,
+            "avg_odds": 1.021812,
+            "roi": -0.005109
+          },
+          "estimation_method": "historical_safe_line_rate_plus_shrunk_anchor_gap",
+          "shadow_value_eligible": false
+        }
+      ]
+    },
+    {
+      "source": "desk_directional_anchors",
+      "product": "vfootball",
+      "competition": "Virtual",
+      "event_id": "sr:match:200027010121900",
+      "match": "BOU vs HUL",
+      "anchor_line": 5.5,
+      "anchor_side": "under",
+      "anchor_model_probability": 0.9776,
+      "anchor_current_odds": 1.05,
+      "start_time": "2027-01-01T12:40:00+00:00",
+      "desk_model_probability": 0.9776,
+      "live_snapshot_at": "2027-01-01T12:46:51.583578+00:00",
+      "anchor_historical_evidence": {
+        "scope": "product_competition_line",
+        "n": 1434,
+        "wins": 1351,
+        "hit_rate": 0.94212,
+        "avg_odds": 1.054742,
+        "roi": -0.010579
+      },
+      "safe_rungs": [
+        {
+          "line": 6.5,
+          "side": "under",
+          "sportybet": {
+            "odds": 1.01,
+            "de_vig_probability": 0.9520190023752969,
+            "fair_odds": 1.0005002501250624,
+            "expected_roi": 0.009495000000000031,
+            "edge_vs_de_vig": 0.04748099762470315
+          },
+          "estimated_probability": 0.9995,
+          "historical_evidence": {
+            "scope": "product_competition_line",
+            "n": 993,
+            "wins": 968,
+            "hit_rate": 0.974824,
+            "avg_odds": 1.023484,
+            "roi": -0.004079
+          },
+          "estimation_method": "historical_safe_line_rate_plus_shrunk_anchor_gap",
+          "shadow_value_eligible": false
+        },
+        {
+          "line": 7.5,
+          "side": "under",
+          "sportybet": {
+            "odds": 1.0,
+            "de_vig_probability": null,
+            "fair_odds": 1.0005002501250624,
+            "expected_roi": null,
+            "edge_vs_de_vig": null
+          },
+          "estimated_probability": 0.9995,
+          "historical_evidence": {
+            "scope": "product_competition_line",
+            "n": 276,
+            "wins": 270,
+            "hit_rate": 0.978261,
+            "avg_odds": 1.021812,
+            "roi": -0.005109
+          },
+          "estimation_method": "historical_safe_line_rate_plus_shrunk_anchor_gap",
+          "shadow_value_eligible": false
+        },
+        {
+          "line": 8.5,
+          "side": "under",
+          "sportybet": {
+            "odds": 1.0,
+            "de_vig_probability": null,
+            "fair_odds": 1.0345433594869358,
+            "expected_roi": null,
+            "edge_vs_de_vig": null
+          },
+          "estimated_probability": 0.96661,
+          "historical_evidence": {
+            "scope": "product_competition_line",
+            "n": 50,
+            "wins": 47,
+            "hit_rate": 0.94,
+            "avg_odds": 1.0304,
+            "roi": -0.045
+          },
+          "estimation_method": "historical_safe_line_rate_plus_shrunk_anchor_gap",
+          "shadow_value_eligible": false
+        }
+      ]
+    },
+    {
+      "source": "desk_directional_anchors",
+      "product": "vfootball",
+      "competition": "Virtual",
+      "event_id": "sr:match:200027010121900",
+      "match": "BOU vs HUL",
+      "anchor_line": 6.5,
+      "anchor_side": "under",
+      "anchor_model_probability": 0.9971,
+      "anchor_current_odds": 1.01,
+      "start_time": "2027-01-01T12:40:00+00:00",
+      "desk_model_probability": 0.9971,
+      "live_snapshot_at": "2027-01-01T12:46:51.583578+00:00",
+      "anchor_historical_evidence": {
+        "scope": "product_competition_line",
+        "n": 993,
+        "wins": 968,
+        "hit_rate": 0.974824,
+        "avg_odds": 1.023484,
+        "roi": -0.004079
+      },
+      "safe_rungs": [
+        {
+          "line": 7.5,
+          "side": "under",
+          "sportybet": {
+            "odds": 1.0,
+            "de_vig_probability": null,
+            "fair_odds": 1.005057403837778,
+            "expected_roi": null,
+            "edge_vs_de_vig": null
+          },
+          "estimated_probability": 0.994968,
+          "historical_evidence": {
+            "scope": "product_competition_line",
+            "n": 276,
+            "wins": 270,
+            "hit_rate": 0.978261,
+            "avg_odds": 1.021812,
+            "roi": -0.005109
+          },
+          "estimation_method": "historical_safe_line_rate_plus_shrunk_anchor_gap",
+          "shadow_value_eligible": false
+        },
+        {
+          "line": 8.5,
+          "side": "under",
+          "sportybet": {
+            "odds": 1.0,
+            "de_vig_probability": null,
+            "fair_odds": 1.0452519076834146,
+            "expected_roi": null,
+            "edge_vs_de_vig": null
+          },
+          "estimated_probability": 0.956707,
+          "historical_evidence": {
+            "scope": "product_competition_line",
+            "n": 50,
+            "wins": 47,
+            "hit_rate": 0.94,
+            "avg_odds": 1.0304,
+            "roi": -0.045
+          },
+          "estimation_method": "historical_safe_line_rate_plus_shrunk_anchor_gap",
+          "shadow_value_eligible": false
+        },
+        {
+          "line": 9.5,
+          "side": "under",
+          "sportybet": {
+            "odds": 1.0,
+            "de_vig_probability": null,
+            "fair_odds": 1.1428571428571428,
+            "expected_roi": null,
+            "edge_vs_de_vig": null
+          },
+          "estimated_probability": 0.875,
+          "historical_evidence": {
+            "scope": "product_line",
+            "n": 8,
+            "wins": 7,
+            "hit_rate": 0.875,
+            "avg_odds": 1.02,
+            "roi": -0.115
+          },
+          "estimation_method": "historical_safe_line_rate",
+          "shadow_value_eligible": false
+        }
+      ]
+    },
+    {
+      "source": "desk_directional_anchors",
+      "product": "vfootball",
+      "competition": "Virtual",
+      "event_id": "sr:match:200027010121900",
+      "match": "BOU vs HUL",
+      "anchor_line": 7.5,
+      "anchor_side": "under",
+      "anchor_model_probability": 0.9974,
+      "anchor_current_odds": null,
+      "start_time": "2027-01-01T12:40:00+00:00",
+      "desk_model_probability": 0.9974,
+      "live_snapshot_at": "2027-01-01T12:46:51.583578+00:00",
+      "anchor_historical_evidence": {
+        "scope": "product_competition_line",
+        "n": 276,
+        "wins": 270,
+        "hit_rate": 0.978261,
+        "avg_odds": 1.021812,
+        "roi": -0.005109
+      },
+      "safe_rungs": [
+        {
+          "line": 8.5,
+          "side": "under",
+          "sportybet": {
+            "odds": 1.0,
+            "de_vig_probability": null,
+            "fair_odds": 1.0478288303268999,
+            "expected_roi": null,
+            "edge_vs_de_vig": null
+          },
+          "estimated_probability": 0.954354,
+          "historical_evidence": {
+            "scope": "product_competition_line",
+            "n": 50,
+            "wins": 47,
+            "hit_rate": 0.94,
+            "avg_odds": 1.0304,
+            "roi": -0.045
+          },
+          "estimation_method": "historical_safe_line_rate_plus_shrunk_anchor_gap",
+          "shadow_value_eligible": false
+        },
+        {
+          "line": 9.5,
+          "side": "under",
+          "sportybet": {
+            "odds": 1.0,
+            "de_vig_probability": null,
+            "fair_odds": 1.1428571428571428,
+            "expected_roi": null,
+            "edge_vs_de_vig": null
+          },
+          "estimated_probability": 0.875,
+          "historical_evidence": {
+            "scope": "product_line",
+            "n": 8,
+            "wins": 7,
+            "hit_rate": 0.875,
+            "avg_odds": 1.02,
+            "roi": -0.115
+          },
+          "estimation_method": "historical_safe_line_rate",
+          "shadow_value_eligible": false
+        }
+      ]
+    },
+    {
+      "source": "desk_directional_anchors",
+      "product": "vfootball",
+      "competition": "Virtual",
+      "event_id": "sr:match:200027010121900",
+      "match": "BOU vs HUL",
+      "anchor_line": 8.5,
+      "anchor_side": "under",
+      "anchor_model_probability": 0.9966,
+      "anchor_current_odds": null,
+      "start_time": "2027-01-01T12:40:00+00:00",
+      "desk_model_probability": 0.9966,
+      "live_snapshot_at": "2027-01-01T12:46:51.583578+00:00",
+      "anchor_historical_evidence": {
+        "scope": "product_competition_line",
+        "n": 50,
+        "wins": 47,
+        "hit_rate": 0.94,
+        "avg_odds": 1.0304,
+        "roi": -0.045
+      },
+      "safe_rungs": [
+        {
+          "line": 9.5,
+          "side": "under",
+          "sportybet": {
+            "odds": 1.0,
+            "de_vig_probability": null,
+            "fair_odds": 1.1428571428571428,
+            "expected_roi": null,
+            "edge_vs_de_vig": null
+          },
+          "estimated_probability": 0.875,
+          "historical_evidence": {
+            "scope": "product_line",
+            "n": 8,
+            "wins": 7,
+            "hit_rate": 0.875,
+            "avg_odds": 1.02,
+            "roi": -0.115
+          },
+          "estimation_method": "historical_safe_line_rate",
+          "shadow_value_eligible": false
+        }
+      ]
+    },
+    {
+      "source": "desk_directional_anchors",
+      "product": "vfootball",
+      "competition": "Virtual",
+      "event_id": "sr:match:200027010121900",
+      "match": "BOU vs HUL",
+      "anchor_line": 9.5,
+      "anchor_side": "under",
+      "anchor_model_probability": 0.9984,
+      "anchor_current_odds": null,
+      "start_time": "2027-01-01T12:40:00+00:00",
+      "desk_model_probability": 0.9984,
+      "live_snapshot_at": "2027-01-01T12:46:51.583578+00:00",
+      "anchor_historical_evidence": {
+        "scope": "product_line",
+        "n": 8,
+        "wins": 7,
+        "hit_rate": 0.875,
+        "avg_odds": 1.02,
+        "roi": -0.115
+      },
+      "safe_rungs": []
+    },
+    {
+      "source": "desk_directional_anchors",
+      "product": "vfootball",
+      "competition": "Virtual",
+      "event_id": "sr:match:200027010121901",
+      "match": "CHE vs LIV",
+      "anchor_line": 0.5,
+      "anchor_side": "over",
+      "anchor_model_probability": 0.9008,
+      "anchor_current_odds": 1.02,
+      "start_time": "2027-01-01T12:40:00+00:00",
+      "desk_model_probability": 0.9008,
+      "live_snapshot_at": "2027-01-01T12:46:51.583578+00:00",
+      "anchor_historical_evidence": {
+        "scope": "product_competition_line",
+        "n": 1436,
+        "wins": 1335,
+        "hit_rate": 0.929666,
+        "avg_odds": 1.080341,
+        "roi": 0.002744
+      },
+      "safe_rungs": []
+    },
+    {
+      "source": "desk_directional_anchors",
+      "product": "vfootball",
+      "competition": "Virtual",
+      "event_id": "sr:match:200027010121901",
+      "match": "CHE vs LIV",
+      "anchor_line": 3.5,
+      "anchor_side": "under",
+      "anchor_model_probability": 0.8003,
+      "anchor_current_odds": 1.68,
+      "start_time": "2027-01-01T12:40:00+00:00",
+      "desk_model_probability": 0.8003,
+      "live_snapshot_at": "2027-01-01T12:46:51.583578+00:00",
+      "anchor_historical_evidence": {
+        "scope": "product_competition_line",
+        "n": 1466,
+        "wins": 1040,
+        "hit_rate": 0.709413,
+        "avg_odds": 1.350164,
+        "roi": -0.059659
+      },
+      "safe_rungs": [
+        {
+          "line": 4.5,
+          "side": "under",
+          "sportybet": {
+            "odds": 1.23,
+            "de_vig_probability": 0.7830687830687831,
+            "fair_odds": 1.0723699771079418,
+            "expected_roi": 0.14699220069286922,
+            "edge_vs_de_vig": 0.14944520123436267
+          },
+          "estimated_probability": 0.932514,
+          "historical_evidence": {
+            "scope": "product_competition_line",
+            "n": 1467,
+            "wins": 1268,
+            "hit_rate": 0.864349,
+            "avg_odds": 1.140511,
+            "roi": -0.022993
+          },
+          "estimation_method": "historical_safe_line_rate_plus_shrunk_anchor_gap",
+          "shadow_value_eligible": true
+        },
+        {
+          "line": 4.5,
+          "side": "under",
+          "sportybet": {
+            "odds": 1.02,
+            "de_vig_probability": 0.9445652173913043,
+            "fair_odds": 1.0723699771079418,
+            "expected_roi": -0.048835736010791275,
+            "edge_vs_de_vig": -0.012051233088158475
+          },
+          "estimated_probability": 0.932514,
+          "historical_evidence": {
+            "scope": "product_competition_line",
+            "n": 1467,
+            "wins": 1268,
+            "hit_rate": 0.864349,
+            "avg_odds": 1.140511,
+            "roi": -0.022993
+          },
+          "estimation_method": "historical_safe_line_rate_plus_shrunk_anchor_gap",
+          "shadow_value_eligible": false
+        },
+        {
+          "line": 4.5,
+          "side": "under",
+          "sportybet": {
+            "odds": 1.03,
+            "de_vig_probability": 0.9363804817788759,
+            "fair_odds": 1.0723699771079418,
+            "expected_roi": -0.03951059616775976,
+            "edge_vs_de_vig": -0.0038664974757300907
+          },
+          "estimated_probability": 0.932514,
+          "historical_evidence": {
+            "scope": "product_competition_line",
+            "n": 1467,
+            "wins": 1268,
+            "hit_rate": 0.864349,
+            "avg_odds": 1.140511,
+            "roi": -0.022993
+          },
+          "estimation_method": "historical_safe_line_rate_plus_shrunk_anchor_gap",
+          "shadow_value_eligible": false
+        }
+      ]
+    },
+    {
+      "source": "desk_directional_anchors",
+      "product": "vfootball",
+      "competition": "Virtual",
+      "event_id": "sr:match:200027010121901",
+      "match": "CHE vs LIV",
+      "anchor_line": 4.5,
+      "anchor_side": "under",
+      "anchor_model_probability": 0.9119,
+      "anchor_current_odds": 1.28,
+      "start_time": "2027-01-01T12:40:00+00:00",
+      "desk_model_probability": 0.9119,
+      "live_snapshot_at": "2027-01-01T12:46:51.583578+00:00",
+      "anchor_historical_evidence": {
+        "scope": "product_competition_line",
+        "n": 1467,
+        "wins": 1268,
+        "hit_rate": 0.864349,
+        "avg_odds": 1.140511,
+        "roi": -0.022993
+      },
+      "safe_rungs": [
+        {
+          "line": 5.5,
+          "side": "under",
+          "sportybet": {
+            "odds": 1.07,
+            "de_vig_probability": 0.8985781990521328,
+            "fair_odds": 1.0227216164157895,
+            "expected_roi": 0.04622800850724307,
+            "edge_vs_de_vig": 0.07920498646865515
+          },
+          "estimated_probability": 0.977783,
+          "historical_evidence": {
+            "scope": "product_competition_line",
+            "n": 1434,
+            "wins": 1351,
+            "hit_rate": 0.94212,
+            "avg_odds": 1.054742,
+            "roi": -0.010579
+          },
+          "estimation_method": "historical_safe_line_rate_plus_shrunk_anchor_gap",
+          "shadow_value_eligible": true
+        },
+        {
+          "line": 6.5,
+          "side": "under",
+          "sportybet": {
+            "odds": 1.01,
+            "de_vig_probability": 0.9476954945624029,
+            "fair_odds": 1.0005002501250624,
+            "expected_roi": 0.009495000000000031,
+            "edge_vs_de_vig": 0.05180450543759718
+          },
+          "estimated_probability": 0.9995,
+          "historical_evidence": {
+            "scope": "product_competition_line",
+            "n": 993,
+            "wins": 968,
+            "hit_rate": 0.974824,
+            "avg_odds": 1.023484,
+            "roi": -0.004079
+          },
+          "estimation_method": "historical_safe_line_rate_plus_shrunk_anchor_gap",
+          "shadow_value_eligible": false
+        },
+        {
+          "line": 7.5,
+          "side": "under",
+          "sportybet": {
+            "odds": 1.01,
+            "de_vig_probability": 0.9558373414954089,
+            "fair_odds": 1.0005002501250624,
+            "expected_roi": 0.009495000000000031,
+            "edge_vs_de_vig": 0.04366265850459117
+          },
+          "estimated_probability": 0.9995,
+          "historical_evidence": {
+            "scope": "product_competition_line",
+            "n": 276,
+            "wins": 270,
+            "hit_rate": 0.978261,
+            "avg_odds": 1.021812,
+            "roi": -0.005109
+          },
+          "estimation_method": "historical_safe_line_rate_plus_shrunk_anchor_gap",
+          "shadow_value_eligible": false
+        }
+      ]
+    },
+    {
+      "source": "desk_directional_anchors",
+      "product": "vfootball",
+      "competition": "Virtual",
+      "event_id": "sr:match:200027010121901",
+      "match": "CHE vs LIV",
+      "anchor_line": 5.5,
+      "anchor_side": "under",
+      "anchor_model_probability": 0.9653,
+      "anchor_current_odds": 1.11,
+      "start_time": "2027-01-01T12:40:00+00:00",
+      "desk_model_probability": 0.9653,
+      "live_snapshot_at": "2027-01-01T12:46:51.583578+00:00",
+      "anchor_historical_evidence": {
+        "scope": "product_competition_line",
+        "n": 1434,
+        "wins": 1351,
+        "hit_rate": 0.94212,
+        "avg_odds": 1.054742,
+        "roi": -0.010579
+      },
+      "safe_rungs": [
+        {
+          "line": 6.5,
+          "side": "under",
+          "sportybet": {
+            "odds": 1.01,
+            "de_vig_probability": 0.9476954945624029,
+            "fair_odds": 1.0078523711239116,
+            "expected_roi": 0.00213089628761165,
+            "edge_vs_de_vig": 0.04451331364315314
+          },
+          "estimated_probability": 0.992209,
+          "historical_evidence": {
+            "scope": "product_competition_line",
+            "n": 993,
+            "wins": 968,
+            "hit_rate": 0.974824,
+            "avg_odds": 1.023484,
+            "roi": -0.004079
+          },
+          "estimation_method": "historical_safe_line_rate_plus_shrunk_anchor_gap",
+          "shadow_value_eligible": false
+        },
+        {
+          "line": 7.5,
+          "side": "under",
+          "sportybet": {
+            "odds": 1.01,
+            "de_vig_probability": 0.9558373414954089,
+            "fair_odds": 1.004373129587434,
+            "expected_roi": 0.005602370520283895,
+            "edge_vs_de_vig": 0.03980856991081272
+          },
+          "estimated_probability": 0.995646,
+          "historical_evidence": {
+            "scope": "product_competition_line",
+            "n": 276,
+            "wins": 270,
+            "hit_rate": 0.978261,
+            "avg_odds": 1.021812,
+            "roi": -0.005109
+          },
+          "estimation_method": "historical_safe_line_rate_plus_shrunk_anchor_gap",
+          "shadow_value_eligible": false
+        },
+        {
+          "line": 8.5,
+          "side": "under",
+          "sportybet": {
+            "odds": 1.0,
+            "de_vig_probability": null,
+            "fair_odds": 1.044511827839977,
+            "expected_roi": null,
+            "edge_vs_de_vig": null
+          },
+          "estimated_probability": 0.957385,
+          "historical_evidence": {
+            "scope": "product_competition_line",
+            "n": 50,
+            "wins": 47,
+            "hit_rate": 0.94,
+            "avg_odds": 1.0304,
+            "roi": -0.045
+          },
+          "estimation_method": "historical_safe_line_rate_plus_shrunk_anchor_gap",
+          "shadow_value_eligible": false
+        }
+      ]
+    },
+    {
+      "source": "desk_directional_anchors",
+      "product": "vfootball",
+      "competition": "Virtual",
+      "event_id": "sr:match:200027010121901",
+      "match": "CHE vs LIV",
+      "anchor_line": 6.5,
+      "anchor_side": "under",
+      "anchor_model_probability": 0.9927,
+      "anchor_current_odds": 1.03,
+      "start_time": "2027-01-01T12:40:00+00:00",
+      "desk_model_probability": 0.9927,
+      "live_snapshot_at": "2027-01-01T12:46:51.583578+00:00",
+      "anchor_historical_evidence": {
+        "scope": "product_competition_line",
+        "n": 993,
+        "wins": 968,
+        "hit_rate": 0.974824,
+        "avg_odds": 1.023484,
+        "roi": -0.004079
+      },
+      "safe_rungs": [
+        {
+          "line": 7.5,
+          "side": "under",
+          "sportybet": {
+            "odds": 1.01,
+            "de_vig_probability": 0.9558373414954089,
+            "fair_odds": 1.0084019599622631,
+            "expected_roi": 0.0015847252397216405,
+            "edge_vs_de_vig": 0.035830703296394706
+          },
+          "estimated_probability": 0.991668,
+          "historical_evidence": {
+            "scope": "product_competition_line",
+            "n": 276,
+            "wins": 270,
+            "hit_rate": 0.978261,
+            "avg_odds": 1.021812,
+            "roi": -0.005109
+          },
+          "estimation_method": "historical_safe_line_rate_plus_shrunk_anchor_gap",
+          "shadow_value_eligible": false
+        },
+        {
+          "line": 8.5,
+          "side": "under",
+          "sportybet": {
+            "odds": 1.0,
+            "de_vig_probability": null,
+            "fair_odds": 1.0488698071339149,
+            "expected_roi": null,
+            "edge_vs_de_vig": null
+          },
+          "estimated_probability": 0.953407,
+          "historical_evidence": {
+            "scope": "product_competition_line",
+            "n": 50,
+            "wins": 47,
+            "hit_rate": 0.94,
+            "avg_odds": 1.0304,
+            "roi": -0.045
+          },
+          "estimation_method": "historical_safe_line_rate_plus_shrunk_anchor_gap",
+          "shadow_value_eligible": false
+        },
+        {
+          "line": 9.5,
+          "side": "under",
+          "sportybet": {
+            "odds": 1.0,
+            "de_vig_probability": null,
+            "fair_odds": 1.1428571428571428,
+            "expected_roi": null,
+            "edge_vs_de_vig": null
+          },
+          "estimated_probability": 0.875,
+          "historical_evidence": {
+            "scope": "product_line",
+            "n": 8,
+            "wins": 7,
+            "hit_rate": 0.875,
+            "avg_odds": 1.02,
+            "roi": -0.115
+          },
+          "estimation_method": "historical_safe_line_rate",
+          "shadow_value_eligible": false
+        }
+      ]
+    },
+    {
+      "source": "desk_directional_anchors",
+      "product": "vfootball",
+      "competition": "Virtual",
+      "event_id": "sr:match:200027010121901",
+      "match": "CHE vs LIV",
+      "anchor_line": 7.5,
+      "anchor_side": "under",
+      "anchor_model_probability": 0.9952,
+      "anchor_current_odds": 1.01,
+      "start_time": "2027-01-01T12:40:00+00:00",
+      "desk_model_probability": 0.9952,
+      "live_snapshot_at": "2027-01-01T12:46:51.583578+00:00",
+      "anchor_historical_evidence": {
+        "scope": "product_competition_line",
+        "n": 276,
+        "wins": 270,
+        "hit_rate": 0.978261,
+        "avg_odds": 1.021812,
+        "roi": -0.005109
+      },
+      "safe_rungs": [
+        {
+          "line": 8.5,
+          "side": "under",
+          "sportybet": {
+            "odds": 1.0,
+            "de_vig_probability": null,
+            "fair_odds": 1.0496435775504058,
+            "expected_roi": null,
+            "edge_vs_de_vig": null
+          },
+          "estimated_probability": 0.952704,
+          "historical_evidence": {
+            "scope": "product_competition_line",
+            "n": 50,
+            "wins": 47,
+            "hit_rate": 0.94,
+            "avg_odds": 1.0304,
+            "roi": -0.045
+          },
+          "estimation_method": "historical_safe_line_rate_plus_shrunk_anchor_gap",
+          "shadow_value_eligible": false
+        },
+        {
+          "line": 9.5,
+          "side": "under",
+          "sportybet": {
+            "odds": 1.0,
+            "de_vig_probability": null,
+            "fair_odds": 1.1428571428571428,
+            "expected_roi": null,
+            "edge_vs_de_vig": null
+          },
+          "estimated_probability": 0.875,
+          "historical_evidence": {
+            "scope": "product_line",
+            "n": 8,
+            "wins": 7,
+            "hit_rate": 0.875,
+            "avg_odds": 1.02,
+            "roi": -0.115
+          },
+          "estimation_method": "historical_safe_line_rate",
+          "shadow_value_eligible": false
+        }
+      ]
+    },
+    {
+      "source": "desk_directional_anchors",
+      "product": "vfootball",
+      "competition": "Virtual",
+      "event_id": "sr:match:200027010121901",
+      "match": "CHE vs LIV",
+      "anchor_line": 8.5,
+      "anchor_side": "under",
+      "anchor_model_probability": 0.9966,
+      "anchor_current_odds": null,
+      "start_time": "2027-01-01T12:40:00+00:00",
+      "desk_model_probability": 0.9966,
+      "live_snapshot_at": "2027-01-01T12:46:51.583578+00:00",
+      "anchor_historical_evidence": {
+        "scope": "product_competition_line",
+        "n": 50,
+        "wins": 47,
+        "hit_rate": 0.94,
+        "avg_odds": 1.0304,
+        "roi": -0.045
+      },
+      "safe_rungs": [
+        {
+          "line": 9.5,
+          "side": "under",
+          "sportybet": {
+            "odds": 1.0,
+            "de_vig_probability": null,
+            "fair_odds": 1.1428571428571428,
+            "expected_roi": null,
+            "edge_vs_de_vig": null
+          },
+          "estimated_probability": 0.875,
+          "historical_evidence": {
+            "scope": "product_line",
+            "n": 8,
+            "wins": 7,
+            "hit_rate": 0.875,
+            "avg_odds": 1.02,
+            "roi": -0.115
+          },
+          "estimation_method": "historical_safe_line_rate",
+          "shadow_value_eligible": false
+        }
+      ]
+    },
+    {
+      "source": "desk_directional_anchors",
+      "product": "vfootball",
+      "competition": "Virtual",
+      "event_id": "sr:match:200027010121901",
+      "match": "CHE vs LIV",
+      "anchor_line": 9.5,
+      "anchor_side": "under",
+      "anchor_model_probability": 0.9984,
+      "anchor_current_odds": null,
+      "start_time": "2027-01-01T12:40:00+00:00",
+      "desk_model_probability": 0.9984,
+      "live_snapshot_at": "2027-01-01T12:46:51.583578+00:00",
+      "anchor_historical_evidence": {
+        "scope": "product_line",
+        "n": 8,
+        "wins": 7,
+        "hit_rate": 0.875,
+        "avg_odds": 1.02,
+        "roi": -0.115
+      },
+      "safe_rungs": []
+    },
+    {
+      "source": "desk_directional_anchors",
+      "product": "vfootball",
+      "competition": "Virtual",
+      "event_id": "sr:match:200027010121903",
+      "match": "MCI vs ARS",
+      "anchor_line": 0.5,
+      "anchor_side": "over",
+      "anchor_model_probability": 0.8612,
+      "anchor_current_odds": 1.04,
+      "start_time": "2027-01-01T12:40:00+00:00",
+      "desk_model_probability": 0.8612,
+      "live_snapshot_at": "2027-01-01T12:46:51.583578+00:00",
+      "anchor_historical_evidence": {
+        "scope": "product_competition_line",
+        "n": 1436,
+        "wins": 1335,
+        "hit_rate": 0.929666,
+        "avg_odds": 1.080341,
+        "roi": 0.002744
+      },
+      "safe_rungs": []
+    },
+    {
+      "source": "desk_directional_anchors",
+      "product": "vfootball",
+      "competition": "Virtual",
+      "event_id": "sr:match:200027010121903",
+      "match": "MCI vs ARS",
+      "anchor_line": 3.5,
+      "anchor_side": "under",
+      "anchor_model_probability": 0.8566,
+      "anchor_current_odds": 1.42,
+      "start_time": "2027-01-01T12:40:00+00:00",
+      "desk_model_probability": 0.8566,
+      "live_snapshot_at": "2027-01-01T12:46:51.583578+00:00",
+      "anchor_historical_evidence": {
+        "scope": "product_competition_line",
+        "n": 1466,
+        "wins": 1040,
+        "hit_rate": 0.709413,
+        "avg_odds": 1.350164,
+        "roi": -0.059659
+      },
+      "safe_rungs": [
+        {
+          "line": 4.5,
+          "side": "under",
+          "sportybet": {
+            "odds": 1.05,
+            "de_vig_probability": 0.9127906976744187,
+            "fair_odds": 1.0259156718912947,
+            "expected_roi": 0.023475933518303016,
+            "edge_vs_de_vig": 0.06194828662872709
+          },
+          "estimated_probability": 0.974739,
+          "historical_evidence": {
+            "scope": "product_competition_line",
+            "n": 1467,
+            "wins": 1268,
+            "hit_rate": 0.864349,
+            "avg_odds": 1.140511,
+            "roi": -0.022993
+          },
+          "estimation_method": "historical_safe_line_rate_plus_shrunk_anchor_gap",
+          "shadow_value_eligible": true
+        },
+        {
+          "line": 4.5,
+          "side": "under",
+          "sportybet": {
+            "odds": 1.0,
+            "de_vig_probability": null,
+            "fair_odds": 1.0259156718912947,
+            "expected_roi": null,
+            "edge_vs_de_vig": null
+          },
+          "estimated_probability": 0.974739,
+          "historical_evidence": {
+            "scope": "product_competition_line",
+            "n": 1467,
+            "wins": 1268,
+            "hit_rate": 0.864349,
+            "avg_odds": 1.140511,
+            "roi": -0.022993
+          },
+          "estimation_method": "historical_safe_line_rate_plus_shrunk_anchor_gap",
+          "shadow_value_eligible": false
+        },
+        {
+          "line": 4.5,
+          "side": "under",
+          "sportybet": {
+            "odds": 1.0,
+            "de_vig_probability": null,
+            "fair_odds": 1.0259156718912947,
+            "expected_roi": null,
+            "edge_vs_de_vig": null
+          },
+          "estimated_probability": 0.974739,
+          "historical_evidence": {
+            "scope": "product_competition_line",
+            "n": 1467,
+            "wins": 1268,
+            "hit_rate": 0.864349,
+            "avg_odds": 1.140511,
+            "roi": -0.022993
+          },
+          "estimation_method": "historical_safe_line_rate_plus_shrunk_anchor_gap",
+          "shadow_value_eligible": false
+        }
+      ]
+    },
+    {
+      "source": "desk_directional_anchors",
+      "product": "vfootball",
+      "competition": "Virtual",
+      "event_id": "sr:match:200027010121903",
+      "match": "MCI vs ARS",
+      "anchor_line": 4.5,
+      "anchor_side": "under",
+      "anchor_model_probability": 0.9419,
+      "anchor_current_odds": 1.16,
+      "start_time": "2027-01-01T12:40:00+00:00",
+      "desk_model_probability": 0.9419,
+      "live_snapshot_at": "2027-01-01T12:46:51.583578+00:00",
+      "anchor_historical_evidence": {
+        "scope": "product_competition_line",
+        "n": 1467,
+        "wins": 1268,
+        "hit_rate": 0.864349,
+        "avg_odds": 1.140511,
+        "roi": -0.022993
+      },
+      "safe_rungs": [
+        {
+          "line": 5.5,
+          "side": "under",
+          "sportybet": {
+            "odds": 1.01,
+            "de_vig_probability": 0.9521327014218008,
+            "fair_odds": 1.0005002501250624,
+            "expected_roi": 0.009495000000000031,
+            "edge_vs_de_vig": 0.04736729857819921
+          },
+          "estimated_probability": 0.9995,
+          "historical_evidence": {
+            "scope": "product_competition_line",
+            "n": 1434,
+            "wins": 1351,
+            "hit_rate": 0.94212,
+            "avg_odds": 1.054742,
+            "roi": -0.010579
+          },
+          "estimation_method": "historical_safe_line_rate_plus_shrunk_anchor_gap",
+          "shadow_value_eligible": false
+        },
+        {
+          "line": 6.5,
+          "side": "under",
+          "sportybet": {
+            "odds": 1.01,
+            "de_vig_probability": 0.9563714902807774,
+            "fair_odds": 1.0005002501250624,
+            "expected_roi": 0.009495000000000031,
+            "edge_vs_de_vig": 0.04312850971922266
+          },
+          "estimated_probability": 0.9995,
+          "historical_evidence": {
+            "scope": "product_competition_line",
+            "n": 993,
+            "wins": 968,
+            "hit_rate": 0.974824,
+            "avg_odds": 1.023484,
+            "roi": -0.004079
+          },
+          "estimation_method": "historical_safe_line_rate_plus_shrunk_anchor_gap",
+          "shadow_value_eligible": false
+        },
+        {
+          "line": 7.5,
+          "side": "under",
+          "sportybet": {
+            "odds": 1.0,
+            "de_vig_probability": null,
+            "fair_odds": 1.0005002501250624,
+            "expected_roi": null,
+            "edge_vs_de_vig": null
+          },
+          "estimated_probability": 0.9995,
+          "historical_evidence": {
+            "scope": "product_competition_line",
+            "n": 276,
+            "wins": 270,
+            "hit_rate": 0.978261,
+            "avg_odds": 1.021812,
+            "roi": -0.005109
+          },
+          "estimation_method": "historical_safe_line_rate_plus_shrunk_anchor_gap",
+          "shadow_value_eligible": false
+        }
+      ]
+    },
+    {
+      "source": "desk_directional_anchors",
+      "product": "vfootball",
+      "competition": "Virtual",
+      "event_id": "sr:match:200027010121903",
+      "match": "MCI vs ARS",
+      "anchor_line": 5.5,
+      "anchor_side": "under",
+      "anchor_model_probability": 0.9762,
+      "anchor_current_odds": 1.05,
+      "start_time": "2027-01-01T12:40:00+00:00",
+      "desk_model_probability": 0.9762,
+      "live_snapshot_at": "2027-01-01T12:46:51.583578+00:00",
+      "anchor_historical_evidence": {
+        "scope": "product_competition_line",
+        "n": 1434,
+        "wins": 1351,
+        "hit_rate": 0.94212,
+        "avg_odds": 1.054742,
+        "roi": -0.010579
+      },
+      "safe_rungs": [
+        {
+          "line": 6.5,
+          "side": "under",
+          "sportybet": {
+            "odds": 1.01,
+            "de_vig_probability": 0.9563714902807774,
+            "fair_odds": 1.0005002501250624,
+            "expected_roi": 0.009495000000000031,
+            "edge_vs_de_vig": 0.04312850971922266
+          },
+          "estimated_probability": 0.9995,
+          "historical_evidence": {
+            "scope": "product_competition_line",
+            "n": 993,
+            "wins": 968,
+            "hit_rate": 0.974824,
+            "avg_odds": 1.023484,
+            "roi": -0.004079
+          },
+          "estimation_method": "historical_safe_line_rate_plus_shrunk_anchor_gap",
+          "shadow_value_eligible": false
+        },
+        {
+          "line": 7.5,
+          "side": "under",
+          "sportybet": {
+            "odds": 1.0,
+            "de_vig_probability": null,
+            "fair_odds": 1.0005002501250624,
+            "expected_roi": null,
+            "edge_vs_de_vig": null
+          },
+          "estimated_probability": 0.9995,
+          "historical_evidence": {
+            "scope": "product_competition_line",
+            "n": 276,
+            "wins": 270,
+            "hit_rate": 0.978261,
+            "avg_odds": 1.021812,
+            "roi": -0.005109
+          },
+          "estimation_method": "historical_safe_line_rate_plus_shrunk_anchor_gap",
+          "shadow_value_eligible": false
+        },
+        {
+          "line": 8.5,
+          "side": "under",
+          "sportybet": {
+            "odds": 1.0,
+            "de_vig_probability": null,
+            "fair_odds": 1.0356683755194864,
+            "expected_roi": null,
+            "edge_vs_de_vig": null
+          },
+          "estimated_probability": 0.96556,
+          "historical_evidence": {
+            "scope": "product_competition_line",
+            "n": 50,
+            "wins": 47,
+            "hit_rate": 0.94,
+            "avg_odds": 1.0304,
+            "roi": -0.045
+          },
+          "estimation_method": "historical_safe_line_rate_plus_shrunk_anchor_gap",
+          "shadow_value_eligible": false
+        }
+      ]
+    },
+    {
+      "source": "desk_directional_anchors",
+      "product": "vfootball",
+      "competition": "Virtual",
+      "event_id": "sr:match:200027010121903",
+      "match": "MCI vs ARS",
+      "anchor_line": 6.5,
+      "anchor_side": "under",
+      "anchor_model_probability": 0.9967,
+      "anchor_current_odds": 1.01,
+      "start_time": "2027-01-01T12:40:00+00:00",
+      "desk_model_probability": 0.9967,
+      "live_snapshot_at": "2027-01-01T12:46:51.583578+00:00",
+      "anchor_historical_evidence": {
+        "scope": "product_competition_line",
+        "n": 993,
+        "wins": 968,
+        "hit_rate": 0.974824,
+        "avg_odds": 1.023484,
+        "roi": -0.004079
+      },
+      "safe_rungs": [
+        {
+          "line": 7.5,
+          "side": "under",
+          "sportybet": {
+            "odds": 1.0,
+            "de_vig_probability": null,
+            "fair_odds": 1.005360537353256,
+            "expected_roi": null,
+            "edge_vs_de_vig": null
+          },
+          "estimated_probability": 0.994668,
+          "historical_evidence": {
+            "scope": "product_competition_line",
+            "n": 276,
+            "wins": 270,
+            "hit_rate": 0.978261,
+            "avg_odds": 1.021812,
+            "roi": -0.005109
+          },
+          "estimation_method": "historical_safe_line_rate_plus_shrunk_anchor_gap",
+          "shadow_value_eligible": false
+        },
+        {
+          "line": 8.5,
+          "side": "under",
+          "sportybet": {
+            "odds": 1.0,
+            "de_vig_probability": null,
+            "fair_odds": 1.0455797759600518,
+            "expected_roi": null,
+            "edge_vs_de_vig": null
+          },
+          "estimated_probability": 0.956407,
+          "historical_evidence": {
+            "scope": "product_competition_line",
+            "n": 50,
+            "wins": 47,
+            "hit_rate": 0.94,
+            "avg_odds": 1.0304,
+            "roi": -0.045
+          },
+          "estimation_method": "historical_safe_line_rate_plus_shrunk_anchor_gap",
+          "shadow_value_eligible": false
+        },
+        {
+          "line": 9.5,
+          "side": "under",
+          "sportybet": {
+            "odds": 1.0,
+            "de_vig_probability": null,
+            "fair_odds": 1.1428571428571428,
+            "expected_roi": null,
+            "edge_vs_de_vig": null
+          },
+          "estimated_probability": 0.875,
+          "historical_evidence": {
+            "scope": "product_line",
+            "n": 8,
+            "wins": 7,
+            "hit_rate": 0.875,
+            "avg_odds": 1.02,
+            "roi": -0.115
+          },
+          "estimation_method": "historical_safe_line_rate",
+          "shadow_value_eligible": false
+        }
+      ]
+    },
+    {
+      "source": "desk_directional_anchors",
+      "product": "vfootball",
+      "competition": "Virtual",
+      "event_id": "sr:match:200027010121903",
+      "match": "MCI vs ARS",
+      "anchor_line": 7.5,
+      "anchor_side": "under",
+      "anchor_model_probability": 0.9974,
+      "anchor_current_odds": null,
+      "start_time": "2027-01-01T12:40:00+00:00",
+      "desk_model_probability": 0.9974,
+      "live_snapshot_at": "2027-01-01T12:46:51.583578+00:00",
+      "anchor_historical_evidence": {
+        "scope": "product_competition_line",
+        "n": 276,
+        "wins": 270,
+        "hit_rate": 0.978261,
+        "avg_odds": 1.021812,
+        "roi": -0.005109
+      },
+      "safe_rungs": [
+        {
+          "line": 8.5,
+          "side": "under",
+          "sportybet": {
+            "odds": 1.0,
+            "de_vig_probability": null,
+            "fair_odds": 1.0478288303268999,
+            "expected_roi": null,
+            "edge_vs_de_vig": null
+          },
+          "estimated_probability": 0.954354,
+          "historical_evidence": {
+            "scope": "product_competition_line",
+            "n": 50,
+            "wins": 47,
+            "hit_rate": 0.94,
+            "avg_odds": 1.0304,
+            "roi": -0.045
+          },
+          "estimation_method": "historical_safe_line_rate_plus_shrunk_anchor_gap",
+          "shadow_value_eligible": false
+        },
+        {
+          "line": 9.5,
+          "side": "under",
+          "sportybet": {
+            "odds": 1.0,
+            "de_vig_probability": null,
+            "fair_odds": 1.1428571428571428,
+            "expected_roi": null,
+            "edge_vs_de_vig": null
+          },
+          "estimated_probability": 0.875,
+          "historical_evidence": {
+            "scope": "product_line",
+            "n": 8,
+            "wins": 7,
+            "hit_rate": 0.875,
+            "avg_odds": 1.02,
+            "roi": -0.115
+          },
+          "estimation_method": "historical_safe_line_rate",
+          "shadow_value_eligible": false
+        }
+      ]
+    },
+    {
+      "source": "desk_directional_anchors",
+      "product": "vfootball",
+      "competition": "Virtual",
+      "event_id": "sr:match:200027010121903",
+      "match": "MCI vs ARS",
+      "anchor_line": 8.5,
+      "anchor_side": "under",
+      "anchor_model_probability": 0.9966,
+      "anchor_current_odds": null,
+      "start_time": "2027-01-01T12:40:00+00:00",
+      "desk_model_probability": 0.9966,
+      "live_snapshot_at": "2027-01-01T12:46:51.583578+00:00",
+      "anchor_historical_evidence": {
+        "scope": "product_competition_line",
+        "n": 50,
+        "wins": 47,
+        "hit_rate": 0.94,
+        "avg_odds": 1.0304,
+        "roi": -0.045
+      },
+      "safe_rungs": [
+        {
+          "line": 9.5,
+          "side": "under",
+          "sportybet": {
+            "odds": 1.0,
+            "de_vig_probability": null,
+            "fair_odds": 1.1428571428571428,
+            "expected_roi": null,
+            "edge_vs_de_vig": null
+          },
+          "estimated_probability": 0.875,
+          "historical_evidence": {
+            "scope": "product_line",
+            "n": 8,
+            "wins": 7,
+            "hit_rate": 0.875,
+            "avg_odds": 1.02,
+            "roi": -0.115
+          },
+          "estimation_method": "historical_safe_line_rate",
+          "shadow_value_eligible": false
+        }
+      ]
+    },
+    {
+      "source": "desk_directional_anchors",
+      "product": "vfootball",
+      "competition": "Virtual",
+      "event_id": "sr:match:200027010121903",
+      "match": "MCI vs ARS",
+      "anchor_line": 9.5,
+      "anchor_side": "under",
+      "anchor_model_probability": 0.9984,
+      "anchor_current_odds": null,
+      "start_time": "2027-01-01T12:40:00+00:00",
+      "desk_model_probability": 0.9984,
+      "live_snapshot_at": "2027-01-01T12:46:51.583578+00:00",
+      "anchor_historical_evidence": {
+        "scope": "product_line",
+        "n": 8,
+        "wins": 7,
+        "hit_rate": 0.875,
+        "avg_odds": 1.02,
+        "roi": -0.115
+      },
+      "safe_rungs": []
+    },
+    {
+      "source": "desk_directional_anchors",
+      "product": "vfootball",
+      "competition": "Virtual",
+      "event_id": "sr:match:200027010121904",
+      "match": "AST vs NEW",
+      "anchor_line": 0.5,
+      "anchor_side": "over",
+      "anchor_model_probability": 0.9054,
+      "anchor_current_odds": 1.01,
+      "start_time": "2027-01-01T12:40:00+00:00",
+      "desk_model_probability": 0.9054,
+      "live_snapshot_at": "2027-01-01T12:46:51.583578+00:00",
+      "anchor_historical_evidence": {
+        "scope": "product_competition_line",
+        "n": 1436,
+        "wins": 1335,
+        "hit_rate": 0.929666,
+        "avg_odds": 1.080341,
+        "roi": 0.002744
+      },
+      "safe_rungs": []
+    },
+    {
+      "source": "desk_directional_anchors",
+      "product": "vfootball",
+      "competition": "Virtual",
+      "event_id": "sr:match:200027010121904",
+      "match": "AST vs NEW",
+      "anchor_line": 4.5,
+      "anchor_side": "under",
+      "anchor_model_probability": 0.9069,
+      "anchor_current_odds": 1.39,
+      "start_time": "2027-01-01T12:40:00+00:00",
+      "desk_model_probability": 0.9069,
+      "live_snapshot_at": "2027-01-01T12:46:51.583578+00:00",
+      "anchor_historical_evidence": {
+        "scope": "product_competition_line",
+        "n": 1467,
+        "wins": 1268,
+        "hit_rate": 0.864349,
+        "avg_odds": 1.140511,
+        "roi": -0.022993
+      },
+      "safe_rungs": [
+        {
+          "line": 5.5,
+          "side": "under",
+          "sportybet": {
+            "odds": 1.42,
+            "de_vig_probability": 0.6757990867579909,
+            "fair_odds": 1.0266590654868997,
+            "expected_roi": 0.3831271234395188,
+            "edge_vs_de_vig": 0.29823409876279694
+          },
+          "estimated_probability": 0.974033,
+          "historical_evidence": {
+            "scope": "product_competition_line",
+            "n": 1434,
+            "wins": 1351,
+            "hit_rate": 0.94212,
+            "avg_odds": 1.054742,
+            "roi": -0.010579
+          },
+          "estimation_method": "historical_safe_line_rate_plus_shrunk_anchor_gap",
+          "shadow_value_eligible": true
+        },
+        {
+          "line": 6.5,
+          "side": "under",
+          "sportybet": {
+            "odds": 1.16,
+            "de_vig_probability": 0.8309037900874636,
+            "fair_odds": 1.0005002501250624,
+            "expected_roi": 0.1594199999999999,
+            "edge_vs_de_vig": 0.16859620991253643
+          },
+          "estimated_probability": 0.9995,
+          "historical_evidence": {
+            "scope": "product_competition_line",
+            "n": 993,
+            "wins": 968,
+            "hit_rate": 0.974824,
+            "avg_odds": 1.023484,
+            "roi": -0.004079
+          },
+          "estimation_method": "historical_safe_line_rate_plus_shrunk_anchor_gap",
+          "shadow_value_eligible": true
+        },
+        {
+          "line": 7.5,
+          "side": "under",
+          "sportybet": {
+            "odds": 1.05,
+            "de_vig_probability": 0.9171270718232044,
+            "fair_odds": 1.0005002501250624,
+            "expected_roi": 0.04947500000000016,
+            "edge_vs_de_vig": 0.08237292817679565
+          },
+          "estimated_probability": 0.9995,
+          "historical_evidence": {
+            "scope": "product_competition_line",
+            "n": 276,
+            "wins": 270,
+            "hit_rate": 0.978261,
+            "avg_odds": 1.021812,
+            "roi": -0.005109
+          },
+          "estimation_method": "historical_safe_line_rate_plus_shrunk_anchor_gap",
+          "shadow_value_eligible": true
+        }
+      ]
+    },
+    {
+      "source": "desk_directional_anchors",
+      "product": "vfootball",
+      "competition": "Virtual",
+      "event_id": "sr:match:200027010121904",
+      "match": "AST vs NEW",
+      "anchor_line": 5.5,
+      "anchor_side": "under",
+      "anchor_model_probability": 0.9634,
+      "anchor_current_odds": 1.16,
+      "start_time": "2027-01-01T12:40:00+00:00",
+      "desk_model_probability": 0.9634,
+      "live_snapshot_at": "2027-01-01T12:46:51.583578+00:00",
+      "anchor_historical_evidence": {
+        "scope": "product_competition_line",
+        "n": 1434,
+        "wins": 1351,
+        "hit_rate": 0.94212,
+        "avg_odds": 1.054742,
+        "roi": -0.010579
+      },
+      "safe_rungs": [
+        {
+          "line": 6.5,
+          "side": "under",
+          "sportybet": {
+            "odds": 1.16,
+            "de_vig_probability": 0.8309037900874636,
+            "fair_odds": 1.0093019200739017,
+            "expected_roi": 0.14930921751844495,
+            "edge_vs_de_vig": 0.15988001811809238
+          },
+          "estimated_probability": 0.990784,
+          "historical_evidence": {
+            "scope": "product_competition_line",
+            "n": 993,
+            "wins": 968,
+            "hit_rate": 0.974824,
+            "avg_odds": 1.023484,
+            "roi": -0.004079
+          },
+          "estimation_method": "historical_safe_line_rate_plus_shrunk_anchor_gap",
+          "shadow_value_eligible": true
+        },
+        {
+          "line": 7.5,
+          "side": "under",
+          "sportybet": {
+            "odds": 1.05,
+            "de_vig_probability": 0.9171270718232044,
+            "fair_odds": 1.0058126805898746,
+            "expected_roi": 0.04393195697653263,
+            "edge_vs_de_vig": 0.07709383958301719
+          },
+          "estimated_probability": 0.994221,
+          "historical_evidence": {
+            "scope": "product_competition_line",
+            "n": 276,
+            "wins": 270,
+            "hit_rate": 0.978261,
+            "avg_odds": 1.021812,
+            "roi": -0.005109
+          },
+          "estimation_method": "historical_safe_line_rate_plus_shrunk_anchor_gap",
+          "shadow_value_eligible": true
+        },
+        {
+          "line": 8.5,
+          "side": "under",
+          "sportybet": {
+            "odds": 1.01,
+            "de_vig_probability": 0.9524033930254477,
+            "fair_odds": 1.046068827389671,
+            "expected_roi": -0.034480357740585776,
+            "edge_vs_de_vig": 0.0035566488155563958
+          },
+          "estimated_probability": 0.95596,
+          "historical_evidence": {
+            "scope": "product_competition_line",
+            "n": 50,
+            "wins": 47,
+            "hit_rate": 0.94,
+            "avg_odds": 1.0304,
+            "roi": -0.045
+          },
+          "estimation_method": "historical_safe_line_rate_plus_shrunk_anchor_gap",
+          "shadow_value_eligible": false
+        }
+      ]
+    },
+    {
+      "source": "desk_directional_anchors",
+      "product": "vfootball",
+      "competition": "Virtual",
+      "event_id": "sr:match:200027010121904",
+      "match": "AST vs NEW",
+      "anchor_line": 6.5,
+      "anchor_side": "under",
+      "anchor_model_probability": 0.992,
+      "anchor_current_odds": 1.06,
+      "start_time": "2027-01-01T12:40:00+00:00",
+      "desk_model_probability": 0.992,
+      "live_snapshot_at": "2027-01-01T12:46:51.583578+00:00",
+      "anchor_historical_evidence": {
+        "scope": "product_competition_line",
+        "n": 993,
+        "wins": 968,
+        "hit_rate": 0.974824,
+        "avg_odds": 1.023484,
+        "roi": -0.004079
+      },
+      "safe_rungs": [
+        {
+          "line": 7.5,
+          "side": "under",
+          "sportybet": {
+            "odds": 1.05,
+            "de_vig_probability": 0.9171270718232044,
+            "fair_odds": 1.0089361018621252,
+            "expected_roi": 0.0407001970313936,
+            "edge_vs_de_vig": 0.07401597296859908
+          },
+          "estimated_probability": 0.991143,
+          "historical_evidence": {
+            "scope": "product_competition_line",
+            "n": 276,
+            "wins": 270,
+            "hit_rate": 0.978261,
+            "avg_odds": 1.021812,
+            "roi": -0.005109
+          },
+          "estimation_method": "historical_safe_line_rate_plus_shrunk_anchor_gap",
+          "shadow_value_eligible": true
+        },
+        {
+          "line": 8.5,
+          "side": "under",
+          "sportybet": {
+            "odds": 1.01,
+            "de_vig_probability": 0.9524033930254477,
+            "fair_odds": 1.0494476924832912,
+            "expected_roi": -0.03758900302114798,
+            "edge_vs_de_vig": 0.00047878220113839465
+          },
+          "estimated_probability": 0.952882,
+          "historical_evidence": {
+            "scope": "product_competition_line",
+            "n": 50,
+            "wins": 47,
+            "hit_rate": 0.94,
+            "avg_odds": 1.0304,
+            "roi": -0.045
+          },
+          "estimation_method": "historical_safe_line_rate_plus_shrunk_anchor_gap",
+          "shadow_value_eligible": false
+        },
+        {
+          "line": 9.5,
+          "side": "under",
+          "sportybet": {
+            "odds": 1.0,
+            "de_vig_probability": null,
+            "fair_odds": 1.1428571428571428,
+            "expected_roi": null,
+            "edge_vs_de_vig": null
+          },
+          "estimated_probability": 0.875,
+          "historical_evidence": {
+            "scope": "product_line",
+            "n": 8,
+            "wins": 7,
+            "hit_rate": 0.875,
+            "avg_odds": 1.02,
+            "roi": -0.115
+          },
+          "estimation_method": "historical_safe_line_rate",
+          "shadow_value_eligible": false
+        }
+      ]
+    },
+    {
+      "source": "desk_directional_anchors",
+      "product": "vfootball",
+      "competition": "Virtual",
+      "event_id": "sr:match:200027010121904",
+      "match": "AST vs NEW",
+      "anchor_line": 7.5,
+      "anchor_side": "under",
+      "anchor_model_probability": 0.9949,
+      "anchor_current_odds": 1.01,
+      "start_time": "2027-01-01T12:40:00+00:00",
+      "desk_model_probability": 0.9949,
+      "live_snapshot_at": "2027-01-01T12:46:51.583578+00:00",
+      "anchor_historical_evidence": {
+        "scope": "product_competition_line",
+        "n": 276,
+        "wins": 270,
+        "hit_rate": 0.978261,
+        "avg_odds": 1.021812,
+        "roi": -0.005109
+      },
+      "safe_rungs": [
+        {
+          "line": 8.5,
+          "side": "under",
+          "sportybet": {
+            "odds": 1.01,
+            "de_vig_probability": 0.9524033930254477,
+            "fair_odds": 1.0498915302283172,
+            "expected_roi": -0.03799585869565225,
+            "edge_vs_de_vig": 7.595480063915527e-05
+          },
+          "estimated_probability": 0.952479,
+          "historical_evidence": {
+            "scope": "product_competition_line",
+            "n": 50,
+            "wins": 47,
+            "hit_rate": 0.94,
+            "avg_odds": 1.0304,
+            "roi": -0.045
+          },
+          "estimation_method": "historical_safe_line_rate_plus_shrunk_anchor_gap",
+          "shadow_value_eligible": false
+        },
+        {
+          "line": 9.5,
+          "side": "under",
+          "sportybet": {
+            "odds": 1.0,
+            "de_vig_probability": null,
+            "fair_odds": 1.1428571428571428,
+            "expected_roi": null,
+            "edge_vs_de_vig": null
+          },
+          "estimated_probability": 0.875,
+          "historical_evidence": {
+            "scope": "product_line",
+            "n": 8,
+            "wins": 7,
+            "hit_rate": 0.875,
+            "avg_odds": 1.02,
+            "roi": -0.115
+          },
+          "estimation_method": "historical_safe_line_rate",
+          "shadow_value_eligible": false
+        }
+      ]
+    },
+    {
+      "source": "desk_directional_anchors",
+      "product": "vfootball",
+      "competition": "Virtual",
+      "event_id": "sr:match:200027010121904",
+      "match": "AST vs NEW",
+      "anchor_line": 8.5,
+      "anchor_side": "under",
+      "anchor_model_probability": 0.9966,
+      "anchor_current_odds": null,
+      "start_time": "2027-01-01T12:40:00+00:00",
+      "desk_model_probability": 0.9966,
+      "live_snapshot_at": "2027-01-01T12:46:51.583578+00:00",
+      "anchor_historical_evidence": {
+        "scope": "product_competition_line",
+        "n": 50,
+        "wins": 47,
+        "hit_rate": 0.94,
+        "avg_odds": 1.0304,
+        "roi": -0.045
+      },
+      "safe_rungs": [
+        {
+          "line": 9.5,
+          "side": "under",
+          "sportybet": {
+            "odds": 1.0,
+            "de_vig_probability": null,
+            "fair_odds": 1.1428571428571428,
+            "expected_roi": null,
+            "edge_vs_de_vig": null
+          },
+          "estimated_probability": 0.875,
+          "historical_evidence": {
+            "scope": "product_line",
+            "n": 8,
+            "wins": 7,
+            "hit_rate": 0.875,
+            "avg_odds": 1.02,
+            "roi": -0.115
+          },
+          "estimation_method": "historical_safe_line_rate",
+          "shadow_value_eligible": false
+        }
+      ]
+    },
+    {
+      "source": "desk_directional_anchors",
+      "product": "vfootball",
+      "competition": "Virtual",
+      "event_id": "sr:match:200027010121904",
+      "match": "AST vs NEW",
+      "anchor_line": 9.5,
+      "anchor_side": "under",
+      "anchor_model_probability": 0.9984,
+      "anchor_current_odds": null,
+      "start_time": "2027-01-01T12:40:00+00:00",
+      "desk_model_probability": 0.9984,
+      "live_snapshot_at": "2027-01-01T12:46:51.583578+00:00",
+      "anchor_historical_evidence": {
+        "scope": "product_line",
+        "n": 8,
+        "wins": 7,
+        "hit_rate": 0.875,
+        "avg_odds": 1.02,
+        "roi": -0.115
+      },
+      "safe_rungs": []
+    },
+    {
+      "source": "desk_directional_anchors",
+      "product": "vfootball",
+      "competition": "Virtual",
+      "event_id": "sr:match:200027010121906",
+      "match": "MUN vs TOT",
+      "anchor_line": 0.5,
+      "anchor_side": "over",
+      "anchor_model_probability": 0.8776,
+      "anchor_current_odds": 1.03,
+      "start_time": "2027-01-01T12:40:00+00:00",
+      "desk_model_probability": 0.8776,
+      "live_snapshot_at": "2027-01-01T12:46:51.583578+00:00",
+      "anchor_historical_evidence": {
+        "scope": "product_competition_line",
+        "n": 1436,
+        "wins": 1335,
+        "hit_rate": 0.929666,
+        "avg_odds": 1.080341,
+        "roi": 0.002744
+      },
+      "safe_rungs": []
+    },
+    {
+      "source": "desk_directional_anchors",
+      "product": "vfootball",
+      "competition": "Virtual",
+      "event_id": "sr:match:200027010121906",
+      "match": "MUN vs TOT",
+      "anchor_line": 3.5,
+      "anchor_side": "under",
+      "anchor_model_probability": 0.8366,
+      "anchor_current_odds": 1.52,
+      "start_time": "2027-01-01T12:40:00+00:00",
+      "desk_model_probability": 0.8366,
+      "live_snapshot_at": "2027-01-01T12:46:51.583578+00:00",
+      "anchor_historical_evidence": {
+        "scope": "product_competition_line",
+        "n": 1466,
+        "wins": 1040,
+        "hit_rate": 0.709413,
+        "avg_odds": 1.350164,
+        "roi": -0.059659
+      },
+      "safe_rungs": [
+        {
+          "line": 4.5,
+          "side": "under",
+          "sportybet": {
+            "odds": 1.6,
+            "de_vig_probability": 0.6009975062344141,
+            "fair_odds": 1.0419499638498972,
+            "expected_roi": 0.5355823748850335,
+            "edge_vs_de_vig": 0.3587414780687318
+          },
+          "estimated_probability": 0.959739,
+          "historical_evidence": {
+            "scope": "product_competition_line",
+            "n": 1467,
+            "wins": 1268,
+            "hit_rate": 0.864349,
+            "avg_odds": 1.140511,
+            "roi": -0.022993
+          },
+          "estimation_method": "historical_safe_line_rate_plus_shrunk_anchor_gap",
+          "shadow_value_eligible": true
+        },
+        {
+          "line": 4.5,
+          "side": "under",
+          "sportybet": {
+            "odds": 1.05,
+            "de_vig_probability": 0.9120603015075377,
+            "fair_odds": 1.0419499638498972,
+            "expected_roi": 0.007725933518303085,
+            "edge_vs_de_vig": 0.04767868279560816
+          },
+          "estimated_probability": 0.959739,
+          "historical_evidence": {
+            "scope": "product_competition_line",
+            "n": 1467,
+            "wins": 1268,
+            "hit_rate": 0.864349,
+            "avg_odds": 1.140511,
+            "roi": -0.022993
+          },
+          "estimation_method": "historical_safe_line_rate_plus_shrunk_anchor_gap",
+          "shadow_value_eligible": false
+        },
+        {
+          "line": 4.5,
+          "side": "under",
+          "sportybet": {
+            "odds": 1.13,
+            "de_vig_probability": 0.8511198945981555,
+            "fair_odds": 1.0419499638498972,
+            "expected_roi": 0.08450505226255478,
+            "edge_vs_de_vig": 0.10861908970499035
+          },
+          "estimated_probability": 0.959739,
+          "historical_evidence": {
+            "scope": "product_competition_line",
+            "n": 1467,
+            "wins": 1268,
+            "hit_rate": 0.864349,
+            "avg_odds": 1.140511,
+            "roi": -0.022993
+          },
+          "estimation_method": "historical_safe_line_rate_plus_shrunk_anchor_gap",
+          "shadow_value_eligible": true
+        }
+      ]
+    },
+    {
+      "source": "desk_directional_anchors",
+      "product": "vfootball",
+      "competition": "Virtual",
+      "event_id": "sr:match:200027010121906",
+      "match": "MUN vs TOT",
+      "anchor_line": 4.5,
+      "anchor_side": "under",
+      "anchor_model_probability": 0.9315,
+      "anchor_current_odds": 1.2,
+      "start_time": "2027-01-01T12:40:00+00:00",
+      "desk_model_probability": 0.9315,
+      "live_snapshot_at": "2027-01-01T12:46:51.583578+00:00",
+      "anchor_historical_evidence": {
+        "scope": "product_competition_line",
+        "n": 1467,
+        "wins": 1268,
+        "hit_rate": 0.864349,
+        "avg_odds": 1.140511,
+        "roi": -0.022993
+      },
+      "safe_rungs": [
+        {
+          "line": 5.5,
+          "side": "under",
+          "sportybet": {
+            "odds": 1.21,
+            "de_vig_probability": 0.7966386554621849,
+            "fair_odds": 1.0075737449146485,
+            "expected_roi": 0.20090465448015316,
+            "edge_vs_de_vig": 0.19584453005860292
+          },
+          "estimated_probability": 0.992483,
+          "historical_evidence": {
+            "scope": "product_competition_line",
+            "n": 1434,
+            "wins": 1351,
+            "hit_rate": 0.94212,
+            "avg_odds": 1.054742,
+            "roi": -0.010579
+          },
+          "estimation_method": "historical_safe_line_rate_plus_shrunk_anchor_gap",
+          "shadow_value_eligible": true
+        },
+        {
+          "line": 6.5,
+          "side": "under",
+          "sportybet": {
+            "odds": 1.06,
+            "de_vig_probability": 0.9062776304155614,
+            "fair_odds": 1.0005002501250624,
+            "expected_roi": 0.059470000000000134,
+            "edge_vs_de_vig": 0.09322236958443864
+          },
+          "estimated_probability": 0.9995,
+          "historical_evidence": {
+            "scope": "product_competition_line",
+            "n": 993,
+            "wins": 968,
+            "hit_rate": 0.974824,
+            "avg_odds": 1.023484,
+            "roi": -0.004079
+          },
+          "estimation_method": "historical_safe_line_rate_plus_shrunk_anchor_gap",
+          "shadow_value_eligible": true
+        },
+        {
+          "line": 7.5,
+          "side": "under",
+          "sportybet": {
+            "odds": 1.01,
+            "de_vig_probability": 0.9502952755905513,
+            "fair_odds": 1.0005002501250624,
+            "expected_roi": 0.009495000000000031,
+            "edge_vs_de_vig": 0.049204724409448786
+          },
+          "estimated_probability": 0.9995,
+          "historical_evidence": {
+            "scope": "product_competition_line",
+            "n": 276,
+            "wins": 270,
+            "hit_rate": 0.978261,
+            "avg_odds": 1.021812,
+            "roi": -0.005109
+          },
+          "estimation_method": "historical_safe_line_rate_plus_shrunk_anchor_gap",
+          "shadow_value_eligible": false
+        }
+      ]
+    },
+    {
+      "source": "desk_directional_anchors",
+      "product": "vfootball",
+      "competition": "Virtual",
+      "event_id": "sr:match:200027010121906",
+      "match": "MUN vs TOT",
+      "anchor_line": 5.5,
+      "anchor_side": "under",
+      "anchor_model_probability": 0.9728,
+      "anchor_current_odds": 1.07,
+      "start_time": "2027-01-01T12:40:00+00:00",
+      "desk_model_probability": 0.9728,
+      "live_snapshot_at": "2027-01-01T12:46:51.583578+00:00",
+      "anchor_historical_evidence": {
+        "scope": "product_competition_line",
+        "n": 1434,
+        "wins": 1351,
+        "hit_rate": 0.94212,
+        "avg_odds": 1.054742,
+        "roi": -0.010579
+      },
+      "safe_rungs": [
+        {
+          "line": 6.5,
+          "side": "under",
+          "sportybet": {
+            "odds": 1.06,
+            "de_vig_probability": 0.9062776304155614,
+            "fair_odds": 1.0021708943680105,
+            "expected_roi": 0.05770383669788948,
+            "edge_vs_de_vig": 0.09155617778999459
+          },
+          "estimated_probability": 0.997834,
+          "historical_evidence": {
+            "scope": "product_competition_line",
+            "n": 993,
+            "wins": 968,
+            "hit_rate": 0.974824,
+            "avg_odds": 1.023484,
+            "roi": -0.004079
+          },
+          "estimation_method": "historical_safe_line_rate_plus_shrunk_anchor_gap",
+          "shadow_value_eligible": true
+        },
+        {
+          "line": 7.5,
+          "side": "under",
+          "sportybet": {
+            "odds": 1.01,
+            "de_vig_probability": 0.9502952755905513,
+            "fair_odds": 1.0005002501250624,
+            "expected_roi": 0.009495000000000031,
+            "edge_vs_de_vig": 0.049204724409448786
+          },
+          "estimated_probability": 0.9995,
+          "historical_evidence": {
+            "scope": "product_competition_line",
+            "n": 276,
+            "wins": 270,
+            "hit_rate": 0.978261,
+            "avg_odds": 1.021812,
+            "roi": -0.005109
+          },
+          "estimation_method": "historical_safe_line_rate_plus_shrunk_anchor_gap",
+          "shadow_value_eligible": false
+        },
+        {
+          "line": 8.5,
+          "side": "under",
+          "sportybet": {
+            "odds": 1.0,
+            "de_vig_probability": null,
+            "fair_odds": 1.038410770970032,
+            "expected_roi": null,
+            "edge_vs_de_vig": null
+          },
+          "estimated_probability": 0.96301,
+          "historical_evidence": {
+            "scope": "product_competition_line",
+            "n": 50,
+            "wins": 47,
+            "hit_rate": 0.94,
+            "avg_odds": 1.0304,
+            "roi": -0.045
+          },
+          "estimation_method": "historical_safe_line_rate_plus_shrunk_anchor_gap",
+          "shadow_value_eligible": false
+        }
+      ]
+    },
+    {
+      "source": "desk_directional_anchors",
+      "product": "vfootball",
+      "competition": "Virtual",
+      "event_id": "sr:match:200027010121906",
+      "match": "MUN vs TOT",
+      "anchor_line": 6.5,
+      "anchor_side": "under",
+      "anchor_model_probability": 0.9956,
+      "anchor_current_odds": 1.02,
+      "start_time": "2027-01-01T12:40:00+00:00",
+      "desk_model_probability": 0.9956,
+      "live_snapshot_at": "2027-01-01T12:46:51.583578+00:00",
+      "anchor_historical_evidence": {
+        "scope": "product_competition_line",
+        "n": 993,
+        "wins": 968,
+        "hit_rate": 0.974824,
+        "avg_odds": 1.023484,
+        "roi": -0.004079
+      },
+      "safe_rungs": [
+        {
+          "line": 7.5,
+          "side": "under",
+          "sportybet": {
+            "odds": 1.01,
+            "de_vig_probability": 0.9502952755905513,
+            "fair_odds": 1.0061950981500165,
+            "expected_roi": 0.00378147523972161,
+            "edge_vs_de_vig": 0.04354776920125236
+          },
+          "estimated_probability": 0.993843,
+          "historical_evidence": {
+            "scope": "product_competition_line",
+            "n": 276,
+            "wins": 270,
+            "hit_rate": 0.978261,
+            "avg_odds": 1.021812,
+            "roi": -0.005109
+          },
+          "estimation_method": "historical_safe_line_rate_plus_shrunk_anchor_gap",
+          "shadow_value_eligible": false
+        },
+        {
+          "line": 8.5,
+          "side": "under",
+          "sportybet": {
+            "odds": 1.0,
+            "de_vig_probability": null,
+            "fair_odds": 1.0464824752124344,
+            "expected_roi": null,
+            "edge_vs_de_vig": null
+          },
+          "estimated_probability": 0.955582,
+          "historical_evidence": {
+            "scope": "product_competition_line",
+            "n": 50,
+            "wins": 47,
+            "hit_rate": 0.94,
+            "avg_odds": 1.0304,
+            "roi": -0.045
+          },
+          "estimation_method": "historical_safe_line_rate_plus_shrunk_anchor_gap",
+          "shadow_value_eligible": false
+        },
+        {
+          "line": 9.5,
+          "side": "under",
+          "sportybet": {
+            "odds": 1.0,
+            "de_vig_probability": null,
+            "fair_odds": 1.1428571428571428,
+            "expected_roi": null,
+            "edge_vs_de_vig": null
+          },
+          "estimated_probability": 0.875,
+          "historical_evidence": {
+            "scope": "product_line",
+            "n": 8,
+            "wins": 7,
+            "hit_rate": 0.875,
+            "avg_odds": 1.02,
+            "roi": -0.115
+          },
+          "estimation_method": "historical_safe_line_rate",
+          "shadow_value_eligible": false
+        }
+      ]
+    },
+    {
+      "source": "desk_directional_anchors",
+      "product": "vfootball",
+      "competition": "Virtual",
+      "event_id": "sr:match:200027010121906",
+      "match": "MUN vs TOT",
+      "anchor_line": 7.5,
+      "anchor_side": "under",
+      "anchor_model_probability": 0.9974,
+      "anchor_current_odds": null,
+      "start_time": "2027-01-01T12:40:00+00:00",
+      "desk_model_probability": 0.9974,
+      "live_snapshot_at": "2027-01-01T12:46:51.583578+00:00",
+      "anchor_historical_evidence": {
+        "scope": "product_competition_line",
+        "n": 276,
+        "wins": 270,
+        "hit_rate": 0.978261,
+        "avg_odds": 1.021812,
+        "roi": -0.005109
+      },
+      "safe_rungs": [
+        {
+          "line": 8.5,
+          "side": "under",
+          "sportybet": {
+            "odds": 1.0,
+            "de_vig_probability": null,
+            "fair_odds": 1.0478288303268999,
+            "expected_roi": null,
+            "edge_vs_de_vig": null
+          },
+          "estimated_probability": 0.954354,
+          "historical_evidence": {
+            "scope": "product_competition_line",
+            "n": 50,
+            "wins": 47,
+            "hit_rate": 0.94,
+            "avg_odds": 1.0304,
+            "roi": -0.045
+          },
+          "estimation_method": "historical_safe_line_rate_plus_shrunk_anchor_gap",
+          "shadow_value_eligible": false
+        },
+        {
+          "line": 9.5,
+          "side": "under",
+          "sportybet": {
+            "odds": 1.0,
+            "de_vig_probability": null,
+            "fair_odds": 1.1428571428571428,
+            "expected_roi": null,
+            "edge_vs_de_vig": null
+          },
+          "estimated_probability": 0.875,
+          "historical_evidence": {
+            "scope": "product_line",
+            "n": 8,
+            "wins": 7,
+            "hit_rate": 0.875,
+            "avg_odds": 1.02,
+            "roi": -0.115
+          },
+          "estimation_method": "historical_safe_line_rate",
+          "shadow_value_eligible": false
+        }
+      ]
+    },
+    {
+      "source": "desk_directional_anchors",
+      "product": "vfootball",
+      "competition": "Virtual",
+      "event_id": "sr:match:200027010121906",
+      "match": "MUN vs TOT",
+      "anchor_line": 8.5,
+      "anchor_side": "under",
+      "anchor_model_probability": 0.9966,
+      "anchor_current_odds": null,
+      "start_time": "2027-01-01T12:40:00+00:00",
+      "desk_model_probability": 0.9966,
+      "live_snapshot_at": "2027-01-01T12:46:51.583578+00:00",
+      "anchor_historical_evidence": {
+        "scope": "product_competition_line",
+        "n": 50,
+        "wins": 47,
+        "hit_rate": 0.94,
+        "avg_odds": 1.0304,
+        "roi": -0.045
+      },
+      "safe_rungs": [
+        {
+          "line": 9.5,
+          "side": "under",
+          "sportybet": {
+            "odds": 1.0,
+            "de_vig_probability": null,
+            "fair_odds": 1.1428571428571428,
+            "expected_roi": null,
+            "edge_vs_de_vig": null
+          },
+          "estimated_probability": 0.875,
+          "historical_evidence": {
+            "scope": "product_line",
+            "n": 8,
+            "wins": 7,
+            "hit_rate": 0.875,
+            "avg_odds": 1.02,
+            "roi": -0.115
+          },
+          "estimation_method": "historical_safe_line_rate",
+          "shadow_value_eligible": false
+        }
+      ]
+    },
+    {
+      "source": "desk_directional_anchors",
+      "product": "vfootball",
+      "competition": "Virtual",
+      "event_id": "sr:match:200027010121906",
+      "match": "MUN vs TOT",
+      "anchor_line": 9.5,
+      "anchor_side": "under",
+      "anchor_model_probability": 0.9984,
+      "anchor_current_odds": null,
+      "start_time": "2027-01-01T12:40:00+00:00",
+      "desk_model_probability": 0.9984,
+      "live_snapshot_at": "2027-01-01T12:46:51.583578+00:00",
+      "anchor_historical_evidence": {
+        "scope": "product_line",
+        "n": 8,
+        "wins": 7,
+        "hit_rate": 0.875,
+        "avg_odds": 1.02,
+        "roi": -0.115
       },
       "safe_rungs": []
     }
   ],
-  "shadow_value_candidates": [],
+  "shadow_value_candidates": [
+    {
+      "event_id": "sr:match:200027010121906",
+      "match": "MUN vs TOT",
+      "product": "vfootball",
+      "anchor_line": 3.5,
+      "anchor_side": "under",
+      "safe_line": 4.5,
+      "estimated_probability": 0.959739,
+      "odds": 1.6,
+      "expected_roi": 0.5355823748850335,
+      "edge_vs_de_vig": 0.3587414780687318
+    },
+    {
+      "event_id": "sr:match:200027010121904",
+      "match": "AST vs NEW",
+      "product": "vfootball",
+      "anchor_line": 4.5,
+      "anchor_side": "under",
+      "safe_line": 5.5,
+      "estimated_probability": 0.974033,
+      "odds": 1.42,
+      "expected_roi": 0.3831271234395188,
+      "edge_vs_de_vig": 0.29823409876279694
+    },
+    {
+      "event_id": "sr:match:200027010121906",
+      "match": "MUN vs TOT",
+      "product": "vfootball",
+      "anchor_line": 4.5,
+      "anchor_side": "under",
+      "safe_line": 5.5,
+      "estimated_probability": 0.992483,
+      "odds": 1.21,
+      "expected_roi": 0.20090465448015316,
+      "edge_vs_de_vig": 0.19584453005860292
+    },
+    {
+      "event_id": "sr:match:200027010121900",
+      "match": "BOU vs HUL",
+      "product": "vfootball",
+      "anchor_line": 3.5,
+      "anchor_side": "under",
+      "safe_line": 4.5,
+      "estimated_probability": 0.981639,
+      "odds": 1.19,
+      "expected_roi": 0.1681503913207434,
+      "edge_vs_de_vig": 0.17234411250827408
+    },
+    {
+      "event_id": "sr:match:200027010121904",
+      "match": "AST vs NEW",
+      "product": "vfootball",
+      "anchor_line": 4.5,
+      "anchor_side": "under",
+      "safe_line": 6.5,
+      "estimated_probability": 0.9995,
+      "odds": 1.16,
+      "expected_roi": 0.1594199999999999,
+      "edge_vs_de_vig": 0.16859620991253643
+    },
+    {
+      "event_id": "sr:match:200027010121904",
+      "match": "AST vs NEW",
+      "product": "vfootball",
+      "anchor_line": 5.5,
+      "anchor_side": "under",
+      "safe_line": 6.5,
+      "estimated_probability": 0.990784,
+      "odds": 1.16,
+      "expected_roi": 0.14930921751844495,
+      "edge_vs_de_vig": 0.15988001811809238
+    },
+    {
+      "event_id": "sr:match:200027010121901",
+      "match": "CHE vs LIV",
+      "product": "vfootball",
+      "anchor_line": 3.5,
+      "anchor_side": "under",
+      "safe_line": 4.5,
+      "estimated_probability": 0.932514,
+      "odds": 1.23,
+      "expected_roi": 0.14699220069286922,
+      "edge_vs_de_vig": 0.14944520123436267
+    },
+    {
+      "event_id": "sr:match:200027010121906",
+      "match": "MUN vs TOT",
+      "product": "vfootball",
+      "anchor_line": 3.5,
+      "anchor_side": "under",
+      "safe_line": 4.5,
+      "estimated_probability": 0.959739,
+      "odds": 1.13,
+      "expected_roi": 0.08450505226255478,
+      "edge_vs_de_vig": 0.10861908970499035
+    },
+    {
+      "event_id": "sr:match:200027010121906",
+      "match": "MUN vs TOT",
+      "product": "vfootball",
+      "anchor_line": 4.5,
+      "anchor_side": "under",
+      "safe_line": 6.5,
+      "estimated_probability": 0.9995,
+      "odds": 1.06,
+      "expected_roi": 0.059470000000000134,
+      "edge_vs_de_vig": 0.09322236958443864
+    },
+    {
+      "event_id": "sr:match:200027010121906",
+      "match": "MUN vs TOT",
+      "product": "vfootball",
+      "anchor_line": 5.5,
+      "anchor_side": "under",
+      "safe_line": 6.5,
+      "estimated_probability": 0.997834,
+      "odds": 1.06,
+      "expected_roi": 0.05770383669788948,
+      "edge_vs_de_vig": 0.09155617778999459
+    },
+    {
+      "event_id": "sr:match:200027010121900",
+      "match": "BOU vs HUL",
+      "product": "vfootball",
+      "anchor_line": 4.5,
+      "anchor_side": "under",
+      "safe_line": 5.5,
+      "estimated_probability": 0.9995,
+      "odds": 1.05,
+      "expected_roi": 0.04947500000000016,
+      "edge_vs_de_vig": 0.08700000000000008
+    },
+    {
+      "event_id": "sr:match:200027010121904",
+      "match": "AST vs NEW",
+      "product": "vfootball",
+      "anchor_line": 4.5,
+      "anchor_side": "under",
+      "safe_line": 7.5,
+      "estimated_probability": 0.9995,
+      "odds": 1.05,
+      "expected_roi": 0.04947500000000016,
+      "edge_vs_de_vig": 0.08237292817679565
+    },
+    {
+      "event_id": "sr:match:200027010121901",
+      "match": "CHE vs LIV",
+      "product": "vfootball",
+      "anchor_line": 4.5,
+      "anchor_side": "under",
+      "safe_line": 5.5,
+      "estimated_probability": 0.977783,
+      "odds": 1.07,
+      "expected_roi": 0.04622800850724307,
+      "edge_vs_de_vig": 0.07920498646865515
+    },
+    {
+      "event_id": "sr:match:200027010121904",
+      "match": "AST vs NEW",
+      "product": "vfootball",
+      "anchor_line": 5.5,
+      "anchor_side": "under",
+      "safe_line": 7.5,
+      "estimated_probability": 0.994221,
+      "odds": 1.05,
+      "expected_roi": 0.04393195697653263,
+      "edge_vs_de_vig": 0.07709383958301719
+    },
+    {
+      "event_id": "sr:match:200027010121904",
+      "match": "AST vs NEW",
+      "product": "vfootball",
+      "anchor_line": 6.5,
+      "anchor_side": "under",
+      "safe_line": 7.5,
+      "estimated_probability": 0.991143,
+      "odds": 1.05,
+      "expected_roi": 0.0407001970313936,
+      "edge_vs_de_vig": 0.07401597296859908
+    },
+    {
+      "event_id": "sr:match:200027010121903",
+      "match": "MCI vs ARS",
+      "product": "vfootball",
+      "anchor_line": 3.5,
+      "anchor_side": "under",
+      "safe_line": 4.5,
+      "estimated_probability": 0.974739,
+      "odds": 1.05,
+      "expected_roi": 0.023475933518303016,
+      "edge_vs_de_vig": 0.06194828662872709
+    }
+  ],
   "promotion_gate": {
     "status": "HOLD",
     "reason": "Shadow layer only. It must accumulate forward observations and prove safe-rung probability calibration and price-conditioned value before any Builder integration.",
