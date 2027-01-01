@@ -619,9 +619,9 @@ class FreshnessDeployOrderingTests(unittest.TestCase):
 
     def test_publishing_refresh_is_not_cancelled_or_dispatched_twice(self):
         self.assertIn("cancel-in-progress: false", BOARD_WORKFLOW, "scheduled board refreshes must be allowed to publish before the next run")
-        self.assertIn("group: match-signal-unified-board-publisher-v14-${{ github.event_name == 'workflow_run' && github.event.workflow_run.name == 'Match Signal Virtual Lab Collector' && 'collector-recovery' || github.event_name == 'workflow_dispatch' && inputs.promotion_child == true && 'promotion' || 'normal' }}", BOARD_WORKFLOW)
+        self.assertIn("group: match-signal-unified-board-publisher-v14-${{ github.event_name == 'workflow_run' && (github.event.workflow_run.name == 'Match Signal Virtual Lab Collector' || github.event.workflow_run.name == 'Match Signal Virtual Lab Live Sync') && 'source-recovery' || github.event_name == 'workflow_dispatch' && inputs.promotion_child == true && 'promotion' || 'normal' }}", BOARD_WORKFLOW)
         self.assertIn(
-            "    concurrency:\n      group: match-signal-unified-board-publisher-v14-${{ github.event_name == 'workflow_run' && github.event.workflow_run.name == 'Match Signal Virtual Lab Collector' && 'collector-recovery' || github.event_name == 'workflow_dispatch' && inputs.promotion_child == true && 'promotion' || 'normal' }}\n      cancel-in-progress: false",
+            "    concurrency:\n      group: match-signal-unified-board-publisher-v14-${{ github.event_name == 'workflow_run' && (github.event.workflow_run.name == 'Match Signal Virtual Lab Collector' || github.event.workflow_run.name == 'Match Signal Virtual Lab Live Sync') && 'source-recovery' || github.event_name == 'workflow_dispatch' && inputs.promotion_child == true && 'promotion' || 'normal' }}\n      cancel-in-progress: false",
             BOARD_WORKFLOW,
         )
         self.assertNotIn("gh workflow run cloudflare-pages.yml", BOARD_WORKFLOW)
