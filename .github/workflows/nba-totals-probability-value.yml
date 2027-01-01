@@ -193,6 +193,22 @@ jobs:
           assert report.get("market_prices_used_as_model_inputs") is False
           assert report.get("release_decision") == "RESEARCH_ONLY"
           assert report.get("live_value_decisions_authorized") is False
+          protocol = report.get("calibration_protocol", {})
+          minimum_training = protocol.get("minimum_training_rows", 250)
+          training_met = protocol.get("training_minimum_met") is True
+          assert protocol.get("training_minimum_met") is (protocol.get("training_n", 0) >= minimum_training)
+          assert protocol.get("training_gate_status") == ("PASS" if training_met else "BLOCKED_INSUFFICIENT_TRAINING_SAMPLE")
+          calibration_authorized = (
+              training_met
+              and protocol.get("coverage_check") == "PASS"
+              and protocol.get("calibration_residuals_n", 0) >= 150
+          )
+          assert protocol.get("calibration_authorized") is calibration_authorized
+          if not calibration_authorized:
+              for row in report.get("settled_v5_market_audit", []):
+                  assert row.get("decision") not in {"OVER VALUE", "UNDER VALUE"}
+              for row in report.get("upcoming_exact_fresh_market_225_value_diagnostics", []):
+                  assert row.get("decision") not in {"OVER VALUE", "UNDER VALUE"}
           assert "settled_v5_clv_diagnostics" in report
           assert "settled_v5_probability_score_summary" in report
           assert "prospective_pregame_snapshot_coverage" in report
@@ -213,7 +229,9 @@ jobs:
           print("Historical probability observations:", historical_probability["synthetic_game_line_observations"])
           print("Historical probability Brier:", historical_probability["model_brier"])
           print("Coinflip Brier:", historical_probability["coinflip_baseline_brier"])
-          print("Residual calibration:", report["calibration_protocol"]["coverage_check"])
+          print("Residual calibration coverage:", report["calibration_protocol"]["coverage_check"])
+          print("Training sample gate:", report["calibration_protocol"]["training_gate_status"])
+          print("Calibration authorized:", report["calibration_protocol"]["calibration_authorized"])
           print("Calibration residuals:", report["calibration_protocol"]["calibration_residuals_n"])
           print("Settled v5 market records:", report["settled_v5_market_count"])
           print("Near-close observations:", clv["near_close_observations"])
