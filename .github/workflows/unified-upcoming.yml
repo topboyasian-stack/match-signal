@@ -144,7 +144,7 @@ jobs:
     # already rebases/retries on main and rejects stale candidates to handle cross-lane races.
     # Normal and promotion-child publishers retain their own serialized lanes.
     concurrency:
-      group: match-signal-unified-board-publisher-v14-${{ github.event_name == 'workflow_run' && github.event.workflow_run.name == 'Match Signal Virtual Lab Collector' && 'collector-recovery' || github.event_name == 'workflow_dispatch' && inputs.promotion_child == true && 'promotion' || 'normal' }}
+      group: match-signal-unified-board-publisher-v14-${{ github.event_name == 'workflow_run' && (github.event.workflow_run.name == 'Match Signal Virtual Lab Collector' || github.event.workflow_run.name == 'Match Signal Virtual Lab Live Sync') && 'source-recovery' || github.event_name == 'workflow_dispatch' && inputs.promotion_child == true && 'promotion' || 'normal' }}
       cancel-in-progress: false
     steps:
       - name: Checkout latest main
@@ -188,7 +188,7 @@ jobs:
           assert "github.event.workflow_run.name" in concurrency
           unified_job = source.split("\n  unified:\n", 1)[1]
           assert "group: match-signal-unified-board-publisher-v14-" in unified_job
-          assert "collector-recovery" in unified_job
+          assert "source-recovery" in unified_job
           assert "inputs.promotion_child == true" in unified_job
           assert "'promotion' || 'normal'" in unified_job
           assert "cancel-in-progress: false" in unified_job
