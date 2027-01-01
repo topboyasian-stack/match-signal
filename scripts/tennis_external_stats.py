@@ -223,6 +223,14 @@ def fetch_recent_espn_matches(start_date: str, end_date: str) -> tuple[list[dict
                         continue
                     if draw and not any(word in draw for word in ("single", "atp", "wta", "men", "women", "ladies")):
                         continue
+                    # The broad ESPN tour feed can expose both tours in one response.
+                    # Keep tour identity tied to the grouping metadata, not the endpoint alone.
+                    is_womens = any(word in draw for word in ("wta", "women", "ladies"))
+                    is_mens = any(word in draw for word in ("atp", "men"))
+                    if tour == "ATP" and is_womens and not is_mens:
+                        continue
+                    if tour == "WTA" and is_mens and not is_womens:
+                        continue
                     for event in grouping.get("competitions", []) or []:
                         event_count += 1
                         state = (((event.get("status") or {}).get("type") or {}).get("completed"))
@@ -249,7 +257,7 @@ def fetch_recent_espn_matches(start_date: str, end_date: str) -> tuple[list[dict
                             continue
                         recent.append({
                             "tour": tour, "date": day, "winner": winner, "loser": loser,
-                            "surface": parse_surface(event.get("surface")),
+                            "surface": parse_surface(event.get("surface") or tournament.get("surface")),
                             "source": "ESPN completed scoreboard",
                             "tournament": tournament_name,
                             "winner_ace": None, "loser_ace": None,
@@ -323,6 +331,7 @@ def build_statistics(matches: list[dict[str, Any]], archive_rows: list[dict[str,
     backtest: dict[str, list[dict[str, Any]]] = {tour: [] for tour in TOURS}
     current_match_count: dict[str, int] = {tour: 0 for tour in TOURS}
     processed_keys: dict[str, set[tuple[str, str, str]]] = {tour: set() for tour in TOURS}
+    processed_pair_dates: dict[tuple[str, str, str], list[tuple[str, str]]] = defaultdict(list)
     latest_match_date: dict[str, str | None] = {tour: None for tour in TOURS}
 
     def get_profile(tour: str, name: str) -> dict[str, Any]:
@@ -344,10 +353,24 @@ def build_statistics(matches: list[dict[str, Any]], archive_rows: list[dict[str,
             return
         day = match["date"]
         surface = match.get("surface")
-        dedup = (day, min(winner_key, loser_key), max(winner_key, loser_key))
+        pair_a, pair_b = sorted((winner_key, loser_key))
+        dedup = (day, pair_a, pair_b)
         if dedup in processed_keys[tour]:
             return
+        pair_key = (tour, pair_a, pair_b)
+        source = str(match.get("source") or "unknown")
+        day_value = datetime.strptime(day, "%Y%m%d").date()
+        # External datasets store tournament-start dates, while ESPN stores a
+        # match date. Avoid counting the same player-pair encounter twice at a
+        # source boundary when those two dates differ by up to six days.
+        if any(
+            previous_source != source
+            and abs((day_value - datetime.strptime(previous_day, "%Y%m%d").date()).days) <= 6
+            for previous_day, previous_source in processed_pair_dates[pair_key]
+        ):
+            return
         processed_keys[tour].add(dedup)
+        processed_pair_dates[pair_key].append((day, source))
 
         pw = get_profile(tour, winner_name)
         pl = get_profile(tour, loser_name)
