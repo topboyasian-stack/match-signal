@@ -12,6 +12,7 @@ on:
       - '.github/workflows/tennis-forward-window.yml'
       - 'scripts/tennis_forward_window.py'
       - 'scripts/tennis_external_stats.py'
+      - 'scripts/enrich_sportybet_odds.py'
       - 'scripts/test_tennis_external_stats.py'
       - 'scripts/test_tennis_forward_publication.py'
       - 'scripts/predict_today.py'
@@ -77,9 +78,13 @@ jobs:
             # after rebasing, so each retry predicts from a consistent current-main snapshot.
             python scripts/tennis_external_stats.py
             python scripts/tennis_forward_window.py
+            # Refresh exact current SportyBet winner/total quotes after scoring, so the
+            # live desk can apply its unchanged timestamp, edge and expected-return gates.
+            # Missing/unmatched markets remain unqualified; never invent a price.
+            python scripts/enrich_sportybet_odds.py
             python scripts/merge_generated_feed.py /tmp/pre_window_latest.json data/predictions.json
 
-            git add data/predictions.json data/tennis_forward_status.json data/tennis_external_stats.json
+            git add data/predictions.json data/tennis_forward_status.json data/tennis_external_stats.json data/sportybet_odds_snapshot.json
             if git diff --cached --quiet; then
               echo "No forward-window changes to publish."
               exit 0
