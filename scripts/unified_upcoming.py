@@ -1812,3 +1812,5 @@ def main():
 
 if __name__=="__main__":
     main()
+
+# Rebuild the canonical board after correcting the publisher's stale concurrency test.
