@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Tests for the research-only empirical-residual NBA value experiment."""
 from datetime import datetime, timedelta, timezone
+from unittest.mock import patch
 
 from nba_totals_probability_value_experiment import (
     _tune_v5,
+    fit_residual_distribution,
     MIN_TRAINING_ROWS,
     _settlement_probabilities,
     _value_decision,
@@ -39,6 +41,55 @@ def test_probability_calibration_rejects_below_minimum_training_rows():
         assert "Insufficient v5.1 training rows" in str(exc)
     else:
         raise AssertionError("The research calibration gate must reject training samples below its minimum")
+
+
+def test_short_training_window_publishes_diagnostics_but_blocks_calibration():
+    def rows(count, start, label):
+        return [
+            {
+                "event_id": f"{label}-{i}",
+                "date": (start + timedelta(minutes=i)).isoformat(),
+                "base_total": 215.0 + (i % 11),
+                "pace_total": 216.0 + (i % 13),
+                "pace_available": True,
+                "actual_total": 214.0 + (i % 17),
+            }
+            for i in range(count)
+        ]
+
+    training = rows(
+        MIN_TRAINING_ROWS - 5,
+        datetime(2026, 1, 1, tzinfo=timezone.utc),
+        "train",
+    )
+    calibration = rows(
+        291,
+        datetime(2026, 2, 10, 5, tzinfo=timezone.utc),
+        "cal",
+    )
+    validation = rows(
+        120,
+        datetime(2026, 3, 26, 5, tzinfo=timezone.utc),
+        "valid",
+    )
+    forecast_rows = training + calibration + validation
+
+    # Preserve the real 250-row training gate. The diagnostic calculation may
+    # still describe the available calibration/validation cohorts using frozen
+    # production parameters, but it must identify itself as blocked.
+    with patch(
+        "nba_totals_probability_value_experiment.build_forecasts",
+        return_value=forecast_rows,
+    ):
+        fitted = fit_residual_distribution([])
+
+    assert fitted["training_n"] == MIN_TRAINING_ROWS - 5
+    assert fitted["minimum_training_rows"] == MIN_TRAINING_ROWS
+    assert fitted["training_minimum_met"] is False
+    assert fitted["training_gate_status"] == "BLOCKED_INSUFFICIENT_TRAINING_SAMPLE"
+    assert fitted["calibration_n"] == 291
+    assert len(fitted["calibration_residuals"]) == 291
+    assert fitted["historical_probability_validation"]["unique_validation_games"] == 120
 
 
 def test_probability_mass_and_integer_push():
