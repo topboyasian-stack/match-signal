@@ -5,7 +5,7 @@ be rejected by SportyBet directly. Never substitutes model fair odds for bookmak
 prices: if SportyBet data is unavailable, the bookmaker fields remain absent.
 """
 from __future__ import annotations
-import json, os, re
+import json, math, os, re
 from difflib import SequenceMatcher
 from datetime import datetime, timezone
 from pathlib import Path
