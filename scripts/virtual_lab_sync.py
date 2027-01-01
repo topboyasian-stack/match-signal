@@ -26,6 +26,7 @@ def request(url, params):
 
 def tournament_event_pairs(body):
     """Yield (tournament metadata, event) for all supported SportyBet JSON shapes."""
+# Recovery trigger: re-publish current eFootball feed after the Upcoming desk freshness incident.
     data=body.get("data",body) if isinstance(body,dict) else body
     if isinstance(data,dict):
         groups=data.get("tournaments")
