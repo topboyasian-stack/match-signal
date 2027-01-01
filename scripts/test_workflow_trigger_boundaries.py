@@ -88,7 +88,7 @@ def main():
         "The five-minute Upcoming schedule must not cancel an active slow board build before publication."
     )
     unified_job = board.split("\n  unified:\n", 1)[1]
-    assert "group: match-signal-unified-board-publisher-v15" in unified_job and "cancel-in-progress: false" in unified_job, (
+    assert "group: match-signal-unified-board-publisher-v15-${{ github.event_name == 'workflow_run' && (github.event.workflow_run.name == 'Match Signal Virtual Lab Collector' || github.event.workflow_run.name == 'Match Signal Virtual Lab Live Sync') && 'source-recovery' || github.event_name == 'workflow_dispatch' && inputs.promotion_child == true && 'promotion' || 'normal' }}" in unified_job and "cancel-in-progress: false" in unified_job, (
         "Normal board publications serialize together; promotion children use a separate slot, while the rebase and stale-publication guard protects concurrent publication."
     )
     assert "cancel-in-progress: false" in unified_job, (

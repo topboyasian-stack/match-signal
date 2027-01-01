@@ -130,7 +130,7 @@ concurrency:
   # Let a board build finish. Cancelling an active refresh every five minutes prevented
   # the slower model + publication steps from ever updating the canonical board.
   # Promotion-child refreshes remain isolated from the normal schedule.
-  # Queue generation 15 releases stale v14 board queues. Workflow builds remain separated by trigger, while one shared publisher lock serializes all final board writes. The publish step still rebases, retries, and skips stale candidates before pushing.
+  # Queue generation 15 releases stale v14 board queues after the publication gap. Collector/live-sync recovery and promotion-child builds remain isolated from ordinary refreshes; each lane rebases, retries, and rejects stale candidates before pushing.
   group: match-signal-unified-upcoming-v15-${{ github.event_name }}-${{ github.event_name == 'workflow_run' && github.event.workflow_run.name || github.event_name == 'workflow_dispatch' && inputs.promotion_child && 'promotion' || 'normal' }}
   cancel-in-progress: false
 
@@ -139,11 +139,11 @@ jobs:
     if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 35
-    # All board publishers share a single lock even when their build triggers are isolated.
-    # This prevents scheduled, source-recovery, and promotion-child runs from racing the
-    # main-branch board commit. The publish step still rebases and rejects stale candidates.
+    # Keep trigger-specific lanes so unrelated completions cannot replace a queued
+    # collector/live-sync recovery or promotion-child publication. Each lane's publisher
+    # still rebases, retries, and rejects stale candidates before pushing.
     concurrency:
-      group: match-signal-unified-board-publisher-v15
+      group: match-signal-unified-board-publisher-v15-${{ github.event_name == 'workflow_run' && (github.event.workflow_run.name == 'Match Signal Virtual Lab Collector' || github.event.workflow_run.name == 'Match Signal Virtual Lab Live Sync') && 'source-recovery' || github.event_name == 'workflow_dispatch' && inputs.promotion_child == true && 'promotion' || 'normal' }}
       cancel-in-progress: false
     steps:
       - name: Checkout latest main
