@@ -18,6 +18,9 @@ when history is sparse.
 
 No bookmaker probability is presented as the independent model output.
 Paper-only throughout.
+
+The scheduled board refresh regenerates recent eFootball learning evidence; keep
+that refresh behind regression checks and preserve the strict quality gates.
 """
 from __future__ import annotations
 import json, math
