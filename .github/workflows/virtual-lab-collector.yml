@@ -37,9 +37,10 @@ permissions:
 
 concurrency:
   group: match-signal-virtual-lab-collector
-  # The bounded settlement query budget should complete well before the 15-minute
-  # cadence. Prefer the newest scheduled repair over a stuck collector holding the lock.
-  cancel-in-progress: true
+  # Never cancel a collector after it has begun settlement/evaluation: doing so
+  # can leave the last published participant inputs stale. The 15-minute job timeout
+  # releases a genuinely stuck run; newer triggers wait for the current run to finish.
+  cancel-in-progress: false
 
 jobs:
   collect:
