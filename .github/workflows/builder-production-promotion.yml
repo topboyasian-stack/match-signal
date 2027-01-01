@@ -198,9 +198,11 @@ jobs:
             # Unified Upcoming can produce both a workflow_dispatch Builder and an
             # automatic workflow_run Builder. A queued dispatch can be superseded by
             # the automatic run, so consider both event types after this board publish.
-            builder_run_id=""
-            builder_head_sha=""
-            candidates="$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/odds_builder.yml/runs?branch=main&per_page=100" --jq ".workflow_runs[] | select(.event == \"workflow_dispatch\" and .head_branch == \"main\" and .created_at >= \"$BOARD_PUBLISHED_AT\" or .event == \"workflow_run\" and .head_branch == \"main\" and .created_at >= \"$BOARD_PUBLISHED_AT\") | [.id, .head_sha] | @tsv")"
+            # Pin one eligible Builder run while it is active; re-scanning
+            # every poll can keep switching targets when new runs continue arriving.
+            if [ -z "$builder_run_id" ]; then
+              builder_head_sha=""
+              candidates="$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/odds_builder.yml/runs?branch=main&per_page=100" --jq ".workflow_runs[] | select(.event == \"workflow_dispatch\" and .head_branch == \"main\" and .created_at >= \"$BOARD_PUBLISHED_AT\" or .event == \"workflow_run\" and .head_branch == \"main\" and .created_at >= \"$BOARD_PUBLISHED_AT\") | [.id, .head_sha] | @tsv")"
             while IFS=$'\t' read -r candidate_id candidate_sha; do
               [ -n "$candidate_id" ] || continue
               builder_status="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$candidate_id" --jq '.status')"
@@ -221,7 +223,8 @@ jobs:
               builder_run_id="$candidate_id"
               builder_head_sha="$candidate_sha"
               break
-            done <<< "$candidates"
+              done <<< "$candidates"
+            fi
             if [ -n "$builder_run_id" ]; then
               builder_status="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$builder_run_id" --jq '.status')"
               if [ "$builder_status" = "completed" ]; then
@@ -341,9 +344,11 @@ jobs:
           for attempt in $(seq 1 180); do
             # Include both manual dispatches and automatic workflow_run refreshes.
             # If one run is superseded, re-scan rather than failing the promotion.
-            builder_run_id=""
-            builder_head_sha=""
-            candidates="$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/odds_builder.yml/runs?branch=main&per_page=100" --jq ".workflow_runs[] | select(.event == \"workflow_dispatch\" and .head_branch == \"main\" and .created_at >= \"$BOARD_PUBLISHED_AT\" or .event == \"workflow_run\" and .head_branch == \"main\" and .created_at >= \"$BOARD_PUBLISHED_AT\") | [.id, .head_sha] | @tsv")"
+            # Pin one eligible Builder run while active so newer Builder
+            # runs cannot keep moving the wait target forever.
+            if [ -z "$builder_run_id" ]; then
+              builder_head_sha=""
+              candidates="$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/odds_builder.yml/runs?branch=main&per_page=100" --jq ".workflow_runs[] | select(.event == \"workflow_dispatch\" and .head_branch == \"main\" and .created_at >= \"$BOARD_PUBLISHED_AT\" or .event == \"workflow_run\" and .head_branch == \"main\" and .created_at >= \"$BOARD_PUBLISHED_AT\") | [.id, .head_sha] | @tsv")"
             while IFS=$'\t' read -r candidate_id candidate_sha; do
               [ -n "$candidate_id" ] || continue
               builder_status="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$candidate_id" --jq '.status')"
@@ -364,7 +369,8 @@ jobs:
               builder_run_id="$candidate_id"
               builder_head_sha="$candidate_sha"
               break
-            done <<< "$candidates"
+              done <<< "$candidates"
+            fi
             if [ -n "$builder_run_id" ]; then
               builder_status="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$builder_run_id" --jq '.status')"
               if [ "$builder_status" = "completed" ]; then

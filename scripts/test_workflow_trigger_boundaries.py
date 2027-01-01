@@ -141,6 +141,15 @@ def main():
     )
     assert "Timed out waiting for a successful Builder refresh after the pre-build board." in promotion
     assert "Timed out waiting for a successful Builder refresh after the post-build board." in promotion
+    pre_builder_wait = promotion.split("id: pre-build-builder", 1)[1].split("- name: Publish the rebuilt Builder through Unified Upcoming", 1)[0]
+    post_builder_wait = promotion.split("id: post-build-builder", 1)[1].split("- name: Wait for current NBA report fingerprint before Pages dispatch", 1)[0]
+    for builder_wait in (pre_builder_wait, post_builder_wait):
+        assert 'if [ -z "$builder_run_id" ]; then' in builder_wait, (
+            "Builder promotion must pin one eligible run while polling instead of chasing newer runs."
+        )
+        assert 'builder_run_id=""\n            builder_head_sha=""\n            candidates=' not in builder_wait, (
+            "Do not clear the pinned Builder ID at the beginning of every polling iteration."
+        )
     assert "data/odds_ticket_tracker.json" not in board_paths, (
         "Ticket tracker is downstream of the Builder; its generated output must not start another board build."
     )
