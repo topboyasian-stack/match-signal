@@ -1,10 +1,11 @@
 """Extend tennis fixture discovery beyond the daily 7-day board.
 
-The production forward window collects ATP and WTA singles independently. ATP
-uses the active prequential model; WTA remains research-only until its own model
-passes calibration. This companion step looks 14 days ahead so upcoming tour
-events remain visible beyond the original 7-day window. It never fabricates
-fixtures and never adds doubles or placeholder players.
+The production forward window collects ATP and WTA singles independently and
+re-scores all upcoming fixtures from the external Elo/statistics snapshot. ATP
+and WTA must pass their own chronological walk-forward validation and per-player
+history gates before becoming model candidates. The canonical live market gates
+remain downstream and paper-only. This step never fabricates fixtures and never
+adds doubles or placeholder players.
 """
 from __future__ import annotations
 
@@ -80,6 +81,8 @@ def _clear_tennis_pick(row, status, reason, report):
     row["projection_tier"] = "baseline_plus_enrichment"
     row["evidence_depth"] = "external_history_insufficient_no_pick"
     row["qualification_status"] = "TENNIS_EXTERNAL_HISTORY_INSUFFICIENT_NOT_QUALIFIED"
+    row["candidate_status"] = "TENNIS_EXTERNAL_HISTORY_INSUFFICIENT_NOT_QUALIFIED"
+    row["model_candidate_status"] = "TENNIS_EXTERNAL_HISTORY_INSUFFICIENT_NOT_QUALIFIED"
     row["model"] = "No tennis pick: external player-history requirement not met"
     row["decision"] = "NO PICK · INSUFFICIENT EXTERNAL HISTORY"
     analytics = row.setdefault("analytics", {})
@@ -251,6 +254,8 @@ def apply_external_tennis_model(row, report):
     row["evidence_depth"] = "external_elo_surface_form_service_stats"
     row["projection_tier"] = "external_model" if not selection_blockers else "research_model"
     row["qualification_status"] = "TENNIS_EXTERNAL_ELO_MODEL_GATE_NOT_QUALIFIED"
+    row["candidate_status"] = "TENNIS_EXTERNAL_ELO_MODEL_GATE_NOT_QUALIFIED"
+    row["model_candidate_status"] = "TENNIS_EXTERNAL_ELO_MODEL_GATE_NOT_QUALIFIED"
     row["prediction_status"] = "watch_projection"
     row["betting_qualified"] = False
     row["qualified_for_builder"] = False
@@ -264,6 +269,8 @@ def apply_external_tennis_model(row, report):
         # exact-market, quote-freshness, edge and expected-return gates still decide
         # whether the row appears in Qualified Best / the Odds Builder.
         row["qualification_status"] = "BETTING_QUALIFIED_EXTERNAL_ELO_PAPER"
+        row["candidate_status"] = "BETTING_QUALIFIED_EXTERNAL_ELO_PAPER"
+        row["model_candidate_status"] = "BETTING_QUALIFIED_EXTERNAL_ELO_PAPER"
         row["prediction_status"] = "qualified_candidate"
         row["betting_qualified"] = True
         row["qualified_for_builder"] = True
