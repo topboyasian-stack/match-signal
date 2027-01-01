@@ -65,12 +65,28 @@ class SelectionCandidateQuotePreservationTests(unittest.TestCase):
             sportybet_over_odds=None,
             sportybet_under_odds=None,
             market_odds_timestamp=old_quote,
+            model_edge_vs_market=0.01,
+            expected_value=0.02,
+            market_insights={
+                "snapshot_at": old_quote,
+                "winner_model_edge_vs_market": 0.01,
+                "winner_expected_value": 0.02,
+                "winner_value_signal": False,
+            },
         )
         fresh_row = dict(old_row)
         fresh_row.update({
             "bookmaker_odds": 1.45,
             "sportybet_winner_odds": {"p1": 1.45, "draw": None, "p2": 2.95},
             "market_odds_timestamp": fresh_quote,
+            "model_edge_vs_market": 0.08,
+            "expected_value": 0.16,
+            "market_insights": {
+                "snapshot_at": fresh_quote,
+                "winner_model_edge_vs_market": 0.08,
+                "winner_expected_value": 0.16,
+                "winner_value_signal": True,
+            },
         })
 
         with tempfile.TemporaryDirectory() as directory:
@@ -95,6 +111,10 @@ class SelectionCandidateQuotePreservationTests(unittest.TestCase):
             self.assertEqual(rows[0]["market_odds_timestamp"], fresh_quote)
             self.assertEqual(rows[0]["bookmaker_odds"], 1.45)
             self.assertEqual(rows[0]["sportybet_winner_odds"]["p1"], 1.45)
+            # The newest quote's calculated edge/EV must travel with its prices.
+            self.assertAlmostEqual(rows[0]["model_edge_vs_market"], 0.08)
+            self.assertAlmostEqual(rows[0]["expected_value"], 0.16)
+            self.assertTrue(rows[0]["value_signal"])
 
 
     def test_preserves_participant_history_freshness_into_candidate_pool(self):
