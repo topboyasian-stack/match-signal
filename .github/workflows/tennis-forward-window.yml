@@ -53,6 +53,7 @@ jobs:
           git fetch origin main
           git reset --hard origin/main
 
+# Verify the bookmaker-value handoff as well as the external probability model before every publish.
       - name: Test external tennis statistics and no-pick contract
         run: |
           python -m py_compile scripts/tennis_external_stats.py scripts/tennis_forward_window.py scripts/merge_generated_feed.py scripts/test_tennis_forward_publication.py
