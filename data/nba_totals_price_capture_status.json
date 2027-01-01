@@ -1,6 +1,6 @@
 {
-  "checked_at": "2027-01-01T03:45:47.205139+00:00",
-  "prediction_source_sha256": "3edf57b3e6e4751ab4afa603461f70f73cabb01b9aa76059901f50aa2783565e",
+  "checked_at": "2027-01-01T04:04:49.038845+00:00",
+  "prediction_source_sha256": "27de6a7eb18365d404f4021c3bb4f2026c7700d8d00032d393cd5442703b9578",
   "paper_only": true,
   "model_version": "nba-total-v5.1-pace-efficiency-calibrated",
   "source": "SportyBet Nigeria public NBA feed via Match Signal regional proxy",
@@ -63,17 +63,20 @@
       "timeline_hours": 168,
       "source_origin": "https://match-signal-sportybet-proxy.topboyasian.workers.dev",
       "http_status": 200,
-      "biz_code": 19411,
+      "biz_code": 10000,
       "top_level_keys": [
         "bizCode",
-        "innerMsg",
-        "message"
+        "message",
+        "data"
       ],
-      "data_keys": [],
-      "upstream_total_events": null,
-      "tournament_count": 0,
-      "event_count": 0,
-      "response_shape": "TOURNAMENTS_FIELD_MISSING"
+      "data_keys": [
+        "totalNum",
+        "tournaments"
+      ],
+      "upstream_total_events": 175,
+      "tournament_count": 29,
+      "event_count": 75,
+      "response_shape": "TOURNAMENTS_PRESENT"
     },
     {
       "collector_page_num": 2,
@@ -436,8 +439,8 @@
       "nearby_feed_candidates": []
     }
   ],
-  "immutable_snapshot_count_before": 22730,
-  "immutable_snapshot_count_after": 22736,
+  "immutable_snapshot_count_before": 22736,
+  "immutable_snapshot_count_after": 22742,
   "immutable_snapshots_added": 6,
   "note": "Missing market-225 events are left unpriced. Per-fixture diagnostics distinguish unopened bookmaker markets from identity/time mismatch or an unusable price pair. No substitute bookmaker, old quote, synthetic price, or reconstructed line is inserted."
 }
