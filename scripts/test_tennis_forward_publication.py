@@ -23,7 +23,10 @@ class TennisForwardPublicationTests(unittest.TestCase):
             "python scripts/merge_generated_feed.py /tmp/pre_window_latest.json data/predictions.json",
             generate,
         )
-        stage = source.index("git add data/predictions.json data/tennis_forward_status.json", merge)
+        stats_refresh = source.index("python scripts/tennis_external_stats.py", reset)
+        stage = source.index("git add data/predictions.json data/tennis_forward_status.json data/tennis_external_stats.json", merge)
+        self.assertLess(reset, stats_refresh)
+        self.assertLess(stats_refresh, generate)
         push = source.index("if git push origin main; then", stage)
         retry = source.index("sleep $((attempt * 2))", push)
         self.assertLess(fetch, reset)
@@ -39,6 +42,8 @@ class TennisForwardPublicationTests(unittest.TestCase):
         self.assertIn("push:", source)
         self.assertIn("'.github/workflows/tennis-forward-window.yml'", source)
         self.assertIn("'scripts/tennis_forward_window.py'", source)
+        self.assertIn("'scripts/tennis_external_stats.py'", source)
+        self.assertIn("'scripts/test_tennis_external_stats.py'", source)
         self.assertIn("'scripts/merge_generated_feed.py'", source)
 
     def test_failed_push_does_not_silently_end_successfully(self):
@@ -86,6 +91,7 @@ class TennisForwardPublicationTests(unittest.TestCase):
         self.assertIn('"tour_identity_corrected": True', generator)
         self.assertIn('"reclassified_existing": 0', generator)
         self.assertIn('coverage.get("tour_identity_corrected") is True', merger)
+        self.assertIn('coverage.get("external_stats_refreshed") is True', merger)
 
     def test_both_tours_are_visible_but_wta_and_low_confidence_rows_stay_watch_only(self):
         predictor = (ROOT / "scripts" / "predict_today.py").read_text(encoding="utf-8")
