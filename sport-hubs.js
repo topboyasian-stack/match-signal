@@ -1467,8 +1467,14 @@ async function renderUnifiedBoard(){
         const settled=state==="SETTLED";
         const sportKey=String(x?.sport||"").toLowerCase();
         const productKey=String(x?.product||"").toLowerCase();
-        const isVirtual=sportKey==="virtual"||["efootball_gt","efootball_adriatic","vfootball","zoom"].includes(productKey);
-        if (isVirtual && !isActiveVirtualProduct(productKey)) return false;
+        const virtualLabel=[x?.league,x?.competition,x?.tournament,x?.product].map(v=>String(v||"")).join(" ");
+        // Upcoming visibility is independent of qualification. Preserve active eFootball
+        // products even when they are research-only, and recognize legacy rows whose
+        // product field is missing but whose virtual/eFootball league identity is present.
+        const isEfootball=isActiveVirtualProduct(productKey)||
+          (sportKey==="virtual"&&/efootball|gt leagues|adriatic/i.test(virtualLabel));
+        const isVirtual=sportKey==="virtual"||["efootball_gt","efootball_adriatic","vfootball","zoom"].includes(productKey)||isEfootball;
+        if (isVirtual && !isActiveVirtualProduct(productKey) && !isEfootball) return false;
         const liveLimitMs=isVirtual?2*60*60*1000:(sportKey==="tennis"?8*60*60*1000:4*60*60*1000);
         // Client-side guard as well as the backend guard: even a cached JSON
         // record with a stale LIVE flag cannot remain on Upcoming indefinitely.
@@ -1480,7 +1486,11 @@ async function renderUnifiedBoard(){
           const settledAge=now.getTime()-settledAt;
           if(!Number.isFinite(settledAt) || settledAge<0 || settledAge>2*60*60*1000)return false;
         }
-        if(sport?.value && sport.value!=="all" && x.sport!==sport.value)return false;
+        if(sport?.value && sport.value!=="all"){
+          // The Virtual / eFootball filter is product-aware; data quality differences
+          // in the sport label must not hide otherwise valid upcoming eFootball rows.
+          if(sport.value==="virtual"?!isVirtual:x.sport!==sport.value)return false;
+        }
         const day=String(x.start_time||"").slice(0,10);
         if(date?.value==="today" && day!==today)return false;
         if(date?.value==="tomorrow" && day!==tomorrow)return false;
