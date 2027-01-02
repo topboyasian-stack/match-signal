@@ -1,22 +1,22 @@
 {
-  "status": "VERIFIED_WITH_DIAGNOSTIC_INCOMPLETE",
+  "status": "VERIFIED",
   "core_pages_status": "VERIFIED",
   "qualified_best_quote_coverage_status": "VALID_ZERO",
-  "qualified_best_candidate_pool_rows": 7,
+  "qualified_best_candidate_pool_rows": 279,
   "qualified_best_model_qualified_rows": 0,
-  "booking_api_status": "NO_FUTURE_BATCH",
+  "booking_api_status": "VERIFIED",
   "qualified_alternatives_status": "READY",
-  "qualified_alternatives_count": 99,
+  "qualified_alternatives_count": 98,
   "qualified_alternatives": {
-    "verified_at": "2027-01-02T03:39:06.366Z",
+    "verified_at": "2027-01-02T03:51:40.010Z",
     "endpoint": "/api/public/market-alternatives",
     "api_status": "OK",
     "status": "READY",
-    "alternative_count": 99,
-    "visible_candidate_count": 104,
+    "alternative_count": 98,
+    "visible_candidate_count": 116,
     "unique_fixture_count": 74,
-    "builder_qualified_count": 10,
-    "research_only_count": 94,
+    "builder_qualified_count": 2,
+    "research_only_count": 114,
     "sports": [
       "efootball",
       "football"
@@ -72,11 +72,11 @@
         "market": "total",
         "pick": "under",
         "line": 5.5,
-        "odds": 1.04,
-        "probability": 0.915415,
+        "odds": 1.03,
+        "probability": 0.915446,
         "start_time": "2027-01-02T15:15Z",
-        "quote_status": "STALE",
-        "qualification_status": "RESEARCH_ONLY_QUOTE_NOT_CURRENT"
+        "quote_status": "FRESH_EXACT",
+        "qualification_status": "RESEARCH_ONLY"
       },
       {
         "sport": "football",
@@ -96,19 +96,19 @@
   },
   "shared_ticket_drawer_status": "READY",
   "provider": "Cloudflare Pages",
-  "source_commit": "582cac028ecdbd64f88a6696b6ddb02c9abbedd9",
-  "verified_at": "2027-01-02T03:39:12.216444+00:00",
+  "source_commit": "8968d4b99e41553e755b7e6203b08c891065dcb5",
+  "verified_at": "2027-01-02T03:51:50.128203+00:00",
   "live_virtual_feed": {
-    "verified_at": "2027-01-02T03:39:12.002Z",
+    "verified_at": "2027-01-02T03:51:49.735Z",
     "status": "VALID_ZERO_QUALIFIED_CANDIDATES",
     "coverage_state": "VALID_ZERO",
     "scan_complete": true,
     "scan_stop_reason": "no_model_qualified_candidates",
     "no_model_qualified_candidates": true,
     "paper_only": true,
-    "candidate_artifact_rows": 20,
-    "candidate_pool_rows_in_next_7_days": 7,
-    "candidate_pool_unique_events_in_next_7_days": 7,
+    "candidate_artifact_rows": 292,
+    "candidate_pool_rows_in_next_7_days": 279,
+    "candidate_pool_unique_events_in_next_7_days": 196,
     "model_qualified_candidate_rows_in_next_7_days": 0,
     "virtual_candidate_rows_in_next_7_days": 0,
     "snapshot_gate_qualified_fixtures": 0,
@@ -125,7 +125,7 @@
       {
         "page": 1,
         "count": 15,
-        "fetched_at": "2027-01-02T03:39:11.962Z",
+        "fetched_at": "2027-01-02T03:51:49.720Z",
         "status": "LIVE"
       }
     ],
@@ -155,19 +155,66 @@
     "qualified_examples": []
   },
   "booking_api": {
-    "verified_at": "2027-01-02T03:39:07.844Z",
-    "status": "NO_FUTURE_BATCH",
-    "http_status": null,
-    "ok": false,
-    "batch_id": null,
-    "selection_count": 0,
+    "verified_at": "2027-01-02T03:51:41.475Z",
+    "status": "VOLATILE_MARKET",
+    "http_status": 409,
+    "ok": true,
+    "batch_id": "DESK-BATCH-01",
+    "selection_count": 4,
     "booking_code_available": false,
-    "error": null,
-    "message": null
+    "error": "EFOOTBALL_SLIP_REJECTED_PARTIAL",
+    "message": "At least one eFootball leg failed current SportyBet validation. No share code was created. Refresh the whole ticket and add the current qualified selections again.",
+    "volatile_market": true,
+    "validation": [
+      {
+        "event_id": "sr:match:BAaLLM8NWdAiNK9v9fMkokw",
+        "sport": "virtual",
+        "match": "Ulsan HD FC (Virtual_12) vs FC Seoul (Virtual_15)",
+        "market": "virtual_total",
+        "pick": "Ulsan HD FC (Virtual_12) vs FC Seoul (Virtual_15) \u2014 O/U over 1.5",
+        "line": 1.5,
+        "ok": false,
+        "excluded": true,
+        "reason": "Event is no longer present in SportyBet current catalogue."
+      },
+      {
+        "event_id": "sr:match:BAaLLM765cR6KZ2oJxQruKg",
+        "sport": "virtual",
+        "match": "Al Nassr (Virtual_13) vs Shanghai Port (Virtual_14)",
+        "market": "virtual_total",
+        "pick": "Al Nassr (Virtual_13) vs Shanghai Port (Virtual_14) \u2014 O/U over 1.5",
+        "line": 1.5,
+        "ok": false,
+        "excluded": true,
+        "reason": "Event is no longer present in SportyBet current catalogue."
+      },
+      {
+        "event_id": "sr:match:BAaLLMznEeBGuxocFSgRLgQ",
+        "sport": "virtual",
+        "match": "Atleti (Virtual_5) vs Barcelona (Virtual_3)",
+        "market": "virtual_total",
+        "pick": "Atleti (Virtual_5) vs Barcelona (Virtual_3) \u2014 O/U over 1.5",
+        "line": 1.5,
+        "ok": false,
+        "excluded": true,
+        "reason": "Event is no longer present in SportyBet current catalogue."
+      },
+      {
+        "event_id": "sr:match:BAaLLM9sgeiKEzilzYB|r1Q",
+        "sport": "virtual",
+        "match": "Al Ahli (Virtual_16) vs Al Hilal (Virtual_11)",
+        "market": "virtual_total",
+        "pick": "Al Ahli (Virtual_16) vs Al Hilal (Virtual_11) \u2014 O/U over 1.5",
+        "line": 1.5,
+        "ok": false,
+        "excluded": true,
+        "reason": "Event is no longer present in SportyBet current catalogue."
+      }
+    ]
   },
   "nba_ticket_gate_probe_status": "PASS",
   "nba_ticket_gate_probe": {
-    "verified_at": "2027-01-02T03:39:10.986Z",
+    "verified_at": "2027-01-02T03:51:48.776Z",
     "status": "PASS",
     "probe_type": "manual_and_automated_nba_release_gate",
     "current_main_release_qualified": false,
@@ -192,7 +239,7 @@
         "booking_code_present": false
       },
       {
-        "base": "https://908fcd11.match-signal.pages.dev",
+        "base": "https://ac24bddb.match-signal.pages.dev",
         "endpoint_type": "manual_market225_live_validation",
         "http_status": 409,
         "error": "MANUAL_TICKET_REJECTED_PARTIAL",
@@ -201,7 +248,7 @@
         "booking_code_present": false
       },
       {
-        "base": "https://908fcd11.match-signal.pages.dev",
+        "base": "https://ac24bddb.match-signal.pages.dev",
         "endpoint_type": "automated_basketball_builder",
         "http_status": 423,
         "error": "NBA_RELEASE_GATE_LOCKED",
@@ -218,7 +265,7 @@
     "live_virtual_proxy",
     "virtual_lab_live_snapshot",
     "live_production_data",
-    "booking_api_post_not_verified",
+    "booking_api_post",
     "qualified_best_valid_zero",
     "nba_ticket_gate_fail_closed",
     "qualified_alternatives_live"
