@@ -1,14 +1,14 @@
 {
-  "generated_at": "2027-01-02T15:30:09.907688+00:00",
+  "generated_at": "2027-01-02T15:37:34.983769+00:00",
   "status": "DEGRADED",
   "critical_issues": 0,
-  "warning_issues": 4,
+  "warning_issues": 3,
   "info_issues": 1,
   "checks": [
     {
       "engine": "core_prediction_pipeline",
       "status": "PASS",
-      "age_hours": 0.19,
+      "age_hours": 0.32,
       "threshold_hours": 4
     },
     {
@@ -20,42 +20,42 @@
     {
       "engine": "expansion",
       "status": "PASS",
-      "age_hours": 0.13,
+      "age_hours": 0.26,
       "threshold_hours": 4
     },
     {
       "engine": "unified_upcoming",
       "status": "PASS",
-      "age_hours": 0.01,
+      "age_hours": 0.0,
       "threshold_hours": 2
     },
     {
       "engine": "prediction_desk_health",
       "status": "PASS",
-      "age_hours": 0.02,
+      "age_hours": 0.01,
       "threshold_hours": 2
     },
     {
       "engine": "virtual_participant_history",
       "status": "STALE",
-      "max_input_age_minutes": 31.1,
-      "virtual_lab_status_age_minutes": 32.5,
+      "max_input_age_minutes": 39.2,
+      "virtual_lab_status_age_minutes": 39.9,
       "threshold_minutes": 30.0,
       "stale_inputs": []
     },
     {
       "engine": "tennis_forward_discovery",
       "status": "STALE",
-      "age_hours": 8.53,
+      "age_hours": 8.65,
       "threshold_hours": 8
     },
     {
       "engine": "virtual_live_feed",
-      "status": "STALE",
-      "age_hours": 0.55,
+      "status": "PASS",
+      "age_hours": 0.03,
       "threshold_hours": 0.5,
       "heartbeat_source": "virtual_lab_live.json",
-      "events_count": 25
+      "events_count": 187
     },
     {
       "engine": "nba_live_observation_recorder",
@@ -105,17 +105,12 @@
     {
       "code": "VIRTUAL_PARTICIPANT_HISTORY_STALE",
       "severity": "warning",
-      "detail": "input older than 30 minutes: participant_lifecycle, collector_status; oldest participant/settlement/model input is 31.1 minutes old; virtual_lab_status.json is 32.5 minutes old; current eFootball/virtual predictions must remain withheld until the source collector publishes fresh data"
+      "detail": "input older than 30 minutes: participant_lifecycle, collector_status, model_evaluation; oldest participant/settlement/model input is 39.2 minutes old; virtual_lab_status.json is 39.9 minutes old; current eFootball/virtual predictions must remain withheld until the source collector publishes fresh data"
     },
     {
       "code": "TENNIS_FORWARD_DISCOVERY_STALE",
       "severity": "warning",
-      "detail": "tennis_forward_status age 8.53h exceeds the 8h threshold; the discovery result is too old to confirm current fixture coverage"
-    },
-    {
-      "code": "VIRTUAL_LIVE_FEED_STALE",
-      "severity": "warning",
-      "detail": "virtual_lab_live.json age 0.55h exceeds 0.50h; a downstream Unified Upcoming refresh cannot substitute for a fresh source snapshot"
+      "detail": "tennis_forward_status age 8.65h exceeds the 8h threshold; the discovery result is too old to confirm current fixture coverage"
     },
     {
       "code": "NBA_LIVE_OBSERVATION_STALE",
@@ -131,11 +126,11 @@
   "policy": "Proactive operational guard. Visibility is never reduced to zero just because an evidence gate is unmet.",
   "paper_only": true,
   "prediction_desk_filters": {
-    "past_kickoff_rows_hidden": 326,
+    "past_kickoff_rows_hidden": 168,
     "stale_live_flags_hidden": 0,
     "expired_settled_rows_hidden": 0,
     "virtual_market_rows_held_for_kickoff_window": 0,
-    "virtual_rows_held_for_stale_participant_history": 1183,
-    "virtual_rows_held_for_recent_product_drawdown": 189
+    "virtual_rows_held_for_stale_participant_history": 776,
+    "virtual_rows_held_for_recent_product_drawdown": 181
   }
 }
