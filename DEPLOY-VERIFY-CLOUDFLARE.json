@@ -1,22 +1,22 @@
 {
-  "status": "VERIFIED",
+  "status": "VERIFIED_WITH_DIAGNOSTIC_INCOMPLETE",
   "core_pages_status": "VERIFIED",
-  "qualified_best_quote_coverage_status": "VALID_ZERO",
-  "qualified_best_candidate_pool_rows": 132,
+  "qualified_best_quote_coverage_status": "INCOMPLETE",
+  "qualified_best_candidate_pool_rows": 0,
   "qualified_best_model_qualified_rows": 0,
-  "booking_api_status": "VERIFIED",
+  "booking_api_status": "NO_FUTURE_BATCH",
   "qualified_alternatives_status": "READY",
-  "qualified_alternatives_count": 84,
+  "qualified_alternatives_count": 75,
   "qualified_alternatives": {
-    "verified_at": "2027-01-02T02:27:25.307Z",
+    "verified_at": "2027-01-02T02:40:35.156Z",
     "endpoint": "/api/public/market-alternatives",
     "api_status": "OK",
     "status": "READY",
-    "alternative_count": 84,
-    "visible_candidate_count": 86,
-    "unique_fixture_count": 63,
-    "builder_qualified_count": 5,
-    "research_only_count": 81,
+    "alternative_count": 75,
+    "visible_candidate_count": 105,
+    "unique_fixture_count": 59,
+    "builder_qualified_count": 0,
+    "research_only_count": 105,
     "sports": [
       "efootball",
       "football",
@@ -66,30 +66,30 @@
         "qualification_status": "RESEARCH_ONLY_QUOTE_NOT_CURRENT"
       },
       {
-        "sport": "tennis",
+        "sport": "football",
         "product": null,
-        "event_id": "188987",
-        "match": "Justina Mikulskyte vs Emiliana Arango",
-        "market": "set_winner",
-        "pick": "p1",
-        "line": null,
-        "odds": 3.35,
-        "probability": 0.5882,
-        "start_time": "2027-01-02T02:30Z",
+        "event_id": "401882750",
+        "match": "Rayo Vallecano vs Atl\u00e9tico Madrid",
+        "market": "total",
+        "pick": "over",
+        "line": 0.5,
+        "odds": 1.03,
+        "probability": 0.957169,
+        "start_time": "2027-01-02T13:00Z",
         "quote_status": "STALE",
         "qualification_status": "RESEARCH_ONLY_QUOTE_NOT_CURRENT"
       },
       {
-        "sport": "tennis",
+        "sport": "football",
         "product": null,
-        "event_id": "188987",
-        "match": "Justina Mikulskyte vs Emiliana Arango",
-        "market": "set_winner",
-        "pick": "p1",
-        "line": null,
-        "odds": 3.45,
-        "probability": 0.5882,
-        "start_time": "2027-01-02T02:30Z",
+        "event_id": "401882750",
+        "match": "Rayo Vallecano vs Atl\u00e9tico Madrid",
+        "market": "total",
+        "pick": "under",
+        "line": 5.5,
+        "odds": 1.07,
+        "probability": 0.928617,
+        "start_time": "2027-01-02T13:00Z",
         "quote_status": "STALE",
         "qualification_status": "RESEARCH_ONLY_QUOTE_NOT_CURRENT"
       }
@@ -97,103 +97,61 @@
   },
   "shared_ticket_drawer_status": "READY",
   "provider": "Cloudflare Pages",
-  "source_commit": "c14b620848ecdee7b937d5ca483b399602175123",
-  "verified_at": "2027-01-02T02:27:57.033351+00:00",
+  "source_commit": "2f9a063890e2b2268385ccdb5d7de3b5120f764e",
+  "verified_at": "2027-01-02T02:40:54.165036+00:00",
   "live_virtual_feed": {
-    "verified_at": "2027-01-02T02:27:56.728Z",
-    "status": "VALID_ZERO_QUALIFIED_CANDIDATES",
-    "coverage_state": "VALID_ZERO",
-    "scan_complete": true,
-    "scan_stop_reason": "no_model_qualified_candidates",
-    "no_model_qualified_candidates": true,
-    "paper_only": true,
-    "candidate_artifact_rows": 152,
-    "candidate_pool_rows_in_next_7_days": 132,
-    "candidate_pool_unique_events_in_next_7_days": 86,
-    "model_qualified_candidate_rows_in_next_7_days": 0,
-    "virtual_candidate_rows_in_next_7_days": 0,
-    "snapshot_gate_qualified_fixtures": 0,
-    "snapshot_gate_diagnostics": {
-      "futureCandidateMarkets": 0,
-      "modelQualifiedMarkets": 0,
-      "freshExactQuoteMarkets": 0,
-      "twoSidedValueMarkets": 0,
-      "edgePassingMarkets": 0,
-      "qualifiedFixtures": 0,
-      "blockerCounts": {}
+    "endpoint": "/api/sportybet-virtual",
+    "verified_at": "2027-01-02T02:40:50.882Z",
+    "status": "LIVE",
+    "events_count": 120,
+    "product_counts": {
+      "efootball_gt": 105,
+      "vfootball": 15
     },
-    "live_source_pages": [
-      {
-        "page": 1,
-        "count": 15,
-        "fetched_at": "2027-01-02T02:27:56.716Z",
-        "status": "LIVE"
+    "source_status": {
+      "efootball_live": {
+        "status": "LIVE",
+        "events": 5,
+        "latency_ms": 219,
+        "endpoint": "/api/ng/factsCenter/wapConfigurableIndexLiveEvents"
+      },
+      "vfootball_live": {
+        "status": "LIVE",
+        "events": 5,
+        "latency_ms": 509,
+        "endpoint": "/api/ng/factsCenter/wapConfigurableIndexLiveEvents"
+      },
+      "vfootball": {
+        "status": "LIVE",
+        "events": 10,
+        "latency_ms": 629
+      },
+      "efootball": {
+        "status": "LIVE",
+        "events": 100,
+        "attempts": 1,
+        "retried": false,
+        "latency_ms": 1532,
+        "endpoint": "/api/ng/factsCenter/pcUpcomingEvents",
+        "primary_endpoint": "/api/ng/factsCenter/pcUpcomingEvents"
       }
-    ],
-    "unique_live_events_seen": 15,
-    "matched_candidate_market_rows": 0,
-    "exact_line_market_rows": 0,
-    "exact_side_price_rows": 0,
-    "rows_with_quote_timestamp": 0,
-    "live_gate_qualified_fixtures": 0,
-    "live_gate_diagnostics": {
-      "futureCandidateMarkets": 0,
-      "modelQualifiedMarkets": 0,
-      "freshExactQuoteMarkets": 0,
-      "twoSidedValueMarkets": 0,
-      "edgePassingMarkets": 0,
-      "qualifiedFixtures": 0,
-      "blockerCounts": {}
     },
-    "matched_event_market_inventory": {
-      "candidate_rows_with_any_live_markets": 0,
-      "observed_market_rows": 0,
-      "candidate_exact_line_totals_market_metadata_matches": 0,
-      "market_id_name_counts": {}
-    },
-    "matched_market_samples": [],
-    "unmatched_samples": [],
-    "qualified_examples": []
+    "errors": []
   },
   "booking_api": {
-    "verified_at": "2027-01-02T02:27:44.045Z",
-    "status": "VOLATILE_MARKET",
-    "http_status": 409,
-    "ok": true,
-    "batch_id": "DESK-BATCH-02",
-    "selection_count": 2,
+    "verified_at": "2027-01-02T02:40:49.314Z",
+    "status": "NO_FUTURE_BATCH",
+    "http_status": null,
+    "ok": false,
+    "batch_id": null,
+    "selection_count": 0,
     "booking_code_available": false,
-    "error": "EFOOTBALL_SLIP_REJECTED_PARTIAL",
-    "message": "At least one eFootball leg failed current SportyBet validation. No share code was created. Refresh the whole ticket and add the current qualified selections again.",
-    "volatile_market": true,
-    "validation": [
-      {
-        "event_id": "sr:match:BAaLRyGagd6Sc5N1eZ5MHrA",
-        "sport": "virtual",
-        "match": "Man City (zoyir) vs Arsenal (believer)",
-        "market": "virtual_total",
-        "pick": "Man City (zoyir) vs Arsenal (believer) \u2014 O/U under 7.5",
-        "line": 7.5,
-        "ok": false,
-        "excluded": true,
-        "reason": "Event is no longer present in SportyBet current catalogue."
-      },
-      {
-        "event_id": "sr:match:BAaLRxubndBim10yqYmI9gQ",
-        "sport": "virtual",
-        "match": "Brazil (RuBIX) vs France (v1nn)",
-        "market": "virtual_total",
-        "pick": "Brazil (RuBIX) vs France (v1nn) \u2014 O/U under 7.5",
-        "line": 7.5,
-        "ok": false,
-        "excluded": true,
-        "reason": "Event is no longer present in SportyBet current catalogue."
-      }
-    ]
+    "error": null,
+    "message": null
   },
   "nba_ticket_gate_probe_status": "PASS",
   "nba_ticket_gate_probe": {
-    "verified_at": "2027-01-02T02:27:55.599Z",
+    "verified_at": "2027-01-02T02:40:53.915Z",
     "status": "PASS",
     "probe_type": "manual_and_automated_nba_release_gate",
     "current_main_release_qualified": false,
@@ -218,7 +176,7 @@
         "booking_code_present": false
       },
       {
-        "base": "https://3d24f20a.match-signal.pages.dev",
+        "base": "https://b0c4dfb5.match-signal.pages.dev",
         "endpoint_type": "manual_market225_live_validation",
         "http_status": 409,
         "error": "MANUAL_TICKET_REJECTED_PARTIAL",
@@ -227,7 +185,7 @@
         "booking_code_present": false
       },
       {
-        "base": "https://3d24f20a.match-signal.pages.dev",
+        "base": "https://b0c4dfb5.match-signal.pages.dev",
         "endpoint_type": "automated_basketball_builder",
         "http_status": 423,
         "error": "NBA_RELEASE_GATE_LOCKED",
@@ -244,8 +202,8 @@
     "live_virtual_proxy",
     "virtual_lab_live_snapshot",
     "live_production_data",
-    "booking_api_post",
-    "qualified_best_valid_zero",
+    "booking_api_post_not_verified",
+    "qualified_best_live_quote_diagnostic_incomplete",
     "nba_ticket_gate_fail_closed",
     "qualified_alternatives_live"
   ]
